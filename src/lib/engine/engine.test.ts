@@ -5,7 +5,7 @@ import { buildAttempt } from './select.ts';
 import { answerLearn, currentItem, isFinished, isRoundOver, nextRound, startLearn, ROUND_SIZE } from './learn.ts';
 import type { Variant } from './types.ts';
 
-const pack = loadAllPacks()[0];
+const pack = loadAllPacks().find((p) => p.id === "software-engineering")!;
 const variant = (id: string) => pack.concepts.flatMap((c) => c.variants).find((v) => v.id === id)! as Variant;
 
 describe('grade', () => {

@@ -1,0 +1,726 @@
+concepts:
+  - id: intro-why-study
+    title: Why we study automata
+    source: notes#1
+    variants:
+      - id: intro-why-study-def
+        kind: definition
+        format: mcq
+        prompt: Which describes **why we study automata**?
+        choices:
+          - It allows us to think systematically about why machines do what they do, without going into hardware details.
+          - To develop methods by which computer scientists can describe and analyze the dynamic behavior of discrete systems.
+          - It is a model of a computer system that allows detailed and precise analysis of how the system works.
+          - The most general and powerful automata, which can describe every other family of machine.
+        answer: 0
+        explanation: The first reason is to think systematically about why machines do what they do, without going into hardware details. The second choice is the objective of automata theory, not the reason for studying it.
+      - id: intro-why-study-def-2
+        kind: definition
+        format: mcq
+        prompt: "\"To understand how machines solve problems (how to produce an output).\" Which part of the lecture does this sentence belong to?"
+        choices:
+          - Why we study automata
+          - Objective of automata theory
+          - Characteristics of machines
+          - Four major families of automata
+        answer: 0
+        explanation: Understanding how machines solve problems, and how they produce an output, is the second reason we study automata. The objective of the theory is about methods for analyzing discrete systems.
+      - id: intro-why-study-sit
+        kind: situational
+        format: mcq
+        prompt: A student has no access to the physical machine she is curious about, yet she wants to reason about why it behaves the way it does and how it arrives at its output. Which part of the lecture covers this point?
+        choices:
+          - Why we study automata
+          - Objective of automata theory
+          - Characteristics of machines
+          - Four major families of automata
+        answer: 0
+        source: intro-video#01:00
+        explanation: Thinking systematically about machine behavior without going into hardware details is the reason we study automata. The objective of automata theory is a different point, about methods for discrete systems.
+
+  - id: intro-automata
+    title: Automata
+    source: notes#1
+    variants:
+      - id: intro-automata-def
+        kind: definition
+        format: mcq
+        prompt: What is **automata**?
+        choices:
+          - A Greek word meaning "self-acting, self-making", that is, an automatic machine.
+          - A theoretical branch of computer science and mathematics focused on the mathematical concepts of computing.
+          - The study of abstract machines, either hardware or software.
+          - The most general and powerful machine, developed by Alan Turing.
+        answer: 0
+        explanation: The word automata is Greek for "self-acting, self-making", an automatic machine. The second and third choices describe automata theory.
+      - id: intro-automata-def-2
+        kind: definition
+        format: mcq
+        prompt: Which term comes from a Greek word meaning "self-acting, self-making"?
+        choices:
+          - Automata
+          - Turing machine
+          - Virtual machine
+          - Finite-state machine
+        answer: 0
+        explanation: The Greek word "automata" means "self-acting, self-making", which is why it refers to an automatic machine.
+      - id: intro-automata-sit
+        kind: situational
+        format: mcq
+        prompt: A linguistics student traces the name of her course back to its Greek root. The root describes a machine that acts and works on its own, without a person doing the work in between. Which term from the lecture does it give us?
+        choices:
+          - Automata
+          - Turing machine
+          - Virtual machine
+          - Finite-state machine
+        answer: 0
+        explanation: Automata is the Greek word for "self-acting, self-making", an automatic machine. The other choices are specific kinds of machine, not the name of the general idea.
+
+  - id: intro-automaton
+    title: Automaton and automata
+    source: notes#1
+    variants:
+      - id: intro-automaton-def
+        kind: definition
+        format: mcq
+        prompt: Which statement about the words **automaton** and **automata** is correct?
+        choices:
+          - Automaton is the singular form and automata is the plural form.
+          - Automata is the singular form and automaton is the plural form.
+          - Automaton is a machine in software and automata is a machine in hardware.
+          - Automaton is the theory and automata is the machine it describes.
+        answer: 0
+        explanation: Automatic → automaton (singular) / automata (plural). Software and hardware implementations are called virtual machine and machine, not automaton and automata.
+      - id: intro-automaton-def-2
+        kind: definition
+        format: mcq
+        prompt: Which word is the singular form of "automata"?
+        choices:
+          - Automaton
+          - Automatic
+          - Machine
+          - Virtual machine
+        answer: 0
+        explanation: The notes give automaton (singular) and automata (plural). Automatic is the adjective the two words come from, not the singular.
+      - id: intro-automaton-sit
+        kind: situational
+        format: mcq
+        prompt: A paper first analyzes exactly one self-acting machine and then compares it with a dozen others. Which word names the single machine, and which word names the group?
+        choices:
+          - One is an automaton; the group is automata.
+          - One is automata; the group is an automaton.
+          - One is a virtual machine; the group is a machine.
+          - One is an abstract machine; the group is a Turing machine.
+        answer: 0
+        explanation: Automaton is singular and automata is plural. Virtual machine and machine separate software from hardware, not one from many.
+
+  - id: intro-automata-theory
+    title: Automata theory
+    source: notes#1
+    variants:
+      - id: intro-automata-theory-def
+        kind: definition
+        format: mcq
+        prompt: What is **automata theory** (the theory of automata)?
+        choices:
+          - A theoretical branch of computer science and mathematics, focused on the mathematical concepts of computing.
+          - A model of a computer system that allows detailed and precise analysis of how the computer system works.
+          - A Greek word meaning "self-acting, self-making", that is, an automatic machine.
+          - The best known abstract machine, and the most general and powerful automata.
+        answer: 0
+        explanation: Theory of automata is the theoretical branch of computer science and mathematics focused on the mathematical concepts of computing. The second choice is an abstract machine, and the third is the word automata.
+      - id: intro-automata-theory-def-2
+        kind: definition
+        format: mcq
+        prompt: Which term is a theoretical branch of computer science and mathematics, focused on the mathematical concepts of computing?
+        choices:
+          - Automata theory
+          - Abstract machine
+          - Turing machine
+          - Virtual machine
+        answer: 0
+        explanation: Automata theory is the branch; the other choices are machines or models that the theory studies.
+      - id: intro-automata-theory-sit
+        kind: situational
+        format: mcq
+        prompt: A university lists a course under both the Computer Science and Mathematics departments. It is purely theoretical and covers the mathematical concepts of computing rather than building programs. Which field is it?
+        choices:
+          - Automata theory
+          - Abstract machine
+          - Turing machine
+          - Virtual machine
+        answer: 0
+        explanation: A theoretical branch of computer science and mathematics focused on the mathematical concepts of computing is automata theory. The other choices are machines, not a field of study.
+
+  - id: intro-origin
+    title: Origin of automata theory
+    source: notes#1
+    variants:
+      - id: intro-origin-def
+        kind: definition
+        format: mcq
+        prompt: When did the theory of automata establish its roots?
+        choices:
+          - During the 20th century.
+          - During the 19th century.
+          - In ancient Greece.
+          - During the 21st century.
+        answer: 0
+        explanation: The notes say the theory of automata established its roots during the 20th century. Ancient Greece is only the origin of the word "automata".
+      - id: intro-origin-def-2
+        kind: definition
+        format: mcq
+        prompt: Which established its roots during the 20th century, when mathematicians found that machines with certain limited features could complete calculations more quickly and more reliably?
+        choices:
+          - Automata theory
+          - The word "automata"
+          - Virtual machine
+          - The operation set
+        answer: 0
+        explanation: This describes the origin of the theory of automata. The word "automata" is Greek, not a 20th-century development.
+      - id: intro-origin-sit
+        kind: situational
+        format: mcq
+        prompt: A student dates the theory of automata to ancient Greece, because the word "automata" is Greek. According to the lecture, in which period did the theory actually establish its roots?
+        choices:
+          - The 20th century
+          - The 19th century
+          - Ancient Greece
+          - The 21st century
+        answer: 0
+        explanation: The theory of automata established its roots during the 20th century. Ancient Greece is only where the word "automata" comes from.
+
+  - id: intro-abstract-study
+    title: Automata theory as the study of abstract machines
+    source: notes#1
+    variants:
+      - id: intro-abstract-study-def
+        kind: definition
+        format: mcq
+        prompt: Besides being a theoretical branch of computer science and mathematics, what else is the theory of automata?
+        choices:
+          - The study of abstract machines (either hardware or software).
+          - The best known abstract machine, developed by Alan Turing.
+          - A finite set Q of states, depending on the type of automaton.
+          - The study of machines implemented only in hardware.
+        answer: 0
+        explanation: The theory of automata is the study of abstract machines, either hardware or software. Studying only hardware machines would leave out virtual machines.
+      - id: intro-abstract-study-def-2
+        kind: definition
+        format: mcq
+        prompt: Which term is defined as the study of abstract machines (either hardware or software)?
+        choices:
+          - Theory of automata
+          - Abstract machine
+          - Virtual machine
+          - Turing machine
+        answer: 0
+        explanation: The theory of automata is the study of abstract machines. An abstract machine is the model being studied, not the study itself.
+      - id: intro-abstract-study-sit
+        kind: situational
+        format: mcq
+        prompt: A researcher never builds a physical device. She analyzes models of machines, whether those machines would end up implemented as software or as hardware. What is her field?
+        choices:
+          - Theory of automata
+          - Virtual machine
+          - Machine
+          - Turing machine
+        answer: 0
+        explanation: Studying abstract machines, either hardware or software, is the theory of automata. A virtual machine or a machine is an implementation, not a field of study.
+
+  - id: intro-abstract-machine
+    title: Abstract machine
+    source: notes#1
+    variants:
+      - id: intro-abstract-machine-def
+        kind: definition
+        format: mcq
+        prompt: What is an **abstract machine**?
+        choices:
+          - A model of a computer system, which allows detailed and precise analysis of how the computer system works.
+          - An automata implemented in software.
+          - A theoretical branch of computer science and mathematics, focused on the mathematical concepts of computing.
+          - The simplest form of automata among the four major families.
+        answer: 0
+        explanation: Abstract machines → Automata → a model of a computer system, allowing detailed and precise analysis. The second choice is a virtual machine and the third is automata theory.
+      - id: intro-abstract-machine-def-2
+        kind: definition
+        format: mcq
+        prompt: Which term is a model of a computer system that allows detailed and precise analysis of how the computer system works?
+        choices:
+          - Abstract machine
+          - Virtual machine
+          - Theory of automata
+          - Operation set
+        answer: 0
+        explanation: That is the definition of an abstract machine, which is equivalent to automata. A virtual machine is only the version implemented in software.
+      - id: intro-abstract-machine-sit
+        kind: situational
+        format: mcq
+        prompt: Before writing any code or building any circuit, an engineer wants a precise, detailed analysis of how a planned seat-reservation system will behave. She sketches a model of the system. What is that model?
+        choices:
+          - An abstract machine
+          - A virtual machine
+          - A machine implemented in hardware
+          - An operation set
+        answer: 0
+        explanation: A model of a computer system that allows detailed and precise analysis is an abstract machine. A virtual machine or a machine in hardware would already be an implementation, which has not happened yet.
+
+  - id: intro-model-parts
+    title: Parts of an abstract machine model
+    source: notes#1
+    variants:
+      - id: intro-model-parts-def
+        kind: definition
+        format: mcq
+        prompt: What does a model of an abstract machine usually consist of?
+        choices:
+          - Input, output, and operations that can be performed (the operation set).
+          - Input and output only, with no operations that can be performed.
+          - A virtual machine and a machine implemented in hardware.
+          - Finite-state machine, pushdown automata, linear-bounded automata and Turing machine.
+        answer: 0
+        explanation: A model usually consists of input, output, and the operations that can be performed (the operation set). The second choice leaves out the operation set; inputs, outputs and states are the separate characteristics of machines.
+      - id: intro-model-parts-def-2
+        kind: definition
+        format: mcq
+        prompt: Which term names the operations that can be performed in the model of an abstract machine?
+        choices:
+          - Operation set
+          - Set I of input signals
+          - Set Z of outputs
+          - Set Q of states
+        answer: 0
+        explanation: The operations that can be performed are called the operation set. Sets I, Z and Q hold the inputs, outputs and states.
+      - id: intro-model-parts-sit
+        kind: situational
+        format: mcq
+        prompt: A designer draws the flow "Input → ? → Output" for a ticket-reservation model, with "request a seat", "cancel a seat" and "change a seat" in the middle. What is the middle part called?
+        choices:
+          - The operation set
+          - The set of states Q
+          - The finite set Z
+          - The finite set I
+        answer: 0
+        explanation: Between input and output is the process, the operations that can be performed, called the operation set. Q holds states and Z holds outputs.
+
+  - id: intro-turing-machine
+    title: Turing machine
+    source: notes#2
+    variants:
+      - id: intro-turing-machine-def
+        kind: definition
+        format: mcq
+        prompt: What is a **Turing machine**?
+        choices:
+          - The best known abstract machine, and the most general and powerful automata.
+          - The simplest form of automata among the four major families.
+          - An automata that is implemented in software rather than in hardware.
+          - An automata that is implemented in hardware rather than in software.
+        answer: 0
+        explanation: Turing machines are the best known abstract machines and the most general and powerful automata, developed by Alan Turing. The simplest form of automata is the finite-state machine.
+      - id: intro-turing-machine-def-2
+        kind: definition
+        format: mcq
+        prompt: Which term is the best known abstract machine, and the most general and powerful automata?
+        choices:
+          - Turing machine
+          - Finite-state machine
+          - Virtual machine
+          - Linear-bounded automata
+        answer: 0
+        explanation: The Turing machine, developed by Alan Turing, is the best known abstract machine and the most complex of the four families.
+      - id: intro-turing-machine-sit
+        kind: situational
+        format: mcq
+        prompt: A researcher needs a model general and powerful enough to describe whatever any of the four major families can do, so she picks the most complex one. Which family does she pick?
+        choices:
+          - Finite-state machine
+          - Pushdown automata
+          - Linear-bounded automata
+          - Turing machine
+        answer: 3
+        explanation: The Turing machine is the most general and powerful automata, and the most complex of the four families. The finite-state machine is the simplest.
+
+  - id: intro-virtual-machine
+    title: Virtual machine
+    source: notes#2
+    variants:
+      - id: intro-virtual-machine-def
+        kind: definition
+        format: mcq
+        prompt: What is a **virtual machine**?
+        choices:
+          - An automata implemented in software.
+          - An automata implemented in hardware.
+          - The most general and powerful automata, developed by Alan Turing.
+          - A model of a computer system that allows detailed and precise analysis.
+        answer: 0
+        explanation: A virtual machine is automata implemented in software; automata implemented in hardware is simply called a machine.
+      - id: intro-virtual-machine-def-2
+        kind: definition
+        format: mcq
+        prompt: When an automata is implemented in software, what is it called?
+        choices:
+          - Virtual machine
+          - Machine
+          - Turing machine
+          - Finite-state machine
+        answer: 0
+        explanation: Automata implemented in software is a virtual machine. Implemented in hardware, it is called a machine.
+      - id: intro-virtual-machine-sit
+        kind: situational
+        format: mcq
+        prompt: A team writes a program that behaves exactly like their designed automata. It exists only as program code, with no dedicated circuitry. How is their automata classified?
+        choices:
+          - Virtual machine
+          - Machine
+          - Turing machine
+          - Finite-state machine
+        answer: 0
+        explanation: Because the automata is implemented in software, it is a virtual machine. A machine would need to be implemented in hardware.
+
+  - id: intro-hardware-machine
+    title: Machine (hardware)
+    source: notes#2
+    variants:
+      - id: intro-hardware-machine-def
+        kind: definition
+        format: mcq
+        prompt: In the lecture's classification of automata, what is a **machine**?
+        choices:
+          - An automata implemented in hardware.
+          - An automata implemented in software.
+          - The simplest form of automata among the four major families.
+          - The study of abstract machines, either hardware or software.
+        answer: 0
+        explanation: Automata implemented in hardware is a machine; implemented in software, it is a virtual machine.
+      - id: intro-hardware-machine-def-2
+        kind: definition
+        format: mcq
+        prompt: When an automata is implemented in hardware, what is it called?
+        choices:
+          - Machine
+          - Virtual machine
+          - Turing machine
+          - Abstract machine
+        answer: 0
+        explanation: Automata implemented in hardware is called a machine. In software it would be a virtual machine.
+      - id: intro-hardware-machine-sit
+        kind: situational
+        format: mcq
+        prompt: A company fabricates a circuit board that realizes its designed automata directly in electronic components. How is this automata classified?
+        choices:
+          - Machine
+          - Virtual machine
+          - Turing machine
+          - Abstract machine
+        answer: 0
+        explanation: Because the automata is implemented in hardware, it is a machine. A virtual machine is implemented in software.
+
+  - id: intro-objective
+    title: Objective of automata theory
+    source: notes#2
+    variants:
+      - id: intro-objective-def
+        kind: definition
+        format: mcq
+        prompt: What is the **objective of automata theory**?
+        choices:
+          - To develop methods to describe and analyze the dynamic behavior of discrete systems.
+          - To think systematically about why machines do what they do, without going into hardware details.
+          - To build the most general and powerful automata, which every other family of machines can be reduced to.
+          - To model a computer system as input, output, and the operation set.
+        answer: 0
+        explanation: The objective is to develop methods to describe and analyze the dynamic behavior of discrete systems, in which signals are sampled periodically. The second choice is a reason for studying automata.
+      - id: intro-objective-def-2
+        kind: definition
+        format: mcq
+        prompt: "\"To develop methods by which computer scientists can describe and analyze the dynamic behavior of discrete systems, in which signals are sampled periodically.\" Which does this describe?"
+        choices:
+          - Objective of automata theory
+          - Why we study automata
+          - Characteristics of machines
+          - Four major families of automata
+        answer: 0
+        explanation: That sentence is the objective of automata theory. Why we study automata gives different reasons.
+      - id: intro-objective-sit
+        kind: situational
+        format: mcq
+        prompt: A team's controller reads its signals once every 10 milliseconds, and the team must develop methods to describe and analyze how it behaves over time. What kind of system does the objective of automata theory call this?
+        choices:
+          - Discrete system
+          - Virtual machine
+          - Operation set
+          - Finite set Q of states
+        answer: 0
+        explanation: The objective is to describe and analyze the dynamic behavior of discrete systems, in which signals are sampled periodically. The other choices are an implementation, a part of a model and a characteristic of machines.
+
+  - id: intro-inputs
+    title: Inputs
+    source: notes#2
+    variants:
+      - id: intro-inputs-def
+        kind: definition
+        format: mcq
+        prompt: In the characteristics of machines, what are the **inputs**?
+        choices:
+          - Sequences of symbols selected from a finite set I of input signals.
+          - Sequences of symbols selected from a finite set Z.
+          - A finite set Q, whose definition depends on the type of automaton.
+          - The operations that can be performed (the operation set).
+        answer: 0
+        explanation: Inputs are sequences of symbols selected from a finite set I of input signals. The second choice describes the outputs, and the third describes the states.
+      - id: intro-inputs-def-2
+        kind: definition
+        format: mcq
+        prompt: Which characteristic of machines is assumed to be sequences of symbols selected from the finite set I = {x1, x2, x3, … xk}?
+        choices:
+          - Inputs
+          - Outputs
+          - States
+          - Operation set
+        answer: 0
+        explanation: Set I holds the input signals. Outputs use set Z and states use set Q.
+      - id: intro-inputs-sit
+        kind: situational
+        format: mcq
+        prompt: A machine receives the symbol sequence 0, 1, 1, 0, with every symbol drawn from a finite set of allowed signals. Which characteristic does this sequence represent?
+        choices:
+          - Inputs
+          - Outputs
+          - States
+          - Operation set
+        answer: 0
+        explanation: Sequences of symbols selected from a finite set of input signals are the machine's inputs. Outputs are symbols the machine produces.
+
+  - id: intro-outputs
+    title: Outputs
+    source: notes#2
+    variants:
+      - id: intro-outputs-def
+        kind: definition
+        format: mcq
+        prompt: In the characteristics of machines, what are the **outputs**?
+        choices:
+          - Sequences of symbols selected from a finite set Z.
+          - Sequences of symbols selected from a finite set I of input signals.
+          - A finite set Q, whose definition depends on the type of automaton.
+          - Operations that can be performed in the model.
+        answer: 0
+        explanation: Outputs are sequences of symbols selected from a finite set Z. The second choice describes the inputs and the third describes the states.
+      - id: intro-outputs-def-2
+        kind: definition
+        format: mcq
+        prompt: Which characteristic of machines uses a finite set Z, whose elements y1, y2, y3, … ym are symbols and where m is the number of them?
+        choices:
+          - Outputs
+          - Inputs
+          - States
+          - Operation set
+        answer: 0
+        explanation: Set Z holds the outputs, with m the number of outputs. Set I belongs to inputs and set Q belongs to states.
+      - id: intro-outputs-sit
+        kind: situational
+        format: mcq
+        prompt: After processing, a machine produces the symbol sequence A, B, A, where every symbol comes from the finite set {A, B, C}. Which characteristic does this sequence represent?
+        choices:
+          - Outputs
+          - Inputs
+          - States
+          - Operation set
+        answer: 0
+        explanation: Symbols the machine produces, selected from a finite set Z, are its outputs. Inputs are what it receives.
+
+  - id: intro-states
+    title: States
+    source: notes#2
+    variants:
+      - id: intro-states-def
+        kind: definition
+        format: mcq
+        prompt: In the characteristics of machines, what are the **states**?
+        choices:
+          - A finite set Q, whose definition depends on the type of automaton.
+          - Sequences of symbols selected from a finite set I of input signals.
+          - Sequences of symbols selected from a finite set Z.
+          - The operations that can be performed (the operation set).
+        answer: 0
+        explanation: States are a finite set Q whose definition depends on the type of automaton. Sets I and Z hold inputs and outputs.
+      - id: intro-states-def-2
+        kind: definition
+        format: mcq
+        prompt: Which characteristic of machines is a finite set Q, whose definition depends on the type of automaton?
+        choices:
+          - States
+          - Inputs
+          - Outputs
+          - Operation set
+        answer: 0
+        explanation: Set Q is the set of states. Its definition depends on the type of automaton, unlike inputs and outputs which are symbols from finite sets.
+      - id: intro-states-sit
+        kind: situational
+        format: mcq
+        prompt: Two designers each build a different type of automaton. Each has a finite collection of internal conditions, but what counts as an element of that collection differs from one type of automaton to the other. Which characteristic is this?
+        choices:
+          - States
+          - Inputs
+          - Outputs
+          - Operation set
+        answer: 0
+        explanation: States form a finite set Q whose definition depends on the type of automaton.
+
+  - id: intro-characteristics
+    title: Characteristics of machines
+    source: notes#2
+    variants:
+      - id: intro-characteristics-def
+        kind: definition
+        format: mcq
+        prompt: What are the **characteristics of machines**?
+        choices:
+          - Inputs, outputs, and states.
+          - Input, output, and the operation set.
+          - Virtual machine, machine, and Turing machine.
+          - Finite-state machine, pushdown automata, and Turing machine.
+        answer: 0
+        explanation: The characteristics of machines are inputs, outputs and states. The second choice is close but lists the parts of the abstract machine model.
+      - id: intro-characteristics-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which heading covers these three items: inputs (a finite set I), outputs (a finite set Z), and states (a finite set Q)?"
+        choices:
+          - Characteristics of machines
+          - Why we study automata
+          - Four major families of automata
+          - Objective of automata theory
+        answer: 0
+        explanation: Inputs, outputs and states are the characteristics of machines. The other headings cover reasons, families and the objective, not these three items.
+      - id: intro-characteristics-sit
+        kind: situational
+        format: mcq
+        prompt: A student describes a machine only by the symbol sequences it takes in and the symbol sequences it produces. Which characteristic of machines does her description leave out?
+        choices:
+          - States
+          - Operation set
+          - Virtual machine
+          - Turing machine
+        answer: 0
+        explanation: The characteristics of machines are inputs, outputs and states, so the states are missing. The operation set belongs to the model of an abstract machine, not to the characteristics.
+
+  - id: intro-families
+    title: Four major families of automata
+    source: notes#2
+    variants:
+      - id: intro-families-def
+        kind: definition
+        format: mcq
+        prompt: What are the **four major families of automata**?
+        choices:
+          - Finite-state machine, pushdown automata, linear-bounded automata, Turing machine.
+          - Finite-state machine, virtual machine, linear-bounded automata, Turing machine.
+          - Finite-state machine, pushdown automata, abstract machine, Turing machine.
+          - Virtual machine, machine, abstract machine, Turing machine.
+        answer: 0
+        explanation: The four families are finite-state machine, pushdown automata, linear-bounded automata and Turing machine. Virtual machine, machine and abstract machine are different terms.
+      - id: intro-families-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which heading covers this list: finite-state machine, pushdown automata, linear-bounded automata, Turing machine?"
+        choices:
+          - Four major families of automata
+          - Characteristics of machines
+          - Model of an abstract machine
+          - Objective of automata theory
+        answer: 0
+        explanation: That list is the four major families of automata.
+      - id: intro-families-sit
+        kind: situational
+        format: mcq
+        prompt: A student's exam answer names the pushdown automata, the linear-bounded automata and the Turing machine as major families of automata. Which family is missing from her list?
+        choices:
+          - Finite-state machine
+          - Virtual machine
+          - Abstract machine
+          - Operation set
+        answer: 0
+        explanation: The four major families are finite-state machine, pushdown automata, linear-bounded automata and Turing machine. A virtual machine is an implementation, not a family.
+
+  - id: intro-hierarchy
+    title: Hierarchy of the four families
+    source: intro-video#09:33
+    variants:
+      - id: intro-hierarchy-def
+        kind: definition
+        format: mcq
+        prompt: The four major families can be read in hierarchical form, from top to bottom. Which order runs from simplest to most complex?
+        source: intro-video#09:33
+        choices:
+          - Finite-state machine, pushdown automata, linear-bounded automata, Turing machine
+          - Turing machine, linear-bounded automata, pushdown automata, finite-state machine
+          - Pushdown automata, finite-state machine, linear-bounded automata, Turing machine
+          - Finite-state machine, linear-bounded automata, pushdown automata, Turing machine
+        answer: 0
+        explanation: The finite-state machine is the simplest form of automata and the Turing machine is the most complex, with pushdown automata and linear-bounded automata between them in that order.
+      - id: intro-hierarchy-def-2
+        kind: definition
+        format: mcq
+        prompt: Reading the four major families in hierarchical form from simplest to most complex, which family is second?
+        source: intro-video#09:33
+        choices:
+          - Pushdown automata
+          - Linear-bounded automata
+          - Turing machine
+          - Finite-state machine
+        answer: 0
+        explanation: The hierarchy runs finite-state machine, pushdown automata, linear-bounded automata, Turing machine, so the pushdown automata come second. The finite-state machine is first.
+      - id: intro-hierarchy-sit
+        kind: situational
+        format: mcq
+        prompt: A designer finds that a pushdown automaton is too simple for her task, but she does not need the full power of the most complex family. Which family is the next step up?
+        source: intro-video#09:33
+        choices:
+          - Linear-bounded automata
+          - Finite-state machine
+          - Turing machine
+          - Virtual machine
+        answer: 0
+        explanation: In the hierarchy the linear-bounded automata come right after the pushdown automata and before the Turing machine, which is the most complex.
+
+  - id: intro-finite-state-machine
+    title: Finite-state machine
+    source: notes#2
+    variants:
+      - id: intro-finite-state-machine-def
+        kind: definition
+        format: mcq
+        prompt: What is the **finite-state machine** among the four major families?
+        choices:
+          - The simplest form of automata.
+          - The most complex of the four families.
+          - The most general and powerful automata, developed by Alan Turing.
+          - An automata implemented in software.
+        answer: 0
+        explanation: The finite-state machine is the simplest form of automata. The most complex family is the Turing machine.
+      - id: intro-finite-state-machine-def-2
+        kind: definition
+        format: mcq
+        prompt: Which of the four major families is the simplest form of automata?
+        choices:
+          - Finite-state machine
+          - Pushdown automata
+          - Linear-bounded automata
+          - Turing machine
+        answer: 0
+        explanation: The finite-state machine is the simplest form of automata, and the Turing machine is the most complex.
+      - id: intro-finite-state-machine-sit
+        kind: situational
+        format: mcq
+        prompt: A researcher's task is so basic that she wants the family at the opposite end of the hierarchy from the Turing machine. Which family should she choose?
+        choices:
+          - Finite-state machine
+          - Pushdown automata
+          - Linear-bounded automata
+          - Turing machine
+        answer: 0
+        explanation: The finite-state machine is the simplest form of automata, while the Turing machine is the most complex of the four.

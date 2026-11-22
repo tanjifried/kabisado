@@ -9,6 +9,21 @@ A pack is one subject in `packs/<id>/`. Its format is defined by `src/lib/pack/s
 
 Work through the steps in order. Each one ends on its completion criterion.
 
+## Parallel work
+
+The work splits cleanly by source and by lesson, so fan it out to subagents once the user agrees in intake. You stay the **lead**: you own intake, `pack.yaml`, the merge into one consistent pack, and `check-pack`.
+
+| Job | Model | One helper per |
+|---|---|---|
+| Extract a source, read slide images, and report what the source covers | Haiku | source |
+| Inventory, lesson and questions for one lesson (steps 3–5) | Sonnet | lesson |
+| `check-pack` step 2 audit of one lesson's variants | Sonnet | lesson |
+
+- Give each helper the paths it owns, the agreed intake answers, and a pointer to this skill and [question-writing.md](question-writing.md). Each helper writes only its own files: `local/<source-id>/`, `lessons/<slug>.md`, `questions/<slug>.yaml`, or a `local/inventory-<slug>.md` / `local/check-<slug>.md` part. The lead merges the parts.
+- Use the host's subagent tool with an explicit model (Claude Code: `Agent` with `model: haiku` or `sonnet`; T3: `delegate_task`).
+- Concept and variant ids must be unique across the whole pack. Prefix ids with a short lesson key (`fa-dfa-def`) so parallel lessons can't collide.
+- **Review every helper's output against the source yourself.** A helper can be wrong, and the pack is only as trustworthy as the lead's check.
+
 ## 1. Intake
 
 Read what the user gave you, then ask **one numbered round** covering every open question below, each with your recommended answer, so "yes" accepts them all. Skip a question only when the user already answered it. Wait for the answers.
@@ -26,6 +41,7 @@ Read what the user gave you, then ask **one numbered round** covering every open
 5. **Variants per concept:** at least 2. Recommend 3.
 6. **Coverage:** every examinable term, name, date and process, or key definitions only. Recommend every one.
 7. **Slide images:** keep them local, or publish them. The repo and site are public, so publishing makes the slides public. Recommend local.
+8. **Helpers:** whether to split the work across cheaper subagents (see [Parallel work](#parallel-work)). Recommend helpers when there are 2 or more sources or lessons, and name the plan: which model gets which source or lesson.
 
 Done when every applicable question has an answer from the user.
 
@@ -39,10 +55,10 @@ python3 .claude/skills/make-pack/extract.py doc    <pack> <source-id> <file.docx
 python3 .claude/skills/make-pack/extract.py video  <pack> <source-id> <youtube-url|media file> [--lang en|tl|auto]
 ```
 
-- Each command writes `packs/<pack>/local/<source-id>/text.md`, with one `## <location>` per slide, page or transcript minute. Slides also get `slides/slide-NN.jpg`.
+- Each command writes `packs/<pack>/local/<source-id>/text.md`, with one `## <location>` per slide, page or transcript minute.
 - `local/` is git-ignored. Raw sources, transcripts and working notes stay there.
 - For a video with no captions, the script transcribes it locally, which is slow. Use `--lang tl` or `--lang auto` for Taglish.
-- Read every slide image whose text is thin or missing (diagrams, tables, screenshots). The image *is* the source there.
+- Slides get `slides/slide-NN.jpg` and documents get `pages/page-NN.jpg`. Read every image whose text is thin or missing (figures, diagrams, tables, screenshots). The image *is* the source there.
 
 Done when every source has a `text.md` and you have read all of it.
 

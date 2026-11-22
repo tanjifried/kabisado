@@ -1,0 +1,19 @@
+id: automata
+title: Automata Theory
+description: Abstract machines, finite automata, DFA and NFA. Built from the lecture notes and the course's Tagalog video lectures.
+accent: "#1f8a5b"
+sources:
+  - id: notes
+    kind: doc
+    title: Automata Theory lecture notes
+  - id: intro-video
+    kind: video
+    title: Introduction to Automata Theory (video)
+    url: https://www.youtube.com/watch?v=yPaUNLEyFxo
+  - id: fa-video
+    kind: video
+    title: Topic 2 — Finite Automata (video)
+    url: https://www.youtube.com/watch?v=cmx06k7XSno
+lessons:
+  - introduction
+  - finite-automata

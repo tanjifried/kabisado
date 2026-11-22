@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core';
 import { loadAllPacks } from '../src/lib/pack/load.ts';
 export const B = process.env.E2E_URL ?? 'http://localhost:4321/kabisado/';
-export const pack = loadAllPacks()[0];
+export const pack = loadAllPacks().find((p) => p.id === 'software-engineering');
 export const V = new Map(pack.concepts.flatMap((c) => c.variants.map((v) => [v.id, v])));
 export const log = (...a) => console.log('·', ...a);
 export function assert(c, msg) { if (!c) { console.log('FAIL', msg); process.exitCode = 1; } else console.log('ok  ', msg); }

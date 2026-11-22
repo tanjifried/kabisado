@@ -47,6 +47,16 @@ def to_pdf(src: Path, tmp: Path) -> Path:
     return pdf
 
 
+def render(pdf: Path, img: Path, prefix: str) -> None:
+    """One JPEG per page as <prefix>-NN.jpg."""
+    shutil.rmtree(img, ignore_errors=True)
+    img.mkdir()
+    run('pdftoppm', '-jpeg', '-jpegopt', 'quality=82', '-scale-to', '1600', str(pdf), str(img / prefix))
+    # pdftoppm pads numbers to the page count's width; normalise to NN
+    for f in img.glob(f'{prefix}-*.jpg'):
+        f.rename(img / f'{prefix}-{int(f.stem.split("-")[-1]):02d}.jpg')
+
+
 def pdf_pages(pdf: Path) -> list[str]:
     text = run('pdftotext', '-layout', str(pdf), '-').stdout
     pages = text.split('\f')
@@ -69,14 +79,7 @@ def slides(pack: str, sid: str, file: str) -> None:
         pdf = to_pdf(src, Path(t))
         pages = pdf_pages(pdf)
         write_pages(d, 'Slide', pages, src.stem)
-        img = d / 'slides'
-        shutil.rmtree(img, ignore_errors=True)
-        img.mkdir()
-        run('pdftoppm', '-jpeg', '-jpegopt', 'quality=82', '-scale-to', '1600', str(pdf), str(img / 'slide'))
-        # pdftoppm pads to the page count's width; normalise to slide-NN.jpg
-        for f in img.glob('slide-*.jpg'):
-            n = int(f.stem.split('-')[-1])
-            f.rename(img / f'slide-{n:02d}.jpg')
+        render(pdf, d / 'slides', 'slide')
     print(f'{len(pages)} slides -> {d}/text.md and {d}/slides/')
 
 
@@ -90,9 +93,11 @@ def doc(pack: str, sid: str, file: str) -> None:
         print(f'text -> {d}/text.md')
         return
     with tempfile.TemporaryDirectory() as t:
-        pages = pdf_pages(to_pdf(src, Path(t)))
+        pdf = to_pdf(src, Path(t))
+        pages = pdf_pages(pdf)
+        render(pdf, d / 'pages', 'page')
     write_pages(d, 'Page', pages, src.stem)
-    print(f'{len(pages)} pages -> {d}/text.md')
+    print(f'{len(pages)} pages -> {d}/text.md and {d}/pages/ (figures are only in the images)')
 
 
 def fmt(sec: float) -> str:

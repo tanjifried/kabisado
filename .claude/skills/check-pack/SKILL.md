@@ -30,6 +30,8 @@ Go through `questions/*.yaml` **variant by variant**. Open the cited location in
    - the explanation matches the key.
 6. **Variety:** the concept's variants test it from different angles, not as paraphrases.
 
+For packs with 2 or more lessons, offer to run this step as one Sonnet subagent per lesson. Each writes `local/check-<slug>.md`. Merge the parts into the report and spot-check their findings against the source yourself.
+
 Record each variant in `packs/<pack>/local/check-report.md` as `<variant-id>: ok`, or as `<variant-id>: <defect> → <fix>`. Fix the YAML as you go.
 
 Done when every variant id in the pack appears in the report.

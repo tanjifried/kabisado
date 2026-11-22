@@ -56,8 +56,8 @@ The YAML shape is defined by `src/lib/pack/schema.ts`. These are the rules the s
 
 ## IDs and YAML
 
-- Concept ids are unique within the pack, in kebab-case: `black-box-testing`.
-- Variant ids are unique within the pack: `<concept>-<kind>`, plus `-2` and so on for repeats. Examples: `black-box-def`, `black-box-sit`.
+- Concept ids are unique within the pack, in kebab-case, and start with a short lesson key: `fa-dfa`, `intro-turing-machine`.
+- Variant ids are `<concept>-<kind>`, plus `-2` and so on for repeats. Examples: `fa-dfa-def`, `fa-dfa-sit`.
 - **Quote** any string containing `: `, a leading `*`, `#`, `[`, `{`, `'` or `"`, or a value YAML treats as non-text (`yes`, `no`, `on`, `off`, `null`, numbers you mean as text).
 - Use `|-` for multi-line code.
 - Inline Markdown works in prompts, choices and explanations: `` `code` `` and `**bold**`.

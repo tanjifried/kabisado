@@ -1,0 +1,1131 @@
+concepts:
+  - id: fa-finite-automata
+    title: Finite automata
+    source: notes#3
+    variants:
+      - id: fa-finite-automata-def
+        kind: definition
+        format: mcq
+        prompt: What is a **finite automaton**?
+        choices:
+          - "The simplest machine to recognize patterns"
+          - "A linear tape having some number of cells"
+          - "The first phase of the compiler, called the scanner"
+          - "A sequence of characters that can be treated as a unit in the grammar of a programming language"
+        answer: 0
+        explanation: "A finite automaton is the simplest machine to recognize patterns. The tape is the input tape, and the other two choices describe lexical analysis and a lexical token."
+      - id: fa-finite-automata-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which term describes an abstract model of a digital computer that has a set of states and rules for moving from one state to another, depending upon the applied input symbol?"
+        choices: ["Input tape", "Finite automaton", "Finite control", "Lexical analysis"]
+        answer: 1
+        explanation: "That is the notes' description of a finite automaton. The finite control is only one part of its model, the part that decides the next state."
+        source: notes#3
+      - id: fa-finite-automata-sit
+        kind: situational
+        format: mcq
+        prompt: "A student designs a machine that reads a string of characters. It has a handful of named states and a rule for moving between them for each character, and it is used only to check whether the string fits a certain pattern. Which kind of machine is this?"
+        choices: ["Lexical token", "Dead state", "Finite automaton", "Input tape"]
+        answer: 2
+        explanation: "A set of states with rules for moving between them depending on the input symbol, used to recognize patterns, is a finite automaton. A lexical token is a unit of a program's text, not a machine."
+        source: fa-video#00:44
+
+  - id: fa-transition
+    title: Transition
+    source: notes#3
+    variants:
+      - id: fa-transition-def
+        kind: definition
+        format: mcq
+        prompt: "At the time of a transition, what can a finite automaton do?"
+        choices:
+          - "Only move to a different state; it can never stay"
+          - "Move to the next state or stay on the same state"
+          - "Only stay on the same state"
+          - "Move backwards along the input tape to re-read a symbol"
+        answer: 1
+        explanation: "At the time of transition, the automata can either move to the next state or stay on the same state. Reading is always left to right, so it never moves back along the tape."
+      - id: fa-transition-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which term names what occurs when the desired symbol is found while the machine takes a string of symbols as input and changes its state accordingly?"
+        choices: ["Accept state", "Reject state", "Transition", "Initial state"]
+        answer: 2
+        explanation: "The notes say: when the desired symbol is found, the transition occurs. The accept and reject states describe how the run ends."
+        source: notes#3
+      - id: fa-transition-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine is in q1. It reads `0` and remains in q1. Later, in q0, it reads `1` and is moved to a different state. What is each of these state changes (or non-changes) called?"
+        choices: ["A transition", "An accept state", "A reject state", "An initial state"]
+        answer: 0
+        explanation: "Both are transitions: on a transition the automaton either moves to the next state or stays on the same state."
+        source: fa-video#02:30
+
+  - id: fa-accept-state
+    title: Accept state
+    source: notes#3
+    variants:
+      - id: fa-accept-state-def
+        kind: definition
+        format: mcq
+        prompt: "When does a finite automaton end in an **accept state**?"
+        choices:
+          - "When the input string is processed successfully and the automata reaches its final state"
+          - "When the input string is processed but the automata ends outside the list of final states"
+          - "When the automata is in its initial state before reading any symbol"
+          - "When the automata can never reach a final state"
+        answer: 0
+        explanation: "The input string is processed successfully and the automata reaches its final state. Ending outside the list of final states gives a reject state."
+      - id: fa-accept-state-def-2
+        kind: definition
+        format: mcq
+        prompt: "An automaton has processed its whole input string and has reached its final state. Which outcome does the notes' description give for this?"
+        choices: ["Accept", "Reject", "Dead state", "Null move"]
+        answer: 0
+        explanation: "Reaching the final state after processing the input successfully means the automaton accepts. Reject is the opposite case."
+        source: notes#3
+      - id: fa-accept-state-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine has states {A, B, C, D} with F = {D}. After reading the string 1101 it ends up in D. What is the result?"
+        choices: ["Reject state", "Initial state", "Accept state", "Dead state"]
+        answer: 2
+        explanation: "The machine ended in a state that is in F, a final state, so the result is an accept state. D is the final state (double circle), not a reject state."
+        source: fa-video#03:23
+
+  - id: fa-reject-state
+    title: Reject state
+    source: notes#3
+    variants:
+      - id: fa-reject-state-def
+        kind: definition
+        format: mcq
+        prompt: "In a finite automaton, what ends in a **reject state**?"
+        choices:
+          - "The input does not end in a final state"
+          - "The input string is processed successfully and the automata reaches its final state"
+          - "The machine starts at its initial state"
+          - "The machine uses an empty string transition"
+        answer: 0
+        explanation: "If the automaton does not reach a final state it rejects. Processing successfully and reaching the final state is the accept case."
+        source: fa-video#04:03
+      - id: fa-reject-state-def-2
+        kind: definition
+        format: mcq
+        prompt: "Finite automata have two kinds of states. Which kind applies when the machine does not end in a final state, such as ending in q2 when only q1 is final?"
+        choices: ["Accept state", "Reject state", "Initial state", "Final state"]
+        answer: 1
+        explanation: "Ending in a state that is not final means the automaton rejects. The final state itself (q1 here) is what makes the accept case."
+        source: fa-video#03:39
+      - id: fa-reject-state-sit
+        kind: situational
+        format: mcq
+        prompt: "A validator is modelled as a machine whose only final state is S3. After reading its whole input string it stops in S1. What is the result?"
+        choices: ["Accept state", "Reject state", "Initial state", "Final state"]
+        answer: 1
+        explanation: "S1 is not a final state, so the automaton rejects. Accept would need it to stop in S3."
+        source: fa-video#03:39
+
+  - id: fa-features
+    title: Features of automata
+    source: fa-video#04:24
+    variants:
+      - id: fa-features-def
+        kind: definition
+        format: mcq
+        prompt: "Which list gives the **features of automata** as taught in the video?"
+        choices:
+          - "Input, output, state of automata, state relation and output relation"
+          - "Finite set of states, input symbols, transition function, initial state and final state"
+          - "Input tape, finite control, tape reader, read head and cells"
+          - "Accept state, reject state, initial state, final state and dead state"
+        answer: 0
+        explanation: "The video lists input, output, state of automata, state relation and output relation. Q, Σ, δ, q0 and F are the 5-tuple, a different list."
+      - id: fa-features-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which of these is a feature of automata rather than a component of the 5-tuple or the model?"
+        choices: ["Output relation", "Initial state", "Final state", "Finite control"]
+        answer: 0
+        explanation: "The output relation is one of the listed features. The initial state and final state are 5-tuple components, and the finite control belongs to the model."
+        source: notes#4
+      - id: fa-features-sit
+        kind: situational
+        format: mcq
+        prompt: "A student describes an automaton by saying what it takes in, what it gives out, which state it is in, and how the state and output relate to the input. Which list is the student reciting?"
+        choices: ["The 5-tuple", "The features of automata", "The types of finite automata", "The finite automata model"]
+        answer: 1
+        explanation: "Input, output, state, state relation and output relation are the features of automata. The 5-tuple would be Q, Σ, δ, q0 and F."
+        source: fa-video#04:24
+
+  - id: fa-five-tuple
+    title: The 5-tuple
+    source: notes#4
+    variants:
+      - id: fa-five-tuple-def
+        kind: definition
+        format: mcq
+        prompt: "A finite automaton is a collection of what?"
+        choices:
+          - "A 5-tuple (Q, Σ, δ, q0, F)"
+          - "An input tape and a finite control"
+          - "A DFA and an NFA"
+          - "A set of lexical tokens"
+        answer: 0
+        explanation: "A finite automaton is a collection of a 5-tuple (Q, Σ, δ, q0, F). The input tape and finite control make up its model, which is a different description."
+      - id: fa-five-tuple-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which term names the formal specification made of a finite set of states, a set of input symbols, a transition function, an initial state and a final state?"
+        choices: ["5-tuple", "Transition table", "Features of automata", "Input tape"]
+        answer: 0
+        explanation: "Those five components are the 5-tuple. A transition table only represents δ."
+        source: notes#5
+      - id: fa-five-tuple-sit
+        kind: situational
+        format: mcq
+        prompt: "For an exam, a student must formally specify a machine with states {S0, S1}, input symbols {a, b}, a rule for each move, start state S0 and accepting set {S1}. Which formal specification fits it?"
+        choices:
+          - "A 5-tuple of five components"
+          - "A 2-tuple of an input tape and a finite control"
+          - "A 3-tuple of states, symbols and tokens"
+          - "A 4-tuple of states, symbols, rules and tokens"
+        answer: 0
+        explanation: "States, symbols, a transition function, an initial state and a final set are the five components of the 5-tuple."
+        source: fa-video#05:25
+
+  - id: fa-states-q
+    title: Q, the finite set of states
+    source: notes#4
+    variants:
+      - id: fa-states-q-def
+        kind: definition
+        format: mcq
+        prompt: "In the 5-tuple, what is **Q**?"
+        choices: ["Finite set of states", "Set of symbols or input symbols", "Transition function", "Initial state"]
+        answer: 0
+        explanation: "Q is the finite set of states. The input symbols are Σ, the transition function is δ and the initial state is q0."
+      - id: fa-states-q-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which symbol of the 5-tuple stands for the finite set of states?"
+        choices: ["Σ", "δ", "F", "Q"]
+        answer: 3
+        explanation: "Big Q is the finite set of states. Σ is the input symbols, δ the transition function and F the final states."
+        source: fa-video#04:46
+      - id: fa-states-q-sit
+        kind: situational
+        format: mcq
+        prompt: "A diagram of a machine has four circles labelled A, B, C and D. Which 5-tuple component is the collection {A, B, C, D}?"
+        choices: ["Σ", "δ", "q0", "Q"]
+        answer: 3
+        explanation: "The circles are the states, and together they form the finite set of states, Q."
+        source: fa-video#06:14
+
+  - id: fa-sigma
+    title: Σ, the input symbols
+    source: notes#4
+    variants:
+      - id: fa-sigma-def
+        kind: definition
+        format: mcq
+        prompt: "In the 5-tuple, what is **Σ** (sigma)?"
+        choices: ["Set of symbols or input symbols", "Finite set of states", "Final state", "Transition function"]
+        answer: 0
+        explanation: "Σ is the finite set of input symbols. The set of states is Q and the final states are F."
+      - id: fa-sigma-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which symbol of the 5-tuple stands for the finite set of input symbols?"
+        choices: ["Q", "Σ", "δ", "F"]
+        answer: 1
+        explanation: "Sigma (Σ) is the set of input symbols. δ is the transition function."
+        source: notes#5
+      - id: fa-sigma-sit
+        kind: situational
+        format: mcq
+        prompt: "In a diagram, the edges between the states are labelled only with `0` and `1`. Which 5-tuple component is the set {0, 1}?"
+        choices: ["Q", "δ", "Σ", "F"]
+        answer: 2
+        explanation: "The labels on the edges are the input symbols, so {0, 1} is Σ."
+        source: fa-video#07:44
+
+  - id: fa-delta
+    title: δ, the transition function
+    source: notes#4
+    variants:
+      - id: fa-delta-def
+        kind: definition
+        format: mcq
+        prompt: "In the 5-tuple, what is **δ** (delta)?"
+        choices: ["Transition function", "Initial state", "Final state", "Finite set of states"]
+        answer: 0
+        explanation: "Delta is the transition function. The initial state is q0 and the final states are F."
+      - id: fa-delta-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which symbol of the 5-tuple is read as the transition function, the rule that sends one state to another state?"
+        choices: ["Σ", "F", "q0", "δ"]
+        answer: 3
+        explanation: "Delta (δ) is the transition function. The loose example 'δ: A → B' in the notes is one transition of it."
+        source: fa-video#18:42
+      - id: fa-delta-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine's rules say that from state A on input 0 it goes to C, and from A on input 1 it goes to B. Which 5-tuple component holds these rules?"
+        choices: ["Q", "Σ", "δ", "q0"]
+        answer: 2
+        explanation: "The rules that say from this state, on this input, go to that state are the transition function δ."
+        source: fa-video#08:04
+
+  - id: fa-initial-state
+    title: q0, the initial state
+    source: notes#4
+    variants:
+      - id: fa-initial-state-def
+        kind: definition
+        format: mcq
+        prompt: "In the 5-tuple, what is **q0**?"
+        choices: ["The initial state (the start)", "The final state (the end / final output)", "The finite set of states", "The transition function"]
+        answer: 0
+        explanation: "q0 is the initial state, where the machine starts. The final state(s) are F."
+      - id: fa-initial-state-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which component of the 5-tuple is the state where the machine starts, written q0?"
+        choices: ["Q", "q0", "F", "Σ"]
+        answer: 1
+        explanation: "q0 is the initial state (the start). F holds the final states."
+        source: fa-video#18:52
+      - id: fa-initial-state-sit
+        kind: situational
+        format: mcq
+        prompt: "In a drawing of a machine, one state has an arrow pointing at it from outside, with nothing at the other end. Which 5-tuple component is that state?"
+        choices: ["F", "δ", "Σ", "q0"]
+        answer: 3
+        explanation: "The state with the arrow coming in from nowhere is where the machine starts, the initial state q0. Final states are drawn with double circles."
+        source: fa-video#09:26
+
+  - id: fa-final-state
+    title: F, the final state
+    source: notes#4
+    variants:
+      - id: fa-final-state-def
+        kind: definition
+        format: mcq
+        prompt: "In the 5-tuple, what is **F**?"
+        choices: ["Final state (the end / final output)", "Initial state (the start)", "Transition function", "Set of input symbols"]
+        answer: 0
+        explanation: "F is the final state, the end or output. The initial state is q0."
+        source: notes#5
+      - id: fa-final-state-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which component of the 5-tuple is the end or output state, drawn with a double circle in a diagram?"
+        choices: ["q0", "Q", "δ", "F"]
+        answer: 3
+        explanation: "F is the final state. Reaching it after processing the input is what makes the machine accept."
+        source: fa-video#19:03
+      - id: fa-final-state-sit
+        kind: situational
+        format: mcq
+        prompt: "A diagram has four states. State D is drawn with two circles, one inside the other. Which 5-tuple component is {D}?"
+        choices: ["q0", "F", "Q", "Σ"]
+        answer: 1
+        explanation: "A double circle marks a final state, so {D} is F. The initial state would be marked by an arrow from outside."
+        source: fa-video#10:00
+
+  - id: fa-membership
+    title: Final-state membership (∈ F)
+    source: notes#5
+    variants:
+      - id: fa-membership-def
+        kind: definition
+        format: mcq
+        prompt: "What does **q2 ∉ F** mean for a finite automaton?"
+        choices:
+          - "q2 is not in the final list, so the string is not accepted (rejected)"
+          - "q2 is in the final list, so the string is accepted"
+          - "q2 is the initial state of the automaton, where the machine starts"
+          - "q2 has no transition for any input symbol, so the machine stops there"
+        answer: 0
+        explanation: "q2 ∉ F: Not Accepted (if not in final list — rejected). q1 ∈ F is the accepted case."
+      - id: fa-membership-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which notation says that the state is in the final list, so the string is accepted?"
+        choices: ["q ∈ F", "q ∉ F", "q ∈ Σ", "q ∉ Q"]
+        answer: 0
+        explanation: "q1 ∈ F: Accepted (if in final list — accepted). The ∉ version is the rejected case."
+        source: notes#5
+      - id: fa-membership-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine has F = {q1, q3}. For one input string it halts in q3. Which statement is correct?"
+        choices:
+          - "q3 ∈ F, so the string is accepted"
+          - "q3 ∉ F, so the string is rejected"
+          - "q3 = q0, so the string is accepted"
+          - "q3 ∈ Σ, so the string is rejected"
+        answer: 0
+        explanation: "q3 is in the list of final states, so q3 ∈ F and the string is accepted. The ∉ version is the rejected case."
+        source: fa-video#17:43
+
+  - id: fa-transition-table
+    title: Transition table
+    source: notes#4
+    variants:
+      - id: fa-transition-table-def
+        kind: definition
+        format: mcq
+        prompt: "In the lesson, what is a **transition table** of a finite automaton?"
+        choices:
+          - "A table of states against input symbols whose cells give the state reached"
+          - "A list of the final states and the initial state of the machine"
+          - "A tape of cells, each holding one input symbol of the string"
+          - "A table of lexical tokens, one for each unit the scanner finds"
+        answer: 0
+        explanation: "The table lists the states and the input symbols 0 and 1, and each cell shows the state reached. The tape of cells is the input tape."
+        source: fa-video#10:52
+      - id: fa-transition-table-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which tool, built from the diagram, shows for each state and input symbol which state the machine goes to?"
+        choices: ["Transition table", "Input tape", "Finite control", "5-tuple"]
+        answer: 0
+        explanation: "The transition table makes it easier to visualize the model. The 5-tuple names the components and does not list every move."
+        source: fa-video#12:50
+      - id: fa-transition-table-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants to check a diagram by listing, for every state, the state reached on input 0 and on input 1 in a grid. What is the grid called?"
+        choices: ["Lexical token", "Input tape", "Transition table", "Finite control"]
+        answer: 2
+        explanation: "A grid of states against input symbols with the resulting state in each cell is a transition table."
+        source: notes#4
+
+  - id: fa-input-tape
+    title: Input tape
+    source: notes#4
+    variants:
+      - id: fa-input-tape-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **input tape** in the finite automata model?"
+        choices:
+          - "A linear tape having some number of cells; each input symbol is placed in each cell"
+          - "The part that decides the next state on receiving a particular input from the tape"
+          - "A table of states against input symbols with the next state in each entry"
+          - "The state from which the machine starts, shown by an arrow with no source"
+        answer: 0
+        explanation: "The input tape is a linear tape having some number of cells, one input symbol per cell. The part that decides the next state is the finite control."
+      - id: fa-input-tape-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which part of the model holds the string being processed, with one input symbol placed in each of its cells?"
+        choices: ["Finite control", "Input tape", "Transition table", "Final state"]
+        answer: 1
+        explanation: "That description is the input tape. The finite control is the other part of the model."
+        source: notes#4
+      - id: fa-input-tape-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine is to process the string `a b a a b`. The five symbols are laid out in five boxes in a row, one symbol per box. Which part of the model holds them?"
+        choices: ["Finite control", "δ", "F", "Input tape"]
+        answer: 3
+        explanation: "The input symbols sit in the cells of the input tape. The finite control holds the present state."
+        source: fa-video#13:27
+
+  - id: fa-finite-control
+    title: Finite control
+    source: notes#5
+    variants:
+      - id: fa-finite-control-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **finite control** in the finite automata model?"
+        choices:
+          - "It decides the next state on receiving a particular input from the input tape"
+          - "A linear tape having some number of cells, with one input symbol in each cell"
+          - "A table whose entries correspond to the next state for each state and input symbol"
+          - "A finite set of states, written Q, whose members are the circles of a diagram"
+        answer: 0
+        explanation: "The finite control decides the next state on receiving a particular input from the input tape. The cells belong to the input tape."
+      - id: fa-finite-control-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which part of the model decides the next state when it receives a particular input from the input tape?"
+        choices: ["Input tape", "Finite control", "Σ", "Reject state"]
+        answer: 1
+        explanation: "Deciding the next state on a particular input is the finite control's job. The input tape only holds the symbols."
+        source: notes#5
+      - id: fa-finite-control-sit
+        kind: situational
+        format: mcq
+        prompt: "In a model of a machine, one box shows the present state (q0, q1 or q2) and, on seeing the symbol under the arrow, picks which state to go to next. Which part of the model is this box?"
+        choices: ["Input tape", "Lexical token", "Finite control", "Dead state"]
+        answer: 2
+        explanation: "The box holding the present state and choosing the next one is the finite control; the tape just supplies the symbols."
+        source: fa-video#13:59
+
+  - id: fa-tape-reader
+    title: Tape reader
+    source: notes#5
+    variants:
+      - id: fa-tape-reader-def
+        kind: definition
+        format: mcq
+        prompt: "How does the tape reader read the input tape?"
+        choices:
+          - "One by one from left to right, one symbol at a time"
+          - "From right to left, one symbol at a time"
+          - "All cells at once"
+          - "Left to right, but it may go back to re-read earlier cells"
+        answer: 0
+        explanation: "The tape reader reads the cells one by one from left to right, and at a time only one symbol is read. It cannot go back."
+      - id: fa-tape-reader-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which component reads the cells of the input tape one by one from left to right, one symbol at a time?"
+        choices: ["Tape reader", "Transition table", "Initial state", "Input tape"]
+        answer: 0
+        explanation: "The tape reader (the read head in the video) reads one symbol at a time, moving left to right."
+        source: fa-video#14:27
+      - id: fa-tape-reader-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine is processing `a b a a b` and has just read the second symbol. What does the tape reader do next?"
+        choices:
+          - "Reads the third symbol, moving left to right"
+          - "Reads the first symbol again, moving right to left"
+          - "Reads the third, fourth and fifth symbols together"
+          - "Skips ahead and reads the last symbol first"
+        answer: 0
+        explanation: "The reading is one symbol at a time from left to right, so the third symbol comes next and nothing is read twice or together."
+        source: fa-video#14:47
+
+  - id: fa-types
+    title: Types of finite automata
+    source: notes#5
+    variants:
+      - id: fa-types-def
+        kind: definition
+        format: mcq
+        prompt: "What are the two **types of finite automata**?"
+        choices:
+          - "Deterministic (DFA) and Non-Deterministic (NFA)"
+          - "Accept automata and reject automata"
+          - "Input-tape automata and finite-control automata"
+          - "Lexical automata and token automata"
+        answer: 0
+        explanation: "The notes list Deterministic Finite Automata (DFA) and Non-Deterministic Finite Automata (NFA). Accept and reject are kinds of states."
+      - id: fa-types-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which classification divides finite automata into DFA and NFA?"
+        choices: ["Types of finite automata", "Features of automata", "The finite automata model", "The 5-tuple"]
+        answer: 0
+        explanation: "DFA and NFA are the types of finite automata. The model is the input tape plus the finite control."
+        source: fa-video#20:29
+      - id: fa-types-sit
+        kind: situational
+        format: mcq
+        prompt: "A professor sorts every finite automaton into one of two groups according to whether each state has exactly one possible next state for an input. What are the two groups called?"
+        choices:
+          - "DFA and NFA"
+          - "Accept and reject"
+          - "Input tape and finite control"
+          - "Initial and final"
+        answer: 0
+        explanation: "One group has unique next states (deterministic) and the other does not (non-deterministic): DFA and NFA."
+        source: notes#6
+
+  - id: fa-dfa
+    title: DFA
+    source: notes#6
+    variants:
+      - id: fa-dfa-def
+        kind: definition
+        format: mcq
+        prompt: "What is a **Deterministic finite automaton (DFA)**?"
+        choices:
+          - "It refers to the uniqueness of the computation: the machine goes to only one state for a particular input character"
+          - "It is used to transition to any number of states for a particular input and can accept the null move"
+          - "The first phase of the compiler, called the scanner, that converts a program into tokens"
+          - "A linear tape having some number of cells, each holding one input symbol"
+        answer: 0
+        explanation: "A DFA goes to only one state for a particular input character. Moving to any number of states is the NFA."
+      - id: fa-dfa-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton refers to the uniqueness of the computation, going to only one state for a particular input character, and does not accept the null move?"
+        choices: ["NFA", "DFA", "Lexical analysis", "Finite control"]
+        answer: 1
+        explanation: "This is the notes' description of the DFA. The NFA can accept the null move."
+        source: notes#6
+      - id: fa-dfa-sit
+        kind: situational
+        format: mcq
+        prompt: "A specification for a recognizer says that from any state each input character must lead to only one state, and that the null move is not allowed. By definition, which type of finite automaton is restricted in this way?"
+        choices: ["DFA", "NFA", "Lexical token", "Finite control"]
+        answer: 0
+        explanation: "Only one state for a particular input character, and no null move, is the DFA's definition. An NFA may have several choices and may accept the null move."
+        source: fa-video#20:50
+
+  - id: fa-nfa
+    title: NFA
+    source: notes#6
+    variants:
+      - id: fa-nfa-def
+        kind: definition
+        format: mcq
+        prompt: "What is a **Non-Deterministic finite automaton (NFA)**?"
+        choices:
+          - "It is used to transition to any number of states for a particular input, and it can accept the null move"
+          - "It refers to the uniqueness of the computation, going to only one state for a particular input character"
+          - "A sequence of characters treated as a unit in the grammar of a programming language"
+          - "The first phase of the compiler, called the scanner, that converts a program into tokens"
+        answer: 0
+        explanation: "An NFA can transition to any number of states for a particular input and can accept the null move. Going to only one state is the DFA."
+      - id: fa-nfa-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton is used to transition to any number of states for a particular input and can accept the null move?"
+        choices: ["DFA", "NFA", "Tape reader", "Lexical token"]
+        answer: 1
+        explanation: "That description matches the NFA. A DFA does not accept the null move."
+        source: notes#6
+      - id: fa-nfa-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine in state q1 is given input 0. It may move to q1 or to q2, and it may also have no move at all for some other input. Which type of finite automaton is it?"
+        choices: ["DFA", "Lexical token", "Finite control", "NFA"]
+        answer: 3
+        explanation: "More than one possible next state on an input, or none, is non-deterministic. A DFA always has exactly one."
+        source: fa-video#22:25
+
+  - id: fa-dfa-next-state
+    title: Next state, DFA vs NFA
+    source: notes#6
+    variants:
+      - id: fa-dfa-next-state-def
+        kind: definition
+        format: mcq
+        prompt: "In any state of a DFA, what is true of the next state for a particular input?"
+        choices:
+          - "It is fixed, there is always a unique state to go next"
+          - "Several choices may exist for the next state on that input"
+          - "It is not fixed for a particular input, so it may vary"
+          - "It is picked from several choices at random each time"
+        answer: 0
+        explanation: "In a DFA there is always a unique state to go next. The other three describe the NFA's behaviour."
+      - id: fa-dfa-next-state-def-2
+        kind: definition
+        format: mcq
+        prompt: "In which type of finite automaton is the next state not fixed for a particular input, so several choices may exist?"
+        choices: ["DFA", "NFA", "Both DFA and NFA", "Neither DFA nor NFA"]
+        answer: 1
+        explanation: "The NFA has several choices for the next state. A DFA's next state is fixed."
+        source: fa-video#29:13
+      - id: fa-dfa-next-state-sit
+        kind: situational
+        format: mcq
+        prompt: "In a diagram, state S has two arrows labelled `1`: one to state T and one to state U. Which machine may have this behaviour?"
+        choices: ["A DFA only", "An NFA only", "Both a DFA and an NFA", "Neither"]
+        answer: 1
+        explanation: "One input leading to two different states means the next state is not fixed. That is allowed only in an NFA."
+        source: fa-video#29:37
+
+  - id: fa-null-move
+    title: Empty string (null move) transition
+    source: notes#6
+    variants:
+      - id: fa-null-move-def
+        kind: definition
+        format: mcq
+        prompt: "What does a DFA do with the empty string transition (null move)?"
+        choices:
+          - "It cannot use it"
+          - "It uses it, but only from the initial state"
+          - "It uses it, but only from final states"
+          - "It must use it at every state"
+        answer: 0
+        explanation: "DFA does not accept the null move and cannot use empty string transition. The NFA can use it."
+      - id: fa-null-move-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton can use the empty string transition (null move)?"
+        choices: ["DFA", "Both can, in the same way", "NFA", "Neither can"]
+        answer: 2
+        explanation: "The NFA can use the empty string transition; the DFA cannot."
+        source: fa-video#29:59
+      - id: fa-null-move-sit
+        kind: situational
+        format: mcq
+        prompt: "A designer wants a machine that can change its state without consuming any input symbol, using an empty string transition. Which type of finite automaton can be used?"
+        choices: ["DFA", "NFA", "Both a DFA and an NFA", "Neither"]
+        answer: 1
+        explanation: "Only an NFA can use an empty string transition. A DFA always needs a specific input symbol."
+        source: notes#6
+
+  - id: fa-dfa-delta
+    title: DFA transition mapping
+    source: notes#6
+    variants:
+      - id: fa-dfa-delta-def
+        kind: definition
+        format: mcq
+        prompt: "What is the transition mapping δ of a DFA?"
+        choices: ["Q × Σ → Q", "Q × Σ → 2^Q", "Σ → Q", "Q → Σ"]
+        answer: 0
+        explanation: "The DFA's δ takes a state and a symbol and returns one state: Q × Σ → Q. Q × Σ → 2^Q is the NFA's mapping."
+      - id: fa-dfa-delta-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton has δ: transition mapping Q × Σ → Q?"
+        choices: ["NFA", "DFA", "Both DFA and NFA", "Neither"]
+        answer: 1
+        explanation: "δ: Q × Σ → Q belongs to the DFA. The NFA's is Q × Σ → 2^Q."
+        source: notes#6
+      - id: fa-dfa-delta-sit
+        kind: situational
+        format: mcq
+        prompt: "A transition function takes a state and an input symbol and returns exactly one state. Which transition mapping does it have?"
+        choices: ["Q × Σ → 2^Q", "Q × Σ → Q", "Σ → 2^Q", "Q → Σ"]
+        answer: 1
+        explanation: "A state plus an input symbol giving one state is Q × Σ → Q, the DFA's mapping."
+        source: fa-video#30:37
+
+  - id: fa-nfa-delta
+    title: NFA transition mapping
+    source: notes#6
+    variants:
+      - id: fa-nfa-delta-def
+        kind: definition
+        format: mcq
+        prompt: "What is the transition mapping δ of an NFA?"
+        choices: ["Q × Σ → 2^Q", "Q × Σ → Q", "Σ → Q", "Q → Σ"]
+        answer: 0
+        explanation: "The NFA's δ is Q × Σ → 2^Q, so it returns a set of states. Q × Σ → Q is the DFA's."
+      - id: fa-nfa-delta-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton has δ: transition mapping Q × Σ → 2^Q?"
+        choices: ["DFA", "Both DFA and NFA", "Neither", "NFA"]
+        answer: 3
+        explanation: "δ: Q × Σ → 2^Q is the NFA's mapping. In a DFA it is Q × Σ → Q."
+        source: notes#6
+      - id: fa-nfa-delta-sit
+        kind: situational
+        format: mcq
+        prompt: "A transition function takes a state and an input symbol and may return a set of two or more states. Which transition mapping does it have?"
+        choices: ["Q × Σ → Q", "Q → Σ", "Q × Σ → 2^Q", "Σ → Q"]
+        answer: 2
+        explanation: "A state plus an input symbol giving a set of states is Q × Σ → 2^Q, the NFA's mapping."
+        source: fa-video#30:59
+
+  - id: fa-machines
+    title: One machine vs multiple machines
+    source: notes#6
+    variants:
+      - id: fa-machines-def
+        kind: definition
+        format: mcq
+        prompt: "How can an NFA be understood, compared with a DFA?"
+        choices:
+          - "As multiple machines running at the same time"
+          - "As one machine"
+          - "As a scanner for a compiler"
+          - "As a single input tape"
+        answer: 0
+        explanation: "An NFA can be understood as multiple machines running at the same time. A DFA is understood as one machine."
+      - id: fa-machines-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton can be understood as one machine?"
+        choices: ["NFA", "DFA", "Both DFA and NFA", "Neither"]
+        answer: 1
+        explanation: "The DFA can be understood as one machine; the NFA as multiple machines at the same time."
+        source: fa-video#31:35
+      - id: fa-machines-sit
+        kind: situational
+        format: mcq
+        prompt: "On input 0, a machine could go to q1 or to q2. A student pictures two copies of the machine running at once, one following each choice. Which type of finite automaton does this picture suit?"
+        choices: ["DFA", "NFA", "Lexical analysis", "Input tape"]
+        answer: 1
+        explanation: "Several possible next states can be pictured as multiple machines at the same time, which is the NFA."
+        source: fa-video#31:37
+
+  - id: fa-construction
+    title: Difficulty of construction
+    source: notes#6
+    variants:
+      - id: fa-construction-def
+        kind: definition
+        format: mcq
+        prompt: "Which statement about constructing DFAs and NFAs is correct?"
+        choices:
+          - "A DFA is more difficult to construct; an NFA is easier to construct"
+          - "A DFA is easier to construct; an NFA is more difficult to construct"
+          - "Both are equally difficult to construct"
+          - "Only an NFA can be constructed"
+        answer: 0
+        explanation: "The notes say the DFA is more difficult to construct and the NFA is easier to construct."
+      - id: fa-construction-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton is described as more difficult to construct?"
+        choices: ["NFA", "DFA", "Both", "Neither"]
+        answer: 1
+        explanation: "The notes say the DFA is more difficult to construct and the NFA is easier to construct."
+        source: fa-video#31:53
+      - id: fa-construction-sit
+        kind: situational
+        format: mcq
+        prompt: "Team 1 designs a recognizer in which every state has exactly one move for each symbol. Team 2 designs one for the same pattern in which a state may have several moves for a symbol. Which team's type of automaton is generally easier to construct?"
+        choices: ["Team 1's, the DFA", "Team 2's, the NFA", "Both are equally easy", "Neither can be constructed"]
+        answer: 1
+        explanation: "Team 2's design is an NFA, which is easier to construct than a DFA."
+        source: notes#6
+
+  - id: fa-space
+    title: Space requirement
+    source: notes#6
+    variants:
+      - id: fa-space-def
+        kind: definition
+        format: mcq
+        prompt: "How do the space requirements of a DFA and an NFA compare?"
+        choices:
+          - "A DFA requires more space; an NFA requires less space"
+          - "A DFA requires less space; an NFA requires more space"
+          - "Both require the same space"
+          - "Neither requires any space"
+        answer: 0
+        explanation: "The notes say a DFA requires more space and an NFA requires less space."
+      - id: fa-space-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton is described as requiring less space?"
+        choices: ["DFA", "NFA", "Both", "Neither"]
+        answer: 1
+        explanation: "The NFA requires less space; the DFA requires more."
+        source: fa-video#32:03
+      - id: fa-space-sit
+        kind: situational
+        format: mcq
+        prompt: "A student compares two recognizers for the same pattern. One has exactly one move per state and symbol; the other allows several choices. Following the course notes, which type is expected to require more space?"
+        choices: ["The one with several choices, the NFA", "The one with exactly one move, the DFA", "They are equal", "Neither can be compared"]
+        answer: 1
+        explanation: "According to the notes, the DFA (exactly one move per state and symbol) requires more space."
+        source: notes#6
+
+  - id: fa-dead-state
+    title: Dead state
+    source: notes#7
+    variants:
+      - id: fa-dead-state-def
+        kind: definition
+        format: mcq
+        prompt: "Which statement about the **dead state** is correct?"
+        choices:
+          - "A dead state may be needed in a DFA; it is not needed in an NFA"
+          - "A dead state may be needed in an NFA; it is not needed in a DFA"
+          - "A dead state is always needed in both"
+          - "A dead state is never needed in either"
+        answer: 0
+        explanation: "A DFA may need a dead state, while an NFA does not need one."
+      - id: fa-dead-state-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton may need a dead state?"
+        choices: ["NFA", "DFA", "Neither", "Both always"]
+        answer: 1
+        explanation: "The DFA may need a dead state. The NFA does not."
+        source: notes#7
+      - id: fa-dead-state-sit
+        kind: situational
+        format: mcq
+        prompt: "A designer wants every state to have a fixed destination for every input symbol, but some inputs lead nowhere useful. Which feature may need to be added so that the automaton is complete?"
+        choices: ["Input tape", "Initial state", "Dead state", "Lexical token"]
+        answer: 2
+        explanation: "A DFA must have a fixed destination for each input, so a dead state may be needed to take the leftover inputs."
+        source: fa-video#32:29
+
+  - id: fa-completeness
+    title: Completeness
+    source: notes#7
+    variants:
+      - id: fa-completeness-def
+        kind: definition
+        format: mcq
+        prompt: "Which statement about completeness is correct?"
+        choices:
+          - "A DFA is a complete system; an NFA is not required to be complete"
+          - "An NFA is a complete system; a DFA is not required to be complete"
+          - "Both must be complete systems"
+          - "Neither can be complete"
+        answer: 0
+        explanation: "The notes list a DFA as a complete system and an NFA as not required to be complete."
+      - id: fa-completeness-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton is not required to be a complete system?"
+        choices: ["DFA", "NFA", "Both", "Neither"]
+        answer: 1
+        explanation: "The NFA is not required to be complete; the DFA is a complete system."
+        source: fa-video#32:09
+      - id: fa-completeness-sit
+        kind: situational
+        format: mcq
+        prompt: "A student draws a machine in which state q2 has a move for input 0 but no move at all for input 1, and calls it a DFA. What is the problem?"
+        choices:
+          - "A DFA is a complete system, so q2 needs a move for 1 as well"
+          - "A DFA may never have a move for input 0 from any state"
+          - "A DFA can have only one state, so q2 cannot exist"
+          - "There is no problem, since a DFA is not required to be complete"
+        answer: 0
+        explanation: "A DFA is a complete system with a fixed destination for each input, so the missing move would need to be added (a dead state may be needed). An NFA is not required to be complete."
+        source: notes#7
+
+  - id: fa-multiple-final
+    title: Multiple final states
+    source: notes#6
+    variants:
+      - id: fa-multiple-final-def
+        kind: definition
+        format: mcq
+        prompt: "What do the notes say about the number of final states in a DFA and an NFA?"
+        choices:
+          - "There can be multiple final states in both NFA and DFA"
+          - "Only an NFA can have multiple final states, a DFA has one"
+          - "Only a DFA can have multiple final states, an NFA has one"
+          - "Each has exactly one final state, called F"
+        answer: 0
+        explanation: "There can be multiple final states in both NFA and DFA."
+      - id: fa-multiple-final-def-2
+        kind: definition
+        format: mcq
+        prompt: "In the notes' important points about DFA and NFA, there can be several of which kind of state in both types?"
+        choices: ["Final states", "Initial states", "Dead states only in an NFA", "Null-move states only in a DFA"]
+        answer: 0
+        explanation: "There can be multiple final states in both NFA and DFA. F is a finite set of final states, while q0 is a single initial state."
+        source: notes#6
+      - id: fa-multiple-final-sit
+        kind: situational
+        format: mcq
+        prompt: "A DFA has final states D and E, so that strings ending in either state are accepted. Is this allowed?"
+        choices:
+          - "Yes, there can be multiple final states in a DFA"
+          - "No, a DFA must have exactly one final state"
+          - "Yes, but only if it is an NFA"
+          - "No, only the initial state may be repeated"
+        answer: 0
+        explanation: "Both DFA and NFA can have multiple final states."
+        source: notes#6
+
+  - id: fa-dfa-is-nfa
+    title: Every DFA is an NFA
+    source: notes#6
+    variants:
+      - id: fa-dfa-is-nfa-def
+        kind: definition
+        format: mcq
+        prompt: "What is the relationship between a DFA and an NFA?"
+        choices:
+          - "Every DFA is an NFA, but an NFA is not necessarily a DFA"
+          - "Every NFA is a DFA, but a DFA is not necessarily an NFA"
+          - "Every DFA is an NFA and every NFA is a DFA"
+          - "A DFA is never an NFA"
+        answer: 0
+        explanation: "Every DFA is an NFA, but an NFA is not necessarily a DFA."
+      - id: fa-dfa-is-nfa-def-2
+        kind: definition
+        format: mcq
+        prompt: "Of the two types of finite automata, which one is always also an example of the other type, although the reverse is not necessarily true?"
+        choices: ["DFA", "NFA", "Neither, they are unrelated", "Both, each is always the other"]
+        answer: 0
+        explanation: "Every DFA is an NFA, but an NFA is not necessarily a DFA. So a DFA is always an NFA, not the other way round."
+        source: fa-video#23:11
+      - id: fa-dfa-is-nfa-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine has exactly one move for each state and symbol. A student asks whether it can be used where an NFA is called for. What is the answer?"
+        choices:
+          - "Yes, every DFA is also an NFA"
+          - "No, a DFA can never be treated as an NFA"
+          - "Yes, but only if it has multiple final states"
+          - "No, because it has no empty string transition"
+        answer: 0
+        explanation: "Every DFA is an NFA. A DFA is simply an NFA with unique next states."
+        source: fa-video#23:33
+
+  - id: fa-lexical-analysis
+    title: Lexical analysis
+    source: notes#6
+    variants:
+      - id: fa-lexical-analysis-def
+        kind: definition
+        format: mcq
+        prompt: "What is **lexical analysis** in a compiler?"
+        choices:
+          - "The first phase of the compiler, called the scanner, that converts a high-level input program into a sequence of tokens"
+          - "A sequence of characters that can be treated as a unit in the grammar of a programming language"
+          - "A machine that goes to only one state for a particular input character and does not accept the null move"
+          - "A linear tape having some number of cells, each holding one input symbol"
+        answer: 0
+        explanation: "Lexical analysis is the first phase of the compiler, called the scanner. A lexical token is a unit it produces."
+      - id: fa-lexical-analysis-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which term names the first phase of a compiler, also called the scanner?"
+        choices: ["Lexical token", "Lexical analysis", "Finite control", "Transition table"]
+        answer: 1
+        explanation: "The scanner is lexical analysis. The tokens are what it outputs."
+        source: fa-video#24:10
+      - id: fa-lexical-analysis-sit
+        kind: situational
+        format: mcq
+        prompt: "The first stage of a compiler reads the source text of a high-level program and breaks it into a sequence of pieces such as identifiers, numbers and keywords, which the later phases use. What is this stage called?"
+        choices: ["Lexical analysis", "Dead state", "Lexical token", "Input tape"]
+        answer: 0
+        explanation: "The first phase of the compiler is lexical analysis (the scanner). A lexical token is one of the pieces it produces."
+        source: notes#6
+
+  - id: fa-lexical-token
+    title: Lexical token
+    source: notes#6
+    variants:
+      - id: fa-lexical-token-def
+        kind: definition
+        format: mcq
+        prompt: "What is a **lexical token**?"
+        choices:
+          - "A sequence of characters that can be treated as a unit in the grammar of a programming language"
+          - "The first phase of the compiler, called the scanner, which produces the tokens"
+          - "A finite set of states, written Q, whose members are the circles of a diagram"
+          - "A state from which the machine starts, shown with an arrow that has no source"
+        answer: 0
+        explanation: "A lexical token is a sequence of characters treated as a unit in the grammar of a programming language. The scanner is lexical analysis, which produces tokens."
+      - id: fa-lexical-token-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which term names a sequence of characters that can be treated as a unit in the grammar of a programming language?"
+        choices: ["Lexical analysis", "Input symbol", "Lexical token", "Final state"]
+        answer: 2
+        explanation: "That is the notes' definition of a lexical token. Lexical analysis is the phase that produces tokens."
+        source: notes#6
+      - id: fa-lexical-token-sit
+        kind: situational
+        format: mcq
+        prompt: "While scanning a program, the compiler reads the six characters r-e-t-u-r-n and treats them together as one unit, a keyword. What is that unit?"
+        choices: ["Lexical token", "Lexical analysis", "Input tape", "Transition table"]
+        answer: 0
+        explanation: "A group of characters treated as one unit of the language, such as the keyword return, is a lexical token. The process that finds it is lexical analysis."
+        source: fa-video#24:36
+
+  - id: fa-dfa-lexical-use
+    title: Where DFA and NFA are used
+    source: notes#6
+    variants:
+      - id: fa-dfa-lexical-use-def
+        kind: definition
+        format: mcq
+        prompt: "How do the notes describe the use of DFA and NFA?"
+        choices:
+          - "DFA is used in lexical analysis in computers; NFA is more of a theoretical concept"
+          - "NFA is used in lexical analysis in computers; DFA is more of a theoretical concept"
+          - "Both are used only as theoretical concepts"
+          - "Neither has any use in computers"
+        answer: 0
+        explanation: "DFA is used in lexical analysis in computers, while NFA is more of a theoretical concept."
+      - id: fa-dfa-lexical-use-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which type of finite automaton is described as more of a theoretical concept?"
+        choices: ["DFA", "NFA", "Both", "Neither"]
+        answer: 1
+        explanation: "The NFA is more of a theoretical concept; the DFA is what lexical analysis uses."
+        source: fa-video#24:48
+      - id: fa-dfa-lexical-use-sit
+        kind: situational
+        format: mcq
+        prompt: "A compiler team is building the scanner, the first phase of its compiler, and wants the type of finite automaton used in practice there rather than only as a theoretical concept. Which type should they choose?"
+        choices: ["NFA", "DFA", "Neither type is used", "Both are used equally"]
+        answer: 1
+        explanation: "The notes say DFA is used in lexical analysis. The NFA is more of a theoretical concept."
+        source: notes#6
+
+  - id: fa-spot-dfa-nfa
+    title: Telling a DFA from an NFA in a diagram
+    source: fa-video#32:39
+    variants:
+      - id: fa-spot-dfa-nfa-def
+        kind: definition
+        format: mcq
+        prompt: "In a diagram, which feature shows the automaton is an NFA rather than a DFA?"
+        choices:
+          - "One input symbol leads from a state to two different states"
+          - "Two different input symbols lead from a state to the same state"
+          - "A state has an arrow going back to itself"
+          - "The machine has more than one final state"
+        answer: 0
+        explanation: "The video's test: one input with two destination states means NFA. Two inputs reaching the same state is fine in a DFA, and a DFA can have loops and multiple final states."
+      - id: fa-spot-dfa-nfa-def-2
+        kind: definition
+        format: mcq
+        prompt: "Which diagram feature does NOT, on its own, make an automaton an NFA?"
+        choices:
+          - "Two different input symbols from a state going to the same next state"
+          - "From q0 on input 0, moves to both q0 and q1"
+          - "An empty string transition from a state"
+          - "One input symbol from a state leading to two different states"
+        answer: 0
+        explanation: "Many inputs may lead to one state in a DFA. What a DFA cannot have is one input leading to two states, or an empty string transition."
+        source: fa-video#35:22
+      - id: fa-spot-dfa-nfa-sit
+        kind: situational
+        format: mcq
+        prompt: "A machine has states A and B. From A, input a goes to B and input b goes to B. From B, input a goes to A and input b goes to B. Which type of finite automaton is it?"
+        choices: ["NFA, because A reaches B on two inputs", "DFA, because every input has exactly one destination", "NFA, because B loops back to itself", "Neither, because it has only two states"]
+        answer: 1
+        explanation: "Each state has exactly one destination for each input. Two inputs leading to the same state is allowed in a DFA; only one input going to two states is not."
+        source: fa-video#35:36
+
+  - id: fa-diagram-notation
+    title: Reading a state diagram
+    source: fa-video#09:26
+    variants:
+      - id: fa-diagram-notation-def
+        kind: definition
+        format: mcq
+        prompt: "In the diagram of a finite automaton, how is the initial state recognized?"
+        choices:
+          - "It has an arrow coming into it from outside, with no source state"
+          - "It is drawn with two circles, one inside the other"
+          - "It has no arrows leaving it to any other state"
+          - "It is the state labelled with the last input symbol read"
+        answer: 0
+        explanation: "The initial state is the one with an arrow coming in from outside. The double circle marks the final state."
+      - id: fa-diagram-notation-def-2
+        kind: definition
+        format: mcq
+        prompt: "In the diagram of a finite automaton, which marking identifies a final state?"
+        choices: ["An arrow with no source", "A double circle", "A label of 0", "A self loop"]
+        answer: 1
+        explanation: "A final state is drawn with two circles. An arrow from outside marks the initial state."
+        source: fa-video#10:00
+      - id: fa-diagram-notation-sit
+        kind: situational
+        format: mcq
+        prompt: "A diagram has states A, B, C and D. An arrow from outside points at A, and D is drawn with a double circle. Which pair of 5-tuple components does the diagram give?"
+        choices:
+          - "q0 = A and F = {D}"
+          - "q0 = D and F = {A}"
+          - "Q = {A} and F = {D}"
+          - "q0 = A and Σ = {D}"
+        answer: 0
+        explanation: "The arrow from outside marks the initial state A, and the double circle marks the final state D."
+        source: notes#4
