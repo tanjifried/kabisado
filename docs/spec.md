@@ -74,13 +74,13 @@ Reference screenshots are in `docs/screens/`.
 - `src/lib/pack/`: the pack schema (zod), the build-time loader and the checker (`npm run check:packs`).
 - `src/lib/engine/`: grading, variant selection, Learn mode and storage. It has no UI code and is covered by tests (`npm test`).
 
-## Authoring (next)
+## Authoring
 
-These skills will live in `.claude/skills/` in this repo:
-- `make-pack-from-slides`, `make-pack-from-doc` and `make-pack-from-video`;
-- `check-pack`.
+Two skills live in `.claude/skills/`:
+- **`make-pack`:** intake questions, then extract (`extract.py` for slides, documents and videos into `packs/<id>/local/`), inventory, lessons, questions and check. Question-writing rules are in `make-pack/question-writing.md`. If the request doesn't specify them, it **asks** which question kinds and formats to use and how many variants per concept (at least 2).
+- **`check-pack`:** audits every variant against the source (answer key, single correct answer, wording, citation, fairness) and records the result in `local/check-report.md`.
 
-When the request doesn't specify, each skill must **ask** which question kinds and formats to use and how many variants per concept (at least 2).
+There is one workflow for all source types. Only the extraction step differs, which is why there aren't separate skills per source type.
 
 ## Out of scope for v1
 

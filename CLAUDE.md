@@ -9,3 +9,4 @@ Static, phone-first study site built from agent-written packs. Read `docs/spec.m
 - UI: `src/pages` (Astro), `src/components` (Preact islands: `SubjectConsole`, `quiz/*`), styles in `src/styles`. Design is "Exam Console" (see spec).
 - Service worker `public/sw.js` gets its precache list injected at build (`astro.config.mjs`).
 - Browser checks: `npm run e2e` against `npx astro preview --port 4321`.
+- Packs: use the `make-pack` skill to create or extend one, and `check-pack` to audit one.
