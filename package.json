@@ -7,7 +7,8 @@
     "build": "npm run check:packs && astro build",
     "preview": "astro preview",
     "check:packs": "node scripts/check-packs.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "for f in e2e/flow-*.mjs e2e/narrow.mjs; do node $f || exit 1; done"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "playwright-core": "^1.65.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1"
   }

@@ -3,3 +3,4 @@ dist/
 .astro/
 # Source files that must not be published (slides, docs, transcripts)
 packs/*/local/
+e2e/screens-out/

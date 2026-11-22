@@ -1,7 +1,47 @@
 ---
-// Placeholder. Each UI variant replaces this page and adds the rest.
-import { getPacks } from '../lib/packs.ts';
+import Base from '../layouts/Base.astro';
+import { getPacks } from '../lib/data.ts';
 const packs = getPacks();
+const base = import.meta.env.BASE_URL;
 ---
-<html lang="en"><head><meta charset="utf-8" /><title>Kabisado</title></head>
-<body><h1>Kabisado</h1><ul>{packs.map((p) => <li>{p.title}: {p.concepts.length} concepts</li>)}</ul></body></html>
+<Base title="Kabisado">
+  <main class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Study console</p>
+      <h1>Subjects</h1>
+      <p class="lede">Read a lesson, practise it, master every concept in Learn, then sit a timed exam.</p>
+    </div>
+    {packs.length === 0 && <div class="panel empty">No subjects yet.</div>}
+    <div class="subjects">
+      {packs.map((p) => (
+        <a class="subject-card" href={`${base}${p.id}/`} style={`--accent:${p.accent}`} data-pack={p.id} data-concepts={p.concepts.map((c) => c.id).join(',')}>
+          <span class="tag resume-flag" data-resume hidden>In progress</span>
+          <h2>{p.title}</h2>
+          <p>{p.description}</p>
+          <div class="stat-line">
+            <span><b>{p.lessons.length}</b> lessons</span>
+            <span><b>{p.concepts.length}</b> concepts</span>
+            <span>Mastered <b data-mastered>0</b>/<b>{p.concepts.length}</b></span>
+          </div>
+          <div class="meter" role="progressbar" aria-label={`${p.title} concepts mastered`} aria-valuemin="0" aria-valuemax={p.concepts.length} aria-valuenow="0">
+            <span data-bar></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Base>
+<script>
+  import { masteredCount, listSessions } from '../lib/engine/storage.ts';
+  document.querySelectorAll<HTMLElement>('[data-pack]').forEach((card) => {
+    const pack = card.dataset.pack!;
+    const ids = (card.dataset.concepts ?? '').split(',').filter(Boolean);
+    const m = masteredCount(pack, ids);
+    card.querySelector('[data-mastered]')!.textContent = String(m);
+    const bar = card.querySelector<HTMLElement>('[data-bar]')!;
+    bar.style.width = `${ids.length ? (m / ids.length) * 100 : 0}%`;
+    bar.parentElement!.setAttribute('aria-valuenow', String(m));
+    const open = listSessions(pack).some((s) => (s.mode === 'learn' ? !s.finishedAt : !s.submittedAt));
+    card.querySelector<HTMLElement>('[data-resume]')!.hidden = !open;
+  });
+</script>

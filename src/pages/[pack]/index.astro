@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import SubjectConsole from '../../components/SubjectConsole.tsx';
+import { getPacks } from '../../lib/data.ts';
+import type { Pack } from '../../lib/engine/types.ts';
+
+export function getStaticPaths() {
+  return getPacks().map((pack) => ({ params: { pack: pack.id }, props: { pack } }));
+}
+const { pack } = Astro.props as { pack: Pack };
+const base = import.meta.env.BASE_URL;
+const lessons = pack.lessons.map((l) => ({ slug: l.slug, title: l.title, summary: l.summary, conceptIds: l.conceptIds }));
+---
+<Base title={pack.title} description={pack.description} accent={pack.accent} crumbs={[{ label: pack.title }]}>
+  <main class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Subject · {pack.lessons.length} lessons · {pack.concepts.length} concepts</p>
+      <h1>{pack.title}</h1>
+      <p class="lede">{pack.description}</p>
+    </div>
+    <SubjectConsole client:load packId={pack.id} title={pack.title} base={base} lessons={lessons} />
+  </main>
+</Base>

@@ -1,0 +1,97 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getPacks, prepareLessonHtml } from '../../../lib/data.ts';
+import type { Lesson, Pack } from '../../../lib/engine/types.ts';
+
+export function getStaticPaths() {
+  return getPacks().flatMap((pack) =>
+    pack.lessons.map((lesson, i) => ({
+      params: { pack: pack.id, lesson: lesson.slug },
+      props: { pack, lesson, i },
+    })),
+  );
+}
+const { pack, lesson, i } = Astro.props as { pack: Pack; lesson: Lesson; i: number };
+const base = import.meta.env.BASE_URL;
+const { html, toc } = prepareLessonHtml(lesson.html);
+const prev = pack.lessons[i - 1];
+const next = pack.lessons[i + 1];
+const practiceHref = `${base}${pack.id}/study/?mode=practice&lessons=${lesson.slug}`;
+---
+<Base title={lesson.title} description={lesson.summary} accent={pack.accent} crumbs={[{ href: `${base}${pack.id}/`, label: pack.title }, { label: `Lesson ${i + 1}` }]}>
+  <main class="wrap">
+    <div class="doc">
+      <aside class="toc-side" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul class="toc" data-toc>
+          {toc.map((t) => <li class={`l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li>)}
+        </ul>
+        <div class="toc-cta">
+          <a class="btn btn-primary btn-block" href={practiceHref}>Practice this lesson</a>
+        </div>
+      </aside>
+      <article>
+        <header class="page-head lesson-head">
+          <p class="eyebrow">Lesson {i + 1} of {pack.lessons.length} · {lesson.conceptIds.length} concepts</p>
+          <h1>{lesson.title}</h1>
+          <p class="lede">{lesson.summary}</p>
+          <p class="lesson-meta hint num" data-lesson-meta data-pack={pack.id} data-lesson={lesson.slug} data-concepts={lesson.conceptIds.join(',')} hidden></p>
+        </header>
+        {toc.length > 0 && (
+          <details class="toc-mobile panel">
+            <summary>On this page</summary>
+            <ul class="toc">
+              {toc.map((t) => <li class={`l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li>)}
+            </ul>
+          </details>
+        )}
+        <div class="prose" set:html={html} />
+        <section class="panel lesson-foot" aria-labelledby="practice-h">
+          <div>
+            <h2 id="practice-h">Practice this lesson</h2>
+            <p class="hint" style="margin:4px 0 0">{lesson.conceptIds.length} questions, one per concept, with instant feedback.</p>
+          </div>
+          <a class="btn btn-primary btn-block" href={practiceHref}>Practice this lesson</a>
+        </section>
+        <nav class="pager" aria-label="Lessons">
+          {prev && <a class="prev" href={`${base}${pack.id}/${prev.slug}/`}><small>← Previous</small>{prev.title}</a>}
+          {next && <a class="next" href={`${base}${pack.id}/${next.slug}/`}><small>Next →</small>{next.title}</a>}
+        </nav>
+      </article>
+    </div>
+  </main>
+</Base>
+<script>
+  import { wireSourceRefs } from '../../../lib/source.ts';
+  import { masteredCount, practiceBest } from '../../../lib/engine/storage.ts';
+  wireSourceRefs(document);
+
+  const meta = document.querySelector<HTMLElement>('[data-lesson-meta]');
+  if (meta) {
+    const ids = (meta.dataset.concepts ?? '').split(',').filter(Boolean);
+    const m = masteredCount(meta.dataset.pack!, ids);
+    const best = practiceBest(meta.dataset.pack!, meta.dataset.lesson!);
+    meta.textContent = `Mastered ${m}/${ids.length} · Best practice ${best === undefined ? '—' : Math.round(best * 100) + '%'}`;
+    meta.hidden = false;
+  }
+
+  // Close the phone TOC after choosing a section.
+  document.querySelectorAll<HTMLAnchorElement>('.toc-mobile a').forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+
+  // Highlight the section in view.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-toc] a').forEach((a) => links.set(a.hash.slice(1), a));
+  const heads = [...document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]')];
+  if (heads.length && 'IntersectionObserver' in window) {
+    const setOn = (id: string) => links.forEach((a, k) => a.classList.toggle('on', k === id));
+    const io = new IntersectionObserver(() => {
+      const top = heads.filter((h) => h.getBoundingClientRect().top < 120).pop() ?? heads[0];
+      setOn(top.id);
+    }, { rootMargin: '0px 0px -60% 0px', threshold: [0, 1] });
+    heads.forEach((h) => io.observe(h));
+    addEventListener('scroll', () => {
+      const top = heads.filter((h) => h.getBoundingClientRect().top < 120).pop() ?? heads[0];
+      setOn(top.id);
+    }, { passive: true });
+  }
+</script>

@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Quiz from '../../../components/quiz/Quiz.tsx';
+import '../../../styles/quiz.css';
+import { getPacks } from '../../../lib/data.ts';
+import type { Pack } from '../../../lib/engine/types.ts';
+
+export function getStaticPaths() {
+  return getPacks().map((pack) => ({ params: { pack: pack.id }, props: { pack } }));
+}
+const { pack } = Astro.props as { pack: Pack };
+const base = import.meta.env.BASE_URL;
+const data = {
+  id: pack.id,
+  title: pack.title,
+  lessons: pack.lessons.map((l) => ({ slug: l.slug, title: l.title, conceptIds: l.conceptIds })),
+  concepts: pack.concepts,
+};
+---
+<Base title={`Study · ${pack.title}`} accent={pack.accent} bare>
+  <Quiz client:only="preact" pack={data} base={base}>
+    <div slot="fallback" class="console">
+      <header class="qbar"><div class="qbar-top"><div class="qbar-title"><span class="qbar-subject">{pack.title}</span><span class="qbar-mode">Loading…</span></div></div><div class="qbar-sub"><span class="qbar-count">&nbsp;</span></div><div class="qbar-progress"><span></span></div></header>
+      <noscript><div class="wrap"><div class="panel panel-body">The quiz needs JavaScript. <a href={`${base}${pack.id}/`}>Back to {pack.title}</a></div></div></noscript>
+    </div>
+  </Quiz>
+</Base>

@@ -52,6 +52,16 @@ Decided on 2026-11-22 in a grilling session.
 
 ## Design commitments
 
+**Chosen design: "Exam Console"** (picked 2026-11-22 from three variants: Paper, Exam Console and Pocket).
+- A solid header bar with the subject, "Question X of Y", a timer and a thin progress bar.
+- Squared, bordered controls on a clean question panel.
+- A fixed bottom bar with Previous / question navigator / Flag or Check / Next.
+- Numbered blanks in code questions, and feedback listing which parts are correct.
+- Lessons read like documentation, with "On this page" contents.
+
+Reference screenshots are in `docs/screens/`.
+
+
 - One plain, readable design for every subject. Only the accent colour changes per subject.
 - Phone first: 320px and up, a 16px side margin, no sideways scrolling, tap targets of at least 44px.
 - Light and dark themes that follow the system setting.
