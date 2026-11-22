@@ -1,0 +1,14 @@
+id: software-engineering
+title: Software Engineering
+description: Sample pack built from two lecture slide decks. Exercises every question format.
+accent: "#2f6fdb"
+sources:
+  - id: testing-slides
+    kind: slides
+    title: Software Testing Fundamentals
+  - id: standards-slides
+    kind: slides
+    title: Coding Standards and Best Practices
+lessons:
+  - software-testing
+  - coding-standards

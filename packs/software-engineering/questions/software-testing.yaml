@@ -1,0 +1,218 @@
+concepts:
+  - id: error
+    title: Error
+    source: testing-slides#4
+    variants:
+      - id: error-def
+        kind: definition
+        format: mcq
+        prompt: What is an **Error**?
+        choices:
+          - A human mistake, like a developer misunderstanding requirements or making a typo
+          - A flaw in the code resulting from a mistake
+          - The observable manifestation of a defect during execution
+          - A logical collection of related test cases
+        answer: 0
+        explanation: An Error is a human mistake. The flaw it leaves in the code is the defect; what you see at run time is the failure.
+      - id: error-id
+        kind: identification
+        format: typed
+        prompt: "A human mistake, like a developer misunderstanding requirements or making a typo. This human oversight introduces problems into the software."
+        answers: [error, an error]
+        explanation: That is the slide's definition of an **Error**.
+
+  - id: defect
+    title: Defect
+    source: testing-slides#4
+    variants:
+      - id: defect-def
+        kind: definition
+        format: mcq
+        prompt: What is a **Defect**?
+        choices:
+          - A human mistake made while writing requirements
+          - A flaw in the code resulting from an error
+          - The observable manifestation of a failure
+          - A document detailing the testing strategy
+        answer: 1
+        explanation: A Defect (or bug) is a flaw in the code resulting from an error.
+      - id: defect-sit
+        kind: situational
+        format: mcq
+        prompt: A developer mistypes `*` as `+` in a tax formula. The program has not been run yet. What does the mistyped formula in the code represent?
+        choices: [An error, A defect, A failure, A test case]
+        answer: 1
+        explanation: The typo itself was the human error; the wrong formula now sitting in the code is the **defect**. It only becomes a failure when it is executed and produces a wrong result.
+
+  - id: failure
+    title: Failure
+    source: testing-slides#4
+    variants:
+      - id: failure-def
+        kind: definition
+        format: mcq
+        prompt: What is a **Failure**?
+        choices:
+          - The observable manifestation of a defect during execution
+          - A flaw in the code resulting from an error
+          - A human mistake, like a typo
+          - The final stage where end-users validate the system
+        answer: 0
+        explanation: A Failure is what you observe when a defect is executed — for example, an incorrect calculation.
+      - id: failure-order
+        kind: application
+        format: order
+        prompt: Arrange the terms in the order they occur, from cause to what the user sees.
+        items: [Error, Defect, Failure]
+        explanation: A human **error** introduces a **defect** in the code, which shows up as a **failure** during execution.
+
+  - id: test-plan-suite
+    title: Test plan vs. test suite
+    source: testing-slides#6
+    variants:
+      - id: tps-def
+        kind: definition
+        format: mcq
+        prompt: What is a **Test Suite**?
+        choices:
+          - A comprehensive document detailing the entire testing strategy for a project
+          - A logical collection of related test cases designed for specific testing objectives
+          - A proactive process focused on preventing defects
+          - A single step-by-step test with an expected result
+        answer: 1
+        explanation: A Test Suite groups related test cases, e.g. all login test cases form a "Login Test Suite." The strategy document is the Test Plan.
+      - id: tps-sit
+        kind: situational
+        format: mcq
+        prompt: Your team is preparing quality assurance for a new e-commerce platform and needs one document that defines scope, objectives, resources, schedule, and entry/exit criteria. What should you write?
+        choices: [A Test Suite, A Test Plan, A test case, A bug report]
+        answer: 1
+        explanation: A Test Plan defines scope, objectives, resources, schedule, and entry/exit criteria.
+      - id: tps-id
+        kind: identification
+        format: typed
+        prompt: All test cases verifying login functionality, grouped together, would form a "Login ____ ____."
+        answers: [test suite]
+        explanation: A **Test Suite** is a logical collection of related test cases.
+
+  - id: qa-qc
+    title: QA vs. QC
+    source: testing-slides#7
+    variants:
+      - id: qaqc-def
+        kind: definition
+        format: mcq
+        prompt: Which describes **Quality Assurance (QA)**?
+        choices:
+          - A reactive process focused on identifying defects in the completed product
+          - A proactive process focused on preventing defects throughout the entire SDLC
+          - The final stage where end-users validate the system
+          - Testing with partial knowledge of internal structures
+        answer: 1
+        explanation: QA is proactive and aims at defect prevention. QC is reactive and aims at defect detection and correction.
+      - id: qaqc-grid
+        kind: application
+        format: tfgrid
+        prompt: For each activity, choose whether it is Quality Assurance or Quality Control.
+        labels: [QA, QC]
+        rows:
+          - statement: Peer code reviews
+            answer: 0
+          - statement: System testing
+            answer: 1
+          - statement: Architectural design inspections
+            answer: 0
+          - statement: User acceptance testing (UAT)
+            answer: 1
+        explanation: QA examples are peer code reviews and architectural design inspections; QC examples are system testing and UAT.
+
+  - id: box-testing
+    title: White-, black- and gray-box testing
+    source: testing-slides#8
+    variants:
+      - id: box-match
+        kind: application
+        format: match
+        prompt: Match each description to its testing approach.
+        tiles: [White-box testing, Black-box testing, Gray-box testing, Acceptance testing]
+        targets:
+          - label: Full knowledge of internal structure and code; focuses on code coverage, paths and loops
+            answer: 0
+          - label: Assesses functionality from an external perspective, without access to internal code
+            answer: 1
+          - label: Partial knowledge of internal structures, like database schemas, but not full code access
+            answer: 2
+        explanation: White = full knowledge, black = none, gray = partial.
+      - id: box-sit
+        kind: situational
+        format: mcq
+        source: testing-slides#10
+        prompt: A tester knows the database schema but cannot read the source code, and designs tests that evaluate data flow between modules. Which approach is this?
+        choices: [White-box testing, Black-box testing, Gray-box testing, Unit testing]
+        answer: 2
+        explanation: Partial knowledge (the schema) without full code access is gray-box testing.
+      - id: box-multi
+        kind: application
+        format: multi
+        source: testing-slides#8
+        prompt: Which **two** are given as examples of white-box testing? (Choose two.)
+        choices: [Unit Testing, Code Coverage analysis, User Interface (UI) Testing, Functional Testing, User acceptance testing]
+        answers: [0, 1]
+        explanation: The slide's white-box examples are Unit Testing and Code Coverage analysis. UI and Functional Testing are black-box examples.
+
+  - id: functional-levels
+    title: Levels of functional testing
+    source: testing-slides#11
+    variants:
+      - id: levels-order
+        kind: application
+        format: order
+        prompt: Put the levels of functional testing in order, from first to last.
+        items: [Unit testing, Integration testing, System testing, Acceptance testing]
+        explanation: Unit is the first level; acceptance (UAT) is the final stage.
+      - id: levels-sit
+        kind: situational
+        format: mcq
+        source: testing-slides#12
+        prompt: The login module and the database module each pass their own tests. You now check that user data transfers correctly between them. Which level of testing is this?
+        choices: [Unit testing, Integration testing, System testing, Acceptance testing]
+        answer: 1
+        explanation: Integration testing verifies the interfaces and interactions between integrated units.
+      - id: levels-id
+        kind: identification
+        format: typed
+        source: testing-slides#14
+        prompt: The final stage where end-users validate the system against business requirements.
+        answers: [acceptance testing, user acceptance testing, uat, acceptance]
+        explanation: That is **Acceptance Testing (UAT)**.
+
+  - id: non-functional
+    title: Non-functional testing
+    source: testing-slides#15
+    variants:
+      - id: nf-def
+        kind: definition
+        format: mcq
+        prompt: What does **non-functional testing** evaluate?
+        choices:
+          - Individual code components in isolation
+          - Software's operational characteristics, not specific functions
+          - The interfaces between integrated units
+          - Whether end-users accept the system
+        answer: 1
+        explanation: Non-functional testing evaluates operational characteristics such as performance, security and usability.
+      - id: nf-grid
+        kind: application
+        format: tfgrid
+        prompt: Is each one an example of non-functional testing?
+        labels: ['Yes', 'No']
+        rows:
+          - statement: Checking speed and scalability under load
+            answer: 0
+          - statement: Checking a login form accepts a valid password
+            answer: 1
+          - statement: Checking for security vulnerabilities
+            answer: 0
+          - statement: Checking ease of use
+            answer: 0
+        explanation: Performance, security and usability are non-functional. Checking that login works is functional.

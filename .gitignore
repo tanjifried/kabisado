@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Source files that must not be published (slides, docs, transcripts)
+packs/*/local/

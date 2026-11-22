@@ -1,0 +1,7 @@
+---
+// Placeholder. Each UI variant replaces this page and adds the rest.
+import { getPacks } from '../lib/packs.ts';
+const packs = getPacks();
+---
+<html lang="en"><head><meta charset="utf-8" /><title>Kabisado</title></head>
+<body><h1>Kabisado</h1><ul>{packs.map((p) => <li>{p.title}: {p.concepts.length} concepts</li>)}</ul></body></html>

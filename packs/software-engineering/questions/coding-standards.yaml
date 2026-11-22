@@ -1,0 +1,166 @@
+concepts:
+  - id: why-standards
+    title: Why coding standards matter
+    source: standards-slides#4
+    variants:
+      - id: why-def
+        kind: definition
+        format: mcq
+        source: standards-slides#5
+        prompt: What are **coding standards**?
+        choices:
+          - Agreed-upon rules for code formatting and structure
+          - Performance optimizations applied before release
+          - Automated tests that check formatting
+          - Comments that explain what each line does
+        answer: 0
+        explanation: Coding standards are agreed-upon rules for code formatting and structure.
+      - id: why-multi
+        kind: application
+        format: multi
+        prompt: Which **two** are benefits of coding standards given in the lesson? (Choose two.)
+        choices:
+          - Enhances team collaboration and shared understanding
+          - Guarantees the code has no defects
+          - Promotes readability, reduces technical debt
+          - Removes the need for testing
+        answers: [0, 2]
+        explanation: Standards improve collaboration and readability and reduce technical debt; they do not guarantee defect-free code or replace testing.
+
+  - id: naming
+    title: Naming conventions
+    source: standards-slides#6
+    variants:
+      - id: naming-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the code so each name follows the convention for what it names.
+        template: |-
+          class {{0}}:
+              def {{1}}(self):
+                  {{2}} = 0
+        blanks:
+          - options: [ShoppingCart, shopping_cart, shoppingCart]
+            answer: 0
+          - options: [TotalPrice, total_price, Total_Price]
+            answer: 1
+          - options: [ItemCount, item_count, ITEM-COUNT]
+            answer: 1
+        explanation: Classes use PascalCase; in Python, functions and variables use snake_case.
+      - id: naming-sit
+        kind: situational
+        format: mcq
+        prompt: You are naming a new **class** that represents a bank account. Which name follows the convention?
+        choices: [bankAccount, bank_account, BankAccount, BANK_ACCOUNT]
+        answer: 2
+        explanation: PascalCase is used for classes, e.g. `MyClass`.
+
+  - id: dry
+    title: DRY
+    source: standards-slides#8
+    variants:
+      - id: dry-def
+        kind: definition
+        format: mcq
+        prompt: What does the **DRY** principle advise?
+        choices:
+          - Minimize redundant code, enhance maintainability
+          - Favor simplicity, avoid over-engineering
+          - Implement only necessary features
+          - Optimize before measuring
+        answer: 0
+        explanation: DRY — Don't Repeat Yourself — means minimizing redundant code.
+      - id: dry-sit
+        kind: situational
+        format: mcq
+        prompt: The same 12-line discount calculation is copied into checkout, cart and invoice code. A rule change means editing all three. Which principle is being violated?
+        choices: [KISS, YAGNI, DRY, PEP 8]
+        answer: 2
+        explanation: Repeated code blocks violate DRY; encapsulate the logic in one reusable function.
+
+  - id: kiss-yagni
+    title: KISS and YAGNI
+    source: standards-slides#9
+    variants:
+      - id: ky-match
+        kind: application
+        format: match
+        prompt: Match each principle to its meaning.
+        tiles: [DRY, KISS, YAGNI, Premature optimization]
+        targets:
+          - label: Favor simplicity, reduce complexity, avoid over-engineering
+            answer: 1
+          - label: Implement only necessary features, prevent bloat
+            answer: 2
+          - label: Minimize redundant code, enhance maintainability
+            answer: 0
+        explanation: KISS = simplicity, YAGNI = only what is needed now, DRY = no repetition.
+      - id: ky-sit
+        kind: situational
+        format: mcq
+        source: standards-slides#10
+        prompt: A teammate adds export-to-XML "in case a client asks someday," though no requirement mentions it. Which principle says not to?
+        choices: [DRY, YAGNI, KISS, Self-documenting code]
+        answer: 1
+        explanation: YAGNI advocates against adding functionality until it's absolutely necessary.
+      - id: ky-id
+        kind: identification
+        format: typed
+        source: standards-slides#10
+        prompt: Who famously stated, "Premature optimization is the root of all evil"?
+        answers: [donald knuth, knuth]
+        explanation: The quote is from **Donald Knuth**.
+
+  - id: commenting
+    title: Commenting best practices
+    source: standards-slides#11
+    variants:
+      - id: comment-def
+        kind: definition
+        format: mcq
+        prompt: According to commenting best practices, comments should explain…
+        choices: [what the code does, why the code exists, who wrote the code, when the code was written]
+        answer: 1
+        explanation: Explain why code exists, not what it does.
+      - id: comment-grid
+        kind: application
+        format: tfgrid
+        prompt: Is each statement a commenting best practice?
+        rows:
+          - statement: Document design decisions, assumptions, and trade-offs.
+            answer: 0
+          - statement: Add a comment to every line describing what it does.
+            answer: 1
+          - statement: Strive for self-documenting code with clear naming.
+            answer: 0
+        explanation: Avoid redundant comments; refactor unclear code instead.
+
+  - id: style-guides
+    title: Common style guides
+    source: standards-slides#12
+    variants:
+      - id: style-match
+        kind: application
+        format: match
+        prompt: Match each language to its style guide.
+        tiles: [PEP 8, StandardJS, Google Style Guide]
+        targets:
+          - label: Python
+            answer: 0
+          - label: JavaScript
+            answer: 1
+          - label: Java
+            answer: 2
+        explanation: Python — PEP 8; JavaScript — StandardJS; Java — Google Style Guide.
+      - id: style-dropdown
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about PEP 8.
+        template: PEP 8 dictates indentation of {{0}} and a line length of {{1}}.
+        blanks:
+          - options: [2 spaces, 4 spaces, 1 tab]
+            answer: 1
+          - options: [79 chars, 100 chars, 120 chars]
+            answer: 0
+        explanation: PEP 8 specifies 4-space indentation and 79-character lines.
