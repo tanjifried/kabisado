@@ -66,17 +66,20 @@ interface Store {
 }
 
 const empty = (): Store => ({ version: 1, answers: [], sessions: {}, learn: {}, practiceBest: {} });
+/** Used only when localStorage is unavailable (private mode, blocked storage). */
 let memory: Store | null = null;
 
+// Always read localStorage fresh: another tab, or a page restored by the Back
+// button, may have saved since this page last looked.
 function load(): Store {
-  if (memory) return memory;
   try {
     const raw = globalThis.localStorage?.getItem(KEY);
-    memory = raw ? { ...empty(), ...JSON.parse(raw) } : empty();
+    if (raw) return { ...empty(), ...JSON.parse(raw) };
+    if (globalThis.localStorage) return memory ?? empty();
   } catch {
-    memory = empty();
+    /* fall through to memory */
   }
-  return memory!;
+  return (memory ??= empty());
 }
 
 function save(store: Store): void {
@@ -173,7 +176,7 @@ export function resetPack(packId: string): void {
   });
 }
 
-/** Test hook. */
+/** Test hook: forget the in-memory fallback. */
 export function _resetMemory(): void {
   memory = null;
 }

@@ -37,6 +37,7 @@ export interface QuizItem {
  * spread across lessons before any lesson repeats.
  */
 export function buildAttempt(concepts: Concept[], count: number, seen: SeenCounts, rng: Rng = Math.random): QuizItem[] {
+  if (!concepts.length) return [];
   const n = Math.max(1, Math.min(count, concepts.length));
   // Round-robin across lessons so a short exam still covers every lesson.
   const byLesson = new Map<string, Concept[]>();
@@ -69,4 +70,13 @@ export function displayOrder(length: number, seed: string): number[] {
   for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   const rng = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
   return shuffle([...Array(length).keys()], rng);
+}
+
+/**
+ * Starting arrangement for an `order` question (original item indices, top to
+ * bottom). Never already correct, so the learner has to actually order it.
+ */
+export function startingOrder(length: number, seed: string): number[] {
+  const order = displayOrder(length, seed);
+  return order.every((v, i) => v === i) ? [...order.slice(1), order[0]] : order;
 }

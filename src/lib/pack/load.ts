@@ -1,13 +1,27 @@
 // Build-time loader: reads packs/<id>/, validates them, renders Markdown and
 // resolves source refs into links. Used by Astro pages and scripts/check-packs.ts.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { marked } from 'marked';
 import { LessonFrontmatterSchema, PackSchema, QuestionFileSchema, type ConceptInput, type PackManifest, type Source } from './schema.ts';
 import type { Concept, Lesson, Pack, SourceLink, Variant } from '../engine/types.ts';
 
-const ROOT = join(import.meta.dirname, '../../../packs');
+/**
+ * The packs folder: the nearest `packs/` with a pack in it, searching up from
+ * the working directory. (Not import.meta.dirname: after bundling that points
+ * into the build output.)
+ */
+function findPacksRoot(): string {
+  let dir = process.cwd();
+  for (;;) {
+    const candidate = join(dir, 'packs');
+    if (existsSync(candidate) && readdirSync(candidate).some((d) => existsSync(join(candidate, d, 'pack.yaml')))) return candidate;
+    const parent = dirname(dir);
+    if (parent === dir) throw new PackError(`No packs/ folder found above ${process.cwd()}`);
+    dir = parent;
+  }
+}
 const BASE = '/kabisado/';
 
 export class PackError extends Error {}
@@ -172,15 +186,15 @@ export function loadPack(dir: string): { pack: Pack | null; errors: string[] } {
   return { pack: errors.length ? null : pack, errors };
 }
 
-export function packDirs(root = ROOT): string[] {
-  if (!existsSync(root)) return [];
+export function packDirs(root = findPacksRoot()): string[] {
+  if (!existsSync(root)) throw new PackError(`Packs folder ${root} does not exist`);
   return readdirSync(root, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(root, d.name, 'pack.yaml')))
     .map((d) => join(root, d.name));
 }
 
 /** All packs, or throw with every error found. */
-export function loadAllPacks(root = ROOT): Pack[] {
+export function loadAllPacks(root = findPacksRoot()): Pack[] {
   const packs: Pack[] = [];
   const errors: string[] = [];
   for (const dir of packDirs(root)) {
@@ -189,5 +203,6 @@ export function loadAllPacks(root = ROOT): Pack[] {
     if (r.pack) packs.push(r.pack);
   }
   if (errors.length) throw new PackError(`Pack errors:\n- ${errors.join('\n- ')}`);
+  if (!packs.length) throw new PackError(`No packs found in ${root}`);
   return packs;
 }

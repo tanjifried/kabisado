@@ -46,6 +46,14 @@ export function startLearn(concepts: Concept[], prior: Record<string, ConceptPro
   return nextRound(state, concepts, rng);
 }
 
+/**
+ * Learn again on a scope that is already fully mastered: everything starts as
+ * new, but the stored mastery is only replaced as the new session progresses.
+ */
+export function startReview(concepts: Concept[], rng: Rng = Math.random): LearnState {
+  return startLearn(concepts, {}, rng);
+}
+
 export function isFinished(state: LearnState): boolean {
   return state.conceptIds.every((id) => state.progress[id].status === 'mastered');
 }

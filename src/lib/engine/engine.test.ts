@@ -97,3 +97,29 @@ describe('learn', () => {
     expect(isFinished(s)).toBe(true);
   });
 });
+
+describe('fixes from the UI variants', () => {
+  it('buildAttempt with no concepts returns nothing instead of looping', () => {
+    expect(buildAttempt([], 5, {})).toEqual([]);
+  });
+  it('startingOrder is never already correct', async () => {
+    const { startingOrder } = await import('./select.ts');
+    for (let i = 0; i < 200; i++) {
+      const o = startingOrder(3, `seed-${i}`);
+      expect(o.every((v, j) => v === j)).toBe(false);
+      expect([...o].sort()).toEqual([0, 1, 2]);
+    }
+  });
+  it('storage reads changes made by another tab', async () => {
+    const data = new Map<string, string>();
+    (globalThis as any).localStorage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => data.set(k, v) };
+    const s = await import('./storage.ts');
+    s.savePracticeBest('p', 'l', 0.5);
+    // another tab writes directly
+    const other = JSON.parse(data.get('kabisado:v1')!);
+    other.practiceBest['p/l'] = 0.9;
+    data.set('kabisado:v1', JSON.stringify(other));
+    expect(s.practiceBest('p', 'l')).toBe(0.9);
+    delete (globalThis as any).localStorage;
+  });
+});

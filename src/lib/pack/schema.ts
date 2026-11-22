@@ -74,16 +74,21 @@ const Order = z.object({
   items: z.array(text).min(3),
 });
 
-const formats = [Mcq, Multi, Typed, Dropdown, TfGrid, Match, Order] as const;
-const withCommon = <T extends z.ZodObject>(s: T) => s.extend(common);
+const application = { kind: z.literal('application') };
 
 export const VariantSchema = z.union([
   // definition and situational are always single-answer multiple choice
-  withCommon(Mcq).extend({ kind: z.enum(['definition', 'situational']) }),
+  Mcq.extend(common).extend({ kind: z.enum(['definition', 'situational']) }),
   // identification is always a typed answer
-  withCommon(Typed).extend({ kind: z.literal('identification') }),
+  Typed.extend(common).extend({ kind: z.literal('identification') }),
   // application uses any Pearson-style format
-  ...formats.map((f) => withCommon(f).extend({ kind: z.literal('application') })),
+  Mcq.extend(common).extend(application),
+  Multi.extend(common).extend(application),
+  Typed.extend(common).extend(application),
+  Dropdown.extend(common).extend(application),
+  TfGrid.extend(common).extend(application),
+  Match.extend(common).extend(application),
+  Order.extend(common).extend(application),
 ]);
 export type Variant = z.infer<typeof VariantSchema>;
 export type VariantKind = Variant['kind'];
