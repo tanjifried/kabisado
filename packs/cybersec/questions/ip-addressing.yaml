@@ -1,0 +1,510 @@
+concepts:
+  - id: ip-address
+    title: IP address
+    source: ip-video#01:39
+    variants:
+      - id: ip-address-def
+        kind: definition
+        format: mcq
+        prompt: What is an **IP address**?
+        choices:
+          - A number given to a device so it can communicate, like a phone number.
+          - A number that tells devices what the addresses in the network start with.
+          - The first address of a network, which cannot be given to a device.
+          - The router that helps a device reach other networks outside its own.
+        answer: 0
+        explanation: Devices use IP addresses the way people use phone numbers. The second choice describes the subnet mask, and the last describes the default gateway.
+      - id: ip-address-sit
+        kind: situational
+        format: mcq
+        prompt: Mina's new smart oven can join the Wi-Fi but cannot exchange messages with Mina's watch or reach any website. What does the oven most likely lack?
+        choices:
+          - An IP address
+          - A broadcast address
+          - A host portion
+          - An octet
+        answer: 0
+        explanation: Without an IP address a device cannot talk to others or reach the internet. A broadcast address and octets are parts of the addressing scheme, not something a device is given to communicate.
+        source: ip-video#02:00
+      - id: ip-address-id
+        kind: identification
+        format: typed
+        prompt: "The \"phone number\" of a device, used instead of a phone number when devices talk to each other: a(n) ____ ____ (two words, or the abbreviation)."
+        answers: ["IP address", "Internet Protocol address", "IP"]
+        explanation: IP stands for Internet Protocol. Devices use IP addresses rather than phone numbers to communicate.
+
+  - id: ip-find
+    title: Finding your IP address
+    source: ip-video#02:29
+    variants:
+      - id: ip-find-id
+        kind: identification
+        format: typed
+        source: ip-video#02:38
+        prompt: Which command, typed in `cmd` on Windows, shows a computer's IP address?
+        answers: ["ipconfig"]
+        explanation: On Windows it is `ipconfig`, one word. Mac and Linux use `ifconfig`.
+      - id: ip-find-match
+        kind: application
+        format: match
+        source: ip-video#02:38
+        prompt: Match each device to the way the presenter finds its IP address.
+        tiles:
+          - "`ipconfig` in cmd"
+          - "`ifconfig` in Terminal"
+          - Settings, then Wi-Fi info
+          - "`ifconfig` in cmd"
+        targets:
+          - label: Windows laptop
+            answer: 0
+          - label: Mac or Linux laptop
+            answer: 1
+          - label: Phone
+            answer: 2
+        explanation: Windows uses `ipconfig` in cmd, Mac and Linux use `ifconfig` in Terminal, and a phone shows it in the Wi-Fi settings. The last tile mixes the Mac/Linux command with the Windows tool.
+      - id: ip-find-sit
+        kind: situational
+        format: mcq
+        prompt: Dario opens Terminal on a Linux laptop and wants to read the address the laptop was given. Which command does the presenter use for that?
+        choices:
+          - ifconfig
+          - ipconfig
+          - cmd
+          - Wi-Fi info
+        answer: 0
+        explanation: Mac and Linux use `ifconfig`. `ipconfig` is the Windows command, and cmd is the Windows program it runs in.
+        source: ip-video#02:43
+
+  - id: ip-format
+    title: Format of an IPv4 address
+    source: ip-video#03:06
+    variants:
+      - id: ip-format-def
+        kind: definition
+        format: mcq
+        prompt: Which describes the form of an IP address as shown on the **IPv4 address** line?
+        choices:
+          - Four numbers separated by three dots, each from 0 to 255.
+          - Three numbers separated by four dots, each from 0 to 100.
+          - Four numbers separated by three dots, each from 1 to 256.
+          - Eight numbers separated by seven dots, each 0 or 1.
+        answer: 0
+        explanation: Each number can be 0 to 255, for example 10.3.2.1 or 1.2.3.4. The 1 to 256 choice is wrong because 256 is the count of values, not a possible number.
+      - id: ip-format-tf
+        kind: application
+        format: tfgrid
+        prompt: Can each of these be an IP address, according to the video?
+        labels: ["Possible", "Not possible"]
+        rows:
+          - statement: "10.3.2.1"
+            answer: 0
+          - statement: "1.2.3.4"
+            answer: 0
+          - statement: "192.168.1.300"
+            answer: 1
+          - statement: "192.168.1"
+            answer: 1
+        explanation: Each of the four numbers must be between 0 and 255, so 300 is too large. A three-number value has only two dots.
+      - id: ip-format-sit
+        kind: situational
+        format: mcq
+        prompt: Priya types the address 172.16.256.4 into a device. Why does it fail?
+        choices:
+          - The third number is above the highest allowed value of 255.
+          - The first number must always be 192.
+          - It has four numbers, but only three are allowed.
+          - The last number must be 0.
+        answer: 0
+        explanation: Every number in the address is limited to 0 to 255, so 256 is invalid. Addresses do not have to start with 192.
+        source: ip-video#04:37
+
+  - id: ip-octet
+    title: Octet
+    source: ip-video#05:44
+    variants:
+      - id: ip-octet-def
+        kind: definition
+        format: mcq
+        prompt: What is an **octet**?
+        choices:
+          - One of the four sections of an IP address or subnet mask separated by dots.
+          - The part of an IP address that changes from device to device.
+          - The last address in a network, to which a message is sent to everyone.
+          - A device on a network such as a phone or watch.
+        answer: 0
+        explanation: Each dot-separated section is an octet. The host portion is the part that changes, and it is not itself an octet by definition.
+      - id: ip-octet-id
+        kind: identification
+        format: typed
+        prompt: Each section of an IP address separated by a dot is called an ____.
+        answers: ["octet", "an octet"]
+        explanation: The presenter calls each dot-separated section an octet.
+      - id: ip-octet-sit
+        kind: situational
+        format: mcq
+        prompt: In the address 192.168.1.37 on mask 255.255.255.0, Lucas points at the number 168 and asks what to call it. Which name fits?
+        choices:
+          - The second octet
+          - The host portion
+          - The network address
+          - The default gateway
+        answer: 0
+        explanation: 168 is the second of the four sections. The host portion is the last section in this example, and the network address is a whole address.
+        source: ip-video#05:44
+
+  - id: ip-subnet-mask
+    title: Subnet mask
+    source: ip-video#05:10
+    variants:
+      - id: ip-subnet-mask-def
+        kind: definition
+        format: mcq
+        prompt: What is the **subnet mask**?
+        choices:
+          - Four numbers that tell devices what the IP addresses in the network start with.
+          - The device that gives an IP address to each device that connects to the network.
+          - The address used to send something to every device in the whole network.
+          - The number of addresses left over once the reserved ones are removed.
+        answer: 0
+        explanation: The subnet mask says what the street is, that is, what addresses start with. The second choice is the router, and the third is the broadcast address.
+      - id: ip-subnet-mask-id
+        kind: identification
+        format: typed
+        prompt: On Mac and Linux, what is the subnet mask called in the output?
+        answers: ["netmask"]
+        explanation: Windows labels it subnet mask, and Mac and Linux call the same thing netmask.
+        source: ip-video#03:23
+      - id: ip-subnet-mask-sit
+        kind: situational
+        format: mcq
+        prompt: Tomas wants to know what all the addresses on a network start with. Which item tells Tomas?
+        choices:
+          - The subnet mask
+          - The default gateway
+          - The broadcast address
+          - The host portion
+        answer: 0
+        explanation: The subnet mask is the item that tells which part of the address is fixed. The gateway only says where to send outside traffic.
+
+  - id: ip-255-shortcut
+    title: The 255 shortcut
+    source: ip-video#05:40
+    variants:
+      - id: ip-255-shortcut-def
+        kind: definition
+        format: mcq
+        prompt: What does a **255** in an octet of the subnet mask tell you?
+        choices:
+          - The matching octet of the IP address is locked and never changes.
+          - The matching octet of the IP address changes with each device.
+          - The matching octet of the IP address is reserved for the router.
+          - The matching octet of the IP address may only be set to 255.
+        answer: 0
+        explanation: A 255 locks the matching octet. A 0 is the one that lets the octet change.
+      - id: ip-255-shortcut-dd
+        kind: application
+        format: dropdown
+        prompt: Complete the rule for mask 255.255.255.0.
+        template: "A {{0}} in the subnet mask means the matching octet of the IP address stays the same, and a {{1}} means it can be anything from 0 to 255."
+        blanks:
+          - options: ["255", "0", "192", "1"]
+            answer: 0
+          - options: ["0", "255", "168", "256"]
+            answer: 0
+        explanation: 255 locks an octet and 0 frees it. The reverse would make the first three octets the changing ones.
+      - id: ip-255-shortcut-sit
+        kind: situational
+        format: mcq
+        prompt: A school network uses the mask 255.255.255.0. Two laptops have addresses 192.168.1.20 and 192.168.1.88. Which statement about the mask is correct?
+        choices:
+          - The first three numbers are locked, so only the last number can differ between devices.
+          - The last number is locked, so the first three can differ between devices.
+          - Every number is locked, so every device has the same address.
+          - No number is locked, so devices may use any address.
+        answer: 0
+        explanation: Three 255s lock the first three octets, and the 0 leaves the last one free. Locking the last octet reverses the rule.
+        source: ip-video#06:10
+
+  - id: ip-network-portion
+    title: Network portion
+    source: ip-video#06:58
+    variants:
+      - id: ip-network-portion-id
+        kind: identification
+        format: typed
+        prompt: "The part of an IP address that stays the same for every device on the network is called the ____ ____ (two words)."
+        answers: ["network portion", "the network portion"]
+        explanation: The locked octets form the network portion, like the street name.
+      - id: ip-network-portion-app
+        kind: application
+        format: typed
+        prompt: A device has the IP address `10.20.30.40` and the subnet mask `255.255.255.0`. What is the network portion of the address? Give it as numbers separated by dots.
+        answers: ["10.20.30"]
+        explanation: The three 255s lock the first three octets, so the network portion is 10.20.30. The 40 is the host portion.
+        source: ip-video#06:58
+      - id: ip-network-portion-sit
+        kind: situational
+        format: mcq
+        prompt: Kiara's phone has 192.168.1.12 with the mask 255.255.255.0. Which part of that address will every other device on the network share?
+        choices:
+          - 192.168.1
+          - "192.168"
+          - "12"
+          - 192.168.1.12
+        answer: 0
+        explanation: Three locked octets are shared by all devices on the network. The 12 is what differs from device to device.
+
+  - id: ip-host-portion
+    title: Host portion and host
+    source: ip-video#07:04
+    variants:
+      - id: ip-host-portion-id
+        kind: identification
+        format: typed
+        prompt: "The part of an IP address that changes depending on which device it is assigned to is called the ____ ____ (two words)."
+        answers: ["host portion", "the host portion"]
+        explanation: The octet with the 0 in the mask is the host portion, like the house number.
+      - id: ip-host-portion-app
+        kind: application
+        format: typed
+        prompt: A device has the IP address `172.16.5.9` and the subnet mask `255.255.255.0`. What is the host portion of the address?
+        answers: ["9"]
+        explanation: The first three octets are locked by 255, so only the last octet, 9, is the host portion.
+        source: ip-video#07:04
+      - id: ip-host-portion-def
+        kind: definition
+        format: mcq
+        prompt: In networking, what is a **host**?
+        choices:
+          - Any device on a network, such as a phone or a watch.
+          - The part of the address that stays the same for the whole network.
+          - The router that sends traffic out of the network.
+          - The first address in the network, which cannot be assigned.
+        answer: 0
+        explanation: Any device on the network is a host. The second choice is the network portion.
+        source: ip-video#07:08
+
+  - id: ip-same-network
+    title: Same network or different network
+    source: ip-video#08:55
+    variants:
+      - id: ip-same-network-def
+        kind: definition
+        format: mcq
+        prompt: In the presenter's street analogy, what do the network portion and the host portion correspond to?
+        choices:
+          - The street name and the house number
+          - The house number and the street name
+          - The delivery company and the street name
+          - The city and the delivery company
+        answer: 0
+        explanation: The network portion stays the same like the street, and the host portion changes like the house number.
+      - id: ip-same-network-sit
+        kind: situational
+        format: mcq
+        prompt: Noor's phone is 192.168.1.5 on mask 255.255.255.0 and Noor shares a photo with a laptop at 192.168.1.9. How does the phone treat the laptop?
+        choices:
+          - As being on the same network, so it sends the photo directly.
+          - As being on another network, so it hands the photo to the router.
+          - As the broadcast address, so everyone receives the photo.
+          - As the network address, so it refuses to send.
+        answer: 0
+        explanation: Both addresses start with 192.168.1, so they are neighbours and no help is needed. Handing off to the router happens only when the network portion differs.
+        source: ip-video#09:12
+      - id: ip-same-network-match
+        kind: application
+        format: match
+        prompt: Match each part of the street analogy to its networking counterpart.
+        tiles:
+          - Network portion
+          - Host portion
+          - Default gateway
+          - Broadcast address
+        targets:
+          - label: Privet Drive
+            answer: 0
+          - label: House number 4
+            answer: 1
+          - label: The delivery company that collects the coffee
+            answer: 2
+        explanation: The street is the network portion, the house number is the host portion, and the delivery company is the default gateway. The broadcast address has no part in the analogy.
+        source: ip-video#10:03
+
+  - id: ip-default-gateway
+    title: Default gateway
+    source: ip-video#10:08
+    variants:
+      - id: ip-default-gateway-def
+        kind: definition
+        format: mcq
+        prompt: What is the **default gateway**?
+        choices:
+          - The router a device sends traffic to when the destination is outside its own network.
+          - The part of the address that changes from device to device.
+          - The set of four numbers that says what addresses in the network start with.
+          - The last address in the network, used to message everyone.
+        answer: 0
+        explanation: The default gateway, also called the default router, is the way out of the network. The third choice is the subnet mask.
+      - id: ip-default-gateway-sit
+        kind: situational
+        format: mcq
+        prompt: Ben's laptop is 192.168.1.14 on mask 255.255.255.0 and Ben opens a site on a server in a completely different network. Where does the laptop send the request first?
+        choices:
+          - The default gateway
+          - The broadcast address
+          - The network address
+          - Another host in the same network
+        answer: 0
+        explanation: The target is not in the laptop's own network, so it asks the router for help. The broadcast address would only reach devices in its own network.
+        source: ip-video#10:26
+      - id: ip-default-gateway-order
+        kind: application
+        format: order
+        prompt: Put the steps a device follows to reach something outside its network in order.
+        items:
+          - Look at its own IP address and the subnet mask
+          - Work out its own network, for example 192.168.1
+          - Notice the destination is not in that network
+          - Ask the default gateway for help
+          - The default gateway takes the traffic toward the destination
+        explanation: The device works out its own network first, compares the destination, and only then calls on the default gateway.
+        source: ip-video#10:16
+
+  - id: ip-dhcp
+    title: Router and DHCP
+    source: ip-video#04:15
+    variants:
+      - id: ip-dhcp-def
+        kind: definition
+        format: mcq
+        prompt: How does a device on a home network normally get its IP address?
+        choices:
+          - The router assigns one every time the device connects, using DHCP.
+          - The device chooses any number from 0 to 255 for itself.
+          - The subnet mask generates one for it.
+          - The broadcast address hands one to each device.
+        answer: 0
+        explanation: The router assigns an address to each device that connects, and DHCP is what makes this work. The subnet mask only says which part of the address is fixed.
+      - id: ip-dhcp-id
+        kind: identification
+        format: typed
+        prompt: What is the name of the mechanism that lets the router give an IP address to each device that connects?
+        answers: ["DHCP", "Dynamic Host Configuration Protocol"]
+        explanation: The presenter names DHCP as the mechanism behind the router handing out addresses.
+      - id: ip-dhcp-sit
+        kind: situational
+        format: mcq
+        prompt: Aisha's family buys a new phone and connects it to the home Wi-Fi. Which device gives the phone its address, and also serves as the way out to other networks?
+        choices:
+          - The router
+          - The broadcast address
+          - The other host on the same network
+          - The subnet mask
+        answer: 0
+        explanation: The router hands out addresses and is also the default gateway. The subnet mask is a set of numbers, not a device.
+        source: ip-video#10:36
+
+  - id: ip-network-address
+    title: Network address
+    source: ip-video#12:23
+    variants:
+      - id: ip-network-address-def
+        kind: definition
+        format: mcq
+        prompt: What is the **network address**?
+        choices:
+          - The first address in the network, which cannot be given to a device.
+          - The last address in the network, which sends to everyone.
+          - The address taken by the router in the network.
+          - The first address that a device may use.
+        answer: 0
+        explanation: The first address of the network is reserved, for example 192.168.1.0. The last address is the broadcast address.
+      - id: ip-network-address-app
+        kind: application
+        format: typed
+        prompt: A network uses the subnet mask `255.255.255.0` and its devices start with `10.20.30`. What is the network address?
+        answers: ["10.20.30.0"]
+        explanation: The network address is the first address, with the host part at 0. The 255 would be the broadcast address.
+        source: ip-video#12:34
+      - id: ip-network-address-sit
+        kind: situational
+        format: mcq
+        prompt: Emil tries to assign 192.168.1.0 to a new printer and the network refuses it. Why?
+        choices:
+          - It is the first address of the network, so it is reserved.
+          - It is the last address of the network, so it sends to everyone.
+          - It is already used by the router.
+          - Its first octet must be 10.
+        answer: 0
+        explanation: The first address, 192.168.1.0, is reserved. The last address, .255, is the one that broadcasts.
+
+  - id: ip-broadcast-address
+    title: Broadcast address
+    source: ip-video#12:44
+    variants:
+      - id: ip-broadcast-address-def
+        kind: definition
+        format: mcq
+        prompt: What is the **broadcast address**?
+        choices:
+          - The last address in the network; anything sent to it goes to everyone.
+          - The first address in the network, which cannot be given to a device.
+          - The address of the router that hands out addresses.
+          - The address of one host chosen by the router.
+        answer: 0
+        explanation: The last address, such as 192.168.1.255, delivers what it receives to every device. The first address is the network address.
+      - id: ip-broadcast-address-app
+        kind: application
+        format: typed
+        prompt: A network uses the subnet mask `255.255.255.0` and its devices start with `10.20.30`. What is the broadcast address?
+        answers: ["10.20.30.255"]
+        explanation: The broadcast address is the last address, with the host part at 255. The .0 address is the network address.
+        source: ip-video#12:50
+      - id: ip-broadcast-address-sit
+        kind: situational
+        format: mcq
+        prompt: Rhea sends a private message to 192.168.1.255 and every phone in the house shows it. Which address is Rhea using?
+        choices:
+          - The broadcast address
+          - The network address
+          - The default gateway
+          - A host address
+        answer: 0
+        explanation: Anything sent to the last address is passed on to everyone on the network. The network address is the first one and does not deliver messages.
+        source: ip-video#13:03
+
+  - id: ip-usable-hosts
+    title: Usable addresses in a network
+    source: ip-video#12:03
+    variants:
+      - id: ip-usable-hosts-def
+        kind: definition
+        format: mcq
+        prompt: With the mask 255.255.255.0, the last octet gives 256 addresses. Which items are taken out of that total before counting the addresses free for devices?
+        choices:
+          - The network address, the broadcast address and the router
+          - The network address, the host portion and the router
+          - The broadcast address, the subnet mask and the router
+          - The subnet mask, the host portion and every octet
+        answer: 0
+        explanation: "Three addresses are unavailable: the first, the last and the one used by the router. The host portion and the subnet mask are not addresses."
+        source: ip-video#13:14
+      - id: ip-usable-hosts-app
+        kind: application
+        format: typed
+        prompt: "A network uses the subnet mask `255.255.255.0`. There are 256 addresses in all, and three of them cannot be given to devices (network address, broadcast address, router). How many can be given to devices? Note: the presenter states a different number in the video; give the arithmetically correct one."
+        answers: ["253"]
+        explanation: 256 minus 3 is 253. The presenter says 250, which is an arithmetic slip.
+        source: ip-video#13:24
+      - id: ip-usable-hosts-sit
+        kind: situational
+        format: mcq
+        prompt: Carlo says the home network, mask 255.255.255.0, can hold 256 devices. What is the fault in Carlo's count?
+        choices:
+          - "Three addresses are reserved: first, last and the router's."
+          - Only the first octet can be used.
+          - The mask halves the total to 128.
+          - Each device needs two addresses.
+        answer: 0
+        explanation: The first and last addresses and the router's address cannot go to devices, so 256 overstates it. The mask 255.255.255.0 leaves a full octet of host values, not half.
+        source: ip-video#12:11

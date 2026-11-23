@@ -1,0 +1,36 @@
+id: cybersec
+title: Cybersecurity & Networking
+description: CTF preparation built from six YouTube videos — Linux, IP addressing, the OSI model, Wireshark, digital forensics and memory forensics.
+accent: "#c0392b"
+sources:
+  - id: linux-video
+    kind: video
+    title: Linux for Hackers, episode 1 (NetworkChuck)
+    url: https://www.youtube.com/watch?v=VbEx7B_PTOE
+  - id: ip-video
+    kind: video
+    title: What is an IP address? — You Suck at Subnetting ep. 1 (NetworkChuck)
+    url: https://www.youtube.com/watch?v=5WfiTHiU4x8
+  - id: osi-video
+    kind: video
+    title: Understanding the OSI Model (Professor Messer)
+    url: https://www.youtube.com/watch?v=AYgXr1dynKU
+  - id: wireshark-video
+    kind: video
+    title: Learn Wireshark! Lesson 1 (Chris Greer)
+    url: https://www.youtube.com/watch?v=OU-A2EmVrKQ
+  - id: forensics-video
+    kind: video
+    title: A Practical Intro to Digital Forensics (The Cyber Mentors)
+    url: https://www.youtube.com/watch?v=umB4WlfQ1JY
+  - id: memory-video
+    kind: video
+    title: Introduction to Memory Forensics (13Cubed)
+    url: https://www.youtube.com/watch?v=1PAGcPJFwbE
+lessons:
+  - linux-basics
+  - ip-addressing
+  - osi-model
+  - wireshark-setup
+  - digital-forensics
+  - memory-forensics

@@ -1,0 +1,1225 @@
+concepts:
+- id: osi-model-def
+  title: What the OSI model is
+  source: osi-video#00:09
+  variants:
+  - id: osi-model-def-def
+    kind: definition
+    format: mcq
+    prompt: What is the **OSI model**?
+    choices:
+    - The Open Systems Interconnection reference model, which describes the process data takes across a network.
+    - The suite of protocols, based on TCP/IP, that most networks use today.
+    - A detailed description of the data carried inside each packet on a network.
+    - A list of the seven hardware devices that data passes through on a network.
+    answer: 0
+    explanation: It is a reference model describing the path data takes. It is not a protocol suite and not a detailed description of the data.
+  - id: osi-model-def-id
+    kind: identification
+    format: typed
+    prompt: In the name of the OSI model, the letters O, S and I stand for which three words?
+    answers:
+    - Open Systems Interconnection
+    - Open Systems Interconnect
+    - Open System Interconnection
+    - Open Systems Interconnection reference model
+    explanation: OSI is the Open Systems Interconnection reference model.
+  - id: osi-model-def-app
+    kind: application
+    format: tfgrid
+    prompt: Mark each statement about the OSI model as true or false.
+    labels:
+    - 'True'
+    - 'False'
+    rows:
+    - statement: It gives a broad overview of how data traverses our systems.
+      answer: 0
+    - statement: It is a detailed description of the data on the network.
+      answer: 1
+    - statement: It can be applied to many different protocols.
+      answer: 0
+    - statement: It is the protocol suite that most networks run today.
+      answer: 1
+    explanation: The model is a broad overview that fits many protocols. It is neither a detailed data description nor the protocol suite in use today.
+    source: osi-video#00:17
+- id: osi-not-suite
+  title: The model versus TCP/IP and protocols per layer
+  source: osi-video#00:31
+  variants:
+  - id: osi-not-suite-def
+    kind: definition
+    format: mcq
+    prompt: How does the OSI model relate to **TCP/IP**?
+    choices:
+    - The OSI model replaced TCP/IP, so protocols today are built on the OSI protocol suite.
+    - Most protocols today are based on TCP/IP, but the OSI model can be applied to many protocols.
+    - The OSI model applies only to TCP/IP and cannot describe any other protocol.
+    - TCP/IP defines the seven layers, which the OSI model then groups into a single layer.
+    answer: 1
+    explanation: The presenter says the model is not the OSI protocol suite, yet it works with TCP/IP and many other protocols.
+  - id: osi-not-suite-sit
+    kind: situational
+    format: mcq
+    prompt: Dana lists the protocols in a capture and finds dozens that all belong to layer 7. Dana asks the lead whether the count is wrong, since Dana expected one protocol per layer. What is the correct answer?
+    choices:
+    - Each layer holds exactly one protocol, so the extras were misclassified.
+    - Only layer 7 can hold more than one protocol.
+    - A single layer can hold tens or even hundreds of protocols.
+    - Extra protocols at a layer are counted as part of the layer above.
+    answer: 2
+    explanation: Many different protocols can operate at an individual layer. Dana did not miscount.
+    source: osi-video#00:49
+  - id: osi-not-suite-id
+    kind: identification
+    format: typed
+    prompt: Most protocols used today are based on this suite, and the OSI model works perfectly with it. Name the suite.
+    answers:
+    - TCP/IP
+    - TCPIP
+    - TCP IP
+    explanation: The presenter says most of today's protocols are based on TCP/IP, which the OSI model describes well.
+- id: osi-common-language
+  title: A common language for IT
+  source: osi-video#01:04
+  variants:
+  - id: osi-common-language-def
+    kind: definition
+    format: mcq
+    prompt: Why do IT people use the OSI model when they talk about networks?
+    choices:
+    - So every protocol is forced into exactly one layer by the standard.
+    - So the contents of each packet can be documented field by field.
+    - So hardware from different vendors uses the same cabling and connectors.
+    - So everyone can converse in a way that is understood across organizations.
+    answer: 3
+    explanation: Naming a layer gives a shared meaning and tells everyone how it affects the network. The model does not standardize cables or packet fields.
+  - id: osi-common-language-sit
+    kind: situational
+    format: mcq
+    prompt: Priya works in-house and tells an engineer at a vendor company that the fault is at layer 7. The engineer immediately knows what Priya means. What makes that possible?
+    choices:
+    - The model is a shared language that works across organizations.
+    - Both companies run exactly the same network equipment.
+    - Layer numbers are printed in every packet header.
+    - The vendor engineer works in the same company as Priya.
+    answer: 0
+    explanation: Mentioning a layer number is understood by everyone in IT, whether inside the company or in a different organization.
+    source: osi-video#01:16
+  - id: osi-common-language-app
+    kind: application
+    format: tfgrid
+    prompt: Mark each statement as true or false.
+    labels:
+    - 'True'
+    - 'False'
+    rows:
+    - statement: A layer number is understood by people at a different organization.
+      answer: 0
+    - statement: Layer numbers only make sense inside a single company.
+      answer: 1
+    - statement: Saying "layer 4" tells people what effect it has on the operation of the network.
+      answer: 0
+    - statement: The model fits only a few kinds of network communication.
+      answer: 1
+    explanation: The model is broad enough to apply to practically any communication, and layer numbers are understood everywhere.
+    source: osi-video#13:16
+- id: osi-layer-order
+  title: The seven layers in order
+  source: osi-video#01:28
+  variants:
+  - id: osi-layer-order-app
+    kind: application
+    format: order
+    prompt: Put the OSI layers in order, from layer 7 at the top to layer 1 at the bottom.
+    items:
+    - Application
+    - Presentation
+    - Session
+    - Transport
+    - Network
+    - Data link
+    - Physical
+    explanation: Layer 7 is Application and layer 1 is Physical, with Presentation, Session, Transport, Network and Data link between them.
+  - id: osi-layer-order-app-2
+    kind: application
+    format: match
+    prompt: Match each layer number to its name.
+    tiles:
+    - Application
+    - Session
+    - Network
+    - Data link
+    - Presentation
+    targets:
+    - label: Layer 7
+      answer: 0
+    - label: Layer 5
+      answer: 1
+    - label: Layer 3
+      answer: 2
+    - label: Layer 2
+      answer: 3
+    explanation: Layer 7 is Application, 5 Session, 3 Network and 2 Data link. Presentation is layer 6.
+  - id: osi-layer-order-id
+    kind: identification
+    format: typed
+    prompt: Which layer number is the transport layer?
+    answers:
+    - '4'
+    - layer 4
+    - four
+    - OSI layer 4
+    explanation: Transport is layer 4, between Session (5) and Network (3).
+- id: osi-mnemonic
+  title: Mnemonic for the layers
+  source: osi-video#01:53
+  variants:
+  - id: osi-mnemonic-def
+    kind: definition
+    format: mcq
+    prompt: Which phrase gives the first letters of the layers from layer 7 down to layer 1?
+    choices:
+    - Please Do Not Throw Sausage Pizza Away
+    - All People Seem To Need Data Processing
+    - People All Need Some Data Transfer Now
+    - Always Pick Strong Network Data Transport Protocols
+    answer: 1
+    explanation: A, P, S, T, N, D, P stand for Application, Presentation, Session, Transport, Network, Data link, Physical. The second choice runs from the bottom up.
+  - id: osi-mnemonic-id
+    kind: identification
+    format: typed
+    prompt: 'The presenter''s mnemonic for the layers, read from the top down, is "All People Seem To Need Data ____".'
+    answers:
+    - Processing
+    explanation: The last word stands for Physical, the bottom layer. The words run Application, Presentation, Session, Transport, Network, Data link, Physical.
+    source: osi-video#02:00
+  - id: osi-mnemonic-app
+    kind: application
+    format: match
+    prompt: In "All People Seem To Need Data Processing", match each word to the layer its first letter stands for.
+    tiles:
+    - Session
+    - Transport
+    - Network
+    - Data link
+    - Physical
+    targets:
+    - label: Seem
+      answer: 0
+    - label: To
+      answer: 1
+    - label: Need
+      answer: 2
+    - label: Data
+      answer: 3
+    explanation: Seem is Session, To is Transport, Need is Network and Data is Data link. Processing stands for Physical.
+    source: osi-video#02:05
+- id: osi-physical
+  title: 'Layer 1: Physical'
+  source: osi-video#02:16
+  variants:
+  - id: osi-physical-def
+    kind: definition
+    format: mcq
+    prompt: What does **layer 1** describe?
+    choices:
+    - How devices on the network communicate using hardware addresses.
+    - How routers decide where to forward traffic from the destination IP address.
+    - The physical signals that we send through the cables and fibers of the network.
+    - How a session is started, stopped or restarted between point A and point B.
+    answer: 2
+    explanation: Layer 1 is about getting a signal from one part of the network to another. The other choices describe layers 2, 3 and 5.
+  - id: osi-physical-sit
+    kind: situational
+    format: mcq
+    prompt: The fiber run between two wiring closets is cut during construction. The switches at both ends are fine, yet nothing crosses the link. Which OSI layer holds this fault?
+    choices:
+    - Data link
+    - Network
+    - Transport
+    - Physical
+    answer: 3
+    explanation: The signal cannot cross the fiber, so this is the physical layer. The switches are working, so it is not a data link issue.
+  - id: osi-physical-id
+    kind: identification
+    format: typed
+    prompt: Name the lowest layer of the OSI model, the one with few protocols to speak of because it only gets a signal from one part of the network to another.
+    answers:
+    - Physical
+    - physical layer
+    - Layer 1
+    explanation: Layer 1 is the physical layer, because it describes the physical signals on the network.
+- id: osi-physical-troubleshoot
+  title: Layer 1 problems and troubleshooting
+  source: osi-video#02:38
+  variants:
+  - id: osi-physical-troubleshoot-def
+    kind: definition
+    format: mcq
+    prompt: Which describes typical **layer 1 troubleshooting**?
+    choices:
+    - Running loopback tests, testing cables and fibers, and checking adapter cards and other devices.
+    - Checking subnet masks and routes for a destination IP address.
+    - Reading the switch's table of destination MAC addresses.
+    - Looking at the TCP port numbers used by a connection.
+    answer: 0
+    explanation: Layer 1 work is about confirming that a signal really gets across the wire or fiber.
+    source: osi-video#02:57
+  - id: osi-physical-troubleshoot-app
+    kind: application
+    format: multi
+    prompt: Which two are layer 1 problems? (Choose two.)
+    choices:
+    - A bad fiber
+    - Interference on a wireless network
+    - A wrong subnet mask
+    - A switch that cannot operate
+    answers:
+    - 0
+    - 1
+    explanation: Bad cables, bad fibers and wireless interference are layer 1. A subnet mask is layer 3 and a switch issue is layer 2.
+    source: osi-video#02:38
+  - id: osi-physical-troubleshoot-id
+    kind: identification
+    format: typed
+    prompt: Besides testing cables and fibers and checking adapter cards, layer 1 troubleshooting often means running ____ tests.
+    answers:
+    - loopback
+    - loop back
+    - loop-back
+    explanation: Loopback tests are a common layer 1 troubleshooting step.
+    source: osi-video#03:03
+- id: osi-datalink
+  title: 'Layer 2: Data link'
+  source: osi-video#03:13
+  variants:
+  - id: osi-datalink-def
+    kind: definition
+    format: mcq
+    prompt: What is **layer 2**?
+    choices:
+    - The network layer, which routers use to forward traffic.
+    - The data link layer, the fundamental layer used to communicate between two devices on the network.
+    - The transport layer, which moves information from one device to another.
+    - The physical layer, which describes the signals sent through cables and fibers.
+    answer: 1
+    explanation: Layer 2 is the data link layer. Routing is layer 3 and getting information across is layer 4.
+  - id: osi-datalink-sit
+    kind: situational
+    format: mcq
+    prompt: Ana's laptop and Ben's laptop are plugged into the same switch and exchange data directly, using only the hardware address of each Ethernet adapter. Which layer handles this exchange?
+    choices:
+    - Network
+    - Transport
+    - Data link
+    - Physical
+    answer: 2
+    explanation: Communication between two devices through their network cards is layer 2. Layer 3 would involve IP addresses and routing.
+  - id: osi-datalink-id
+    kind: identification
+    format: typed
+    prompt: 'Layer 2 is commonly associated with the network cards (Ethernet or wireless adapters) in our devices. Name the layer: ____ ____.'
+    answers:
+    - Data link
+    - data link layer
+    - DLC
+    - data link control
+    explanation: Layer 2 is the data link layer, also described as the data link control (DLC) layer.
+    source: osi-video#03:31
+- id: osi-mac-address
+  title: MAC address
+  source: osi-video#03:45
+  variants:
+  - id: osi-mac-address-def
+    kind: definition
+    format: mcq
+    prompt: What does **MAC** stand for in "MAC address"?
+    choices:
+    - Machine Access Code
+    - Message Authentication Control
+    - Macintosh Adapter Card
+    - Media Access Control
+    answer: 3
+    explanation: MAC means Media Access Control, the hardware address of an adapter card. It does not refer to an operating system.
+  - id: osi-mac-address-sit
+    kind: situational
+    format: mcq
+    prompt: Lena reads "MAC" in a switch's address table and assumes it means the traffic came from Apple computers. What does it actually refer to?
+    choices:
+    - The hardware address of an adapter card
+    - The operating system running on the device
+    - The IP address assigned to the device
+    - The port number used by the application
+    answer: 0
+    explanation: MAC does not refer to an operating system. It is the hardware address of the adapter card.
+    source: osi-video#03:50
+  - id: osi-mac-address-id
+    kind: identification
+    format: typed
+    prompt: Layer 2 is often called the ____ address layer, since the hardware address of an adapter is its data link control address.
+    answers:
+    - MAC
+    - Media Access Control
+    explanation: The presenter calls layer 2 the MAC address layer.
+    source: osi-video#03:25
+- id: osi-switching
+  title: Layer 2 and switching
+  source: osi-video#04:01
+  variants:
+  - id: osi-switching-def
+    kind: definition
+    format: mcq
+    prompt: Why is layer 2 often called the **switching layer**?
+    choices:
+    - Switches decide the next hop from the destination IP address.
+    - Network switches determine how to forward traffic based on the destination MAC address.
+    - Switches cut traffic into smaller pieces for networks that need smaller frames.
+    - Switches choose between TCP and UDP for each connection.
+    answer: 1
+    explanation: Switches look at the destination MAC address, which is layer 2. Using the destination IP address is what routers do at layer 3.
+  - id: osi-switching-sit
+    kind: situational
+    format: mcq
+    prompt: The switch in a wiring closet stops operating, so none of the PCs on that floor can reach each other. At which layer does the presenter place a problem with a switch operating?
+    choices:
+    - Physical
+    - Network
+    - Data link
+    - Transport
+    answer: 2
+    explanation: A switch problem, like anything tied to the MAC address, is a layer 2 issue.
+  - id: osi-switching-app
+    kind: application
+    format: tfgrid
+    prompt: Decide whether each item belongs at layer 2 or layer 3.
+    labels:
+    - Layer 2
+    - Layer 3
+    rows:
+    - statement: A switch forwarding by destination MAC address
+      answer: 0
+    - statement: A router choosing the next hop from the destination IP address
+      answer: 1
+    - statement: The switching process
+      answer: 0
+    - statement: A subnet mask
+      answer: 1
+    explanation: Switching and MAC addresses are layer 2. IP addresses, subnet masks and routing are layer 3.
+    source: osi-video#04:25
+- id: osi-network
+  title: 'Layer 3: Network'
+  source: osi-video#04:25
+  variants:
+  - id: osi-network-def
+    kind: definition
+    format: mcq
+    prompt: What is **layer 3**?
+    choices:
+    - The data link layer, which switches use to forward traffic by MAC address.
+    - The transport layer, often called the post office layer.
+    - The session layer, which provides communication management between point A and point B.
+    - The network layer, often called the routing layer, which routers use to forward traffic.
+    answer: 3
+    explanation: Layer 3 is the network layer, where routers look at the destination IP address. Switches work at layer 2.
+  - id: osi-network-sit
+    kind: situational
+    format: mcq
+    prompt: A router must choose the next hop for traffic addressed to 203.0.113.50. Which layer's information does it specifically look at?
+    choices:
+    - Network
+    - Data link
+    - Transport
+    - Physical
+    answer: 0
+    explanation: Routers look at the destination IP address, which is layer 3. A switch would look at the MAC address instead.
+  - id: osi-network-id
+    kind: identification
+    format: typed
+    prompt: Layer 3 is often called the ____ layer, because routers use it to determine the next hop.
+    answers:
+    - routing
+    - routing layer
+    explanation: Layer 3 is the routing layer, as routers look at the destination IP address.
+- id: osi-fragmentation
+  title: Fragmentation at layer 3
+  source: osi-video#04:48
+  variants:
+  - id: osi-fragmentation-def
+    kind: definition
+    format: mcq
+    prompt: What can happen at layer 3 when traffic crosses a network that needs smaller frames than the local network?
+    choices:
+    - The traffic is dropped and the sender must restart its session.
+    - The traffic can be cut into smaller pieces to fit and the pieces put back together on the other side.
+    - The traffic is re-encrypted with a smaller key at the other side.
+    - The traffic is sent over a different cable without being cut.
+    answer: 1
+    explanation: Fragmentation cuts traffic into smaller pieces and reassembles it. Note that IP fragmentation actually cuts up IP packets, not Ethernet frames.
+  - id: osi-fragmentation-sit
+    kind: situational
+    format: mcq
+    prompt: A branch LAN sends large traffic toward a provider link that can only carry smaller pieces than the branch LAN can. An edge device slices the traffic up and the far side reassembles it. Which layer does the presenter associate with this?
+    choices:
+    - Data link
+    - Physical
+    - Network
+    - Presentation
+    answer: 2
+    explanation: The presenter places fragmenting at layer 3. The tempting layer 2 answer is wrong because IP packets, not Ethernet frames, are fragmented.
+  - id: osi-fragmentation-id
+    kind: identification
+    format: typed
+    prompt: Cutting traffic into smaller pieces at layer 3 so it fits through a network is called what? (one word)
+    answers:
+    - fragmentation
+    - fragment
+    - fragmenting
+    explanation: The presenter says layer 3 is where traffic can be fragmented into multiple pieces.
+- id: osi-network-issues
+  title: Layer 3 examples and problems
+  source: osi-video#05:07
+  variants:
+  - id: osi-network-issues-def
+    kind: definition
+    format: mcq
+    prompt: Which items does the presenter place at **layer 3** in the real-world examples?
+    choices:
+    - Ethernet frames, MAC addresses and EUI addresses
+    - TCP ports and UDP ports
+    - Cables, fiber-optic connections and a wireless network
+    - IP addresses, subnet masks, and the way routers forward traffic
+    answer: 3
+    explanation: IP addresses, subnet masks and router forwarding are layer 3. The other choices are layers 2, 4 and 1.
+    source: osi-video#08:31
+  - id: osi-network-issues-sit
+    kind: situational
+    format: mcq
+    prompt: Fatima's PC cannot reach hosts outside its own subnet. The cable and adapter are fine, and the cause is a mistyped subnet mask. The presenter would call this a problem at which layer?
+    choices:
+    - Network
+    - Physical
+    - Data link
+    - Transport
+    answer: 0
+    explanation: Anything about IP addressing, subnet masks or routing is probably layer 3. Cable and adapter are ruled out, so it is not layer 1.
+  - id: osi-network-issues-app
+    kind: application
+    format: multi
+    prompt: Which two problems are probably layer 3? (Choose two.)
+    choices:
+    - A wrong subnet mask on a host
+    - A router that cannot forward traffic correctly
+    - A switch that cannot operate
+    - A damaged fiber
+    answers:
+    - 0
+    - 1
+    explanation: Subnet masks and router forwarding are layer 3. A switch problem is layer 2 and a damaged fiber is layer 1.
+- id: osi-transport
+  title: 'Layer 4: Transport'
+  source: osi-video#05:19
+  variants:
+  - id: osi-transport-def
+    kind: definition
+    format: mcq
+    prompt: What is **layer 4**?
+    choices:
+    - The network layer, which routers use for the next hop.
+    - The transport layer, responsible for transporting information from one device to another.
+    - The session layer, which manages communication between point A and point B.
+    - The presentation layer, which formats data for our eyes.
+    answer: 1
+    explanation: Layer 4 is the transport layer. Next hops belong to layer 3.
+  - id: osi-transport-def-2
+    kind: definition
+    format: mcq
+    prompt: Which layer is also called the **post office layer**, because it gets your letter from one side of the network to the other?
+    choices:
+    - Network
+    - Session
+    - Transport
+    - Application
+    answer: 2
+    explanation: The transport layer is the post office layer. Layer 3 is the routing layer.
+    source: osi-video#05:30
+  - id: osi-transport-id
+    kind: identification
+    format: typed
+    prompt: This layer often takes a large amount of data, puts it into smaller pieces to get it across the network, and puts the pieces back together on the other side. Name the layer.
+    answers:
+    - Transport
+    - transport layer
+    - Layer 4
+    explanation: Splitting and reassembling data to get it across the network is done by the transport layer, layer 4. Fragmenting at layer 3 is the tempting confusion.
+    source: osi-video#06:00
+- id: osi-tcp-udp
+  title: TCP and UDP
+  source: osi-video#05:39
+  variants:
+  - id: osi-tcp-udp-def
+    kind: definition
+    format: mcq
+    prompt: Which protocols commonly operate at layer 4 and get the information inside IP packets from one device to the other?
+    choices:
+    - HTTP and DNS
+    - FTP and POP3
+    - SSL and TLS
+    - TCP and UDP
+    answer: 3
+    explanation: TCP and UDP are the layer 4 protocols the presenter names. HTTP, DNS, FTP and POP3 are layer 7.
+  - id: osi-tcp-udp-id
+    kind: identification
+    format: typed
+    prompt: What does the abbreviation UDP stand for?
+    answers:
+    - User Datagram Protocol
+    explanation: UDP is the User Datagram Protocol, the other layer 4 protocol alongside TCP.
+  - id: osi-tcp-udp-app
+    kind: application
+    format: tfgrid
+    prompt: Decide whether each protocol operates at layer 4 or layer 7.
+    labels:
+    - Layer 4
+    - Layer 7
+    rows:
+    - statement: TCP
+      answer: 0
+    - statement: UDP
+      answer: 0
+    - statement: HTTPS
+      answer: 1
+    - statement: POP3
+      answer: 1
+    - statement: FTP
+      answer: 1
+    explanation: TCP and UDP are layer 4. HTTPS, POP3 and FTP are application protocols at layer 7.
+    source: osi-video#07:29
+- id: osi-ports
+  title: TCP and UDP ports
+  source: osi-video#08:43
+  variants:
+  - id: osi-ports-def
+    kind: definition
+    format: mcq
+    prompt: Which items does the presenter place at **layer 4**?
+    choices:
+    - TCP ports and UDP ports
+    - IP addresses and subnet masks
+    - MAC addresses and EUI addresses
+    - Control protocols that start and end sessions
+    answer: 0
+    explanation: Ports belong to the transport layer. IP addresses are layer 3, MAC addresses layer 2 and session control layer 5.
+  - id: osi-ports-sit
+    kind: situational
+    format: mcq
+    prompt: Chris's firewall log shows a connection from 10.0.0.5 port 51514 to 10.0.0.9 port 25, and is analyzing the port numbers. Which layer is Chris working at?
+    choices:
+    - Network
+    - Transport
+    - Session
+    - Data link
+    answer: 1
+    explanation: TCP and UDP port numbers are layer 4. The IP addresses in the same entry would be layer 3.
+  - id: osi-ports-id
+    kind: identification
+    format: typed
+    prompt: The presenter places two kinds of port at layer 4, TCP ports and ____ ports.
+    answers:
+    - UDP
+    - User Datagram Protocol
+    explanation: TCP ports and UDP ports are both layer 4.
+- id: osi-session
+  title: 'Layer 5: Session'
+  source: osi-video#06:14
+  variants:
+  - id: osi-session-def
+    kind: definition
+    format: mcq
+    prompt: What is **layer 5**?
+    choices:
+    - The transport layer, which splits data into pieces and reassembles them.
+    - The presentation layer, which handles character encoding.
+    - The session layer, which provides communication management between point A and point B.
+    - The data link layer, which communicates between two devices.
+    answer: 2
+    explanation: Layer 5 manages communication, so a session can exist before the data is sent. Splitting data is done at layer 4.
+  - id: osi-session-sit
+    kind: situational
+    format: mcq
+    prompt: Before Tomas's backup tool sends any data, it must open a conversation so the receiving device can accept it, and it can later stop or restart that conversation. Which layer is this associated with?
+    choices:
+    - Transport
+    - Presentation
+    - Application
+    - Session
+    answer: 3
+    explanation: Starting, stopping and restarting a conversation is layer 5. Layer 4 gets the pieces across.
+    source: osi-video#06:28
+  - id: osi-session-app
+    kind: application
+    format: tfgrid
+    prompt: Decide whether each item is associated with layer 5.
+    labels:
+    - Layer 5
+    - Not layer 5
+    rows:
+    - statement: Starting a session
+      answer: 0
+    - statement: Restarting a session
+      answer: 0
+    - statement: Splitting a large amount of data into smaller pieces
+      answer: 1
+    - statement: Character encoding
+      answer: 1
+    explanation: Starting, stopping and restarting sessions is layer 5. Splitting data is layer 4 and character encoding is layer 6.
+    source: osi-video#06:28
+- id: osi-session-examples
+  title: Layer 5 examples
+  source: osi-video#06:37
+  variants:
+  - id: osi-session-examples-def
+    kind: definition
+    format: mcq
+    prompt: Which two signs does the presenter give that an application is probably using layer 5?
+    choices:
+    - It uses some type of control protocol, or tunnels information within existing data.
+    - It uses TCP ports, or splits data into pieces.
+    - It uses IP addresses, or forwards traffic by next hop.
+    - It uses SSL or TLS, or sends messages shown on the screen.
+    answer: 0
+    explanation: Control protocols and tunneling point to layer 5. Ports are layer 4 and encryption is layer 6.
+  - id: osi-session-examples-sit
+    kind: situational
+    format: mcq
+    prompt: Mina's company wraps its remote-desktop traffic inside an already existing data stream so it crosses the firewall. Which layer does the presenter associate with such tunneling?
+    choices:
+    - Transport
+    - Session
+    - Network
+    - Presentation
+    answer: 1
+    explanation: Tunneling traffic and control protocols that start and end sessions are layer 5 examples.
+    source: osi-video#08:52
+  - id: osi-session-examples-app
+    kind: application
+    format: match
+    prompt: Match each real-world example to the layer where the presenter places it.
+    tiles:
+    - Layer 5
+    - Layer 6
+    - Layer 4
+    - Layer 3
+    - Layer 7
+    targets:
+    - label: Control protocol that starts and ends sessions
+      answer: 0
+    - label: Encrypting application data
+      answer: 1
+    - label: TCP port
+      answer: 2
+    - label: IP address
+      answer: 3
+    explanation: Session control and tunneling are layer 5, encryption of application data is layer 6, ports are layer 4 and IP addresses are layer 3.
+    source: osi-video#08:52
+- id: osi-presentation
+  title: 'Layer 6: Presentation'
+  source: osi-video#06:46
+  variants:
+  - id: osi-presentation-def
+    kind: definition
+    format: mcq
+    prompt: What is **layer 6**?
+    choices:
+    - The session layer, which manages starting, stopping and restarting sessions.
+    - The application layer, which is the layer we interact with on the screen.
+    - The presentation layer, which formats data for our eyes, with character encoding and application encryption.
+    - The transport layer, which splits data into smaller pieces.
+    answer: 2
+    explanation: Layer 6 formats the data for our eyes and is often discussed together with layer 7. Session management is layer 5.
+  - id: osi-presentation-sit
+    kind: situational
+    format: mcq
+    prompt: Just before a message appears on Nadia's screen, its bytes are decoded into readable characters and decrypted. Which layer is operating?
+    choices:
+    - Session
+    - Application
+    - Transport
+    - Presentation
+    answer: 3
+    explanation: The presentation layer works just prior to the data appearing on screen. The application layer is the program itself.
+    source: osi-video#07:08
+  - id: osi-presentation-app
+    kind: application
+    format: dropdown
+    prompt: Complete the sentence about layer 6.
+    template: Layer 6 covers {{0}} encoding and application {{1}}, and is often discussed together with layer {{2}}.
+    templateStyle: text
+    blanks:
+    - options:
+      - character
+      - packet
+      - frame
+      answer: 0
+    - options:
+      - encryption and decryption
+      - routing
+      - fragmentation
+      answer: 0
+    - options:
+      - '7'
+      - '4'
+      - '2'
+      answer: 0
+    explanation: The presenter lists character encoding and application encryption and decryption, and says layer 6 is often combined with layer 7.
+- id: osi-tls
+  title: SSL or TLS at layer 6
+  source: osi-video#09:04
+  variants:
+  - id: osi-tls-def
+    kind: definition
+    format: mcq
+    prompt: On a website connection, at which layer does the presenter place the SSL or TLS encryption and decryption of the data?
+    choices:
+    - Layer 6, the presentation layer
+    - Layer 4, the transport layer
+    - Layer 5, the session layer
+    - Layer 7, the application layer
+    answer: 0
+    explanation: Encryption of application data is associated with layer 6.
+  - id: osi-tls-id
+    kind: identification
+    format: typed
+    prompt: When communicating with a website, SSL or TLS is used to encrypt and ____ the data. (one word)
+    answers:
+    - decrypt
+    - decryption
+    - decrypting
+    explanation: The presenter describes SSL or TLS as encrypting and decrypting the data, which is layer 6 work.
+  - id: osi-tls-app
+    kind: application
+    format: tfgrid
+    prompt: Decide whether each item is at layer 6 or layer 7.
+    labels:
+    - Layer 6
+    - Layer 7
+    rows:
+    - statement: SSL or TLS encryption of a website connection
+      answer: 0
+    - statement: Character encoding
+      answer: 0
+    - statement: Anything you see on the screen in the application
+      answer: 1
+    - statement: Messages from the application
+      answer: 1
+    explanation: Encryption and character encoding are layer 6. The application on screen and its messages are layer 7.
+    source: osi-video#09:22
+- id: osi-application
+  title: 'Layer 7: Application'
+  source: osi-video#07:16
+  variants:
+  - id: osi-application-def
+    kind: definition
+    format: mcq
+    prompt: What is **layer 7**?
+    choices:
+    - The presentation layer, which sits just below it and handles encoding.
+    - The application layer, the top layer, which is the layer we see on screen.
+    - The session layer, which manages communication between point A and point B.
+    - The physical layer, the bottom layer of the model.
+    answer: 1
+    explanation: Interacting with an application means operating at layer 7. Encoding belongs to layer 6.
+  - id: osi-application-app
+    kind: application
+    format: multi
+    prompt: Which two protocols operate at layer 7? (Choose two.)
+    choices:
+    - POP3
+    - DNS
+    - TCP
+    - UDP
+    answers:
+    - 0
+    - 1
+    explanation: POP3 and DNS are layer 7 application protocols. TCP and UDP are layer 4.
+    source: osi-video#07:29
+  - id: osi-application-id
+    kind: identification
+    format: typed
+    prompt: Any time we interact with an application and see it on screen, we are operating at OSI layer number ____.
+    answers:
+    - '7'
+    - seven
+    - layer 7
+    explanation: The application layer is layer 7, the top of the model.
+- id: osi-physical-examples
+  title: Layer 1 examples
+  source: osi-video#07:52
+  variants:
+  - id: osi-physical-examples-def
+    kind: definition
+    format: mcq
+    prompt: Which items does the presenter place at **layer 1**?
+    choices:
+    - Ethernet frames, MAC addresses and EUI addresses
+    - IP addresses and subnet masks
+    - Cables, fiber-optic connections, the signal across them, and a wireless network
+    - TCP ports and UDP ports
+    answer: 2
+    explanation: Cables, fiber, signals and wireless networks are layer 1. The other choices belong to layers 2, 3 and 4.
+  - id: osi-physical-examples-sit
+    kind: situational
+    format: mcq
+    prompt: Joel is told to test the wireless network for interference because the signal is not reaching the laptop. Which layer is Joel working at?
+    choices:
+    - Data link
+    - Network
+    - Session
+    - Physical
+    answer: 3
+    explanation: A wireless network and the signal crossing it are layer 1 examples.
+  - id: osi-physical-examples-app
+    kind: application
+    format: tfgrid
+    prompt: Decide whether each item is at layer 1 or layer 2.
+    labels:
+    - Layer 1
+    - Layer 2
+    rows:
+    - statement: A fiber-optic connection
+      answer: 0
+    - statement: A MAC address
+      answer: 1
+    - statement: The signal going across a cable
+      answer: 0
+    - statement: An Ethernet frame
+      answer: 1
+    explanation: Cables, fiber and signals are layer 1. Ethernet frames and MAC addresses are layer 2.
+    source: osi-video#08:05
+- id: osi-eui
+  title: Layer 2 examples and EUI
+  source: osi-video#08:05
+  variants:
+  - id: osi-eui-def
+    kind: definition
+    format: mcq
+    prompt: Which items does the presenter place at **layer 2**?
+    choices:
+    - Ethernet frames, MAC addresses, and EUI-48 and EUI-64 addresses
+    - IP addresses, subnet masks and router forwarding
+    - TCP ports and UDP ports
+    - Cables, fiber-optic connections and wireless signals
+    answer: 0
+    explanation: Layer 2 covers Ethernet frames and hardware addresses such as MAC and EUI.
+  - id: osi-eui-id
+    kind: identification
+    format: typed
+    prompt: What do the letters EUI stand for in EUI-48 and EUI-64?
+    answers:
+    - Extended Unique Identifier
+    - Extended Unique Identifiers
+    explanation: EUI-48 and EUI-64 are extended unique identifiers, layer 2 addresses.
+  - id: osi-eui-app
+    kind: application
+    format: match
+    prompt: Match each example to the OSI layer it belongs to.
+    tiles:
+    - Layer 2
+    - Layer 3
+    - Layer 4
+    - Layer 1
+    - Layer 6
+    targets:
+    - label: EUI-64 address
+      answer: 0
+    - label: Subnet mask
+      answer: 1
+    - label: UDP port
+      answer: 2
+    - label: Fiber-optic connection
+      answer: 3
+    explanation: EUI addresses are layer 2, subnet masks layer 3, UDP ports layer 4 and fiber layer 1.
+- id: osi-wireshark-windows
+  title: The three Wireshark windows
+  source: osi-video#09:51
+  variants:
+  - id: osi-wireshark-windows-def
+    kind: definition
+    format: mcq
+    prompt: In the presenter's Wireshark protocol decode, what does the **middle window** show?
+    choices:
+    - A frame-by-frame breakdown of the captured traffic.
+    - More detail about the information contained within the single selected frame.
+    - The data itself in hexadecimal and ASCII.
+    - A summary of how many bytes each layer used.
+    answer: 1
+    explanation: The top window lists frames, the middle shows the contents of one frame and the bottom shows hexadecimal and ASCII.
+    source: osi-video#10:06
+  - id: osi-wireshark-windows-app
+    kind: application
+    format: match
+    prompt: Match each Wireshark window to what it displays.
+    tiles:
+    - Frame-by-frame breakdown
+    - Detail of what is inside one frame
+    - Hexadecimal and ASCII of the data
+    - List of protocol statistics
+    targets:
+    - label: Top window
+      answer: 0
+    - label: Middle window
+      answer: 1
+    - label: Bottom window
+      answer: 2
+    explanation: Top is frame by frame, middle is detail of one frame and bottom is hexadecimal and ASCII.
+  - id: osi-wireshark-windows-id
+    kind: identification
+    format: typed
+    prompt: Which of the three Wireshark windows (top, middle or bottom) shows the data itself in hexadecimal and ASCII?
+    answers:
+    - bottom
+    - bottom window
+    explanation: The bottom window gives the hexadecimal and ASCII breakdown of the data.
+    source: osi-video#10:12
+- id: osi-wireshark-frame
+  title: 'Frame 88 line: physical layer'
+  source: osi-video#10:39
+  variants:
+  - id: osi-wireshark-frame-def
+    kind: definition
+    format: mcq
+    prompt: In the frame 88 decode, which line is best associated with layer 1?
+    choices:
+    - The Ethernet II line, with source and destination MAC addresses
+    - The Internet Protocol line, with source and destination IP addresses
+    - The Frame line, with 2005 bytes on the wire and 2005 bytes captured
+    - The TCP line, with source and destination port numbers
+    answer: 2
+    explanation: The top Frame line is best matched to the physical layer. Ethernet II is layer 2.
+    source: osi-video#10:48
+  - id: osi-wireshark-frame-sit
+    kind: situational
+    format: mcq
+    prompt: 'Kofi opens a capture and reads the first line in the middle window: 2005 bytes on the wire and 2005 bytes captured by Wireshark. Which OSI layer does the presenter associate with it?'
+    choices:
+    - Data link
+    - Network
+    - Transport
+    - Physical
+    answer: 3
+    explanation: The frame line, the very top of the decode, is best associated with layer 1.
+  - id: osi-wireshark-frame-id
+    kind: identification
+    format: typed
+    prompt: In the decode, frame 88 had how many bytes on the wire?
+    answers:
+    - '2005'
+    explanation: Frame 88 was 2005 bytes on the wire and 2005 bytes captured.
+- id: osi-wireshark-ethernet
+  title: 'Ethernet II line: data link'
+  source: osi-video#10:56
+  variants:
+  - id: osi-wireshark-ethernet-def
+    kind: definition
+    format: mcq
+    prompt: Which line of the frame 88 decode shows source and destination MAC addresses, and so is associated with layer 2?
+    choices:
+    - Ethernet II
+    - Frame 88
+    - Internet Protocol
+    - Transmission Control Protocol
+    answer: 0
+    explanation: The Ethernet II line shows MAC addresses, so it is layer 2.
+  - id: osi-wireshark-ethernet-sit
+    kind: situational
+    format: mcq
+    prompt: Wen wants the decode line that lists the hardware addresses of the sending and receiving network cards. Which layer does that line belong to?
+    choices:
+    - Physical
+    - Data link
+    - Network
+    - Transport
+    answer: 1
+    explanation: MAC addresses are layer 2, so everything on that line is data link.
+    source: osi-video#11:04
+  - id: osi-wireshark-ethernet-id
+    kind: identification
+    format: typed
+    prompt: The Ethernet II line of the decode lists a source and a destination ____ address.
+    answers:
+    - MAC
+    - Media Access Control
+    explanation: The Ethernet II line holds MAC addresses, which is why it maps to layer 2.
+- id: osi-wireshark-ip
+  title: 'Internet Protocol line: network'
+  source: osi-video#11:14
+  variants:
+  - id: osi-wireshark-ip-def
+    kind: definition
+    format: mcq
+    prompt: Which decode line lists the source and destination IP addresses and fits squarely at layer 3?
+    choices:
+    - Ethernet II
+    - Frame 88
+    - Internet Protocol (IP)
+    - Secure Sockets Layer
+    answer: 2
+    explanation: IP addresses are layer 3. The Ethernet II line holds MAC addresses.
+  - id: osi-wireshark-ip-sit
+    kind: situational
+    format: mcq
+    prompt: Ravi looks at the decode line carrying the source and destination IP addresses, where the destination also shows a DNS name. Which layer is this line?
+    choices:
+    - Data link
+    - Transport
+    - Session
+    - Network
+    answer: 3
+    explanation: IP addresses are the network layer.
+    source: osi-video#11:24
+  - id: osi-wireshark-ip-app
+    kind: application
+    format: tfgrid
+    prompt: Decide which decode line each item appears on.
+    labels:
+    - Ethernet II line
+    - IP line
+    rows:
+    - statement: Source MAC address
+      answer: 0
+    - statement: Destination IP address
+      answer: 1
+    - statement: DNS resolution of an IP address
+      answer: 1
+    - statement: Destination MAC address
+      answer: 0
+    explanation: MAC addresses are on the Ethernet II line (layer 2). IP addresses and the DNS resolution are on the IP line (layer 3).
+    source: osi-video#11:24
+- id: osi-wireshark-tcp
+  title: 'TCP line: transport'
+  source: osi-video#11:58
+  variants:
+  - id: osi-wireshark-tcp-def
+    kind: definition
+    format: mcq
+    prompt: What does the TCP line of the decode show, and at which layer does it sit?
+    choices:
+    - TCP port numbers for the source and destination, at layer 4 (transport).
+    - IP addresses for the source and destination, at layer 3.
+    - MAC addresses for the source and destination, at layer 2.
+    - The bytes on the wire and captured, at layer 1.
+    answer: 0
+    explanation: TCP port numbers are the transport layer. IP addresses are layer 3.
+    source: osi-video#12:00
+  - id: osi-wireshark-tcp-sit
+    kind: situational
+    format: mcq
+    prompt: Lucia sees a TCP line in the decode whose destination port is 443. What has Wireshark already filled in about the traffic?
+    choices:
+    - That it is an unencrypted FTP transfer
+    - That it is HTTPS over an encrypted channel
+    - That it is a DNS lookup
+    - That it is email being fetched with POP3
+    answer: 1
+    explanation: Port 443 told Wireshark the traffic is HTTPS over an encrypted channel.
+    source: osi-video#12:05
+  - id: osi-wireshark-tcp-id
+    kind: identification
+    format: typed
+    prompt: In the decode, the destination port number was ____, which Wireshark identified as HTTPS.
+    answers:
+    - '443'
+    explanation: Destination port 443 meant an encrypted HTTPS channel.
+    source: osi-video#12:05
+- id: osi-wireshark-ssl
+  title: 'Secure Sockets Layer line: layers 5 to 7'
+  source: osi-video#12:14
+  variants:
+  - id: osi-wireshark-ssl-def
+    kind: definition
+    format: mcq
+    prompt: What does the Secure Sockets Layer line effectively encapsulate in the decode?
+    choices:
+    - 'The bottom three layers: physical, data link and network.'
+    - Only the presentation layer.
+    - 'The top three layers of the OSI model: session, presentation and application.'
+    - The network and transport layers.
+    answer: 2
+    explanation: SSL and everything beneath it refers to layers 5, 6 and 7.
+    source: osi-video#12:19
+  - id: osi-wireshark-ssl-app
+    kind: application
+    format: order
+    prompt: Put the five lines of the frame 88 decode in order, from the top of the middle window to the bottom.
+    items:
+    - Frame 88
+    - Ethernet II
+    - Internet Protocol
+    - TCP
+    - Secure Sockets Layer
+    explanation: The decode runs from the frame (layer 1), Ethernet (2), IP (3), TCP (4), to SSL (5 to 7).
+    source: osi-video#10:19
+  - id: osi-wireshark-ssl-app-2
+    kind: application
+    format: multi
+    prompt: Which three layers does the Secure Sockets Layer line cover? (Choose three.)
+    choices:
+    - Session
+    - Presentation
+    - Application
+    - Transport
+    - Network
+    answers:
+    - 0
+    - 1
+    - 2
+    explanation: SSL covers layers 5, 6 and 7. Transport and network are the TCP and IP lines.
+    source: osi-video#12:19
+- id: osi-decode-summary
+  title: Decode summary by layer
+  source: osi-video#12:32
+  variants:
+  - id: osi-decode-summary-def
+    kind: definition
+    format: mcq
+    prompt: In the summary of the decode, what did the application layer refer to?
+    choices:
+    - SSL or TLS encryption and decryption
+    - TCP encapsulation with TCP port numbers
+    - Linking the presentation information to the transport
+    - The Google Mail front end, sending and receiving email at mail.google.com
+    answer: 3
+    explanation: The application layer was the Google Mail front end. Encryption was the presentation layer.
+    source: osi-video#13:07
+  - id: osi-decode-summary-app
+    kind: application
+    format: match
+    prompt: Match each OSI layer to what the decode summary showed there.
+    tiles:
+    - Electrical signals
+    - Ethernet frame information
+    - Linking the presentation information to the transport
+    - SSL or TLS encryption and decryption
+    - The Google Mail front end
+    - TCP encapsulation with TCP port numbers
+    targets:
+    - label: Layer 1
+      answer: 0
+    - label: Layer 2
+      answer: 1
+    - label: Layer 5
+      answer: 2
+    - label: Layer 6
+      answer: 3
+    - label: Layer 7
+      answer: 4
+    explanation: Layer 5 linked presentation to transport and layer 6 did the SSL or TLS work. The TCP encapsulation was layer 4.
+    source: osi-video#12:41
+  - id: osi-decode-summary-id
+    kind: identification
+    format: typed
+    prompt: In the summary, the application layer referred to the ____ front end used to send and receive email. (two words)
+    answers:
+    - Google Mail
+    - Gmail
+    explanation: The summary named the Google Mail front end at mail.google.com.
+    source: osi-video#13:07

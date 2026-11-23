@@ -1,0 +1,550 @@
+concepts:
+  - id: lin-why-learn
+    title: Why a hacker learns Linux
+    source: linux-video#00:00
+    variants:
+      - id: lin-why-learn-def
+        kind: definition
+        format: mcq
+        prompt: According to the presenter, how does Linux relate to becoming a hacker?
+        choices:
+          - It is a required foundational skill, a prerequisite to hacking.
+          - It is an optional extra that only matters once you reach advanced hacking.
+          - It is a skill needed only by people who work in network administration.
+          - It is a tool that you install after you have learned the basics of hacking.
+        answer: 0
+        explanation: The presenter calls Linux a required foundational skill and a prerequisite. The tempting "optional extra" idea is the opposite of that claim.
+      - id: lin-why-learn-sit
+        kind: situational
+        format: mcq
+        prompt: Dana wants to start hacking but plans to skip operating systems and jump straight to using tools. What does the presenter advise?
+        choices:
+          - Learn Linux first, because it is a prerequisite to hacking.
+          - Skip Linux, because the series is aimed at hackers only.
+          - Learn Linux later, once the hacking tools have been mastered.
+          - Learn Linux only if Dana plans to work in IT support.
+        answer: 0
+        explanation: The presenter says you have to know Linux before doing anything in hacking. The series is called Linux for Hackers but most of it is Linux for everyone.
+      - id: lin-why-learn-tf
+        kind: application
+        format: tfgrid
+        prompt: Is each statement what the presenter says in the opening of the episode?
+        labels: ['Yes', 'No']
+        rows:
+          - statement: Linux is a prerequisite to doing anything in hacking.
+            answer: 0
+          - statement: Most of the series is Linux for everyone, not only hackers.
+            answer: 0
+          - statement: You must finish a hacking course before you can start using Linux.
+            answer: 1
+          - statement: You will start using Linux straight away, in your browser.
+            answer: 0
+        explanation: The opening says Linux comes first, the content is useful for everyone, and you start using it right away in the browser lab.
+
+  - id: lin-lab
+    title: The free Hack The Box Academy lab
+    source: linux-video#01:13
+    variants:
+      - id: lin-lab-def
+        kind: definition
+        format: mcq
+        prompt: In the Hack The Box Academy setup, what are **cubes**?
+        choices:
+          - The currency needed to unlock a course you want to take.
+          - The virtual machines started for you in the browser.
+          - The lessons that make up a module.
+          - The points earned for each command you type.
+        answer: 0
+        explanation: Cubes are what you need to unlock a course. The machine you launch is a separate thing, the workstation instance.
+      - id: lin-lab-id
+        kind: identification
+        format: typed
+        prompt: "The account starts with 30 of these. Linux Fundamentals costs 10 of them, and finishing the module gives 10 back. What are they called?"
+        answers: [cubes, cube]
+        explanation: Cubes unlock courses on Hack The Box Academy; completing the module refunds the 10 spent.
+      - id: lin-lab-order
+        kind: application
+        format: order
+        prompt: Put the steps for launching the Linux lab in the order the presenter does them.
+        items:
+          - Unlock the Linux Fundamentals module with cubes
+          - Scroll to the bottom of the module page to your workstation
+          - Click Start Instance and wait for it to be ready
+          - Click Interact to launch the machine in the browser
+        explanation: You unlock the module, find the workstation at the bottom of the page, start the instance, then click Interact to open it in the browser.
+        source: linux-video#02:05
+
+  - id: lin-os
+    title: Operating system
+    source: linux-video#03:02
+    variants:
+      - id: lin-os-def
+        kind: definition
+        format: mcq
+        prompt: What is an **operating system** (OS)?
+        choices:
+          - The software we interact with to make our computer do things.
+          - The part that interfaces with the CPU, RAM and hard drive.
+          - A flavour of Linux that is built specifically for hacking.
+          - A graphical interface with icons, a dock and menus.
+        answer: 0
+        explanation: An OS is the software we interact with to make the computer do things. The second choice describes the kernel and the last describes a GUI.
+      - id: lin-os-sit
+        kind: situational
+        format: mcq
+        prompt: A coworker, Marco, asks which operating system you are running on the browser lab machine. Which answer is correct in the presenter's terms?
+        choices:
+          - Parrot OS
+          - Windows
+          - The Linux kernel
+          - The terminal
+        answer: 0
+        explanation: The machine runs Parrot OS, which uses the Linux kernel. The kernel is part of the OS but is not the OS.
+      - id: lin-os-id
+        kind: identification
+        format: typed
+        prompt: "In the abbreviation OS, as in Windows, macOS, iOS and Android, what does OS stand for? Type the full term (two words)."
+        answers: [operating system]
+        explanation: OS stands for operating system, the software we interact with to make the computer do things.
+        source: linux-video#03:12
+
+  - id: lin-kernel
+    title: The Linux kernel
+    source: linux-video#03:34
+    variants:
+      - id: lin-kernel-def
+        kind: definition
+        format: mcq
+        prompt: What is the **Linux kernel**?
+        choices:
+          - The part of the OS that interfaces with the hardware.
+          - A distribution of Linux built for hacking, such as Parrot OS.
+          - The software we interact with to make the computer do things.
+          - The command line used to type in commands.
+        answer: 0
+        explanation: Linux is technically a kernel, and its job is to interface with the hardware. A distribution is an OS built on top of it. Correction noted in the lesson, where the video later calls Linux both a kernel and an OS.
+      - id: lin-kernel-sit
+        kind: situational
+        format: mcq
+        prompt: Priya clicks to run nmap on a Parrot OS machine. The OS needs CPU and RAM resources to start the program. Which component gets those hardware resources set up?
+        choices:
+          - The Linux kernel
+          - The GUI
+          - The distribution's desktop dock
+          - The hacking tool itself
+        answer: 0
+        explanation: The OS asks the Linux kernel for hardware resources and the kernel sets them up. The kernel is the middle man between the application, the OS and the hardware.
+        source: linux-video#04:02
+      - id: lin-kernel-order
+        kind: application
+        format: order
+        prompt: Put these in the order a request travels when the hacker runs a tool, from the application down to the hardware.
+        items:
+          - Application such as nmap
+          - Operating system such as Parrot OS
+          - Linux kernel
+          - Hardware such as CPU and RAM
+        explanation: The application asks the OS, the OS asks the kernel for hardware resources, and the kernel gets them set up on the hardware, as the middle man.
+        source: linux-video#04:02
+
+  - id: lin-distro
+    title: Distributions of Linux
+    source: linux-video#03:34
+    variants:
+      - id: lin-distro-def
+        kind: definition
+        format: mcq
+        prompt: What is a **distribution** (flavour) of Linux?
+        choices:
+          - An operating system built on top of the Linux kernel.
+          - The Linux kernel itself, which every OS is made of.
+          - A hacking tool that runs on top of Linux, such as nmap.
+          - A graphical desktop with icons, menus and a dock.
+        answer: 0
+        explanation: Operating systems are built on top of the Linux kernel, and each flavour is a distribution. The kernel alone is only part of an OS.
+      - id: lin-distro-id
+        kind: identification
+        format: typed
+        prompt: "The browser lab machine runs a distribution of Linux that is an operating system built for hacking. What is it called?"
+        answers: [Parrot OS, Parrot, ParrotOS]
+        explanation: The lab machine is Parrot OS, one distribution of Linux.
+        source: linux-video#03:02
+      - id: lin-distro-multi
+        kind: application
+        format: multi
+        prompt: Which **three** are named as distributions of Linux in the video, besides Parrot OS? (Choose three.)
+        choices: [Kali Linux, Ubuntu, Debian, Windows, macOS, iOS]
+        answers: [0, 1, 2]
+        explanation: The presenter names Kali Linux, Ubuntu, CentOS and Debian as other flavours. Windows, macOS and iOS are named as examples of operating systems, not as Linux distributions.
+
+  - id: lin-open-source
+    title: Linux is open source
+    source: linux-video#04:34
+    variants:
+      - id: lin-open-source-def
+        kind: definition
+        format: mcq
+        prompt: What does it mean that Linux is **open source**?
+        choices:
+          - It is open and free to use and redistribute.
+          - It is faster than every other operating system.
+          - It can only be used through the terminal.
+          - It was built only for hackers to use.
+        answer: 0
+        explanation: Open source means open and free to use and redistribute. Speed and security are separate benefits.
+      - id: lin-open-source-sit
+        kind: situational
+        format: mcq
+        prompt: A small team wants to build its own security-focused operating system on top of the Linux kernel and give it away. Which property of Linux makes that possible?
+        choices:
+          - It is open source
+          - It is a kernel
+          - It has a GUI
+          - It uses a terminal
+        answer: 0
+        explanation: Because Linux is open and free to redistribute, people can make distributions like Parrot OS. Being a kernel describes what it is, not why it can be redistributed.
+      - id: lin-open-source-id
+        kind: identification
+        format: typed
+        prompt: "Linux is open and free to use and redistribute, so people can make distributions such as Parrot OS. Which two-word term names this property of Linux?"
+        answers: [open source, open-source]
+        explanation: Open source is the reason people can freely create distributions of Linux.
+
+  - id: lin-why-linux
+    title: Why servers and hackers use Linux
+    source: linux-video#04:46
+    variants:
+      - id: lin-why-linux-def
+        kind: definition
+        format: mcq
+        prompt: Which reason does the presenter give for why most websites and servers in the world use Linux?
+        choices:
+          - It is traditionally faster and more secure.
+          - It is the only operating system with a GUI.
+          - It cannot be changed by anyone who uses it.
+          - It comes already installed with every hacking tool.
+        answer: 0
+        explanation: Linux is traditionally faster and more secure. The hacking tools point is why hackers use it, not why servers do.
+      - id: lin-why-linux-sit
+        kind: situational
+        format: mcq
+        prompt: Tomás is picking an operating system for a penetration-testing laptop and notices that nearly every tool on the shortlist is built for one platform. Which reason from the video does this match?
+        choices:
+          - Most hacking tools are Linux based
+          - Linux has a graphical user interface
+          - Linux was meant to be used with a dock
+          - Linux is a kernel and not an OS
+        answer: 0
+        explanation: Hackers use Linux because most hacking tools are Linux based. Having a GUI is true of many systems and is not the reason given.
+        source: linux-video#04:53
+      - id: lin-why-linux-tf
+        kind: application
+        format: tfgrid
+        prompt: Is each statement something the presenter says about Linux?
+        labels: ['Yes', 'No']
+        rows:
+          - statement: It is traditionally faster and more secure.
+            answer: 0
+          - statement: Most websites and servers in the world use it.
+            answer: 0
+          - statement: Most hacking tools are Linux based.
+            answer: 0
+          - statement: It is slower than Windows but much easier to learn.
+            answer: 1
+        explanation: The video gives speed, security, server use and the availability of hacking tools as the reasons; nothing says it is slower.
+
+  - id: lin-gui-terminal
+    title: GUI versus the terminal
+    source: linux-video#05:02
+    variants:
+      - id: lin-gui-terminal-def
+        kind: definition
+        format: mcq
+        prompt: What is a **GUI**?
+        choices:
+          - A graphical user interface with icons, a dock and menus.
+          - A command line where you type commands to the computer.
+          - The part of Linux that interfaces with the hardware.
+          - A distribution of Linux built for hacking.
+        answer: 0
+        explanation: A GUI is the graphical user interface the Parrot OS desktop shows. The command line is the terminal, which is how Linux is meant to be used.
+      - id: lin-gui-terminal-sit
+        kind: situational
+        format: mcq
+        prompt: Lena has only ever used Windows by clicking icons and finds the Linux black screen intimidating. According to the presenter, how is Linux supposed to be used to get its full power?
+        choices:
+          - Through the terminal, the command line
+          - Through the desktop dock and menus
+          - Through the file manager only
+          - Through the kernel directly
+        answer: 0
+        explanation: Linux can be used with a GUI but was not meant to be; the power comes from the terminal. The file manager is a GUI tool.
+      - id: lin-gui-terminal-id
+        kind: identification
+        format: typed
+        prompt: "Besides \"the terminal\", what is the other name used for the text interface where you type Linux commands (two words)?"
+        answers: [command line, the command line]
+        explanation: The Linux terminal is also called the command line.
+
+  - id: lin-pwd
+    title: pwd (print working directory)
+    source: linux-video#06:27
+    variants:
+      - id: lin-pwd-def
+        kind: definition
+        format: mcq
+        prompt: What does the command `pwd` do?
+        choices:
+          - It prints the full path of where you are.
+          - It lists the contents of the current working directory.
+          - It changes you into a different directory.
+          - It takes you back to the previous directory.
+        answer: 0
+        explanation: pwd stands for print working directory and tells you where you are. ls lists contents, cd changes directory.
+      - id: lin-pwd-id
+        kind: identification
+        format: typed
+        prompt: "Which three-letter command stands for \"print working directory\"?"
+        answers: [pwd]
+        explanation: pwd prints the working directory, the full path of where you are.
+      - id: lin-pwd-sit
+        kind: situational
+        format: mcq
+        prompt: Kofi has just opened a terminal on the lab machine and has no idea which folder it starts in. In the file manager the window would simply show it. Which command shows the current location?
+        choices:
+          - pwd
+          - ls
+          - cd
+          - cd ..
+        answer: 0
+        explanation: pwd shows the full path of the current location, like the file manager showing where you are. ls would only list what is inside.
+
+  - id: lin-ls
+    title: ls (list)
+    source: linux-video#07:03
+    variants:
+      - id: lin-ls-def
+        kind: definition
+        format: mcq
+        prompt: What does the command `ls` do?
+        choices:
+          - It lists the contents of the current working directory.
+          - It prints the full path of the current directory.
+          - It moves you into another directory.
+          - It goes back up to the parent directory.
+        answer: 0
+        explanation: ls stands for list and shows what is in your current directory, like the file manager window. pwd shows the path instead.
+      - id: lin-ls-id
+        kind: identification
+        format: typed
+        prompt: "Which two-letter command stands for \"list\" and shows the folders and files in your current directory?"
+        answers: [ls]
+        explanation: ls lists the contents of the working directory, such as Desktop, Documents and Downloads.
+      - id: lin-ls-sit
+        kind: situational
+        format: mcq
+        prompt: Amara is in the home directory and wants to see whether a Downloads folder is there, as the file manager window would show. Which command does this?
+        choices:
+          - ls
+          - pwd
+          - cd
+          - cd ..
+        answer: 0
+        explanation: ls lists the contents of the current directory. pwd would only repeat the location.
+
+  - id: lin-cd
+    title: cd (change directory)
+    source: linux-video#07:44
+    variants:
+      - id: lin-cd-def
+        kind: definition
+        format: mcq
+        prompt: What does the command `cd` do?
+        choices:
+          - It changes to the directory you name after it.
+          - It lists the contents of the current working directory.
+          - It prints the full path of where you are.
+          - It shows the root of the file system.
+        answer: 0
+        explanation: cd stands for change directory and is used as cd followed by a space and the target. ls and pwd do not move you.
+      - id: lin-cd-id
+        kind: identification
+        format: typed
+        prompt: "Which two-letter command is the terminal equivalent of double-clicking a folder in the file manager?"
+        answers: [cd]
+        explanation: cd stands for change directory and moves you into the folder you name.
+      - id: lin-cd-dd
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the commands to go into the Desktop folder, confirm where you are, and see what is on it.
+        template: |-
+          {{0}} Desktop
+          {{1}}
+          {{2}}
+        blanks:
+          - options: [cd, ls, pwd]
+            answer: 0
+          - options: [pwd, cd, ls]
+            answer: 0
+          - options: [ls, cd, pwd]
+            answer: 0
+        explanation: cd Desktop moves in, pwd confirms the location, and ls lists the desktop contents.
+        source: linux-video#08:05
+
+  - id: lin-cd-dotdot
+    title: cd .. (go back)
+    source: linux-video#08:35
+    variants:
+      - id: lin-cd-dotdot-def
+        kind: definition
+        format: mcq
+        prompt: What does `cd ..` do?
+        choices:
+          - It moves you back, like the back button.
+          - It moves you into a folder named dot dot.
+          - It lists everything in the current working directory.
+          - It prints the path of the working directory.
+        answer: 0
+        explanation: cd followed by a space and .. (dot dot) goes back, as the GUI back button does. cd with a name goes into a directory instead.
+      - id: lin-cd-dotdot-sit
+        kind: situational
+        format: mcq
+        prompt: Ravi is in the Desktop folder inside the home directory and wants to return to the directory where the session started. Which command does that?
+        choices:
+          - cd ..
+          - cd Desktop
+          - ls
+          - pwd
+        answer: 0
+        explanation: cd .. goes back one level, as clicking back would. cd Desktop would try to go deeper.
+      - id: lin-cd-dotdot-id
+        kind: identification
+        format: typed
+        prompt: "Complete the command that goes back to the previous directory: cd ___ (the two-character argument)."
+        answers: ["..", ". .", "cd .."]
+        explanation: The argument is dot dot, written as two periods.
+
+  - id: lin-root
+    title: The root of the file system
+    source: linux-video#09:10
+    variants:
+      - id: lin-root-def
+        kind: definition
+        format: mcq
+        prompt: What is the single forward slash `/` that `pwd` shows after repeatedly going back?
+        choices:
+          - The root of the file system, the end of the path.
+          - The home directory of the current user.
+          - The desktop folder inside the user directory.
+          - The kernel's directory for hardware.
+        answer: 0
+        explanation: Going back from the user directory to /home and then once more reaches /, the root. The home directory is one step before it.
+      - id: lin-root-sit
+        kind: situational
+        format: mcq
+        prompt: Jin is in the user directory, runs `cd ..` and then `pwd` shows /home. After one more `cd ..` and `pwd`, what does it show?
+        choices:
+          - /
+          - /home/user
+          - Desktop
+          - /root/home
+        answer: 0
+        explanation: One more step back reaches the root of the file system, shown as a forward slash.
+      - id: lin-root-id
+        kind: identification
+        format: typed
+        prompt: "After going back as far as possible, `pwd` shows a single forward slash, the end of the path. What is this location called?"
+        answers: [root of the file system, the root of the file system, root of the filesystem, root directory, root]
+        explanation: The single slash is the root of the file system; ls there lists the root directory.
+
+  - id: lin-gui-vs-cli
+    title: File manager actions and terminal commands
+    source: linux-video#06:11
+    variants:
+      - id: lin-gui-vs-cli-match
+        kind: application
+        format: match
+        prompt: Match each file manager action to the terminal command that does the same thing.
+        tiles: [pwd, ls, cd Desktop, cd .., ls -l]
+        targets:
+          - label: Seeing which folder you are in
+            answer: 0
+          - label: Looking at the folders and files in the window
+            answer: 1
+          - label: Double-clicking a folder
+            answer: 2
+          - label: Clicking the back button
+            answer: 3
+        explanation: pwd shows where you are, ls lists what is there, cd goes into a folder and cd .. goes back. ls -l is not taught in the video.
+      - id: lin-gui-vs-cli-tf
+        kind: application
+        format: tfgrid
+        prompt: Is each pairing of a GUI action with a command correct?
+        labels: ['Correct', 'Incorrect']
+        rows:
+          - statement: Clicking the back button is like cd ..
+            answer: 0
+          - statement: Double-clicking a folder is like pwd
+            answer: 1
+          - statement: Seeing the folders in the window is like ls
+            answer: 0
+          - statement: Seeing where you are is like cd
+            answer: 1
+        explanation: Back is cd .., the window contents are ls, double-click is cd and where you are is pwd.
+        source: linux-video#08:26
+      - id: lin-gui-vs-cli-dd
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about doing in the terminal what the file manager does.
+        template: "In the file manager you always see where you are; in the terminal you need {{0}}. To see the contents you use {{1}}, and to go back you use {{2}}."
+        templateStyle: text
+        blanks:
+          - options: [ls, pwd, cd ..]
+            answer: 1
+          - options: [cd, pwd, ls]
+            answer: 2
+          - options: [cd .., cd, ls]
+            answer: 0
+        explanation: pwd shows location, ls shows contents and cd .. goes back.
+        source: linux-video#06:11
+
+  - id: lin-session
+    title: The demo sequence of commands
+    source: linux-video#08:05
+    variants:
+      - id: lin-session-order
+        kind: application
+        format: order
+        prompt: Put the presenter's demo in order, from the start in the home directory.
+        items:
+          - cd Desktop
+          - pwd
+          - ls
+          - cd ..
+        explanation: The presenter goes into Desktop, checks the location, lists what is on it, then goes back with cd ..
+      - id: lin-session-dd
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: You are in your user directory. Complete the commands to go into the Desktop folder, come back out of it, then print where you are.
+        template: |-
+          cd {{0}}
+          cd {{1}}
+          {{2}}
+        blanks:
+          - options: [Desktop, "..", "/"]
+            answer: 0
+          - options: ["..", Desktop, "/home"]
+            answer: 0
+          - options: [pwd, ls, cd]
+            answer: 0
+        explanation: cd Desktop goes in, cd .. comes back, and pwd prints the path, which shows you are back in the user directory.
+        source: linux-video#09:10
+      - id: lin-session-typed
+        kind: application
+        format: typed
+        prompt: "You are on the Desktop inside the home user directory. You run `cd ..`, then `cd ..` again. Which command do you type next to print the path, which will show `/home`?"
+        answers: [pwd]
+        explanation: After two steps back you are at /home, and pwd prints the full path.
+        source: linux-video#09:30

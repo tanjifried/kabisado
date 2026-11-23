@@ -1,0 +1,740 @@
+concepts:
+  - id: ws-personal
+    title: Setup is personal
+    source: wireshark-video#08:36
+    variants:
+      - id: ws-personal-def
+        kind: definition
+        format: mcq
+        prompt: What does the saying "my way or the highway" mean for Wireshark settings?
+        choices:
+          - Your settings are good if they suit your own troubleshooting style
+          - You should copy the default profile settings without changing them
+          - The colors and columns must match what the course shows exactly
+          - Only the presenter's profile layout counts as a correct setup
+        answer: 0
+        explanation: The saying means nobody can call your configuration wrong if it works for you. The tempting wrong choices say there is one correct setup.
+      - id: ws-personal-sit
+        kind: situational
+        format: mcq
+        prompt: Dana colors SYN packets brown in the capture profile, while a mentor colors them bright green and tells Dana to switch. Which principle from the lesson applies?
+        choices:
+          - Your settings are your own troubleshooting style
+          - Coloring rules must follow the default profile
+          - A profile can only hold one coloring rule
+          - Display filters decide the coloring colors
+        answer: 0
+        explanation: The presenter says green is just their choice and brown is equally fine. Colors are a matter of style, not of the default profile.
+      - id: ws-personal-id
+        kind: identification
+        format: typed
+        prompt: "Complete the saying about Wireshark configuration: \"my way or the ____\"."
+        answers: ["highway", "the highway"]
+        explanation: The saying is "my way or the highway", meaning your settings are right for you.
+  - id: ws-profile
+    title: Profile
+    source: wireshark-video#00:37
+    variants:
+      - id: ws-profile-def
+        kind: definition
+        format: mcq
+        prompt: What is a Wireshark profile?
+        choices:
+          - A set of configurations or settings
+          - A saved copy of one trace file
+          - A list of the coloring rules only
+          - A named display filter in the filter bar
+        answer: 0
+        explanation: A profile is a set of configurations or settings. A coloring rule or filter is only one thing a profile stores.
+      - id: ws-profile-sit
+        kind: situational
+        format: mcq
+        prompt: Priya opens Wireshark and wants to confirm which saved configuration is active. Where should Priya look?
+        choices:
+          - The lower right-hand corner of the window
+          - The Preferences > Layout page
+          - The View > Coloring Rules dialog
+          - The scroll bar on the right of the list
+        answer: 0
+        explanation: The current profile name appears in the lower right corner. Preferences and coloring rules show settings, not which profile is active.
+      - id: ws-profile-id
+        kind: identification
+        format: typed
+        source: wireshark-video#00:25
+        prompt: "Which profile is the presenter's copy of Wireshark using at the start, as shown in the lower right corner?"
+        answers: ["default", "default profile"]
+        explanation: The presenter's copy is on the default profile at the start. Changes made while on it are saved to it.
+  - id: ws-profile-contents
+    title: What a profile saves
+    source: wireshark-video#01:37
+    variants:
+      - id: ws-profile-contents-def
+        kind: definition
+        format: mcq
+        prompt: Which set lists things a profile can save?
+        choices:
+          - Filter buttons, coloring and dissectors
+          - Trace files, passwords and the capture interface
+          - Packet bytes, delta time and the operating system
+          - Display filters, hosts and the Wireshark version
+        answer: 0
+        explanation: The presenter names filter buttons, coloring and even dissectors. The distractors are not profile contents.
+      - id: ws-profile-contents-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#01:15
+        prompt: Marcus troubleshoots TCP retransmissions on Monday and a voice call on Tuesday. Marcus wants different columns, colors and filter buttons for each without redoing them. What should Marcus use?
+        choices:
+          - A separate profile for each
+          - A single default profile with more buttons
+          - A new trace file for each
+          - A different time display format
+        answer: 0
+        explanation: Profiles let you keep a different set of columns, coloring rules and filters for each protocol. Time display format is only one setting.
+      - id: ws-profile-contents-app
+        kind: application
+        format: tfgrid
+        prompt: Does a profile save each item?
+        labels: [Saved in a profile, Not saved in a profile]
+        rows:
+          - statement: Filter buttons
+            answer: 0
+          - statement: Coloring rules
+            answer: 0
+          - statement: Which dissectors are enabled
+            answer: 0
+          - statement: The packets of the open trace file
+            answer: 1
+        explanation: Profiles hold settings (buttons, coloring, dissectors), not the capture data itself.
+  - id: ws-profile-create
+    title: Creating a profile
+    source: wireshark-video#01:54
+    variants:
+      - id: ws-profile-create-app
+        kind: application
+        format: order
+        prompt: Put the steps for creating a new profile in order.
+        items:
+          - Right-click the profile name in the lower right corner
+          - Choose to create a new profile
+          - Type a name for the profile
+          - Press OK
+        explanation: The profile menu is opened from the lower right, the name is entered, then OK confirms and the new name shows there.
+      - id: ws-profile-create-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#01:59
+        prompt: Lena stays on the default profile and changes the columns and colors. Where are those changes saved?
+        choices:
+          - To the default profile
+          - To a new unnamed profile
+          - Nowhere until Lena exports them
+          - To the trace file Lena opened
+        answer: 0
+        explanation: If you stay on default, everything you change is saved to that profile. That is why the presenter creates a new one first.
+      - id: ws-profile-create-def
+        kind: definition
+        format: mcq
+        prompt: Where do you right-click to start creating a new profile?
+        choices:
+          - The profile name in the lower right corner
+          - The header of the packet list
+          - The filter bar above the packet list
+          - The title of the details pane
+        answer: 0
+        explanation: The profile name sits in the lower right corner of the window. The other places are for columns and filters.
+  - id: ws-first-tweaks
+    title: First tweaks and default columns
+    source: wireshark-video#02:28
+    variants:
+      - id: ws-first-tweaks-def
+        kind: definition
+        format: mcq
+        source: wireshark-video#02:50
+        prompt: What does the column adjuster button do?
+        choices:
+          - Resizes the columns so nothing overlaps
+          - Adds a new column next to the time column
+          - Removes the frame length column
+          - Makes the text in the packet list bigger
+        answer: 0
+        explanation: The column adjuster sets column widths so nothing collides. The magnifying glass is the one that enlarges text.
+      - id: ws-first-tweaks-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#02:39
+        prompt: Omar finds the packet list text too small to read on a laptop. Which control did the presenter use for this?
+        choices:
+          - The magnifying glass
+          - The column adjuster
+          - Time Display Format
+          - Coloring Rules
+        answer: 0
+        explanation: The magnifying glass boosts the text size. The column adjuster only changes column widths.
+      - id: ws-first-tweaks-app
+        kind: application
+        format: match
+        prompt: Match each control to what it does.
+        tiles:
+          - Makes text larger
+          - Stops columns overlapping
+          - Opens the profile menu
+          - Colors packets by filter
+        targets:
+          - label: Magnifying glass
+            answer: 0
+          - label: Column adjuster
+            answer: 1
+          - label: Right-click on the lower right profile name
+            answer: 2
+        explanation: Text size and column width are separate controls; coloring comes from Coloring Rules, which is the distractor here.
+  - id: ws-preferences
+    title: Preferences
+    source: wireshark-video#03:26
+    variants:
+      - id: ws-preferences-def
+        kind: definition
+        format: mcq
+        prompt: What can you set up in Wireshark Preferences?
+        choices:
+          - Layout, columns, buttons and some protocol customization
+          - Only the coloring rules and nothing else
+          - The packet bytes of the selected packet
+          - Which trace file opens at start
+        answer: 0
+        explanation: The presenter lists layout, columns, buttons and protocol customization. Coloring rules have their own View menu entry.
+      - id: ws-preferences-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#03:49
+        prompt: Ravi uses a Mac and cannot find the Edit menu entry for Preferences that a Windows tutorial mentions. Where is it on Ravi's system?
+        choices:
+          - Wireshark > Preferences
+          - View > Preferences
+          - Edit > Wireshark
+          - Capture > Options
+        answer: 0
+        explanation: On a Mac it is under the Wireshark menu, while Windows uses the Edit menu. View holds coloring and time format.
+      - id: ws-preferences-app
+        kind: application
+        format: tfgrid
+        prompt: Is each statement about reaching Preferences true?
+        rows:
+          - statement: On Windows, open the Edit menu and choose Preferences
+            answer: 0
+          - statement: On a Mac, open Wireshark > Preferences
+            answer: 0
+          - statement: On Windows, Preferences is under the View menu
+            answer: 1
+        explanation: Windows uses Edit, the presenter's Mac uses the Wireshark menu; View is for time format and coloring rules.
+  - id: ws-layout
+    title: Pane layout
+    source: wireshark-video#03:56
+    variants:
+      - id: ws-layout-def
+        kind: definition
+        format: mcq
+        prompt: What does the Layout section of Preferences control?
+        choices:
+          - How the packet list, details and bytes panes are arranged
+          - Which columns appear in the packet list
+          - Which protocols are colored in the list
+          - How time is shown in the time column
+        answer: 0
+        explanation: Layout arranges the three panes. Columns and time format are separate settings.
+      - id: ws-layout-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#03:16
+        prompt: Tomas reads mostly header values on the left side of the details pane and sees empty white space on the right. How does the presenter use that space?
+        choices:
+          - Put packet bytes in the pane on the right
+          - Stack all panes on top of each other
+          - Hide the packet list
+          - Show only the intelligent scroll bar there
+        answer: 0
+        explanation: The presenter moves packet bytes to the right, in pane 3. Stacking everything may suit a very large monitor instead.
+      - id: ws-layout-id
+        kind: identification
+        format: typed
+        prompt: "Which Preferences page lets you choose where the packet list, packet details and packet bytes sit? (one word)"
+        answers: ["layout", "the layout", "layout page"]
+        explanation: The Layout page sets the pane arrangement.
+  - id: ws-packet-diagram
+    title: Packet diagram
+    source: wireshark-video#04:26
+    variants:
+      - id: ws-packet-diagram-def
+        kind: definition
+        format: mcq
+        prompt: What does a pane set to packet diagram show?
+        choices:
+          - The frame and packet layout of the selected packet
+          - A graph of delta times between packets
+          - The raw bytes of the whole trace file
+          - A list of all coloring rules in use
+        answer: 0
+        explanation: It shows the structure of the selected packet's headers. Raw bytes belong to the packet bytes pane.
+      - id: ws-packet-diagram-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#05:22
+        prompt: Keisha wants the diagram to be filled with the actual values from the selected packet instead of empty field boxes. What should Keisha do?
+        choices:
+          - Right-click the diagram and choose Show Field Values
+          - Right-click the packet and choose Apply as Column
+          - Open Coloring Rules and add a rule
+          - Choose Prepare as Filter > Selected
+        answer: 0
+        explanation: Show Field Values pulls the values from the packet into the layout. The other choices are for columns, coloring and filters.
+      - id: ws-packet-diagram-app
+        kind: application
+        format: dropdown
+        source: wireshark-video#05:13
+        prompt: Complete the description of the Ethernet framing shown in the diagram of packet 1.
+        template: "The diagram shows a {{0}} destination, a {{1}} source and then an {{2}}."
+        templateStyle: text
+        blanks:
+          - options: [6-byte, 4-byte, 2-byte, 8-byte]
+            answer: 0
+          - options: [6-byte, 4-byte, 2-byte, 8-byte]
+            answer: 0
+          - options: [EtherType, IP header, TCP flag, FCS trailer]
+            answer: 0
+        explanation: The Ethernet frame starts with a six-byte destination, a six-byte source and the EtherType, followed by the IP header values.
+  - id: ws-delta-column
+    title: Delta time column
+    source: wireshark-video#06:37
+    variants:
+      - id: ws-delta-column-def
+        kind: definition
+        format: mcq
+        prompt: What does a delta time column display?
+        choices:
+          - The amount of time between displayed packets
+          - A running total of time since capture start
+          - The time of day from the system clock
+          - The UTC time the packet was sent
+        answer: 0
+        explanation: Delta time is the gap between displayed packets. The running total, time of day and UTC are time column formats.
+      - id: ws-delta-column-sit
+        kind: situational
+        format: mcq
+        prompt: Hye-jin wants to spot a two-second pause between a request and its response without doing subtraction on timestamps. What should Hye-jin add?
+        choices:
+          - A delta time column
+          - A coloring rule for SYN
+          - A UTC time column
+          - A frame length column
+        answer: 0
+        explanation: A delta time column shows the gap per packet directly. UTC still needs subtraction.
+      - id: ws-delta-column-app
+        kind: application
+        format: order
+        prompt: Put the steps for adding the delta time column manually in order.
+        items:
+          - Open Preferences and go to Columns
+          - Press the plus button
+          - Name the column and set the type to Delta time displayed
+          - Drag it next to the time column and press OK
+        explanation: The column is created under Preferences > Columns, typed as Delta time displayed, then moved beside the time column.
+  - id: ws-time-format
+    title: Time display format
+    source: wireshark-video#07:05
+    variants:
+      - id: ws-time-format-def
+        kind: definition
+        format: mcq
+        prompt: Where do you change how the time column is displayed?
+        choices:
+          - View > Time Display Format
+          - Edit > Preferences > Layout
+          - View > Coloring Rules
+          - The column adjuster button
+        answer: 0
+        explanation: Time Display Format under the View menu picks the representation. Layout is for panes.
+      - id: ws-time-format-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#07:25
+        prompt: A client in New York City sends Ayesha a trace. In time of day mode a packet reads 3:00 for the client but noon for Ayesha. Which setting gives both of them the same wall-clock timestamp?
+        choices:
+          - UTC time
+          - Seconds since beginning of capture
+          - Year, month, day and time of day
+          - Time of day
+        answer: 0
+        explanation: Time of day is read from the analyst's own system clock, so UTC gives a common reference. Date plus time of day still uses the local clock, and seconds since beginning is not a clock time.
+      - id: ws-time-format-app
+        kind: application
+        format: match
+        source: wireshark-video#07:17
+        prompt: Match each time display option to what it shows.
+        tiles:
+          - A running total from the first packet
+          - The clock time from the analyst's system
+          - A standard time independent of local zone
+          - The gap between displayed packets
+        targets:
+          - label: Seconds since beginning of capture
+            answer: 0
+          - label: Time of day
+            answer: 1
+          - label: UTC time
+            answer: 2
+        explanation: Delta time is a separate column type, so it is the distractor tile.
+  - id: ws-scrollbar
+    title: Intelligent scroll bar and TCP errors
+    source: wireshark-video#08:06
+    variants:
+      - id: ws-scrollbar-def
+        kind: definition
+        format: mcq
+        source: wireshark-video#08:11
+        prompt: In a trace, what do black lines with red letters indicate?
+        choices:
+          - TCP errors
+          - SYN packets
+          - Packets with TLS handshakes
+          - Delta time over one second
+        answer: 0
+        explanation: Black with red letters is the error coloring for TCP problems. SYN packets are colored only by the custom rule the presenter adds.
+      - id: ws-scrollbar-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#07:53
+        prompt: Noor opens a long trace and wants a quick overview of where problems might be, without scrolling line by line. Which control helps?
+        choices:
+          - The intelligent scroll bar on the right
+          - The column adjuster
+          - The packet diagram pane
+          - The delta time column
+        answer: 0
+        explanation: The scroll bar shows the colors of the whole trace. In the sample trace it is mostly beige and light blue, so few errors.
+      - id: ws-scrollbar-id
+        kind: identification
+        format: typed
+        prompt: "The color-coded strip on the right of the packet list that gives an overview of the trace is called the ____ scroll bar."
+        answers: ["intelligent", "intelligent scroll bar", "the intelligent scroll bar"]
+        explanation: It is the intelligent scroll bar, useful for spotting black-and-red error lines.
+  - id: ws-coloring-rules
+    title: Coloring rules dialog
+    source: wireshark-video#09:11
+    variants:
+      - id: ws-coloring-rules-def
+        kind: definition
+        format: mcq
+        prompt: Where do you find the standard coloring rules of the default profile?
+        choices:
+          - View > Coloring Rules
+          - Edit > Preferences > Columns
+          - View > Time Display Format
+          - The filter bar plus button
+        answer: 0
+        explanation: The Coloring Rules dialog is under View. The filter bar plus button creates filter buttons instead.
+      - id: ws-coloring-rules-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#09:20
+        prompt: Wei finds the default colors distracting and wants no coloring at all, without deleting rules one by one. What can they do?
+        choices:
+          - Use the top button of the Coloring Rules dialog
+          - Remove the delta time column from the profile
+          - Switch the time display format to UTC time
+          - Prepare a filter as Not Selected in the details
+        answer: 0
+        explanation: The top button enables or disables coloring altogether. The other choices do not affect coloring.
+      - id: ws-coloring-rules-id
+        kind: identification
+        format: typed
+        source: wireshark-video#09:24
+        prompt: "Which View menu entry opens the dialog of standard rules that come with the default profile, where the plus button adds a new rule?"
+        answers: ["Coloring Rules", "View > Coloring Rules", "Coloring Rule"]
+        explanation: Coloring Rules is where the plus button adds a new rule with a name, filter and colors.
+  - id: ws-syn-rule
+    title: The TCP SYN coloring rule
+    source: wireshark-video#09:37
+    variants:
+      - id: ws-syn-rule-app
+        kind: application
+        format: dropdown
+        prompt: "Complete the coloring rule so every packet with the SYN flag set (both the SYN and the SYN/ACK) is colored."
+        template: |-
+          Name:   TCP SYN
+          Filter: {{0}}
+        templateStyle: code
+        blanks:
+          - options: [tcp.flags.syn == 1, tcp.flags.syn == 0, tcp.flags.ack == 1, tcp.flags == 0x002]
+            answer: 0
+        explanation: tcp.flags.syn == 1 matches any packet with the SYN bit set, including the SYN/ACK. tcp.flags == 0x002 would match only the plain SYN.
+      - id: ws-syn-rule-typed
+        kind: application
+        format: typed
+        source: wireshark-video#10:11
+        prompt: Type the display filter used in the presenter's TCP SYN coloring rule.
+        answers: ["tcp.flags.syn == 1", "tcp.flags.syn==1"]
+        explanation: The rule uses the field tcp.flags.syn compared to 1 with a double equals sign.
+      - id: ws-syn-rule-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#09:41
+        prompt: Imani wants to see both the client trying to connect and the server's reply stand out in green in the handshake of a trace. Which coloring filter does that?
+        choices:
+          - tcp.flags.syn == 1
+          - tcp.flags == 0x002
+          - tcp.flags.fin == 1
+          - tcp.flags.reset == 1
+        answer: 0
+        explanation: Both the SYN and the SYN/ACK have the SYN bit set. The 0x002 match would color only the first.
+  - id: ws-syn-flags-hex
+    title: Matching the whole flags field
+    source: wireshark-video#09:59
+    variants:
+      - id: ws-syn-flags-hex-typed
+        kind: application
+        format: typed
+        prompt: "Complete the filter that matches only a plain SYN (not the SYN/ACK) by comparing the whole flags field: tcp.flags == ____ (give the hex value)."
+        answers: ["0x002", "0x02", "0x2", "0x0002"]
+        explanation: The whole flags field equal to 0x002 means only the SYN bit is set, so the SYN/ACK does not match.
+      - id: ws-syn-flags-hex-sit
+        kind: situational
+        format: mcq
+        prompt: Carlos colors packets with tcp.flags == 0x002 and notices the server's SYN/ACK reply stays uncolored. Why?
+        choices:
+          - It matches only a flags field that is exactly the SYN bit
+          - The SYN/ACK carries no flags field to compare
+          - The rule sits below the Bad TCP rule in the list
+          - The trace still needs another pass through the rules
+        answer: 0
+        explanation: The SYN/ACK has SYN plus ACK set, so the whole flags value differs. Rule order and refresh affect the retransmitted SYN and the display, not this match.
+      - id: ws-syn-flags-hex-def
+        kind: definition
+        format: mcq
+        source: wireshark-video#10:08
+        prompt: Which filter does the presenter prefer for coloring SYN packets, and why?
+        choices:
+          - tcp.flags.syn == 1, because it also colors the SYN/ACK
+          - tcp.flags == 0x002, because it colors both SYN and SYN/ACK
+          - tcp.flags.syn == 0, because it hides retransmissions
+          - tcp.flags.ack == 1, because it colors the client only
+        answer: 0
+        explanation: The presenter wants both the client's SYN and the server's response colored, which the single-bit field does.
+  - id: ws-rule-order
+    title: Coloring rule order
+    source: wireshark-video#10:55
+    variants:
+      - id: ws-rule-order-def
+        kind: definition
+        format: mcq
+        prompt: Why does the presenter drag the TCP SYN rule below the Bad TCP rule?
+        choices:
+          - So a retransmitted SYN keeps the bad TCP colors
+          - So the first SYN is colored black and red
+          - So the SYN/ACK packet is left uncolored
+          - So the rule stays disabled until a refresh
+        answer: 0
+        explanation: Only the first SYN should be green; retransmissions should look like errors.
+      - id: ws-rule-order-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#11:01
+        prompt: In Sofia's trace a client sends a SYN, gets no reply, and sends the SYN again. The second SYN shows black with red letters while the first is bright green. What arrangement of rules produces this?
+        choices:
+          - The TCP SYN rule placed below the Bad TCP rule
+          - The TCP SYN rule placed above the Bad TCP rule
+          - The TCP SYN rule disabled
+          - Coloring turned off with the top button
+        answer: 0
+        explanation: With SYN below Bad TCP, the error rule wins for the retransmission. Above it, the green would hide the error.
+      - id: ws-rule-order-app
+        kind: application
+        format: tfgrid
+        prompt: Does each statement about the rule order match the video?
+        rows:
+          - statement: The first SYN is shown bright green
+            answer: 0
+          - statement: A retransmitted SYN follows the bad TCP rules
+            answer: 0
+          - statement: A retransmitted SYN is also bright green
+            answer: 1
+        explanation: The presenter wants only the first SYN green and retransmissions in the error colors.
+  - id: ws-refresh
+    title: Refreshing coloring (another pass)
+    source: wireshark-video#11:28
+    variants:
+      - id: ws-refresh-def
+        kind: definition
+        format: mcq
+        prompt: What does a refresh ("another pass") do after you add a coloring rule?
+        choices:
+          - Runs the trace file back through the enabled rules
+          - Deletes the default coloring rules
+          - Resets the profile to default
+          - Recounts the delta times
+        answer: 0
+        explanation: The refresh re-runs the trace through the enabled rules so everything is colored correctly.
+      - id: ws-refresh-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#11:21
+        prompt: After saving a new rule, Jonas sees the first packet still white while the second is green. What should Jonas do?
+        choices:
+          - Refresh the view so the trace goes through the rules again
+          - Create a new profile
+          - Change the time display format
+          - Remove the frame length column
+        answer: 0
+        explanation: Coloring was not yet reapplied to every packet. A refresh fixes it; the other choices do not touch coloring.
+      - id: ws-refresh-id
+        kind: identification
+        format: typed
+        prompt: "The presenter calls the refresh that re-runs a trace through coloring rules \"another ____\"."
+        answers: ["pass", "another pass"]
+        explanation: The refresh is called another pass.
+  - id: ws-prepare-filter
+    title: Prepare as Filter
+    source: wireshark-video#12:44
+    variants:
+      - id: ws-prepare-filter-app
+        source: wireshark-video#13:00
+        kind: application
+        format: order
+        prompt: Put the steps for building a display filter without remembering its syntax in order.
+        items:
+          - Select a packet that has the field you want
+          - Right-click the field in the details pane
+          - Choose Prepare as Filter, then Selected
+          - Apply the filter in the display filter bar
+        explanation: The filter text is generated for you from the right-clicked field, then you apply it.
+      - id: ws-prepare-filter-dd
+        kind: application
+        format: dropdown
+        prompt: Right-click the Syn field in the TCP flags and choose the menu entries that fill the filter bar with the SYN filter.
+        template: |-
+          Right-click Syn > {{0}} > {{1}}
+          Filter bar: {{2}}
+        templateStyle: code
+        blanks:
+          - options: [Prepare as Filter, Apply as Column, Show Field Values, Remove Column]
+            answer: 0
+          - options: [Selected, Not Selected, Selected and Not Selected, Or Selected]
+            answer: 0
+          - options: [tcp.flags.syn == 1, tcp.flags.syn != 1, tcp.flags == 0x002, tcp.syn == 1]
+            answer: 0
+        explanation: Selected builds the equals filter; Not Selected would produce the opposite, meaning everything else.
+      - id: ws-prepare-filter-id
+        kind: identification
+        format: typed
+        prompt: "Right-click a field in the details pane and choose ____ > Selected to fill the display filter bar with a filter for that field."
+        answers: ["Prepare as Filter", "Prepare as a Filter"]
+        explanation: Prepare as Filter fills the bar without you typing the syntax. Apply as Column adds a column instead.
+  - id: ws-filter-button
+    title: Filter buttons
+    source: wireshark-video#13:14
+    variants:
+      - id: ws-filter-button-def
+        kind: definition
+        format: mcq
+        prompt: What is a filter button?
+        choices:
+          - A saved label and filter you click to apply
+          - A rule that colors packets matching a filter
+          - A column that shows the filter result
+          - A shortcut that switches to another profile
+        answer: 0
+        explanation: A filter button stores a label and a display filter. A coloring rule colors packets but does not hide any.
+      - id: ws-filter-button-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#13:07
+        prompt: Gabe opens a new trace every day and always types the same filter to see handshake packets. How can Gabe save the typing?
+        choices:
+          - Add a filter button with a label and that filter
+          - Add a delta time column
+          - Add a coloring rule for FIN
+          - Rename the default profile
+        answer: 0
+        explanation: A button on the filter bar applies the filter in one click. Coloring would not reduce the list to those packets.
+      - id: ws-filter-button-app
+        kind: application
+        format: order
+        prompt: Put the steps for adding a TCP SYN filter button in order.
+        items:
+          - Prepare and apply the filter
+          - Click the plus button on the filter bar
+          - Enter a label and the filter
+          - Press OK and click the new button
+        explanation: The button is created with the plus at the filter bar, using a label and the same filter, and appears on the right.
+  - id: ws-apply-column
+    title: Apply as Column
+    source: wireshark-video#14:25
+    variants:
+      - id: ws-apply-column-def
+        kind: definition
+        format: mcq
+        prompt: What is the usual way to add a column from a field?
+        choices:
+          - Right-click the field and choose Apply as Column
+          - Open Preferences > Columns and press the plus button
+          - Drag the field into the filter bar
+          - Choose View > Time Display Format
+        answer: 0
+        explanation: Apply as Column is the typical quick way; Preferences > Columns is the longer way used for delta time.
+      - id: ws-apply-column-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#14:41
+        prompt: Sam wants to see how many bytes of data each packet carries in its payload, rather than the whole frame size. Which column helps?
+        choices:
+          - TCP segment length
+          - Frame length
+          - Delta time displayed
+          - UTC time
+        answer: 0
+        explanation: TCP segment length shows the payload data. Frame length is the default column and covers the whole frame.
+      - id: ws-apply-column-id
+        kind: identification
+        format: typed
+        prompt: "Right-click a details-pane field such as TCP segment length and choose '____ ____ ____' to put it in the packet list header."
+        answers: ["Apply as Column", "Apply as a Column"]
+        explanation: Apply as Column adds the field as a packet list column.
+  - id: ws-remove-column
+    title: Removing a column
+    source: wireshark-video#15:00
+    variants:
+      - id: ws-remove-column-def
+        kind: definition
+        format: mcq
+        prompt: What does Remove Column do when right-clicking a column header?
+        choices:
+          - Removes the column from the profile completely
+          - Hides the column but keeps it in the profile
+          - Deletes the packets in that column
+          - Moves the column next to the time column
+        answer: 0
+        explanation: Unchecking the column hides it, while Remove Column deletes it from the profile.
+      - id: ws-remove-column-sit
+        kind: situational
+        format: mcq
+        source: wireshark-video#15:08
+        prompt: Lucia has the TCP segment length column and decides the frame length column is just clutter that Lucia will never need in this profile. What should Lucia do?
+        choices:
+          - Right-click its header and choose Remove Column
+          - Open Coloring Rules and delete a rule
+          - Change the layout to pane three
+          - Add a filter button
+        answer: 0
+        explanation: A header right-click removes the column from the profile. The other choices do not change columns.
+      - id: ws-remove-column-app
+        kind: application
+        format: tfgrid
+        prompt: Which actions apply to a column header right-click menu in the video?
+        labels: [Mentioned, Not mentioned]
+        rows:
+          - statement: Uncheck the column so it disappears
+            answer: 0
+          - statement: Remove Column from this profile
+            answer: 0
+          - statement: Create a new coloring rule from the column
+            answer: 1
+        explanation: The presenter shows hiding the column and removing it, not creating coloring rules there.

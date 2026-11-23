@@ -1,0 +1,1154 @@
+concepts:
+  - id: mem-why
+    title: Why memory matters
+    source: memory-video#00:01
+    variants:
+      - id: mem-why-def
+        kind: definition
+        format: mcq
+        prompt: Why is memory so valuable in an investigation?
+        choices:
+          - Everything done on a computer, such as files opened, programs launched and data entered, passes through memory at some point.
+          - Memory keeps an organised file system, such as NTFS, that records every file the user ever opened.
+          - Memory is permanent storage, so its contents survive a reboot unchanged.
+          - Memory images are always small enough to read by hand without any tools.
+        answer: 0
+        explanation: Every action traverses memory, so a dump can reveal artifacts. Memory has no organised file system like NTFS, which is the disk-forensics approach.
+      - id: mem-why-sit
+        kind: situational
+        format: mcq
+        prompt: Dana is told a suspect's laptop was seized while still powered on, and a colleague says the machine's RAM should be dumped before it is shut down. What is the colleague's reasoning?
+        choices:
+          - Data the user entered and programs they launched pass through memory, so a dump can yield artifacts.
+          - Powering off a laptop always deletes the whole disk image.
+          - RAM holds the registry hives in a format that only disk tools can read.
+          - A memory dump is the only way to find out which operating system is installed.
+        answer: 0
+        explanation: Anything the user did traverses memory, so capturing it can recover artifacts that never reached disk. The other choices invent claims the presenter does not make.
+      - id: mem-why-tf
+        kind: application
+        format: tfgrid
+        prompt: Mark each statement about memory forensics as True or False, following the presenter.
+        rows:
+          - statement: Every file opened and every program launched traverses memory at some point.
+            answer: 0
+          - statement: Memory has a nicely organised file system like ext4 or NTFS.
+            answer: 1
+          - statement: Memory forensics is probably the most important advancement in digital forensics since the field began.
+            answer: 0
+        explanation: Memory has no organised file system, which is why plugins are needed to parse a dump and extract artifacts.
+
+  - id: mem-tools
+    title: Memory analysis tools
+    source: memory-video#00:24
+    variants:
+      - id: mem-tools-def
+        kind: definition
+        format: mcq
+        prompt: Which describes Rekall?
+        choices:
+          - A fork of the Volatility project from Google and a key component of the GRR project.
+          - A free Windows memory analysis tool from FireEye with a point-and-shoot approach.
+          - A tool that acquires a Windows memory image and needs administrator rights.
+          - A Python plugin that builds a super timeline from timestamped artifacts.
+        answer: 0
+        explanation: Rekall is Google's fork of Volatility and part of GRR. The second choice describes Redline.
+      - id: mem-tools-id
+        kind: identification
+        format: typed
+        prompt: "Name the free Windows memory analysis tool from FireEye that takes a higher-level, point-and-shoot approach."
+        answers: [Redline, FireEye Redline, Red Line]
+        source: memory-video#01:51
+        explanation: Redline is FireEye's free GUI memory analysis tool, whereas Volatility is the command-line framework with more in-depth analysis.
+      - id: mem-tools-match
+        kind: application
+        format: match
+        prompt: Match each tool to its description.
+        tiles: [Volatility, Redline, Rekall, FTK Imager]
+        targets:
+          - label: Command-line memory analysis framework with plugins, used for the whole demonstration
+            answer: 0
+          - label: Free FireEye tool with a point-and-shoot approach
+            answer: 1
+          - label: Google's fork of Volatility, part of the GRR project
+            answer: 2
+        explanation: FTK Imager is a distractor because it acquires memory rather than analysing it.
+
+  - id: mem-acquisition
+    title: Acquisition versus analysis
+    source: memory-video#00:50
+    variants:
+      - id: mem-acquisition-def
+        kind: definition
+        format: mcq
+        prompt: What is the relationship between Volatility and memory acquisition?
+        choices:
+          - Volatility is not a memory acquisition tool; the image is captured with another tool and then analysed with it.
+          - Volatility captures live RAM itself and then analyses it in a single step.
+          - Volatility acquires memory only on Windows XP and Server 2003.
+          - Volatility must be installed on the target machine to capture its RAM.
+        answer: 0
+        explanation: Acquisition uses tools such as FTK Imager or DumpIt; Volatility only analyses the resulting file.
+      - id: mem-acquisition-sit
+        kind: situational
+        format: mcq
+        prompt: Priya has a suspect workstation still running and wants a memory image from it to take back to the lab. Which tool fits that step?
+        choices:
+          - FTK Imager
+          - Redline MRI
+          - Volatility pslist
+          - Rekall
+        answer: 0
+        explanation: FTK Imager is one of the acquisition tools named. Redline, Rekall and Volatility analyse an image that has already been captured.
+      - id: mem-acquisition-multi
+        kind: application
+        format: multi
+        prompt: Which three are memory acquisition tools named in the video? (Choose three.)
+        choices:
+          - DumpIt
+          - Belkasoft Live RAM Capturer
+          - WinPmem
+          - Volatility
+          - Redline
+        answers: [0, 1, 2]
+        explanation: DumpIt, Belkasoft Live RAM Capturer and WinPmem capture memory. Volatility and Redline analyse images.
+      - id: mem-acquisition-tf
+        kind: application
+        format: tfgrid
+        prompt: Mark each statement about acquiring a memory image as True or False.
+        source: memory-video#01:09
+        rows:
+          - statement: Acquiring a memory image on a workstation needs administrative privileges.
+            answer: 0
+          - statement: This need is one reason not to give an enterprise's general users local admin.
+            answer: 0
+          - statement: Volatility is the tool used to capture the image.
+            answer: 1
+        explanation: Admin rights are needed to capture memory, and Volatility only analyses the image.
+
+  - id: mem-version
+    title: Volatility version and platform
+    source: memory-video#01:24
+    variants:
+      - id: mem-version-def
+        kind: definition
+        format: mcq
+        prompt: Which version of Volatility does the presenter run, and what does it support?
+        choices:
+          - Version 2.6, the newest at the time to support Windows 10 and Windows Server 2016.
+          - Version 3.0, which identifies profiles from symbol tables.
+          - Version 2.0, which supports only Windows XP and Server 2003.
+          - Version 1.0, which is a graphical point-and-shoot tool.
+        answer: 0
+        source: memory-video#01:40
+        explanation: The video uses Volatility 2.6 (Volatility 3 works from symbol tables and has no profiles, but is not what the presenter runs).
+      - id: mem-version-sit
+        kind: situational
+        format: mcq
+        prompt: Omar finds a Windows Server 2016 memory image in a case file and checks the lab's tooling notes. Which Volatility release does the video treat as capable of parsing it?
+        choices:
+          - Volatility 2.6
+          - Volatility 2.0 for XP
+          - Rekall 1.0
+          - Redline MRI
+        answer: 0
+        source: memory-video#01:40
+        explanation: Version 2.6 supports Windows 10 and Server 2016 per the video. Redline and Rekall are separate tools.
+      - id: mem-version-id
+        kind: identification
+        format: typed
+        prompt: "Besides the CI Linux VM, the presenter also uses a SANS workstation that is equally capable of running Volatility. (Give its acronym.)"
+        answers: [SIFT, SANS SIFT, SIFT Workstation, SANS SIFT Workstation]
+        source: memory-video#01:24
+        explanation: The SANS SIFT workstation and the Kali rolling release both include Volatility.
+
+  - id: mem-redline
+    title: Redline versus Volatility
+    source: memory-video#02:05
+    variants:
+      - id: mem-redline-def
+        kind: definition
+        format: mcq
+        prompt: How does Redline differ from Volatility?
+        choices:
+          - Redline gives a higher-level point-and-shoot approach, while Volatility provides more in-depth analysis.
+          - Redline is a command-line framework, while Volatility is a point-and-shoot GUI.
+          - Redline acquires memory images, while Volatility only reads disk images.
+          - Redline supports only Windows XP, while Volatility supports Windows 10.
+        answer: 0
+        explanation: Redline is the free FireEye GUI tool; Volatility is the deeper command-line tool.
+      - id: mem-redline-sit
+        kind: situational
+        format: mcq
+        prompt: Lena is new to memory analysis and wants a graphical, point-and-shoot way to review the same image the presenter is working on. Which tool fits?
+        choices:
+          - Redline
+          - Volatility
+          - FTK Imager
+          - DumpIt
+        answer: 0
+        source: memory-video#01:51
+        explanation: Redline is the GUI option. Volatility is command-line, and FTK Imager and DumpIt only acquire memory.
+      - id: mem-redline-tf
+        kind: application
+        format: tfgrid
+        prompt: Does each statement describe Redline or Volatility?
+        labels: [Redline, Volatility]
+        rows:
+          - statement: Free Windows memory analysis tool from FireEye
+            answer: 0
+          - statement: Provides the more in-depth analysis
+            answer: 1
+          - statement: Takes a higher-level, point-and-shoot approach
+            answer: 0
+        explanation: Redline is the free FireEye tool with the higher-level approach; Volatility provides the more in-depth analysis.
+        source: memory-video#01:51
+
+  - id: mem-plugins
+    title: Plugins and the command line
+    source: memory-video#02:23
+    variants:
+      - id: mem-plugins-def
+        kind: definition
+        format: mcq
+        prompt: Why does Volatility rely on plugins to analyse a memory dump?
+        choices:
+          - Memory has no organised file system like ext4 or NTFS, so plugins parse the dump and extract artifacts of interest.
+          - Memory is stored in NTFS, and plugins mount the file system read-only.
+          - Plugins capture live RAM from the running machine.
+          - Plugins convert each image into a disk image for FTK Imager.
+        answer: 0
+        explanation: Without a file system, each plugin parses a specific structure of the dump. Mounting and acquisition are not what plugins do.
+      - id: mem-plugins-sit
+        kind: situational
+        format: mcq
+        prompt: Marco has a memory image and wants to see which plugins the Volatility 2.6 install in the lab ships with before choosing one. What should Marco run?
+        choices:
+          - volatility -h
+          - volatility -f memdump.mem imageinfo
+          - volatility -f memdump.mem timeliner
+          - volatility --dump-dir=.
+        answer: 0
+        source: memory-video#04:46
+        explanation: The help option lists the default plugins. Vol3 shows its plugins with `vol -h`.
+      - id: mem-plugins-id
+        kind: identification
+        format: typed
+        prompt: "Which option, run on its own, prints the default list of plugins that come with Volatility 2.6? (Give the option, for example -x.)"
+        answers: ["-h", "--help", "-h/--help"]
+        source: memory-video#04:46
+        explanation: The presenter used help without other options to show the default plugin set. Vol3 uses the same `-h` flag.
+
+  - id: mem-imageinfo
+    title: imageinfo and profiles
+    source: memory-video#02:30
+    variants:
+      - id: mem-imageinfo-def
+        kind: definition
+        format: mcq
+        prompt: What does the `imageinfo` plugin do?
+        choices:
+          - It makes a best guess at the correct memory profile for the image so other plugins can parse it.
+          - It dumps the memory associated with a process to disk.
+          - It converts a hibernation file into a raw memory image.
+          - It lists network connections, both open and closed.
+        answer: 0
+        explanation: Volatility 2 needs a profile first, and `imageinfo` suggests one. In Volatility 3 profiles are unnecessary, and `windows.info` is the nearest equivalent.
+      - id: mem-imageinfo-id
+        kind: identification
+        format: typed
+        prompt: Which plugin must be run first so Volatility can suggest the memory profile to use?
+        answers: [imageinfo, image info]
+        explanation: "`imageinfo` suggests profiles; Volatility 3 needs none because it uses symbol tables, and `windows.info` shows the OS details."
+      - id: mem-imageinfo-sit
+        kind: situational
+        format: mcq
+        prompt: Chen runs `volatility -f mem.mem pslist` on an unfamiliar Windows image and gets garbage or nothing back. What was skipped?
+        choices:
+          - Running imageinfo to choose the right profile
+          - Running procdump to extract the executable
+          - Running timeliner to build a timeline
+          - Running dumpfiles to export cached files
+        answer: 0
+        source: memory-video#03:17
+        explanation: With the wrong or no profile, plugins give unexpected results or none. The other plugins do not select a profile.
+      - id: mem-imageinfo-result
+        kind: application
+        format: mcq
+        prompt: In the demo, `imageinfo` returned four suggested profiles, three Windows 10 and one Windows Server 2016. How did the presenter pick the right one?
+        choices:
+          - By knowing the build was Redstone 1, the Anniversary Update (14393).
+          - By running psscan against all four profiles and counting processes.
+          - By choosing whichever suggested profile was listed first.
+          - By running netscan and picking the profile with the most connections.
+        answer: 0
+        source: memory-video#04:05
+        explanation: The presenter knew the build number, so selected the profile for Windows 10 x64 14393 from the suggestions.
+
+  - id: mem-kdbg
+    title: KDBG and EPROCESS
+    source: memory-video#02:58
+    variants:
+      - id: mem-kdbg-def
+        kind: definition
+        format: mcq
+        prompt: What is the KDBG that `imageinfo` searches for?
+        choices:
+          - The kernel debugger block, a structure the Windows kernel uses for debugging.
+          - An EPROCESS block, a memory data block associated with a Windows process.
+          - A registry hive that records GUI application execution.
+          - A hidden driver list that rootkits unlink from the kernel.
+        answer: 0
+        explanation: Analysis of the KDBG lets the software determine the operating system. EPROCESS blocks are per-process structures that plugins like `pslist` locate.
+      - id: mem-kdbg-id
+        kind: identification
+        format: typed
+        prompt: "What are the memory data blocks associated with Windows processes that `pslist` locates? (One word, uppercase.)"
+        answers: [EPROCESS, EPROCESS blocks, EPROCESS data blocks]
+        source: memory-video#03:17
+        explanation: "`pslist` locates EPROCESS blocks, so the wrong profile gives unexpected results."
+      - id: mem-kdbg-sit
+        kind: situational
+        format: mcq
+        prompt: While `imageinfo` runs for several minutes on a 16 GB image, Sasha asks what it is actually searching for to decide the OS. What is the answer?
+        choices:
+          - The kernel debugger block (KDBG)
+          - The hibernation file header
+          - The list of exited processes
+          - The UserAssist registry keys
+        answer: 0
+        explanation: Analysis of the kernel debugger block lets the software determine the OS. The other structures are used by different plugins.
+
+  - id: mem-profile-syntax
+    title: Running a plugin with a profile
+    source: memory-video#04:05
+    variants:
+      - id: mem-profile-syntax-dd
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the Volatility 2.6 command that lists processes using the profile found earlier.
+        template: |-
+          volatility {{0}} memdump.mem {{1}} pslist
+        blanks:
+          - options: ["-f", "-p", "-o"]
+            answer: 0
+          - options: ["--profile=Win10x64_14393", "--dump-dir=.", "--output=text"]
+            answer: 0
+        explanation: "`-f` names the memory file and `--profile=` selects the profile. `-p` is the PID option used with procdump, and `--dump-dir` is the output directory."
+      - id: mem-profile-syntax-typed
+        kind: application
+        format: typed
+        prompt: "Which Volatility 2 option, written `<option>=Win10x64_14393`, tells Volatility which profile to use? (Include the leading dashes.)"
+        answers: ["--profile", "--profile=", "profile"]
+        explanation: "`--profile=` selects the profile; Volatility 3 has no such option because it works from symbol tables."
+      - id: mem-profile-syntax-sit
+        kind: situational
+        format: mcq
+        prompt: Ines has the profile from imageinfo and wants to run a plugin. Which pattern of arguments does the presenter use?
+        choices:
+          - The memory file with -f, then the profile, then the plugin name
+          - The plugin name, then the PID, then the output file
+          - The profile only, with the plugin detected automatically
+          - The plugin name followed by the dump directory
+        answer: 0
+        explanation: Every later plugin is run with the memory file, the profile and the plugin. In Volatility 3 the profile is dropped, giving `vol -f file windows.pslist`.
+
+  - id: mem-pslist
+    title: pslist
+    source: memory-video#05:22
+    variants:
+      - id: mem-pslist-def
+        kind: definition
+        format: mcq
+        prompt: What does the `pslist` plugin do?
+        choices:
+          - It shows a list of the running processes found in the memory image.
+          - It shows a parent and child hierarchy using dots for the levels.
+          - It dumps a process's executable to disk.
+          - It shows kernel drivers that rootkits have hidden.
+        answer: 0
+        explanation: "`pslist` lists processes (Volatility 3: `windows.pslist`). The hierarchy is `pstree`."
+      - id: mem-pslist-id
+        kind: identification
+        format: typed
+        prompt: Which plugin lists the running processes in a Windows memory image, useful when looking for something odd such as malware?
+        answers: [pslist, ps list, windows.pslist]
+        explanation: "`pslist` gives the cursory view of processes; `psscan` gives the in-depth view."
+      - id: mem-pslist-sit
+        kind: situational
+        format: mcq
+        prompt: Hana wants a quick first look at every process running when the memory was captured on a suspected-malware host. Which plugin is the starting point?
+        choices:
+          - pslist
+          - modscan
+          - dumpfiles
+          - timeliner
+        answer: 0
+        explanation: "`pslist` shows processes. `modscan` shows drivers and `dumpfiles` exports cached files."
+
+  - id: mem-list-scan
+    title: List versus scan plugins
+    source: memory-video#05:54
+    variants:
+      - id: mem-list-scan-def
+        kind: definition
+        format: mcq
+        prompt: In general, how do the list and scan versions of a plugin differ?
+        choices:
+          - List provides a more cursory view and scan provides a more in-depth view.
+          - List scans raw memory and scan follows the kernel's lists.
+          - List is for Windows 10 and scan is for Windows XP.
+          - List dumps files and scan only prints them to the screen.
+        answer: 0
+        explanation: Scan plugins go deeper, so `psscan` can find more than `pslist`.
+      - id: mem-list-scan-tf
+        kind: application
+        format: tfgrid
+        prompt: Is each plugin a list-style (cursory) view or a scan-style (in-depth) view?
+        labels: [List (cursory), Scan (in-depth)]
+        rows:
+          - statement: pslist
+            answer: 0
+          - statement: psscan
+            answer: 1
+          - statement: hivelist
+            answer: 0
+          - statement: hivescan
+            answer: 1
+        explanation: "The presenter names `pslist` and `psscan` as the example pair at 05:54, and lists `hivelist` and `hivescan` among the registry plugins; list plugins are the cursory view and scan plugins the in-depth view."
+      - id: mem-list-scan-sit
+        kind: situational
+        format: mcq
+        prompt: Ravi ran `pslist` and saw nothing wrong, but wants the deeper variant of the same idea before closing the case. Which plugin should Ravi run next?
+        choices:
+          - psscan
+          - pstree
+          - procdump
+          - netscan
+        answer: 0
+        explanation: "`psscan` is the in-depth counterpart of `pslist`. `pstree` shows the parent and child hierarchy."
+
+  - id: mem-psscan
+    title: psscan
+    source: memory-video#06:04
+    variants:
+      - id: mem-psscan-def
+        kind: definition
+        format: mcq
+        prompt: What does `psscan` add compared with `pslist`?
+        choices:
+          - It can find additional processes that pslist may not find.
+          - It shows the same processes in a tree using dots for each level.
+          - It dumps every process in the image to disk.
+          - It lists the commands an attacker typed.
+        answer: 0
+        explanation: In the demo about 15 more processes appeared with `psscan` (Volatility 3 name `windows.psscan`). Because it scans memory rather than following the process list, it can reveal unlinked or hidden processes.
+      - id: mem-psscan-sit
+        kind: situational
+        format: mcq
+        prompt: Tomas suspects malware has removed its process from the normal list on a compromised host, because `pslist` shows nothing unusual. Which plugin might still reveal it?
+        choices:
+          - psscan
+          - pstree
+          - cmdscan
+          - netscan
+        answer: 0
+        explanation: "`psscan` scans memory and finds processes `pslist` misses. `pstree` shows the same list as a hierarchy."
+      - id: mem-psscan-id
+        kind: identification
+        format: typed
+        prompt: Which plugin showed about 15 more processes than `pslist` on the demo image?
+        answers: [psscan, ps scan, windows.psscan]
+        source: memory-video#08:54
+        explanation: "`psscan` is the in-depth process plugin; `pslist` is the cursory one."
+      - id: mem-psscan-exit
+        kind: application
+        format: tfgrid
+        prompt: Mark each statement about exited processes in the demo as True or False.
+        source: memory-video#06:27
+        rows:
+          - statement: An exited process can still show up in the output.
+            answer: 0
+          - statement: smss.exe showed an exit time, meaning it was not running when memory was captured.
+            answer: 0
+          - statement: Another smss.exe with a different PID was still running.
+            answer: 0
+          - statement: Exited processes can never be found once they stop running.
+            answer: 1
+        explanation: Exited processes can still be recovered from memory, as `smss.exe` showed.
+
+  - id: mem-svchost
+    title: Spotting a bad svchost.exe
+    source: memory-video#07:08
+    variants:
+      - id: mem-svchost-def
+        kind: definition
+        format: mcq
+        prompt: Which parent process should a legitimate `svchost.exe` always have?
+        choices:
+          - services.exe
+          - explorer.exe
+          - smss.exe
+          - cmd.exe
+        answer: 0
+        explanation: svchost.exe should always be a child of services.exe and never anything else. A parent of explorer.exe would be a red flag.
+      - id: mem-svchost-sit
+        kind: situational
+        format: mcq
+        prompt: In a memory image from host FIN-07, Ahmed sees an `svchost.exe` whose parent is `explorer.exe`, and another process named `scvhost.exe`. How should Ahmed treat them?
+        choices:
+          - Both are red flags, since malware uses svchost.exe or misspellings of it to hide.
+          - Both are normal, because svchost.exe may have any parent.
+          - Only the misspelled one is suspicious, since explorer.exe is a normal parent for svchost.exe.
+          - Neither matters unless the process has exited.
+        answer: 0
+        explanation: A genuine svchost.exe is always under services.exe, and misspellings are a known hiding trick.
+      - id: mem-svchost-tf
+        kind: application
+        format: tfgrid
+        prompt: Is each observation about svchost.exe suspicious (a red flag) or normal?
+        labels: [Red flag, Normal]
+        rows:
+          - statement: Parent process is services.exe
+            answer: 1
+          - statement: Parent process is explorer.exe
+            answer: 0
+          - statement: The process is named scvhost.exe
+            answer: 0
+          - statement: An expected switch such as -k is missing
+            answer: 0
+        explanation: svchost.exe should always have services.exe as its parent and should have certain switches such as -k. Malware often uses misspelled names such as scvhost.exe to hide.
+
+  - id: mem-mri
+    title: Redline MRI
+    source: memory-video#08:05
+    variants:
+      - id: mem-mri-def
+        kind: definition
+        format: mcq
+        prompt: What is the MRI built into Redline?
+        choices:
+          - The Malware Risk Index, which scores items from 0 to 100, with higher meaning riskier.
+          - The Memory Recovery Interface, which converts hibernation files to raw images.
+          - The Magnetic Resonance Imaging view of a memory dump.
+          - The Master Registry Index, which lists all registry hives.
+        answer: 0
+        explanation: The presenter jokes it is not magnetic resonance imaging; it is the Malware Risk Index.
+      - id: mem-mri-id
+        kind: identification
+        format: typed
+        prompt: "Redline's built-in 0 to 100 risk score is known as the Malware ____ ____."
+        answers: [Malware Risk Index, Risk Index, MRI]
+        explanation: A higher score means something is riskier, such as an svchost.exe without services.exe as parent.
+      - id: mem-mri-sit
+        kind: situational
+        format: mcq
+        prompt: Kim opens an image in Redline and sees an svchost.exe flagged in red with a score in the 90s. What most likely triggered it?
+        choices:
+          - Its parent process was not services.exe.
+          - It had already exited before capture.
+          - It had no open network connections.
+          - It was started by the SYSTEM account.
+        answer: 0
+        explanation: The video says a missing services.exe parent would be flagged in red with a high score.
+
+  - id: mem-pstree
+    title: pstree
+    source: memory-video#09:09
+    variants:
+      - id: mem-pstree-def
+        kind: definition
+        format: mcq
+        prompt: How does the `pstree` plugin present processes?
+        choices:
+          - As a hierarchy, with a dot for the root and extra dots for each deeper child level.
+          - As a flat alphabetical list of exited processes.
+          - As a table of listening and established connections.
+          - As a list of drivers with offset, base and size.
+        answer: 0
+        explanation: "`pstree` (Volatility 3 `windows.pstree`) shows parents and children. A flat list is `pslist`."
+      - id: mem-pstree-sit
+        kind: situational
+        format: mcq
+        prompt: Wei wants to confirm that every svchost.exe on a host has services.exe as its parent. Which plugin makes the relationship clearest?
+        choices:
+          - pstree
+          - modscan
+          - memdump
+          - hivelist
+        answer: 0
+        explanation: "`pstree` shows parents and children together. The other plugins don't show process hierarchy."
+      - id: mem-pstree-typed
+        kind: application
+        format: typed
+        prompt: In the demo, services.exe had PID 636. What PPID should each legitimate svchost.exe show?
+        answers: ["636"]
+        explanation: The PPID of each svchost.exe matches the PID of services.exe, showing they live under it.
+      - id: mem-pstree-order
+        kind: application
+        format: order
+        prompt: Put these in order as they would appear from root to deepest in pstree output.
+        items:
+          - ". services.exe (single dot, root)"
+          - ".. svchost.exe (two dots, child)"
+          - "... a child process of that svchost.exe (three dots)"
+        explanation: One dot marks the root, two dots a child, three dots a child of that child.
+
+  - id: mem-cmdscan
+    title: cmdscan
+    source: memory-video#10:12
+    variants:
+      - id: mem-cmdscan-def
+        kind: definition
+        format: mcq
+        prompt: What can the `cmdscan` plugin recover?
+        choices:
+          - Commands an attacker typed at the Windows command line.
+          - The contents of every file cached in memory.
+          - Drivers hidden by rootkits.
+          - The profile of the memory image.
+        answer: 0
+        explanation: "`cmdscan` gathers typed commands (Volatility 3: `windows.cmdscan`). Cached files are `dumpfiles`."
+      - id: mem-cmdscan-id
+        kind: identification
+        format: typed
+        prompt: Which plugin, also written command scan, gathers commands an attacker typed at the Windows command prompt?
+        answers: [cmdscan, command scan, windows.cmdscan]
+        explanation: "`cmdscan` recovers the typed commands; `consoles` also recovers the output."
+      - id: mem-cmdscan-sit
+        kind: situational
+        format: mcq
+        prompt: An intruder on host SRV-02 typed `dir` and then `net user` at a command prompt. Jo wants to see only the commands that were typed. Which plugin does that?
+        choices:
+          - cmdscan
+          - netscan
+          - procdump
+          - hivescan
+        answer: 0
+        explanation: "`cmdscan` lists typed commands. `netscan` is for network connections."
+
+  - id: mem-consoles
+    title: consoles
+    source: memory-video#10:12
+    variants:
+      - id: mem-consoles-def
+        kind: definition
+        format: mcq
+        prompt: What does `consoles` collect that `cmdscan` alone does not?
+        choices:
+          - The entire screen buffer, input and output, such as the directory listing the attacker saw.
+          - The hashes of every process executable.
+          - The list of kernel drivers.
+          - The registry keys for GUI applications.
+        answer: 0
+        source: memory-video#11:07
+        explanation: "`consoles` shows the commands and their output (Volatility 3: `windows.consoles`). `cmdscan` shows only the typed commands."
+      - id: mem-consoles-sit
+        kind: situational
+        format: mcq
+        prompt: Mia found that an attacker ran `dir` and now wants to see the full directory listing the attacker was shown. Which plugin gives it?
+        choices:
+          - consoles
+          - cmdscan
+          - pstree
+          - hivelist
+        answer: 0
+        source: memory-video#11:07
+        explanation: "`consoles` also captures output. `cmdscan` would show only that `dir` was typed."
+      - id: mem-consoles-match
+        kind: application
+        format: match
+        prompt: Match each plugin to what it recovers.
+        tiles: [cmdscan, consoles, pstree, netscan]
+        targets:
+          - label: The commands typed at the command line
+            answer: 0
+          - label: The commands plus the screen buffer output the attacker saw
+            answer: 1
+          - label: Processes arranged as parents and children
+            answer: 2
+        explanation: netscan is the distractor, as it deals with network connections.
+
+  - id: mem-procdump
+    title: procdump
+    source: memory-video#12:07
+    variants:
+      - id: mem-procdump-def
+        kind: definition
+        format: mcq
+        prompt: What does `procdump` write to disk?
+        choices:
+          - The executable of a chosen process, such as a PE file.
+          - The memory the process was using.
+          - Every cached file in the image.
+          - A converted raw memory image.
+        answer: 0
+        explanation: "`procdump` dumps the process's executable (Volatility 3: `windows.pslist --pid N --dump`). `memdump` dumps process memory."
+      - id: mem-procdump-sit
+        kind: situational
+        format: mcq
+        prompt: Samir has found a suspicious svchost.exe with PID 3960 and wants to hash its binary and look it up on VirusTotal. Which plugin extracts the file?
+        choices:
+          - procdump
+          - memdump
+          - dumpfiles
+          - timeliner
+        answer: 0
+        source: memory-video#13:15
+        explanation: "`procdump` recovers the executable that can be hashed. `memdump` yields the process memory instead."
+      - id: mem-procdump-dd
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command that dumps PID 3960 into the current directory.
+        template: |-
+          volatility -f memdump.mem --profile=Win10x64_14393 {{0}} {{1}} 3960 {{2}}=.
+        blanks:
+          - options: [procdump, memdump, pslist]
+            answer: 0
+          - options: ["-p", "-f", "-o"]
+            answer: 0
+          - options: ["--dump-dir", "--profile", "--output-file"]
+            answer: 0
+        explanation: "`procdump` takes `-p` for the PID and `--dump-dir` for the output directory. After dumping, `file` confirmed a PE32+ executable."
+      - id: mem-procdump-typed
+        kind: application
+        format: typed
+        prompt: "After dumping the process, the presenter ran a Linux command on the output file to confirm it was a Windows PE executable. What was the command? (One word.)"
+        answers: [file]
+        source: memory-video#13:00
+        explanation: "`file` reported a PE32+ executable for x86-64 Windows."
+
+  - id: mem-memdump
+    title: memdump
+    source: memory-video#13:15
+    variants:
+      - id: mem-memdump-def
+        kind: definition
+        format: mcq
+        prompt: What does `memdump` do?
+        choices:
+          - It dumps the memory associated with a process to disk, instead of its executable.
+          - It dumps the process's executable file.
+          - It dumps all cached files out of memory.
+          - It lists kernel drivers that were unloaded.
+        answer: 0
+        explanation: "`memdump` (Volatility 3: `windows.memmap --pid N --dump`) saves a process's memory. `procdump` saves the executable."
+      - id: mem-memdump-sit
+        kind: situational
+        format: mcq
+        prompt: Nadia's team is hunting for evidence of EternalBlue and WannaCry in the memory of PID 3960, and wants to run `strings` over what the process held in RAM. Which plugin supplies that?
+        choices:
+          - memdump
+          - procdump
+          - modscan
+          - imagecopy
+        answer: 0
+        source: memory-video#14:14
+        explanation: "`memdump` writes out the process memory, where indicators of compromise may show. `procdump` gives only the binary."
+      - id: mem-memdump-id
+        kind: identification
+        format: typed
+        prompt: Which plugin dumped PID 3960's memory to a file named 3960.dmp?
+        answers: [memdump, mem dump]
+        source: memory-video#14:27
+        explanation: "`memdump` outputs the memory of the process, in the demo named for its PID."
+      - id: mem-memdump-match
+        kind: application
+        format: match
+        prompt: Match each dumping plugin to what it writes to disk.
+        tiles: [procdump, memdump, dumpfiles, imagecopy]
+        targets:
+          - label: The process's executable
+            answer: 0
+          - label: The memory used by the process
+            answer: 1
+          - label: Cached files out of memory
+            answer: 2
+        source: memory-video#14:41
+        explanation: imagecopy is the distractor, since it converts an address space to a raw image.
+
+  - id: mem-dumpfiles
+    title: dumpfiles
+    source: memory-video#14:41
+    variants:
+      - id: mem-dumpfiles-def
+        kind: definition
+        format: mcq
+        prompt: What does `dumpfiles` do?
+        choices:
+          - It dumps all files available in memory, including cached files, and needs no PID.
+          - It dumps one process's executable chosen by PID.
+          - It dumps the memory of a single process.
+          - It lists network connections seen in memory.
+        answer: 0
+        explanation: "`dumpfiles` takes the dump directory but no PID (Volatility 3: `windows.dumpfiles`). Process-specific dumping is `procdump` or `memdump`."
+      - id: mem-dumpfiles-sit
+        kind: situational
+        format: mcq
+        prompt: Olu wants to recover files and programs that were frequently run on a suspect machine and are still cached in RAM, without picking any PID. Which plugin is the fit?
+        choices:
+          - dumpfiles
+          - procdump
+          - pstree
+          - cmdscan
+        answer: 0
+        explanation: Frequently run programs are cached in memory, and `dumpfiles` exports them all. `procdump` handles only one process.
+      - id: mem-dumpfiles-id
+        kind: identification
+        format: typed
+        prompt: Which plugin dumps all files, including cached ones, out of memory and needs only a dump directory?
+        answers: [dumpfiles, dump files, windows.dumpfiles]
+        explanation: "`dumpfiles` is given `--dump-dir` just like `procdump`, but no PID."
+
+  - id: mem-modscan
+    title: modscan
+    source: memory-video#15:19
+    variants:
+      - id: mem-modscan-def
+        kind: definition
+        format: mcq
+        prompt: What does `modscan` show?
+        choices:
+          - Kernel modules (drivers), including unloaded ones and those hidden or unlinked by rootkits.
+          - Running user processes and their exit times.
+          - Listening and established TCP and UDP connections.
+          - Timestamped artifacts for a super timeline.
+        answer: 0
+        explanation: "`modscan` (Volatility 3: `windows.modscan`) scans for drivers. A rootkit can unlink a driver from the normal list but scanning can still find it."
+      - id: mem-modscan-sit
+        kind: situational
+        format: mcq
+        prompt: Elise suspects a rootkit has unlinked its driver from the usual kernel module list on host DC-01. Which plugin should Elise run to find it?
+        choices:
+          - modscan
+          - pslist
+          - netscan
+          - consoles
+        answer: 0
+        explanation: "`modscan` finds unloaded and hidden drivers. `pslist` shows processes, not drivers."
+      - id: mem-modscan-id
+        kind: identification
+        format: typed
+        prompt: "The output of this plugin lists offset, name, base, size and file for drivers. Which plugin is it?"
+        answers: [modscan, mod scan, windows.modscan]
+        source: memory-video#16:19
+        explanation: "`modscan` output columns include offset, name, base, size and file."
+
+  - id: mem-nofile
+    title: Process with no mapped file on disk
+    source: memory-video#15:53
+    variants:
+      - id: mem-nofile-def
+        kind: definition
+        format: mcq
+        prompt: What can it indicate when a running process has no mapped file on disk?
+        choices:
+          - It exists only in memory, which may point to process injection or something else suspicious.
+          - It is a normal Windows service and can be ignored.
+          - It is an exited process whose entry was recycled.
+          - It was captured by procdump and then deleted.
+        answer: 0
+        explanation: A process with no backing file is a red flag, because it may have been injected.
+      - id: mem-nofile-sit
+        kind: situational
+        format: mcq
+        prompt: Gabe sees an active process on workstation HR-12 with a normal-looking name, but nothing on its disk corresponds to it. What should Gabe suspect?
+        choices:
+          - Process injection
+          - A missing profile
+          - An unloaded driver
+          - A hibernation file
+        answer: 0
+        explanation: A process that exists only in memory is a possible sign of injection. The other choices are not tied to a missing file on disk.
+      - id: mem-nofile-tf
+        kind: application
+        format: tfgrid
+        prompt: Mark each statement about a process with no mapped file on disk as True or False.
+        rows:
+          - statement: It only exists in memory.
+            answer: 0
+          - statement: It can be a red flag for process injection.
+            answer: 0
+          - statement: It always means the process has exited.
+            answer: 1
+        explanation: The presenter lists it as something fishy to look out for.
+
+  - id: mem-netscan
+    title: netscan
+    source: memory-video#17:21
+    variants:
+      - id: mem-netscan-def
+        kind: definition
+        format: mcq
+        prompt: What does `netscan` show on newer Windows?
+        choices:
+          - Listening and established connections, plus past (closed) ones, for TCP and UDP, with the owning PID.
+          - Only the current established TCP connections, without the owning process.
+          - The commands an attacker typed at the command line.
+          - The drivers loaded in the kernel.
+        answer: 0
+        explanation: "`netscan` (Volatility 3: `windows.netscan`) shows listening, established and past connections along with the PID."
+      - id: mem-netscan-sit
+        kind: situational
+        format: mcq
+        prompt: Pia suspects malware on host WS-31 is beaconing out, and wants to see remote addresses and which process owns each connection. Which plugin?
+        choices:
+          - netscan
+          - modscan
+          - cmdscan
+          - timeliner
+        answer: 0
+        source: memory-video#17:34
+        explanation: "`netscan` lists connections with the owning PID, which can then be passed to procdump or memdump."
+      - id: mem-netscan-id
+        kind: identification
+        format: typed
+        prompt: Which plugin should be used for network connections on newer Windows versions?
+        answers: [netscan, net scan, windows.netscan]
+        source: memory-video#16:48
+        explanation: The older connection plugins only work on XP and Server 2003.
+      - id: mem-netscan-pid
+        kind: application
+        format: order
+        prompt: Put these steps in order for following a suspicious listening connection to its process.
+        source: memory-video#18:19
+        items:
+          - Run netscan and spot the suspicious listening connection
+          - Read the PID of the process that owns it
+          - Dump that process with procdump or memdump for further analysis
+        explanation: The PID in the netscan output lets you jump to procdump and memdump for further analysis.
+
+  - id: mem-netscan-legacy
+    title: Legacy network plugins
+    source: memory-video#16:48
+    variants:
+      - id: mem-netscan-legacy-def
+        kind: definition
+        format: mcq
+        prompt: Which statement is true about `connections`, `connscan`, `sockets` and `sockscan`?
+        choices:
+          - They are network plugins for Windows XP and Windows Server 2003 only.
+          - They are the preferred plugins for Windows 10 network connections.
+          - They dump files cached in memory.
+          - They convert hibernation files to raw images.
+        answer: 0
+        explanation: Newer Windows needs `netscan`. These four plugins were for XP and Server 2003.
+      - id: mem-netscan-legacy-sit
+        kind: situational
+        format: mcq
+        prompt: Ben is given a memory image from a Windows Server 2003 machine and needs its network connections. Which plugin family from the video fits?
+        choices:
+          - connscan and sockscan
+          - netscan
+          - hivelist
+          - timeliner
+        answer: 0
+        source: memory-video#19:20
+        explanation: Server 2003 uses the older connection and socket plugins; `netscan` is for newer Windows.
+      - id: mem-netscan-legacy-multi
+        kind: application
+        format: multi
+        prompt: Which three plugins are only for Windows XP and Server 2003 network data? (Choose three.)
+        choices:
+          - connections
+          - sockets
+          - sockscan
+          - netscan
+          - modscan
+        answers: [0, 1, 2]
+        source: memory-video#19:20
+        explanation: "`connections`, `connscan`, `sockets` and `sockscan` are the legacy plugins. `netscan` is the one for newer Windows."
+
+  - id: mem-registry
+    title: Registry analysis in memory
+    source: memory-video#19:20
+    variants:
+      - id: mem-registry-def
+        kind: definition
+        format: mcq
+        prompt: Which registry artifact shows evidence of GUI-based application execution?
+        choices:
+          - UserAssist
+          - ShellBags
+          - ShimCache
+          - hivelist
+        answer: 0
+        explanation: UserAssist shows GUI application execution. ShellBags shows Explorer file paths viewed in the GUI.
+      - id: mem-registry-match
+        kind: application
+        format: match
+        prompt: Match each registry artifact to what it shows.
+        tiles: [UserAssist, ShellBags, RegRipper, modscan]
+        targets:
+          - label: Evidence of GUI-based application execution
+            answer: 0
+          - label: Windows Explorer file paths viewed in the GUI
+            answer: 1
+          - label: Tool run against registry hives from disk-based forensics
+            answer: 2
+        source: memory-video#19:56
+        explanation: RegRipper is the disk-based tool run against hives, not an artifact. modscan is the distractor, a driver plugin.
+      - id: mem-registry-sit
+        kind: situational
+        format: mcq
+        prompt: Aiko only has a memory dump, not the disk, but wants to see which GUI applications a user launched. Which plugin helps?
+        choices:
+          - userassist
+          - modscan
+          - dumpfiles
+          - netscan
+        answer: 0
+        source: memory-video#20:20
+        explanation: Registry artifacts such as UserAssist can be extracted from memory too. Volatility 3 uses `windows.registry.userassist`.
+      - id: mem-registry-multi
+        kind: application
+        format: multi
+        prompt: Which three are registry plugins built into Volatility 2.6 according to the video? (Choose three.)
+        choices:
+          - hivelist
+          - hivescan
+          - shimcache
+          - consoles
+          - memdump
+        answers: [0, 1, 2]
+        source: memory-video#20:20
+        explanation: hivelist, hivescan and shimcache are registry plugins. consoles and memdump are not.
+
+  - id: mem-imagecopy
+    title: imagecopy
+    source: memory-video#20:53
+    variants:
+      - id: mem-imagecopy-def
+        kind: definition
+        format: mcq
+        prompt: What does `imagecopy` do?
+        choices:
+          - It converts an existing address space, such as a hibernation file, crash dump or VMware snapshot, to a raw memory image.
+          - It suggests the correct profile for a memory image.
+          - It dumps the memory associated with a process.
+          - It extracts timestamped artifacts out of memory.
+        answer: 0
+        explanation: "`imagecopy` is not `imageinfo`. It is the Volatility 2 conversion route; see the lesson's Correction for Volatility 3."
+      - id: mem-imagecopy-sit
+        kind: situational
+        format: mcq
+        prompt: Rhea recovers a VMware snapshot file from a seized server and wants Volatility 2.6 to read it as a normal memory dump. Which plugin converts it?
+        choices:
+          - imagecopy
+          - imageinfo
+          - procdump
+          - hivedump
+        answer: 0
+        explanation: "`imagecopy` converts snapshots, crash dumps and hibernation files to a raw image. `imageinfo` only suggests a profile."
+      - id: mem-imagecopy-id
+        kind: identification
+        format: typed
+        prompt: "Not to be confused with imageinfo, this plugin converts an existing address space into a raw memory image. Which plugin?"
+        answers: [imagecopy, image copy]
+        explanation: "`imagecopy` converts; `imageinfo` identifies."
+
+  - id: mem-hiberfil
+    title: Hibernation file
+    source: memory-video#21:12
+    variants:
+      - id: mem-hiberfil-def
+        kind: definition
+        format: mcq
+        prompt: What is the hibernation file (hiberfil.sys) as described in the video?
+        choices:
+          - A compressed copy of memory saved out to disk.
+          - A raw copy of the registry hives.
+          - A log of commands typed at the command line.
+          - A list of all loaded kernel drivers.
+        answer: 0
+        explanation: It is literally a compressed copy of memory saved to disk, so it holds a wealth of information.
+      - id: mem-hiberfil-sit
+        kind: situational
+        format: mcq
+        prompt: Carla is imaging the disk of a laptop that was powered off, so no RAM can be captured, and Carla finds hiberfil.sys in the root. Why should Carla grab it?
+        choices:
+          - It is a compressed copy of memory that can be converted and analysed with the same plugins.
+          - It holds the suspect's browser history in plain text.
+          - It contains the Volatility profile for the machine.
+          - It records every command typed at the prompt.
+        answer: 0
+        explanation: The presenter converts it with `imagecopy`, then runs the plugins.
+      - id: mem-hiberfil-id
+        kind: identification
+        format: typed
+        prompt: Which file on disk is a compressed copy of memory saved out when Windows hibernates?
+        answers: [hiberfil.sys, hiberfil, hibernation file, hyberfil.sys]
+        explanation: The hibernation file is worth taking off the disk in any investigation.
+
+  - id: mem-timeliner
+    title: timeliner
+    source: memory-video#21:49
+    variants:
+      - id: mem-timeliner-def
+        kind: definition
+        format: mcq
+        prompt: What does `timeliner` do?
+        choices:
+          - It extracts timestamped artifacts from memory, which can feed a Plaso super timeline.
+          - It lists the commands typed at a command prompt.
+          - It dumps every cached file in the image.
+          - It converts a crash dump into a raw image.
+        answer: 0
+        explanation: "`timeliner` (Volatility 3: `timeliner.Timeliner`) output can be combined with disk artifacts in a super timeline."
+      - id: mem-timeliner-sit
+        kind: situational
+        format: mcq
+        prompt: Vikram has a disk timeline built with log2timeline and wants to merge in events from memory that carry timestamps. Which Volatility plugin supplies them?
+        choices:
+          - timeliner
+          - cmdscan
+          - modscan
+          - imagecopy
+        answer: 0
+        explanation: "`timeliner` pulls timestamped artifacts from memory for a comprehensive timeline. `imagecopy` only converts formats."
+      - id: mem-timeliner-id
+        kind: identification
+        format: typed
+        prompt: "Which tool, named in the video, builds the super timeline that timeliner output can be fed into?"
+        answers: [Plaso, plaso, log2timeline, Plaso log2timeline]
+        source: memory-video#22:05
+        explanation: Plaso (`log2timeline`) combines disk and memory timestamps into one view.
+
+  - id: mem-vol3
+    title: Volatility 3 equivalents (correction, not in the video)
+    source: memory-video#04:05
+    variants:
+      - id: mem-vol3-def
+        kind: definition
+        format: mcq
+        prompt: "Correction to the video (not covered in it): how does Volatility 3 know which operating system a memory image came from?"
+        choices:
+          - From symbol tables, so no profile is needed.
+          - From a profile chosen with --profile=.
+          - From the imageinfo plugin, which must run first.
+          - From the hibernation file of the machine.
+        answer: 0
+        explanation: Volatility 2 needs `imageinfo` and `--profile=`. Volatility 3 uses symbol tables, and `windows.info` shows OS details.
+      - id: mem-vol3-match
+        kind: application
+        format: match
+        prompt: "Correction to the video (not covered in it): match each Volatility 2 plugin to its Volatility 3 equivalent."
+        tiles: [windows.psscan, windows.info, windows.pstree, windows.netscan, windows.cmdline]
+        targets:
+          - label: imageinfo
+            answer: 1
+          - label: psscan
+            answer: 0
+          - label: pstree
+            answer: 2
+          - label: netscan
+            answer: 3
+        explanation: "Vol3 plugin names are prefixed by OS. `windows.cmdline` is the distractor; it shows each process's launch command line and is not an equivalent of these plugins."
+      - id: mem-vol3-typed
+        kind: application
+        format: typed
+        prompt: "Correction to the video (not covered in it): in Volatility 3, what plugin name replaces `pslist`? (Give the full name.)"
+        answers: [windows.pslist]
+        explanation: Volatility 3 prefixes plugins with the OS, for example `vol -f mem.mem windows.pslist`.

@@ -1,0 +1,1671 @@
+concepts:
+  - id: df-trace
+    title: Every interaction leaves a trace
+    source: forensics-video#00:00
+    variants:
+      - id: df-trace-def
+        kind: definition
+        format: mcq
+        prompt: Which fundamental forensic principle does the presenter say all evidence on a device comes back to?
+        choices:
+          - Every interaction leaves a trace
+          - Digital evidence must only be analysed on a copy
+          - Every artifact must be verified by its hash value
+          - Anti-forensic tools always leave their own artifacts
+        answer: 0
+        explanation: Program execution, downloads, browsing, USB use and more all come back to the idea that every interaction leaves a trace. Working on copies and hashing are handling rules, not that principle.
+      - id: df-trace-sit
+        kind: situational
+        format: mcq
+        prompt: Mei plugs a removable drive into an office laptop, copies a spreadsheet and unplugs it after a minute. An examiner later says the device and how it was used can still be learned from the laptop. Which idea does that rest on?
+        choices:
+          - Every interaction leaves a trace
+          - Hashing proves integrity years later
+          - Triage images are faster than full disk images
+          - Prefetch files speed up loading
+        answer: 0
+        explanation: Plugging in a USB gives information about the removable device and its use because interactions leave traces. Hashing and triage speed are unrelated to why the evidence exists.
+      - id: df-trace-multi
+        kind: application
+        format: multi
+        prompt: Which three are named as evidence left behind by interacting with a device? (Choose three.)
+        choices:
+          - Evidence of program execution
+          - Evidence of file download
+          - Browser history and saved web forms
+          - The hash value of a forensic image
+          - Chain of custody paperwork
+        answers: [0, 1, 2]
+        explanation: The hash and chain of custody paperwork are created by the examiner when handling evidence, not left by the user's activity.
+
+  - id: df-locard
+    title: Locard's exchange principle
+    source: forensics-video#01:08
+    variants:
+      - id: df-locard-def
+        kind: definition
+        format: mcq
+        prompt: Which describes **Locard's exchange principle**?
+        choices:
+          - When any two objects come into contact, there is always a transfer of material between them
+          - Analysis must be done on an exact bit-for-bit copy of the original media
+          - Attempts to cover tracks create their own artifacts
+          - A unique cryptographic fingerprint is generated when evidence is acquired
+        answer: 0
+        explanation: Locard's principle is about transfer of material on contact. The other choices describe imaging, anti-forensics and hashing.
+      - id: df-locard-sit
+        kind: situational
+        format: mcq
+        prompt: A detective finds blue carpet fibers from a burgled flat on a suspect's jacket and a smudge of the suspect's skin cells on the window latch, although the suspect says they were never inside. Which principle explains why this physical evidence exists?
+        choices:
+          - Locard's exchange principle
+          - Chain of custody
+          - Time stomping
+          - Forensic imaging
+        answer: 0
+        explanation: Contact transfers material in both directions, even unconsciously. Chain of custody is about documenting handling, not about how the traces got there.
+      - id: df-locard-id
+        kind: identification
+        format: typed
+        prompt: "The principle named after a French pioneer of forensic science, stating that when any two objects come into contact there is always a transfer of material between them."
+        answers: [Locard's exchange principle, Locards exchange principle, Locard exchange principle, Locard's principle, exchange principle, the exchange principle]
+        explanation: It is Locard's exchange principle, the basis of essentially all forensic work.
+      - id: df-locard-tf
+        kind: application
+        format: tfgrid
+        prompt: True or false about Locard's exchange principle?
+        rows:
+          - statement: It was coined long before modern computing existed.
+            answer: 0
+          - statement: It applies just as strongly to digital forensics.
+            answer: 0
+          - statement: The transfer only happens if it is visible to the naked eye.
+            answer: 1
+          - statement: It applies only to physical crime scenes.
+            answer: 1
+        explanation: The exchange happens all the time, even when invisible, and in digital forensics it appears as digital artifacts.
+
+  - id: df-artifacts
+    title: Digital artifacts as witnesses
+    source: forensics-video#02:33
+    variants:
+      - id: df-artifacts-def
+        kind: definition
+        format: mcq
+        prompt: In the presenter's analogy, what are digital artifacts?
+        choices:
+          - Individual witnesses an examiner can interview to piece together the story
+          - Exact bit-for-bit copies of the original evidence media
+          - Cryptographic fingerprints proving that evidence is unchanged
+          - Tools that securely overwrite files so they cannot be recovered
+        answer: 0
+        explanation: Each artifact is a witness telling a fragment of the story. Forensic images and hashes are how evidence is preserved, not the witnesses.
+      - id: df-artifacts-sit
+        kind: situational
+        format: mcq
+        prompt: Priya finds a registry entry, a Prefetch file and a log line. Each one alone shows only a small fragment of what a user did. What should Priya do with them to build the story?
+        choices:
+          - Correlate and validate them against each other
+          - Hash each of them separately
+          - Overwrite them with several passes
+          - Ignore all but the largest one
+        answer: 0
+        explanation: Artifacts are insignificant on their own but tell a story when correlated and validated. Hashing is for proving integrity of an image.
+      - id: df-artifacts-multi
+        source: forensics-video#03:09
+        kind: application
+        format: multi
+        prompt: Which three are named as examples of digital artifacts? (Choose three.)
+        choices:
+          - Registry keys updated, modified or deleted
+          - Prefetch files
+          - Link files and shell items
+          - A hash value of the evidence
+          - Chain of custody forms
+        answers: [0, 1, 2]
+        explanation: Registry keys, Prefetch files and shell items or link files are artifacts. The hash and chain of custody documents belong to evidence handling.
+
+  - id: df-antiforensics
+    title: Anti-forensics leaves its own traces
+    source: forensics-video#04:10
+    variants:
+      - id: df-anti-def
+        kind: definition
+        format: mcq
+        prompt: What does the presenter say about anti-forensic techniques?
+        choices:
+          - They leave their own artifacts, which an examiner can find
+          - They remove every trace of the user's actions from the system
+          - They only affect files stored on removable media
+          - They cannot be detected once a hash value is generated
+        answer: 0
+        explanation: Log clearing, wiping tools and time stomping each leave their own indicators.
+      - id: df-anti-sit
+        kind: situational
+        format: mcq
+        prompt: At Northwind, an examiner sees a security log with normal entries until 01:58 and again from 03:31, with nothing at all in between. Which anti-forensic technique does this gap suggest?
+        choices:
+          - Log clearing
+          - Time stomping
+          - File wiping
+          - Registry clearing
+        answer: 0
+        explanation: Log clearing leaves big gaping holes and gaps in a log file. Time stomping changes metadata instead.
+      - id: df-anti-match
+        kind: application
+        format: match
+        prompt: Match each anti-forensic technique to the trace it leaves.
+        tiles: [Log clearing, File wiping tools, Time stomping, Imaging]
+        targets:
+          - label: Big gaping holes and gaps in a log file
+            answer: 0
+          - label: Very obvious indicators of the tool if you know what to look for
+            answer: 1
+          - label: Altered metadata that can be detected by digging into the system
+            answer: 2
+        explanation: Imaging is a legitimate acquisition step, not an anti-forensic technique.
+
+  - id: df-btk
+    title: The BTK killer case
+    source: forensics-video#04:54
+    variants:
+      - id: df-btk-def
+        kind: definition
+        format: mcq
+        prompt: According to the presenter, what ultimately led to the capture of Dennis Rader (the BTK killer)?
+        choices:
+          - Metadata in a deleted Word document on a floppy disk Rader sent
+          - A fingerprint left at a crime scene
+          - DNA found at a crime scene
+          - A hash value that matched a known suspect
+        answer: 0
+        explanation: It was digital trace evidence, not a fingerprint or DNA. The metadata referenced a church and Rader's first name as author.
+      - id: df-btk-sit
+        kind: situational
+        format: mcq
+        prompt: An anonymous letter writer mails investigators a floppy disk, sure it cannot be traced. The visible files are clean, but the disk is examined forensically. Which kind of finding could expose the sender?
+        choices:
+          - Metadata in a deleted document still on the disk
+          - A RunMRU entry from the sender's laptop
+          - A Prefetch file for the sender's browser
+          - A USN journal entry on the investigators' machine
+        answer: 0
+        explanation: In the BTK case, metadata in a deleted Word document, unknown to the sender, named the author and a church. The other artifacts are Windows artifacts not found on the disk.
+      - id: df-btk-id
+        kind: identification
+        format: typed
+        prompt: "The metadata that exposed the BTK killer was embedded in a deleted Microsoft ____ document on the floppy disk."
+        answers: [Word, Microsoft Word, Word document]
+        explanation: The deleted Word document's metadata named the church and the author's first name.
+
+  - id: df-chain
+    title: Chain of custody
+    source: forensics-video#07:12
+    variants:
+      - id: df-chain-def
+        kind: definition
+        format: mcq
+        prompt: What is chain of custody documentation used for?
+        choices:
+          - To prove nothing changed between seizure of evidence and court
+          - To generate a unique cryptographic fingerprint of the evidence
+          - To roll up related artifacts into a single timeline
+          - To make an exact bit-for-bit copy of the media
+        answer: 0
+        explanation: Chain of custody, with packaging and acquisition procedures, proves the evidence was not changed. The hash is a separate integrity check.
+      - id: df-chain-sit
+        kind: situational
+        format: mcq
+        prompt: A prosecutor asks Lena to show that a seized laptop was not altered between the day of seizure and the hearing eight months later. Which documentation backs this up?
+        choices:
+          - Chain of custody documentation
+          - The Run dialog history
+          - The LNK files in the Recent folder
+          - The Prefetch folder
+        answer: 0
+        explanation: Chain of custody records the handling from seizure to court. The other items are artifacts about the user's activity.
+      - id: df-chain-tf
+        kind: application
+        format: tfgrid
+        prompt: Do these apply to physical evidence or digital evidence?
+        labels: [Physical evidence, Digital evidence]
+        rows:
+          - statement: Examining it can alter it
+            answer: 0
+          - statement: Some tests are destructive and give only one opportunity
+            answer: 0
+          - statement: Analysis is performed on an exact bit-for-bit copy
+            answer: 1
+          - statement: Once properly acquired, later analysis is non-destructive
+            answer: 1
+        explanation: Both need chain of custody, but only digital evidence can be copied exactly so analysis never touches the original.
+
+  - id: df-imaging
+    title: Imaging and working on copies
+    source: forensics-video#07:37
+    variants:
+      - id: df-imaging-def
+        kind: definition
+        format: mcq
+        prompt: Why is analysis of digital evidence inherently non-destructive?
+        choices:
+          - Examiners work only on an exact bit-for-bit copy, never on the original media
+          - Examiners only look at artifacts that cannot be changed by anyone
+          - A hash value prevents anything from being modified
+          - Examiners use a single read-only tool for all of the analysis
+        answer: 0
+        explanation: Once data is acquired by creating a forensic image, the analysis runs on the copy. The hash proves integrity; it does not itself prevent changes.
+      - id: df-imaging-sit
+        kind: situational
+        format: mcq
+        prompt: Omar has acquired a forensic image of a suspect's laptop drive. A colleague suggests running the analysis tools straight on the laptop to save time. What should Omar do?
+        choices:
+          - Analyse the exact bit-for-bit copy and leave the original untouched
+          - Analyse the laptop directly, because the image is only a backup
+          - Re-image the laptop after every tool run
+          - Delete the image once the laptop is booted
+        answer: 0
+        explanation: Subsequent analysis is done on the copy, never the original media, which is why it is non-destructive.
+      - id: df-imaging-id
+        kind: identification
+        format: typed
+        prompt: "Examiners work only on an exact ____-for-____ copy of the evidence."
+        answers: [bit, bit for bit, bit-for-bit]
+        explanation: A forensic image is an exact bit-for-bit copy.
+
+  - id: df-hash
+    title: Hash value
+    source: forensics-video#08:01
+    variants:
+      - id: df-hash-def
+        kind: definition
+        format: mcq
+        prompt: What is the hash value generated when evidence is imaged?
+        choices:
+          - A unique cryptographic fingerprint that acts as digital DNA
+          - A log of every change made to files on an NTFS volume
+          - A record of the order in which files were opened
+          - A list of the last eight times a program was run
+        answer: 0
+        explanation: The hash is a cryptographic fingerprint. The other choices describe the USN journal, MRU lists and Prefetch run times.
+      - id: df-hash-sit
+        kind: situational
+        format: mcq
+        prompt: Years after imaging a server, Dana must show a court that the image has not changed, however many times it was examined. What should Dana do?
+        choices:
+          - Show the hash is still the same as the one generated at acquisition
+          - Show the examiner's notes of each tool that was run
+          - Re-image the server and use the new image
+          - Show a screenshot of the image folder
+        answer: 0
+        explanation: If even one bit changed, the hash would be completely different, so a consistent hash proves integrity years later.
+      - id: df-hash-dropdown
+        kind: application
+        format: dropdown
+        prompt: Complete the sentences about hashing.
+        template: At imaging time a unique {{0}} is generated. If {{1}} in the evidence changes, the hash is completely different. While the hash stays consistent, {{2}} can be proven years later.
+        blanks:
+          - options: [hash value, chain of custody form, Prefetch file]
+            answer: 0
+          - options: [a single bit, only a whole file, nothing]
+            answer: 0
+          - options: [evidence integrity, the time of last login, the run count]
+            answer: 0
+        explanation: Even one changed bit gives a completely different hash, which is what lets a consistent hash prove integrity.
+
+  - id: df-no-full
+    title: No full forensic analysis
+    source: forensics-video#09:03
+    variants:
+      - id: df-nofull-def
+        kind: definition
+        format: mcq
+        prompt: Why does the presenter say there is no such thing as a full forensic analysis?
+        choices:
+          - There is too much evidence, so the examiner picks and chooses
+          - Tools cannot read most of the artifacts on a system
+          - Hash values change every time an image is examined
+          - Most evidence is destroyed during acquisition
+        answer: 0
+        explanation: An examiner chooses what to examine, validates and correlates, and can return to the evidence later.
+      - id: df-nofull-sit
+        kind: situational
+        format: mcq
+        prompt: A manager asks Kofi to review every single artifact from every single event on a seized workstation before reporting. What is the realistic approach?
+        choices:
+          - Pick the artifacts that answer the questions, validate, correlate and revisit later
+          - Refuse to start until a full image of the whole network exists
+          - Wipe and rebuild the workstation before looking at anything
+          - Examine only the largest files on the workstation
+        answer: 0
+        explanation: There are too many artifacts to see them all; the examiner chooses, validates and correlates, and can return to the evidence.
+      - id: df-nofull-id
+        kind: identification
+        format: typed
+        prompt: "With too much evidence to examine, the examiner picks and chooses, validates and ____ artifacts."
+        answers: [correlates, correlate]
+        explanation: Validating and correlating artifacts together is how the story is built.
+
+  - id: df-runmru
+    title: RunMRU
+    source: forensics-video#26:00
+    variants:
+      - id: df-runmru-def
+        kind: definition
+        format: mcq
+        prompt: What does the **RunMRU** registry key store?
+        choices:
+          - The most recently used commands entered in the Run dialog box
+          - A history of recently opened files by extension
+          - The most recently used file paths in Open and Save dialogs
+          - Folders typed into Explorer's location bar
+        answer: 0
+        explanation: RunMRU is the Run dialog history. RecentDocs, OpenSavePidlMRU and TypedPaths are the sibling artifacts for files, dialogs and typed paths.
+      - id: df-runmru-sit
+        kind: situational
+        format: mcq
+        prompt: Lena pressed the Windows key and R, typed `cmd`, then `notepad`, then pasted a web address. Which registry artifact lists those three entries in order of use?
+        choices:
+          - RunMRU
+          - RecentDocs
+          - Trust Records
+          - Reading Locations
+        answer: 0
+        explanation: Anything typed in the Run dialog, including URLs, is kept in RunMRU. RecentDocs lists opened files, not Run commands.
+      - id: df-runmru-id
+        kind: identification
+        format: typed
+        prompt: "The registry artifact that remembers the most recently used commands, programs and URLs entered in the dialog opened with the Windows key and R."
+        answers: [RunMRU, Run MRU]
+        explanation: RunMRU also shows, through the key's last written time, when the most recent entry was last run.
+      - id: df-runmru-tf
+        source: forensics-video#10:13
+        kind: application
+        format: tfgrid
+        prompt: True or false about the Run dialog and RunMRU?
+        rows:
+          - statement: The Run dialog can launch URLs and other network resources as well as programs.
+            answer: 0
+          - statement: The dialog's dropdown shows a history of the last programs run from it.
+            answer: 0
+          - statement: Windows remembers the previous command the next time the dialog is opened.
+            answer: 0
+          - statement: RunMRU only records programs launched from Explorer's location bar.
+            answer: 1
+        explanation: Run history, including URLs, is what RunMRU stores (its key's last written time goes to the most recent entry). Location bar entries belong to TypedPaths.
+
+  - id: df-recentdocs
+    title: RecentDocs
+    source: forensics-video#26:53
+    variants:
+      - id: df-recent-def
+        kind: definition
+        format: mcq
+        prompt: What does the **RecentDocs** registry key store?
+        choices:
+          - A history of recently opened files, with subkeys for file extensions and folders
+          - The most recently used commands entered in the Run dialog
+          - Where in a Word document the user was when they closed it
+          - Word documents the user marked as trusted
+        answer: 0
+        explanation: RecentDocs keeps per-extension subkeys with an MRU list value for the order of access. The other choices are RunMRU, Reading Locations and Trust Records.
+      - id: df-recent-sit
+        kind: situational
+        format: mcq
+        prompt: An examiner wants a rolled-up list of the most recently opened file for each extension (a .txt, a .docx and a .zip) with last-opened timestamps, sorted by date. Which key does Registry Explorer roll up for this?
+        choices:
+          - RecentDocs
+          - RunMRU
+          - OpenSavePidlMRU
+          - Trust Records
+        answer: 0
+        explanation: RecentDocs has extension-specific subkeys that Registry Explorer rolls up into one listing. RunMRU only has Run commands.
+      - id: df-recent-dd
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about RecentDocs sizes.
+        template: The main RecentDocs key tracks about {{0}} recently accessed files, while extension-specific subkeys keep about {{1}} entries each.
+        blanks:
+          - options: ["150", "20", "50"]
+            answer: 0
+          - options: ["20", "150", "9"]
+            answer: 0
+        explanation: Main key about 150 files; each extension subkey about 20.
+
+  - id: df-filemru
+    title: Word File MRU
+    source: forensics-video#28:34
+    variants:
+      - id: df-filemru-def
+        kind: definition
+        format: mcq
+        prompt: What does the Word **File MRU** key give that RecentDocs does not?
+        choices:
+          - The full path of each recently opened Word document
+          - Only the file name of each document
+          - The position where the user stopped reading
+          - Whether the user marked the document as trusted
+        answer: 0
+        explanation: File MRU gives the full path, for example C:\Users\Andrew\Downloads. RecentDocs gives just the file name.
+      - id: df-filemru-sit
+        kind: situational
+        format: mcq
+        prompt: Hana must prove that a Word document was opened from a user's Downloads folder, and when it was last opened. Which key records the full path and last open time?
+        choices:
+          - Word File MRU
+          - RunMRU
+          - Reading Locations
+          - Trust Records
+        answer: 0
+        explanation: File MRU stores full paths and the last open time. Reading Locations stores the last close time and position.
+      - id: df-filemru-dd
+        source: forensics-video#28:47
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the registry path to the Word File MRU key in NTUSER.DAT.
+        template: |-
+          Software\Microsoft\Office\{{0}}\Word\{{1}}
+        blanks:
+          - options: ["16.0", "Security", "Common"]
+            answer: 0
+          - options: [File MRU, Trust Records, Reading Locations]
+            answer: 0
+        explanation: Version 16.0 of Office, under Word, File MRU. Trust Records is under Security and Reading Locations is its own subkey.
+
+  - id: df-protected-view
+    title: Protected View and Enable Editing
+    source: forensics-video#12:34
+    variants:
+      - id: df-pv-def
+        source: forensics-video#29:34
+        kind: definition
+        format: mcq
+        prompt: Why did Word open the downloaded document in Protected View, requiring Enable Editing?
+        choices:
+          - It came from the internet and is marked with a Zone.Identifier stream
+          - It was last saved by an older version of Office on another machine
+          - It was wiped by a secure deletion tool before being opened in Word
+          - It was opened through a link typed into the Run dialog
+        answer: 0
+        explanation: The operating system marked the file with a Zone.Identifier alternate data stream when it was downloaded.
+      - id: df-pv-sit
+        kind: situational
+        format: mcq
+        prompt: Ravi saves a contract from a web portal and opens it in Word. A banner says editing is disabled until Ravi clicks a button. What does this banner imply about the file?
+        choices:
+          - It came from the internet and is marked as such
+          - It was created by Word on this machine
+          - It was copied from a USB drive that was image-hashed
+          - It was run through a triage tool
+        answer: 0
+        explanation: Protected View appears for files downloaded from the web, which Windows knows from the mark of the web.
+      - id: df-pv-id
+        kind: identification
+        format: typed
+        prompt: "In Protected View, the user must click the button labelled Enable ____ to modify the downloaded document."
+        answers: [Editing, Enable Editing]
+        explanation: Clicking Enable Editing leaves a registry trace and makes the document trusted.
+
+  - id: df-trust
+    title: Trust Records
+    source: forensics-video#29:34
+    variants:
+      - id: df-trust-def
+        kind: definition
+        format: mcq
+        prompt: What does the Word **Trust Records** key (under Security, Trusted Documents) store?
+        choices:
+          - Documents a user has marked as trusted in an Office application, with a timestamp
+          - The most recently opened Word documents, with their full paths
+          - The most recent commands typed in the Run dialog box
+          - The paragraph the user was reading when closing a document
+        answer: 0
+        explanation: Trust Records records documents the user trusted, e.g. by clicking Enable Editing.
+      - id: df-trust-sit
+        kind: situational
+        format: mcq
+        prompt: Investigators need to show that Andrew, after downloading a file from the web, explicitly clicked to allow editing, and when. Which registry location records that decision?
+        choices:
+          - Trust Records
+          - Reading Locations
+          - RecentDocs
+          - LastVisitedPidlMRU
+        answer: 0
+        explanation: Trust Records stores a documents-marked-as-trusted entry with a timestamp. Reading Locations only records where the user stopped reading.
+      - id: df-trust-id
+        kind: identification
+        format: typed
+        prompt: "The Office registry key under Security, Trusted Documents that lists documents the user marked as trusted."
+        answers: [Trust Records, TrustRecords]
+        explanation: Trust Records is the key under Trusted Documents.
+
+  - id: df-reading
+    title: Reading Locations
+    source: forensics-video#30:35
+    variants:
+      - id: df-reading-def
+        kind: definition
+        format: mcq
+        prompt: What does the Word **Reading Locations** key record?
+        choices:
+          - Where in a document the user was when it was last closed, and when
+          - The time a Word document was first opened, with its full path
+          - The folder a file was most recently saved to
+          - The URL a document was downloaded from, with its host
+        answer: 0
+        explanation: The key is updated and written when the document is closed, and holds a Position value. The open time comes from File MRU.
+      - id: df-reading-sit
+        kind: situational
+        format: mcq
+        prompt: An examiner wants to estimate how long a user kept a Word document open. Which two artifacts should be paired?
+        choices:
+          - File MRU for the open time and Reading Locations for the close time
+          - RunMRU for the open time and Trust Records for the close time
+          - RecentDocs for the open time and TypedPaths for the close time
+          - LNK for the open time and OpenSavePidlMRU for the close time
+        answer: 0
+        explanation: File MRU gives the last open time and Reading Locations is updated when the document is closed, so together they give the duration.
+      - id: df-reading-order
+        source: forensics-video#32:37
+        kind: application
+        format: order
+        prompt: Put the steps in order for finding the paragraph where the user stopped reading, from the Position value.
+        items:
+          - Copy the long number from the Position value
+          - Convert the number to base 16 (hex) in CyberChef
+          - Open the docx file as an archive with 7-Zip
+          - Open document.xml from the word directory
+          - Search for the hex string to land on the paragraph ID
+        explanation: The first Position value is a paragraph identifier, so it is converted to hex and searched for in document.xml inside the docx archive.
+      - id: df-reading-match
+        kind: application
+        format: match
+        prompt: Match each part of the Position value to what it means.
+        tiles: [First, longer number, Second number, Key timestamp]
+        targets:
+          - label: Unique identifier of the paragraph at the top of the screen
+            answer: 0
+          - label: Character offset from the start of the document to the topmost visible line
+            answer: 1
+          - label: When the document was last closed
+            answer: 2
+        explanation: The first number points to a paragraph ID, the second is a character offset, and the key's time is the last close time.
+
+  - id: df-comdlg32
+    title: ComDlg32 (OpenSavePidlMRU and LastVisitedPidlMRU)
+    source: forensics-video#33:46
+    variants:
+      - id: df-comdlg-def
+        kind: definition
+        format: mcq
+        prompt: What does **LastVisitedPidlMRU** track?
+        choices:
+          - Recently accessed folder locations in the common dialog, per executable
+          - Recently used file paths in Open and Save dialogs
+          - Commands entered in the Run dialog
+          - Documents trusted by the user
+        answer: 0
+        explanation: LastVisitedPidlMRU remembers the folder per executable. OpenSavePidlMRU is the one with file paths from Open and Save dialogs.
+      - id: df-comdlg-sit
+        kind: situational
+        format: mcq
+        prompt: Hana wants to know which file paths were opened or saved through Open and Save dialogs, including when sample.docx was last saved. Which subkey of ComDlg32 holds them?
+        choices:
+          - OpenSavePidlMRU
+          - LastVisitedPidlMRU
+          - File MRU
+          - Trust Records
+        answer: 0
+        explanation: OpenSavePidlMRU has the most recent file paths from those dialogs, with a timestamp. LastVisitedPidlMRU has folders per executable.
+      - id: df-comdlg-id
+        kind: identification
+        format: typed
+        prompt: "The registry key (short for common dialog 32) that contains the OpenSavePidlMRU and LastVisitedPidlMRU subkeys."
+        answers: [ComDlg32, comdlg32, common dialog 32]
+        explanation: ComDlg32 is where both common dialog MRU subkeys live.
+      - id: df-comdlg-match
+        kind: application
+        format: match
+        prompt: Match each artifact to what it records.
+        tiles: [OpenSavePidlMRU, LastVisitedPidlMRU, RunMRU, RecentDocs]
+        targets:
+          - label: Recently used file paths in Open and Save dialogs
+            answer: 0
+          - label: Recently visited folder locations per executable
+            answer: 1
+          - label: Commands entered in the Run dialog
+            answer: 2
+        explanation: RecentDocs is the distractor, a history of recent files by extension.
+
+  - id: df-common-dialog
+    title: Windows common dialog box
+    source: forensics-video#14:21
+    variants:
+      - id: df-cd-def
+        kind: definition
+        format: mcq
+        prompt: What is the Windows common dialog box?
+        choices:
+          - A pre-built, standardized way for any application to open or save files
+          - A box in the Run dialog that lists previously typed commands
+          - A log of file changes recorded on an NTFS volume
+          - A dialog shown when a downloaded document opens in Protected View
+        answer: 0
+        explanation: Windows provides it to any application for common tasks like opening or saving files.
+      - id: df-cd-sit
+        kind: situational
+        format: mcq
+        prompt: Hana notices that the Browse window in Word and the Open window in Notepad look alike, and that the file-name dropdown suggests documents saved earlier. What provides this shared window?
+        choices:
+          - The Windows common dialog box
+          - The Run dialog
+          - The Protected View banner
+          - The Prefetch feature
+        answer: 0
+        explanation: Many applications use the same standardized dialog, so Windows can remember recent file names for it.
+      - id: df-cd-id
+        kind: identification
+        format: typed
+        prompt: "The pre-built, standardized Windows dialog used for opening and saving files, named ____ ____ box."
+        answers: [common dialog, common dialog box, Windows common dialog box]
+        explanation: It is the Windows common dialog box.
+
+  - id: df-typedpaths
+    title: TypedPaths
+    source: forensics-video#19:00
+    variants:
+      - id: df-tp-def
+        kind: definition
+        format: mcq
+        prompt: What does the **TypedPaths** artifact track?
+        choices:
+          - What was typed or navigated to in Explorer's location bar
+          - What was typed in the Run dialog
+          - Which Office documents the user trusted
+          - Which files were opened in Open and Save dialogs
+        answer: 0
+        explanation: TypedPaths can prove file or folder knowledge, opening a command prompt, or accessing an FTP server or network share. It is separate from RunMRU.
+      - id: df-tp-sit
+        kind: situational
+        format: mcq
+        prompt: A user typed `\\fs01\hr-payroll` into the address bar of Explorer to browse straight to a network share. Which artifact would prove the user knew that location?
+        choices:
+          - TypedPaths
+          - RunMRU
+          - Prefetch
+          - Trust Records
+        answer: 0
+        explanation: Paths typed into Explorer's location bar are stored in TypedPaths. The presenter notes the key is no longer being updated in recent Windows versions.
+      - id: df-tp-id
+        kind: identification
+        format: typed
+        prompt: "The registry artifact that records locations typed into Explorer's path bar, proving file or folder knowledge."
+        answers: [TypedPaths, Typed Paths, type paths]
+        explanation: TypedPaths, spoken as 'type paths' in the video.
+
+  - id: df-sdelete
+    title: SDelete
+    source: forensics-video#17:23
+    variants:
+      - id: df-sdelete-def
+        kind: definition
+        format: mcq
+        prompt: What is **SDelete**?
+        choices:
+          - A Microsoft Sysinternals utility that securely deletes files by overwriting
+          - A command-line tool that parses the USN journal into CSV files
+          - A command-line tool that collects triage images of key artifacts
+          - A registry viewer that loads and browses registry hives
+        answer: 0
+        explanation: SDelete is an anti-forensic tool, commonly used in a malicious context. The others are MFTECmd, KAPE and Registry Explorer.
+      - id: df-sdelete-sit
+        kind: situational
+        format: mcq
+        prompt: A user ran a Microsoft-written command-line program, in an administrator prompt, with 26 overwrite passes over a file named secret.txt so the data could not be recovered. Which tool fits?
+        choices:
+          - SDelete
+          - LECmd
+          - KAPE
+          - PECmd
+        answer: 0
+        explanation: SDelete overwrites a file over multiple passes. LECmd and PECmd parse artifacts; KAPE collects them.
+      - id: df-sdelete-id
+        kind: identification
+        format: typed
+        prompt: "The Sysinternals command-line utility used to forensically delete files by overwriting their data so they are very difficult, if not impossible, to recover."
+        answers: [SDelete, sdelete64, sdelete64.exe, Secure Delete]
+        explanation: SDelete wipes files so they are very difficult, if not impossible, to recover, but it still leaves traces.
+      - id: df-sdelete-tf
+        kind: application
+        format: tfgrid
+        prompt: True or false about SDelete in the demo?
+        rows:
+          - statement: It is a Microsoft Sysinternals command-line utility.
+            answer: 0
+          - statement: It was run from an administrator command prompt.
+            answer: 0
+          - statement: It was run with 26 passes against Secret.txt.
+            answer: 0
+          - statement: Its use left no artifacts at all.
+            answer: 1
+        explanation: Prefetch and the USN journal both show traces of SDelete.
+
+  - id: df-kape
+    title: KAPE and triage collection
+    source: forensics-video#20:43
+    variants:
+      - id: df-kape-def
+        kind: definition
+        format: mcq
+        prompt: What is **KAPE** used for in the demo?
+        choices:
+          - Quickly collecting a triage image of key files, logs and registry hives
+          - Parsing Prefetch files to read their run counts
+          - Securely deleting a file with many overwrite passes
+          - Viewing parsed CSV output as a timeline
+        answer: 0
+        explanation: KAPE is the Kroll Artifact Parser and Extractor, used for fast live triage collection. PECmd parses Prefetch and Timeline Explorer views CSV.
+      - id: df-kape-sit
+        kind: situational
+        format: mcq
+        prompt: An incident responder arrives at a live workstation and needs the key artifacts quickly, not a lengthy copy of the whole drive. Which approach fits, and with which tool?
+        choices:
+          - A triage collection with KAPE
+          - A full disk image with SDelete
+          - Analysing directly on the workstation with Registry Explorer
+          - Parsing the USN journal with LECmd
+        answer: 0
+        explanation: Live triage targets selected artifacts and runs very quickly, unlike a full disk image.
+      - id: df-kape-id
+        kind: identification
+        format: typed
+        prompt: "The Kroll tool, abbreviated to four letters, for fast triage collection of artifacts."
+        answers: [KAPE, Kroll Artifact Parser and Extractor]
+        explanation: KAPE stands for Kroll Artifact Parser and Extractor.
+      - id: df-kape-tf
+        kind: application
+        format: tfgrid
+        prompt: Does each statement describe a live triage collection or a full disk image?
+        labels: [Live triage, Full disk image]
+        rows:
+          - statement: Runs fairly quickly, which is the whole point of the approach
+            answer: 0
+          - statement: Targets selected files, logs and registry hives
+            answer: 0
+          - statement: Captures the whole disk
+            answer: 1
+        explanation: Triage trades completeness for speed; a full disk image captures the entire disk.
+
+  - id: df-analysis-machine
+    title: Use a separate analysis machine
+    source: forensics-video#21:38
+    variants:
+      - id: df-am-def
+        kind: definition
+        format: mcq
+        prompt: Where should the analysis of collected evidence be done?
+        choices:
+          - On a separate analysis machine, never on the evidence or target machine
+          - On the target machine, so that timestamps stay accurate
+          - On the target machine, once the triage image has been hashed
+          - On any machine, because the image is not the evidence itself
+        answer: 0
+        explanation: The presenter says you would never do analysis on the evidence or target machine.
+      - id: df-am-sit
+        kind: situational
+        format: mcq
+        prompt: After collecting a triage image from the suspect's PC, Marco wants to open the registry hives in Registry Explorer. Where should Marco load them?
+        choices:
+          - On a separate analysis machine
+          - On the suspect's PC
+          - On the suspect's PC, after a reboot
+          - Anywhere on the suspect's network share
+        answer: 0
+        explanation: The collected image is moved to an analysis machine; the target stays untouched.
+      - id: df-am-id
+        kind: identification
+        format: typed
+        prompt: "You would never do your analysis on the evidence or ____ machine."
+        answers: [target, the target, target machine]
+        explanation: The analysis is done on a separate analysis machine.
+
+  - id: df-sam
+    title: SAM hive and last login time
+    source: forensics-video#22:27
+    variants:
+      - id: df-sam-def
+        kind: definition
+        format: mcq
+        prompt: Which hive holds local user accounts, including each account's last login time?
+        choices:
+          - The SAM hive
+          - NTUSER.DAT
+          - The Prefetch folder
+          - The USN journal
+        answer: 0
+        explanation: The SAM hive, under SAM\Domains\Account\Users, lists local accounts. NTUSER.DAT holds a single user's activity.
+      - id: df-sam-sit
+        kind: situational
+        format: mcq
+        prompt: An examiner wants to know when the suspect user last signed in, to narrow the time range for relevant artifacts. Which source does the presenter open?
+        choices:
+          - The SAM hive's Users key in Registry Explorer
+          - The suspect's Word File MRU
+          - The SDelete Prefetch file
+          - The ComDlg32 key
+        answer: 0
+        explanation: Registry Explorer's user accounts plugin on the SAM Users key shows last login time.
+      - id: df-sam-id
+        kind: identification
+        format: typed
+        prompt: "The registry hive in Windows\\System32\\Config that lists local user accounts and their last login time."
+        answers: [SAM, SAM hive]
+        explanation: The SAM hive's Domains, Account, Users key.
+      - id: df-sam-order
+        kind: application
+        format: order
+        prompt: Put the steps in order for reading a local user's last login time in Registry Explorer.
+        items:
+          - Use File, Load Hive and pick the mounted triage image's Windows\System32\Config folder
+          - Load the SAM hive
+          - Open the SAM, Domains, Account, Users key
+          - Use the user accounts plugin to read the last login time column
+        explanation: The plugin rolls the cryptic subkeys into columns such as last login time, groups and creation time.
+
+  - id: df-ntuser
+    title: NTUSER.DAT
+    source: forensics-video#24:31
+    variants:
+      - id: df-ntuser-def
+        kind: definition
+        format: mcq
+        prompt: What is **NTUSER.DAT** in this investigation?
+        choices:
+          - A per-user registry hive holding file, folder and program execution artifacts
+          - The registry hive of local accounts for the whole machine
+          - A Prefetch file listing the user's recent programs
+          - The log of changes on an NTFS volume
+        answer: 0
+        explanation: NTUSER.DAT is loaded from C:\Users\<user>. The SAM hive is the machine-wide hive of accounts.
+      - id: df-ntuser-sit
+        kind: situational
+        format: mcq
+        prompt: Ines needs registry artifacts about what only Andrew opened and ran, such as recent files and Run commands. Which hive should Ines load from the triage image?
+        choices:
+          - ntuser.dat in Andrew's user folder
+          - The SAM hive
+          - The USN journal
+          - The Zone.Identifier stream
+        answer: 0
+        explanation: Per-user activity such as RunMRU, RecentDocs and Word keys lives in that user's NTUSER.DAT.
+      - id: df-ntuser-id
+        kind: identification
+        format: typed
+        prompt: "The per-user registry hive file in C:\\Users\\<user> that holds RunMRU, RecentDocs and Office keys."
+        answers: [NTUSER.DAT, ntuser.dat, ntuser]
+        explanation: NTUSER.DAT.
+
+  - id: df-dirty-hive
+    title: Dirty hives and transaction logs
+    source: forensics-video#25:07
+    variants:
+      - id: df-dirty-def
+        kind: definition
+        format: mcq
+        prompt: What does it mean when Registry Explorer warns of a dirty hive?
+        choices:
+          - There are transaction logs whose changes still need to be replayed into the hive
+          - The hive was wiped by a secure deletion tool
+          - The hive has no valid hash
+          - The hive belongs to another machine
+        answer: 0
+        explanation: Windows writes log files alongside a hive as a buffer before committing changes, so the tool needs them to replay and produce a clean hive.
+      - id: df-dirty-sit
+        kind: situational
+        format: mcq
+        prompt: Registry Explorer warns that Andrew's NTUSER.DAT needs transaction logs applied. What should Ines do?
+        choices:
+          - Supply the log files so they are replayed, save the clean hive and load it
+          - Load the dirty hive anyway and ignore the warning
+          - Delete the log files
+          - Run SDelete on the hive
+        answer: 0
+        explanation: Replaying the logs gives a clean hive that includes the latest changes.
+      - id: df-dirty-order
+        kind: application
+        format: order
+        prompt: Put the steps in order for handling a dirty hive.
+        items:
+          - Load the hive and see the dirty hive warning
+          - Provide the transaction log files so they are replayed
+          - Save the clean hive
+          - Load the clean hive
+        explanation: Replay the logs, save the result and load that clean hive to start looking at keys.
+
+  - id: df-bookmarks
+    title: Registry Explorer bookmarks
+    source: forensics-video#25:47
+    variants:
+      - id: df-bm-def
+        kind: definition
+        format: mcq
+        prompt: What are the bookmarks at the top of Registry Explorer?
+        choices:
+          - A list of common registry locations of interest that jumps straight to each key
+          - A log of every key the user visited
+          - Saved copies of clean hives
+          - A list of the tool's plugins
+        answer: 0
+        explanation: Bookmarks save manual browsing through keys and subkeys, e.g. jumping to RunMRU or RecentDocs.
+      - id: df-bm-sit
+        kind: situational
+        format: mcq
+        prompt: Ines wants to reach the RunMRU key immediately instead of clicking through folders of keys and subkeys. Which Registry Explorer feature helps?
+        choices:
+          - Bookmarks
+          - The user accounts plugin
+          - Load Hive
+          - Transaction logs
+        answer: 0
+        explanation: Bookmarks lists the common locations and goes right to them. The user accounts plugin is for the SAM Users key.
+      - id: df-bm-id
+        kind: identification
+        format: typed
+        prompt: "The Registry Explorer feature at the top that lists common registry locations for an investigation and jumps to them."
+        answers: [bookmarks, bookmark]
+        explanation: Bookmarks.
+
+  - id: df-registry-explorer
+    title: Registry Explorer
+    source: forensics-video#22:27
+    variants:
+      - id: df-re-def
+        kind: definition
+        format: mcq
+        prompt: What is **Registry Explorer**?
+        choices:
+          - Eric Zimmerman's tool for loading and browsing registry hives
+          - A command-line tool that parses Prefetch .pf files
+          - A command-line tool that parses LNK shortcut files
+          - A viewer that opens and filters CSV output
+        answer: 0
+        explanation: Registry Explorer loads hives. PECmd, LECmd and Timeline Explorer are siblings for other artifacts.
+      - id: df-re-sit
+        kind: situational
+        format: mcq
+        prompt: Marco must browse the SAM hive's keys and roll the user accounts into columns. Which tool fits?
+        choices:
+          - Registry Explorer
+          - Timeline Explorer
+          - CyberChef
+          - KAPE
+        answer: 0
+        explanation: The user accounts plugin is built into Registry Explorer. Timeline Explorer opens CSV output.
+      - id: df-re-id
+        kind: identification
+        format: typed
+        prompt: "Eric Zimmerman's tool used in the demo to load the SAM and NTUSER.DAT hives."
+        answers: [Registry Explorer]
+        explanation: Registry Explorer.
+
+  - id: df-lnk
+    title: LNK files
+    source: forensics-video#35:04
+    variants:
+      - id: df-lnk-def
+        kind: definition
+        format: mcq
+        prompt: What is an **LNK** file, and why does it matter forensically?
+        choices:
+          - A Windows shortcut that can reveal user activity even if the original file is deleted
+          - A file that stores the order of programs run from the Run dialog
+          - A log of file changes recorded on an NTFS volume
+          - A file that speeds up application loading by caching data
+        answer: 0
+        explanation: LNK files are shortcuts. The USN journal and Prefetch are the other artifacts described.
+      - id: df-lnk-sit
+        kind: situational
+        format: mcq
+        prompt: Secret.txt has been wiped, but the examiner still finds a shortcut to it in the user's Recent folder, with timestamps and the file path. What kind of artifact is this?
+        choices:
+          - An LNK file
+          - A .pf file
+          - A transaction log
+          - A hash value
+        answer: 0
+        explanation: LNK files keep evidence of file access even after the original is deleted.
+      - id: df-lnk-dd
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the path where the user's LNK shortcuts were found.
+        template: |-
+          C:\Users\Andrew\AppData\{{0}}\Microsoft\Windows\{{1}}
+        blanks:
+          - options: [Roaming, Local, LocalLow]
+            answer: 0
+          - options: [Recent, Prefetch, Config]
+            answer: 0
+        explanation: LNK files are under AppData\Roaming\Microsoft\Windows\Recent. Prefetch is in C:\Windows.
+
+  - id: df-lecmd
+    title: LECmd
+    source: forensics-video#35:42
+    variants:
+      - id: df-lecmd-def
+        kind: definition
+        format: mcq
+        prompt: What does **LECmd** do?
+        choices:
+          - Parses LNK files to extract shell item metadata and timestamps
+          - Parses Prefetch files
+          - Parses the USN journal with the MFT
+          - Collects a triage image
+        answer: 0
+        explanation: LECmd is the LNK Explorer command line. PECmd and MFTECmd are the Prefetch and MFT/USN siblings.
+      - id: df-lecmd-sit
+        kind: situational
+        format: mcq
+        prompt: Ines has a Recent folder full of shortcuts and wants every file path and timestamp extracted into a parsed view. Which command-line tool fits?
+        choices:
+          - LECmd
+          - PECmd
+          - MFTECmd
+          - KAPE
+        answer: 0
+        explanation: LNK shortcut files are parsed with LECmd.
+      - id: df-lecmd-id
+        kind: identification
+        format: typed
+        prompt: "The Eric Zimmerman command-line tool (its name means LNK Explorer command line) for parsing shortcut files."
+        answers: [LECmd]
+        explanation: LECmd.
+
+  - id: df-jumplists
+    title: Jump lists
+    source: forensics-video#36:13
+    variants:
+      - id: df-jl-def
+        kind: definition
+        format: mcq
+        prompt: Which artifact is indicated by the automatic and custom destination folders?
+        choices:
+          - Jump lists
+          - LNK files
+          - Prefetch files
+          - Transaction logs
+        answer: 0
+        explanation: The presenter points to jump lists through the automatic and custom destination folders near the LNK files.
+      - id: df-jl-id
+        kind: identification
+        format: typed
+        prompt: "The artifact the presenter mentions, shown by automatic and custom destination folders near the LNK files, with a 'no pun intended'."
+        answers: [jump lists, jump list, jumplists, jumplist]
+        explanation: Jump lists.
+      - id: df-jl-tf
+        kind: application
+        format: tfgrid
+        prompt: Is each folder associated with jump lists?
+        labels: ['Yes', 'No']
+        rows:
+          - statement: The automatic destinations folder
+            answer: 0
+          - statement: The custom destinations folder
+            answer: 0
+          - statement: The Prefetch folder
+            answer: 1
+          - statement: The Config folder holding the SAM hive
+            answer: 1
+        explanation: Automatic and custom destinations indicate jump lists; Prefetch and Config are other artifacts.
+
+  - id: df-prefetch
+    title: Prefetch
+    source: forensics-video#36:22
+    variants:
+      - id: df-pf-def
+        kind: definition
+        format: mcq
+        prompt: What is **Prefetch**?
+        choices:
+          - A Windows feature that stores execution artifacts in .pf files to speed up application loading
+          - A registry key that lists commands typed in Run
+          - A log of file creations and deletions on NTFS
+          - A shortcut file pointing to another file
+        answer: 0
+        explanation: Prefetch records program execution times, run counts and referenced file paths.
+      - id: df-pf-sit
+        source: forensics-video#36:56
+        kind: situational
+        format: mcq
+        prompt: An examiner lists C:\Windows\Prefetch and sees files named WINWORD, NOTEPAD and SDELETE64, each ending in .pf. What do they show?
+        choices:
+          - Evidence that those programs were executed on the system
+          - Evidence of which Word documents the user trusted
+          - Evidence of which URLs were typed
+          - Evidence of files renamed on disk
+        answer: 0
+        explanation: Even the file names reveal program execution.
+      - id: df-pf-id
+        kind: identification
+        format: typed
+        prompt: "The Windows feature that stores program execution evidence in .pf files, to speed up application loading."
+        answers: [Prefetch, prefetch files]
+        explanation: Prefetch.
+      - id: df-pf-tf
+        kind: application
+        format: tfgrid
+        prompt: Does Prefetch record each item?
+        labels: ['Yes', 'No']
+        rows:
+          - statement: Program execution times
+            answer: 0
+          - statement: Run counts
+            answer: 0
+          - statement: Referenced file paths
+            answer: 0
+          - statement: The user's last login time
+            answer: 1
+        explanation: Last login time is in the SAM hive.
+
+  - id: df-pf-times
+    title: Prefetch file timestamps
+    source: forensics-video#37:43
+    variants:
+      - id: df-pft-def
+        kind: definition
+        format: mcq
+        prompt: Generally, what do a Prefetch file's created and modified timestamps indicate?
+        choices:
+          - Created is the first execution and modified is the most recent, with caveats
+          - Created is the most recent execution and modified is the first
+          - Both only show when the file was collected by triage
+          - Created is the last login time and modified is the run count
+        answer: 0
+        explanation: The first run is the created date and the last run is modified, but they should be validated in other ways.
+      - id: df-pft-sit
+        kind: situational
+        format: mcq
+        prompt: Ines wants a quick idea of the first time sdelete64.exe was run, without parsing the file. Which timestamp of its Prefetch file does Ines read?
+        choices:
+          - The date created of the .pf file
+          - The date modified of the .pf file
+          - The last login time in the SAM hive
+          - The reading location time
+        answer: 0
+        explanation: Created is generally the first execution; modified is generally the latest.
+      - id: df-pft-tf
+        kind: application
+        format: tfgrid
+        prompt: Which Prefetch file timestamp generally gives each answer?
+        labels: [Date created, Date modified]
+        rows:
+          - statement: When the program was first executed
+            answer: 0
+          - statement: When the program was most recently executed
+            answer: 1
+        explanation: Created is the first run and modified is the last run, validated with other artifacts.
+
+  - id: df-pecmd
+    title: PECmd
+    source: forensics-video#38:34
+    variants:
+      - id: df-pecmd-def
+        kind: definition
+        format: mcq
+        prompt: What does **PECmd** (Prefetch Explorer command line) output for a .pf file?
+        choices:
+          - File system timestamps, the last run time, the run count and referenced files
+          - The paragraph position where the user stopped reading in a document
+          - A CSV of every recorded change on an NTFS volume, with MFT context
+          - The local user accounts, with groups and last login times
+        answer: 0
+        explanation: PECmd parses Prefetch details. The other choices are Reading Locations, MFTECmd and the user accounts plugin.
+      - id: df-pecmd-sit
+        kind: situational
+        format: mcq
+        prompt: Parsing sdelete64's Prefetch file, Ines sees a run count of 1. What does that tell Ines?
+        choices:
+          - SDelete was run only once
+          - SDelete was run nine times
+          - SDelete was run on one file only
+          - SDelete was downloaded once
+        answer: 0
+        explanation: Run count is the number of executions. Which files it touched is a separate part of the output.
+      - id: df-pecmd-id
+        kind: identification
+        format: typed
+        prompt: "The command-line tool used in the demo to parse a Prefetch .pf file."
+        answers: [PECmd, Prefetch Explorer, Prefetch Explorer CMD, Prefetch Explorer command line]
+        explanation: PECmd.
+      - id: df-pecmd-dd
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about run times in a Prefetch file.
+        template: A Prefetch file lists up to the last {{0}} run times; adding the file system creation timestamp gives a total of up to {{1}} per application.
+        blanks:
+          - options: ["8", "9", "20"]
+            answer: 0
+          - options: ["9", "8", "10"]
+            answer: 0
+        explanation: Eight listed run times plus the creation timestamp gives nine.
+
+  - id: df-pf-refs
+    title: Files referenced in Prefetch
+    source: forensics-video#39:45
+    variants:
+      - id: df-pfr-def
+        kind: definition
+        format: mcq
+        prompt: Why does a Prefetch file list directories and files?
+        choices:
+          - It records the volume, folders and files touched while a program is loaded
+          - It records every file that the user later deletes from disk
+          - It lists the registry keys that the program has changed
+          - It lists the recently trusted documents of the user
+        answer: 0
+        explanation: Prefetch loads code and libraries from disk into memory ahead of time, and records the objects touched in the process.
+      - id: df-pfr-sit
+        kind: situational
+        format: mcq
+        prompt: A parsed Prefetch file for a wiping tool lists secret.txt and the folder it used to exist in. What can the examiner conclude?
+        choices:
+          - The tool most likely opened a handle on that file, so it was probably wiped
+          - The tool created that file when it ran
+          - The file was marked as trusted by the user
+          - The file was downloaded from the internet earlier
+        answer: 0
+        explanation: Files touched during the prefetching process point to what the wiping tool was run against.
+      - id: df-pfr-tf
+        kind: application
+        format: tfgrid
+        prompt: True or false about the SDelete Prefetch output?
+        rows:
+          - statement: The entry marked executable equals true shows the full path SDelete ran from.
+            answer: 0
+          - statement: SDelete was run from Andrew's Downloads folder.
+            answer: 0
+          - statement: Secret.txt does not appear anywhere in the output.
+            answer: 1
+        explanation: The output showed the executable path in Downloads and a reference to secret.txt.
+
+  - id: df-usn
+    title: USN journal
+    source: forensics-video#41:20
+    variants:
+      - id: df-usn-def
+        kind: definition
+        format: mcq
+        prompt: What is the **USN journal**?
+        choices:
+          - A Windows system log of all changes to files on an NTFS volume
+          - A Windows feature listing programs run, with their run counts
+          - A registry key listing commands typed in the Run dialog
+          - A Windows shortcut pointing to another file or folder
+        answer: 0
+        explanation: The USN (update sequence number) journal is the chronological record of file creations, changes, deletions and renames.
+      - id: df-usn-sit
+        kind: situational
+        format: mcq
+        prompt: An examiner needs a chronological timeline of file creations, renames and deletions on an NTFS volume, including a wiped file. Which artifact provides it?
+        choices:
+          - The USN journal
+          - Prefetch
+          - RunMRU
+          - Reading Locations
+        answer: 0
+        explanation: The USN journal records file system changes. Prefetch records program execution.
+      - id: df-usn-id
+        kind: identification
+        format: typed
+        prompt: "The Windows log, compared to an aircraft black box, that records all file changes on an NTFS volume."
+        answers: [USN journal, update sequence number journal, USN, the USN journal]
+        explanation: The USN (update sequence number) journal.
+      - id: df-usn-tf
+        kind: application
+        format: tfgrid
+        prompt: Does the USN journal capture each event?
+        labels: ['Yes', 'No']
+        rows:
+          - statement: File creations
+            answer: 0
+          - statement: File deletions
+            answer: 0
+          - statement: Rename events
+            answer: 0
+          - statement: Commands typed in the Run dialog
+            answer: 1
+        explanation: Run commands are in the RunMRU registry key, not the USN journal.
+
+  - id: df-mftecmd
+    title: MFTECmd
+    source: forensics-video#41:42
+    variants:
+      - id: df-mftecmd-def
+        kind: definition
+        format: mcq
+        prompt: What does **MFTECmd** do in the demo?
+        choices:
+          - Parses the USN journal, using the MFT for context, and exports CSV
+          - Parses link files
+          - Parses Prefetch files
+          - Collects the triage image
+        answer: 0
+        explanation: MFTECmd parses the MFT and USN journal. LECmd and PECmd parse LNK and Prefetch.
+      - id: df-mftecmd-sit
+        kind: situational
+        format: mcq
+        prompt: Ines has the mounted triage image and wants every recorded file change exported as CSV, with MFT context. Which command-line tool does this?
+        choices:
+          - MFTECmd
+          - LECmd
+          - PECmd
+          - KAPE
+        answer: 0
+        explanation: MFTECmd parses the USN journal with the MFT and produces two CSV files.
+      - id: df-mftecmd-id
+        kind: identification
+        format: typed
+        prompt: "The Eric Zimmerman tool run to parse the USN journal using the MFT and export CSV."
+        answers: [MFTECmd, MFT Explorer command line]
+        explanation: MFTECmd.
+
+  - id: df-timeline-explorer
+    title: Timeline Explorer
+    source: forensics-video#42:00
+    variants:
+      - id: df-te-def
+        kind: definition
+        format: mcq
+        prompt: What is **Timeline Explorer** used for in the demo?
+        choices:
+          - Opening and filtering the CSV output, such as by extension, entry number or the is ADS column
+          - Collecting a triage image
+          - Decoding the Position value in Word
+          - Wiping files
+        answer: 0
+        explanation: It is another Eric Zimmerman tool. CyberChef decodes values and KAPE collects triage images.
+      - id: df-te-sit
+        kind: situational
+        format: mcq
+        prompt: Ines has the USN output CSV and wants to filter by extension to spot oddities like .aaa and .bbb. Which tool does Ines open it in?
+        choices:
+          - Timeline Explorer
+          - Registry Explorer
+          - 7-Zip
+          - SDelete
+        answer: 0
+        explanation: Timeline Explorer filters columns of CSV output. Registry Explorer loads hives.
+      - id: df-te-id
+        kind: identification
+        format: typed
+        prompt: "Another Eric Zimmerman tool, used to open and filter the parsed MFT and USN CSV files."
+        answers: [Timeline Explorer]
+        explanation: Timeline Explorer.
+
+  - id: df-zoneid
+    title: Zone.Identifier (mark of the web)
+    source: forensics-video#42:14
+    variants:
+      - id: df-zi-def
+        kind: definition
+        format: mcq
+        prompt: What is the **Zone.Identifier** alternate data stream?
+        choices:
+          - "The mark of the web, a stream on downloaded files recording where they came from"
+          - A Windows log of changes made to files on an NTFS volume
+          - A registry key of documents marked as trusted by the user
+          - A Prefetch file created for a downloaded program
+        answer: 0
+        explanation: Zone.Identifier is the mark of the web. Trust Records is the registry sibling that records Enable Editing.
+      - id: df-zi-sit
+        source: forensics-video#43:20
+        kind: situational
+        format: mcq
+        prompt: Ines needs to prove that sdelete.zip came from the internet and from which site. Which artifact in the MFT output shows this?
+        choices:
+          - The Zone.Identifier stream's ReferrerUrl and HostUrl
+          - The RunMRU entry
+          - The ComDlg32 key
+          - The Reading Locations key
+        answer: 0
+        explanation: The alternate data stream stores URLs for the file.
+      - id: df-zi-id
+        kind: identification
+        format: typed
+        prompt: "The alternate data stream on downloaded files whose contents hold a ReferrerUrl and a HostUrl."
+        answers: [Zone.Identifier, ZoneIdentifier, Zone ID, mark of the web]
+        explanation: Zone.Identifier.
+      - id: df-zi-match
+        source: forensics-video#42:51
+        kind: application
+        format: match
+        prompt: Match each term from the MFT output to its meaning.
+        tiles: [ReferrerUrl, HostUrl, is ADS column, Run count]
+        targets:
+          - label: Where the user came from
+            answer: 0
+          - label: The actual URL that hosted the downloaded file
+            answer: 1
+          - label: Filter to show only alternate data streams in MFT output
+            answer: 2
+        explanation: ReferrerUrl is where the user came from (spoken as 'refer URL' in the video) and HostUrl is the hosting URL. Run count is a Prefetch field.
+
+  - id: df-sdelete-usn
+    title: SDelete's signature in the USN journal
+    source: forensics-video#43:53
+    variants:
+      - id: df-su-def
+        kind: definition
+        format: mcq
+        prompt: What common indicator of SDelete and similar wiping tools appears in the USN journal?
+        choices:
+          - Odd extensions such as .aaa and .bbb, running through the alphabet
+          - A single entry showing the file deleted in one step
+          - Entries that appear only in the Prefetch folder
+          - A log with a large gap in its timestamps
+        answer: 0
+        explanation: Each of the 26 passes overwrites the file, and the journal shows odd extensions that run from aaa through the alphabet. The video's exact file name is unclear in the machine transcript.
+      - id: df-su-sit
+        kind: situational
+        format: mcq
+        prompt: Filtering the USN output on extension, Ines sees .aaa, .bbb, .ccc and every letter through to z for the same entry number. What does this suggest?
+        choices:
+          - A file wiping tool ran 26 passes over a file
+          - A log was cleared
+          - The file was downloaded from the internet
+          - The file was trusted by the user
+        answer: 0
+        explanation: Alphabet-patterned renames are the file wiper's signature.
+      - id: df-su-order
+        kind: application
+        format: order
+        prompt: Put the USN journal entries for entry number 2145 in the order they appear.
+        items:
+          - New Text Document renamed to secret.txt
+          - Renames to aaa
+          - Renames through the alphabet, such as bbb, ccc and so on
+          - Renames ending at y and z
+          - Record number reallocated (reused) in the MFT
+        explanation: The record was named, then renamed for each pass, then reused.
+      - id: df-su-id
+        kind: identification
+        format: typed
+        prompt: "With 26 passes, the wiper's extensions in the USN journal run from .aaa through the alphabet to .____, the last letter."
+        answers: [z, zzz, zed]
+        explanation: Aaa through z, one per pass.
+
+  - id: df-tools
+    title: Tools used in the demo
+    source: forensics-video#20:43
+    variants:
+      - id: df-tools-match
+        kind: application
+        format: match
+        prompt: Match each tool to what it was used for.
+        tiles: [KAPE, Registry Explorer, LECmd, PECmd, MFTECmd]
+        targets:
+          - label: Collecting a quick triage image
+            answer: 0
+          - label: Loading registry hives such as SAM and NTUSER.DAT
+            answer: 1
+          - label: Parsing LNK shortcut files
+            answer: 2
+          - label: Parsing Prefetch .pf files
+            answer: 3
+        explanation: MFTECmd parses the USN journal and MFT, and is the unused tile here.
+      - id: df-tools-match2
+        kind: application
+        format: match
+        prompt: Match each tool to its role in the Word position decoding and CSV analysis.
+        tiles: [CyberChef, 7-Zip, Timeline Explorer, SDelete]
+        targets:
+          - label: Converting the Position value to hex
+            answer: 0
+          - label: Opening a docx file as an archive
+            answer: 1
+          - label: Opening and filtering the CSV output
+            answer: 2
+        explanation: SDelete was the wiping tool, not an analysis tool.
+      - id: df-tools-sit
+        kind: situational
+        format: mcq
+        prompt: Ines must parse a .pf file from C:\Windows\Prefetch to see a program's run count. Which of these should Ines use?
+        choices:
+          - PECmd
+          - LECmd
+          - Registry Explorer
+          - Timeline Explorer
+        answer: 0
+        explanation: Prefetch files are parsed with PECmd; LECmd handles link files.
+
+  - id: df-docx
+    title: A docx file is an archive
+    source: forensics-video#32:37
+    variants:
+      - id: df-docx-def
+        kind: definition
+        format: mcq
+        prompt: What is a .docx file, technically?
+        choices:
+          - An archive that can be opened with a tool such as 7-Zip
+          - A plain text file of the document's words
+          - A registry hive holding Word settings
+          - A Prefetch file for Word
+        answer: 0
+        explanation: Opening the archive reveals word\document.xml. The presenter says doc files are archives too, but only the newer docx format is (see the lesson's Correction).
+      - id: df-docx-sit
+        kind: situational
+        format: mcq
+        prompt: Ines has a decoded hex paragraph ID and a copy of the Word document, and wants to find the matching paragraph. Where does Ines search?
+        choices:
+          - word\document.xml inside the docx archive
+          - The SAM hive
+          - The Prefetch folder
+          - The USN journal
+        answer: 0
+        explanation: document.xml holds the paragraph IDs and structure.
+      - id: df-docx-id
+        kind: identification
+        format: typed
+        prompt: "The XML file inside the word directory of a docx archive that is searched for the hex paragraph ID."
+        answers: [document.xml]
+        explanation: document.xml.
+
+  - id: df-scenario
+    title: The scenario's investigative steps
+    source: forensics-video#09:34
+    variants:
+      - id: df-scn-user
+        kind: application
+        format: order
+        prompt: Put the simulated user's actions in the order they happened.
+        items:
+          - Open Run and type cmd
+          - Open a URL from Run, launching the browser
+          - Download the Word document
+          - Open it in Word and click Enable Editing, then edit and save
+          - Open Secret.txt from the hidden AppData folder in Notepad
+          - Download SDelete and wipe Secret.txt with 26 passes
+        explanation: The user ran cmd, browsed to the document, edited it, opened the secret file and then wiped it.
+      - id: df-scn-responder
+        kind: application
+        format: order
+        prompt: Put the incident responder's workflow in the order it happened.
+        items:
+          - Collect a quick triage image with KAPE
+          - Move the image to an analysis machine
+          - Read the last login time in the SAM hive
+          - Examine artifacts in NTUSER.DAT
+          - Examine LNK files and Prefetch
+          - Parse and review the USN journal
+        explanation: Collect, move off the target, then analyse from login time to file system artifacts.
+      - id: df-scn-artifacts
+        kind: application
+        format: order
+        prompt: Put the artifacts in the order the presenter examines them.
+        items:
+          - SAM hive last login time
+          - RunMRU
+          - RecentDocs
+          - Word File MRU, Trust Records and Reading Locations
+          - ComDlg32
+          - LNK files
+          - Prefetch
+          - USN journal
+        explanation: Registry artifacts first (SAM, then NTUSER.DAT), then LNK, Prefetch and USN.
+      - id: df-scn-match
+        kind: application
+        format: match
+        prompt: Match each user action to the artifact that records it.
+        tiles: [RunMRU, Trust Records, Prefetch, USN journal, SAM hive]
+        targets:
+          - label: Typing cmd, notepad and a URL in Run
+            answer: 0
+          - label: Clicking Enable Editing on the downloaded document
+            answer: 1
+          - label: Running sdelete64.exe from Downloads
+            answer: 2
+          - label: Renaming the file for each of 26 wiping passes
+            answer: 3
+        explanation: SAM holds the last login time instead.
+
+  - id: df-mindset
+    title: The investigative mindset
+    source: forensics-video#45:55
+    variants:
+      - id: df-mind-def
+        kind: definition
+        format: mcq
+        prompt: What does the presenter say to ask when you see saved history or a dropdown that stores old data?
+        choices:
+          - Where this information is stored and why, as it may be a valuable artifact
+          - How much space the saved history uses on disk
+          - Whether the history can be wiped with a tool like SDelete
+          - Whether the history is covered by chain of custody paperwork
+        answer: 0
+        explanation: Forecast user actions, research where traces are stored, then validate them.
+      - id: df-mind-sit
+        kind: situational
+        format: mcq
+        prompt: Marco notices that a spreadsheet application shows a dropdown of recent files. What is the most useful forensic reaction?
+        choices:
+          - Ask where that history is stored and what user action would update it
+          - Disregard it as an interface feature
+          - Delete it to protect the user
+          - Copy it to the original machine
+        answer: 0
+        explanation: Saved history is often a forensic artifact worth researching and validating.
+      - id: df-mind-dd
+        kind: application
+        format: dropdown
+        prompt: Complete the sentences about the investigative mindset.
+        template: Be {{0}}. Ask questions, form {{1}} and then go out to find the answers. As Dr. Locard taught, every action leaves behind {{2}} evidence.
+        blanks:
+          - options: [curious, certain, quick]
+            answer: 0
+          - options: [hypotheses, hashes, images]
+            answer: 0
+          - options: [trace, no, hidden]
+            answer: 0
+        explanation: Curiosity, hypotheses and the trace-evidence idea from Locard.
