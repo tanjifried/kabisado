@@ -1,0 +1,1345 @@
+concepts:
+  - id: ctf-base64
+    title: Base64 encoding
+    source: "rfc4648#4 Base 64 Encoding"
+    variants:
+      - id: ctf-base64-def
+        kind: definition
+        format: mcq
+        prompt: Which describes **Base64** encoding?
+        choices:
+          - A 65-character subset of US-ASCII, enabling 6 bits to be represented per printable character
+          - A 33-character subset of US-ASCII, enabling 5 bits to be represented per printable character
+          - A 16-character subset of US-ASCII, enabling 4 bits to be represented per printable character
+          - A one-directional mathematical operation which is quick to calculate, yet hard to reverse
+        answer: 0
+        explanation: Base64 uses a 65-character subset (64 plus the "=" pad), 6 bits per character. The 33-character and 16-character subsets are Base32 and Base16.
+        source: "rfc4648#4 Base 64 Encoding"
+      - id: ctf-base64-sit
+        kind: situational
+        format: mcq
+        prompt: "In a CTF challenge, an analyst finds a 12-character value in a form field at a practice site. It mixes uppercase letters, lowercase letters and digits and ends with a single \"=\" character. Which encoding is most likely?"
+        choices: [Base64, Base32, Base16 (hex), ROT13]
+        answer: 0
+        explanation: Only Base64 uses both upper- and lowercase letters. Base32 uses uppercase letters and digits, and Base16 uses only 16 characters.
+        source: "rfc4648#4 Base 64 Encoding"
+      - id: ctf-base64-app
+        kind: application
+        format: dropdown
+        prompt: Complete the description of how Base64 groups its input.
+        template: "Base64 concatenates {{0}} 8-bit input groups to form a {{1}}-bit group. These bits are treated as {{2}} concatenated 6-bit groups, each translated into a single character."
+        templateStyle: text
+        blanks:
+          - options: ["3", "4", "5"]
+            answer: 0
+          - options: ["24", "32", "40"]
+            answer: 0
+          - options: ["4", "6", "8"]
+            answer: 0
+        explanation: Three 8-bit groups make a 24-bit group, which is four 6-bit groups and so four output characters. Five 8-bit groups and 40 bits is Base32.
+        source: "rfc4648#4 Base 64 Encoding"
+
+  - id: ctf-base32
+    title: Base32 encoding
+    source: "rfc4648#6 Base 32 Encoding"
+    variants:
+      - id: ctf-base32-def
+        kind: definition
+        format: mcq
+        prompt: Which describes **Base32** encoding?
+        choices:
+          - A 33-character subset of US-ASCII, enabling 5 bits to be represented per printable character
+          - A 65-character subset of US-ASCII, enabling 6 bits to be represented per printable character
+          - A 16-character subset of US-ASCII, enabling 4 bits to be represented per printable character
+          - A hash digest of 160 bits (20 bytes)
+        answer: 0
+        explanation: Base32 uses a 33-character subset (32 plus the "=" pad), 5 bits per character, in a form that needs to be case insensitive. The 65-character subset is Base64.
+        source: "rfc4648#6 Base 32 Encoding"
+      - id: ctf-base32-sit
+        kind: situational
+        format: mcq
+        prompt: "A challenge file at a practice site holds text made only of uppercase letters and the digits 2 to 7, ending with six \"=\" characters. Which encoding is most likely?"
+        choices: [Base32, Base64, Base16 (hex), Caesar cipher]
+        answer: 0
+        explanation: Base32 draws its characters from uppercase letters and digits and pads with "=". Six pad characters mean the final input group was exactly 8 bits.
+        source: "rfc4648#6 Base 32 Encoding"
+      - id: ctf-base32-app
+        kind: application
+        format: match
+        prompt: "Match the size of the final input group to the final encoded output in Base32."
+        tiles:
+          - two characters plus six "=" padding characters
+          - four characters plus four "=" padding characters
+          - five characters plus three "=" padding characters
+          - seven characters plus one "=" padding character
+          - three characters plus one "=" padding character
+        targets:
+          - label: Final input group of exactly 8 bits
+            answer: 0
+          - label: Final input group of exactly 16 bits
+            answer: 1
+          - label: Final input group of exactly 24 bits
+            answer: 2
+          - label: Final input group of exactly 32 bits
+            answer: 3
+        explanation: The RFC lists these four padded cases for Base32. Three characters plus one "=" is a Base64 case (a 16-bit final group).
+        source: "rfc4648#6 Base 32 Encoding"
+
+  - id: ctf-base16-hex
+    title: Base16 (hex) encoding
+    source: "rfc4648#8 Base 16 Encoding"
+    variants:
+      - id: ctf-base16-hex-def
+        kind: definition
+        format: mcq
+        prompt: Which describes **Base16** encoding?
+        choices:
+          - The standard case-insensitive hex encoding, using 16 characters and 4 bits per character
+          - A 33-character subset of US-ASCII, enabling 5 bits per printable character
+          - A 65-character subset of US-ASCII, enabling 6 bits per printable character
+          - Replacing each plaintext letter with one a fixed number of places down the alphabet
+        answer: 0
+        explanation: Base16 is the standard hex encoding. Each 8-bit octet becomes two characters.
+        source: "rfc4648#8 Base 16 Encoding"
+      - id: ctf-base16-hex-sit
+        kind: situational
+        format: mcq
+        prompt: "A tester inspects a captured value that uses only the characters 0 to 9 and A to F. Every byte of the data appears as exactly two characters, and the value never ends with \"=\". Which encoding is this?"
+        choices: [Base16 (hex), Base32, Base64, ROT13]
+        answer: 0
+        explanation: Two characters per octet and no padding is Base16, because a full code word is always available. Base32 and Base64 use "=" padding.
+        source: "rfc4648#8 Base 16 Encoding"
+      - id: ctf-base16-hex-ident
+        kind: identification
+        format: typed
+        prompt: "This encoding turns each 8-bit octet into 2 characters and needs no padding. The RFC says it may be referred to as \"base16\" or by what other short name?"
+        answers: [hex, hexadecimal]
+        explanation: The RFC says Base 16 is the standard case-insensitive hex encoding and may be called "base16" or "hex".
+        source: "rfc4648#8 Base 16 Encoding"
+
+  - id: ctf-encoding-not-encryption
+    title: Encoding is not encryption
+    source: "rfc4648#12 Security Considerations"
+    variants:
+      - id: ctf-encoding-not-encryption-def
+        kind: definition
+        format: mcq
+        prompt: What does base encoding provide for information such as passwords?
+        choices:
+          - It visually hides the information but provides no computational confidentiality
+          - It encrypts the information so that only holders of a key can read it
+          - It adds entropy to the plaintext, making it hard to guess
+          - It produces a fixed-length value that cannot be reversed
+        answer: 0
+        explanation: The RFC says base encoding visually hides easily recognised information but does not provide any computational confidentiality. Hashing, not encoding, is the one-way operation.
+        source: "rfc4648#12 Security Considerations"
+      - id: ctf-encoding-not-encryption-sit
+        kind: situational
+        format: mcq
+        prompt: "A help-desk agent stores a customer's secret by converting it to Base64 text and says it is now protected. A colleague turns it back into the original secret in seconds without being given any key. Which category of transformation was actually applied?"
+        choices: [Encoding, Encryption, Hashing, Steganography]
+        answer: 0
+        explanation: Base encoding needs no key and is trivially reversed. Encryption depends on a key, and hashing is hard to reverse.
+        source: "rfc4648#12 Security Considerations"
+      - id: ctf-encoding-not-encryption-ident
+        kind: identification
+        format: typed
+        prompt: "Base encoding visually hides otherwise easily recognised information, such as passwords, but does not provide any computational ____."
+        answers: [confidentiality, computational confidentiality]
+        explanation: The RFC warns that users have revealed passwords because they did not know base encoding offers no computational confidentiality.
+        source: "rfc4648#12 Security Considerations"
+
+  - id: ctf-hash-function
+    title: Hash function
+    source: "wiki-hash-functions#Overview"
+    variants:
+      - id: ctf-hash-function-def
+        kind: definition
+        format: mcq
+        prompt: What is **hashing**?
+        choices:
+          - A one-directional mathematical operation which is quick to calculate, yet hard to reverse
+          - Converting ordinary information into an unintelligible form using a key
+          - Representing information within another message so its presence is not evident
+          - Representing arbitrary octets using upper- and lowercase letters, digits, "+" and "/"
+        answer: 0
+        explanation: Hashing is one-directional. Encryption (the second choice) is reversible with the key, and Base64 (the last) is an encoding.
+        source: "wiki-hash-functions#Overview"
+      - id: ctf-hash-function-sit
+        kind: situational
+        format: mcq
+        prompt: "A forum database stores only a fixed-size value for each user's password. When a user forgets their password, support staff cannot recover the original and must run a reset process. Which operation produced the stored values?"
+        choices: [Hashing, Base64 encoding, Caesar cipher, Steganography]
+        answer: 0
+        explanation: With password hashing, original passwords cannot be recalculated from the stored hash, so a reset method is required. A Caesar cipher or Base64 would be trivially reversed.
+        source: "wiki-hash-functions#Password verification"
+      - id: ctf-hash-function-ident
+        kind: identification
+        format: typed
+        prompt: "In information-security contexts a cryptographic hash value is sometimes called a (digital) fingerprint, a checksum or a (message) ____."
+        answers: [digest, message digest, hash digest]
+        explanation: The page lists fingerprints, checksums and (message) digests as other names for hash values.
+        source: "wiki-hash-functions#Overview"
+
+  - id: ctf-hash-avalanche
+    title: Avalanche effect and integrity checks
+    source: "wiki-hash-functions#Overview"
+    variants:
+      - id: ctf-hash-avalanche-def
+        kind: definition
+        format: mcq
+        prompt: Which statement describes the **avalanche effect** of a hash function?
+        choices:
+          - A small change in the input drastically changes the output (digest)
+          - Given a hash value h, it is difficult to find any message m such that h = hash(m)
+          - Given m1, it is difficult to find a different m2 with the same hash
+          - It is difficult to find any two different messages that yield the same hash value
+        answer: 0
+        explanation: The avalanche effect is the drastic change in the digest from a small input change. The other choices are pre-image, second pre-image and collision resistance.
+        source: "wiki-hash-functions#Overview"
+      - id: ctf-hash-avalanche-sit
+        kind: situational
+        format: mcq
+        prompt: "A vendor publishes a digest next to a download. A mirror's copy differs from the original by a single character. When the analyst hashes it, the new digest looks completely different from the published one. Which property is on display?"
+        choices: [Avalanche effect, Pre-image resistance, Salting, Key stretching]
+        answer: 0
+        explanation: A small change in the input drastically changes the digest. Salting and key stretching concern password storage.
+        source: "wiki-hash-functions#Overview"
+      - id: ctf-hash-avalanche-ident
+        kind: identification
+        format: typed
+        prompt: "A small change in the input of a cryptographic hash function drastically changes the output. This is called the ____ ____."
+        answers: [avalanche effect, the avalanche effect]
+        explanation: The Overview names this behaviour the avalanche effect.
+        source: "wiki-hash-functions#Overview"
+
+  - id: ctf-hash-salt
+    title: Salt
+    source: "wiki-hash-functions#Password verification"
+    variants:
+      - id: ctf-hash-salt-def
+        kind: definition
+        format: mcq
+        prompt: In password hashing, what is a **salt**?
+        choices:
+          - A large random, non-secret value hashed with the password, so precomputed tables of hash values are infeasible
+          - A secret, ideally known only to the communicants, needed to decrypt the ciphertext
+          - Repeated invocations of a cryptographic hash to increase the time needed for brute force
+          - The data that is covertly communicated inside a carrier
+        answer: 0
+        explanation: A salt is random and non-secret and can be stored with the hash. The secret needed to decrypt is a key, and repeated hashing is key stretching.
+        source: "wiki-hash-functions#Password verification"
+      - id: ctf-hash-salt-sit
+        kind: situational
+        format: mcq
+        prompt: "After a breach, an attacker holds a stolen table of password hashes and a large precomputed table of hashes of common passwords. Which feature, stored with each hash and mixed in with the password, makes comparing against that precomputed table infeasible?"
+        choices: [Salt, Key stretching, Message digest, Proof-of-work]
+        answer: 0
+        explanation: The salt alters the hash mapping for each password. Key stretching slows brute force but does not by itself stop precomputed tables.
+        source: "wiki-hash-functions#Password verification"
+      - id: ctf-hash-salt-ident
+        kind: identification
+        format: typed
+        prompt: "A password hash requires a large random, non-secret ____ value that is stored with the password hash and hashed together with the password."
+        answers: [salt, a salt]
+        explanation: The salt is hashed with the password, changing the mapping for each password.
+        source: "wiki-hash-functions#Password verification"
+
+  - id: ctf-hash-identify
+    title: Identifying a hash by digest size
+    source: "wiki-hash-functions#SHA-1"
+    variants:
+      - id: ctf-hash-identify-def
+        kind: definition
+        format: mcq
+        prompt: Which algorithm produces a hash digest of 160 bits (20 bytes)?
+        choices: [SHA-1, MD5, SHA-256, SHA-512]
+        answer: 0
+        explanation: SHA-1 produces 160 bits (20 bytes). MD5 produces 128 bits (16 bytes), SHA-256 32 bytes and SHA-512 64 bytes.
+        source: "wiki-hash-functions#SHA-1"
+      - id: ctf-hash-identify-sit
+        kind: situational
+        format: mcq
+        prompt: "A vendor's site publishes a digest for a downloaded installer. The analyst's tool reports that the digest is 16 bytes long. Which algorithm produced a digest of that size?"
+        choices: [MD5, SHA-1, SHA-256, SHA-512]
+        answer: 0
+        explanation: MD5 produces a digest of 128 bits (16 bytes). SHA-1 is 20 bytes.
+        source: "wiki-hash-functions#MD5"
+      - id: ctf-hash-identify-app
+        kind: application
+        format: match
+        prompt: "Match each algorithm to its digest size."
+        tiles: ["16 bytes", "20 bytes", "32 bytes", "64 bytes", "28 bytes"]
+        targets:
+          - label: MD5
+            answer: 0
+          - label: SHA-1
+            answer: 1
+          - label: SHA-256
+            answer: 2
+          - label: SHA-512
+            answer: 3
+        explanation: MD5 is 128 bits (16 bytes), SHA-1 160 bits (20 bytes), SHA-256 32 bytes, SHA-512 64 bytes. 28 bytes is SHA-224.
+        source: "wiki-hash-functions#SHA-2"
+
+  - id: ctf-cyberchef-magic
+    title: CyberChef Magic
+    source: "cyberchef-wiki#magic / Overview"
+    variants:
+      - id: ctf-cyberchef-magic-def
+        kind: definition
+        format: mcq
+        prompt: What is the CyberChef **Magic** operation designed to do?
+        choices:
+          - Automatically detect how data is encoded and which operations can decode it
+          - Split the input on a delimiter and run later operations on each branch
+          - Store extracted data in registers for use as arguments
+          - Consolidate all branches back into a single trunk
+        answer: 0
+        explanation: Magic detects encodings automatically. The other choices describe the Fork, Register and Merge operations.
+        source: "cyberchef-wiki#magic / Overview"
+      - id: ctf-cyberchef-magic-sit
+        kind: situational
+        format: mcq
+        prompt: "In a CTF, an analyst pastes an unknown blob into CyberChef. It may be wrapped in several layers of encoding, and the analyst does not know which operations to try. Which operation should suggest a decoding recipe?"
+        choices: [Magic, Fork, Register, Label]
+        answer: 0
+        explanation: Magic unwraps multiple encoding levels recursively using pattern matching and speculative execution. Fork and Register only control how a recipe runs.
+        source: "cyberchef-wiki#magic / Speculative execution"
+      - id: ctf-cyberchef-magic-app
+        kind: application
+        format: match
+        prompt: "Magic judges how valid each speculative branch looks. Match each check to its description."
+        tiles:
+          - Magic byte detection
+          - UTF-8 detection
+          - Entropy measurement
+          - Byte frequency analysis
+          - Depth argument
+        targets:
+          - label: A magic number included in a file format allows trivial detection of the file type
+            answer: 0
+          - label: Data with a well-defined structure that can be easily tested for
+            answer: 1
+          - label: High values suggest the branch output unstructured, random garbage
+            answer: 2
+          - label: Output is compared with English-language truth data using Pearson's chi-squared test
+            answer: 3
+        explanation: These are the four validity checks the wiki lists. The Depth argument controls the maximum recursion, not validity.
+        source: "cyberchef-wiki#magic / Speculative execution"
+
+  - id: ctf-cyberchef-fork
+    title: CyberChef Fork
+    source: "cyberchef-wiki#flow-control / Description"
+    variants:
+      - id: ctf-cyberchef-fork-def
+        kind: definition
+        format: mcq
+        prompt: What does the CyberChef **Fork** operation do?
+        choices:
+          - Splits the input on a delimiter and runs all subsequent operations on each branch separately
+          - Consolidates all branches back into a single trunk
+          - Extracts data from the input and stores it in registers
+          - Ends execution of operations at this point in the recipe
+        answer: 0
+        explanation: Fork splits the input into branches. Merge undoes it, Register stores data, and Return stops the recipe.
+        source: "cyberchef-wiki#flow-control / Description"
+      - id: ctf-cyberchef-fork-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst has nine separate Base64 strings, one per line, and wants each line decoded on its own in one recipe. Which flow control operation should be placed before From Base64?"
+        choices: [Fork, Merge, Register, Return]
+        answer: 0
+        explanation: The wiki's own example enters the strings on separate lines and adds Fork and From Base64, so each string is decoded separately.
+        source: "cyberchef-wiki#flow-control / Explanation"
+      - id: ctf-cyberchef-fork-app
+        kind: application
+        format: dropdown
+        prompt: Complete the wiki's walkthrough of how Fork handles the Base64 example.
+        template: "Fork splits the input on {{0}} (the split delimiter), runs From Base64 on each part separately, and joins the output on {{1}} (the merge delimiter)."
+        templateStyle: text
+        blanks:
+          - options: [a newline, a space, a comma]
+            answer: 0
+          - options: [a newline, a space, a comma]
+            answer: 1
+        explanation: The wiki's walkthrough splits on '\n' and joins the decoded output on ' '.
+        source: "cyberchef-wiki#flow-control / Explanation"
+
+  - id: ctf-cyberchef-merge
+    title: CyberChef Merge
+    source: "cyberchef-wiki#flow-control / Description"
+    variants:
+      - id: ctf-cyberchef-merge-def
+        kind: definition
+        format: mcq
+        prompt: What does the CyberChef **Merge** operation do?
+        choices:
+          - Consolidates all branches back into a single trunk
+          - Splits the input on a delimiter into separate branches
+          - Provides a location for jumps to redirect execution to
+          - Provides a place to write comments with no computational effect
+        answer: 0
+        explanation: Merge is the opposite of Fork. After it, every operation works on the whole input again.
+        source: "cyberchef-wiki#flow-control / Description"
+      - id: ctf-cyberchef-merge-sit
+        kind: situational
+        format: mcq
+        prompt: "A recipe forks several lines, decodes each, and now the analyst wants the next operation to act on the whole output as one block instead of line by line. Which operation does this?"
+        choices: [Merge, Fork, Register, Comment]
+        answer: 0
+        explanation: When you apply a fork, later operations run per branch. Merge reverts that, so operations after it act on the whole input.
+        source: "cyberchef-wiki#flow-control / Explanation"
+      - id: ctf-cyberchef-merge-ident
+        kind: identification
+        format: typed
+        prompt: "This CyberChef operation consolidates all branches back into a single trunk and is the opposite of Fork. What is it called?"
+        answers: [merge, the merge operation]
+        explanation: The wiki describes Merge as the opposite of Fork.
+        source: "cyberchef-wiki#flow-control / Description"
+
+  - id: ctf-cyberchef-register
+    title: CyberChef Register
+    source: "cyberchef-wiki#flow-control / Description"
+    variants:
+      - id: ctf-cyberchef-register-def
+        kind: definition
+        format: mcq
+        prompt: What does the CyberChef **Register** operation do?
+        choices:
+          - Extracts data from the input into registers that later operations can use as arguments
+          - Splits the input up on a delimiter and runs later operations on each branch
+          - Jumps to a Label if the data matches a regular expression
+          - Ends execution of operations at this point in the recipe
+        answer: 0
+        explanation: Register uses regular expression capture groups to extract data for later arguments. Conditional Jump and Return control execution instead.
+        source: "cyberchef-wiki#flow-control / Description"
+      - id: ctf-cyberchef-register-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst's recipe must find a number inside the input using a regex capture group, then pass that number as an argument to a later operation. Which operation holds the number in between?"
+        choices: [Register, Fork, Merge, Comment]
+        answer: 0
+        explanation: Register stores the captured data so it can be passed into subsequent operations as an argument. Fork and Merge only split and join branches.
+        source: "cyberchef-wiki#flow-control / Explanation"
+      - id: ctf-cyberchef-register-ident
+        kind: identification
+        format: typed
+        prompt: "Registers are referred to in arguments as $Rn, where n is the register number, starting at 0. How is register 0 written?"
+        answers: ["$R0", "R0"]
+        explanation: The wiki's notation is $R followed by the register number, starting at 0, so the first register is $R0.
+        source: "cyberchef-wiki#flow-control / Description"
+
+  - id: ctf-cyberchef-jumps
+    title: CyberChef Label, Jump, Conditional Jump, Return and Comment
+    source: "cyberchef-wiki#flow-control / Description"
+    variants:
+      - id: ctf-cyberchef-jumps-def
+        kind: definition
+        format: mcq
+        prompt: What does the CyberChef **Conditional Jump** operation do?
+        choices:
+          - Jumps forwards or backwards to a Label based on whether the data matches a regular expression
+          - Jumps forwards or backwards to the specified Label without any condition
+          - Provides a location for jumps to redirect execution to
+          - Ends execution of operations at this point in the recipe
+        answer: 0
+        explanation: Conditional Jump depends on a regex match of the data. The plain Jump has no condition and Label is only the target.
+        source: "cyberchef-wiki#flow-control / Description"
+      - id: ctf-cyberchef-jumps-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst wants a recipe to keep adding 1 to a value until the current output no longer matches the regex [0-8], then continue. Which operation decides whether to loop back to the Label?"
+        choices: [Conditional Jump, Jump, Return, Comment]
+        answer: 0
+        explanation: The wiki's example uses a Conditional Jump that stops once the output does not match the regex. A plain Jump loops until its maximum jump limit.
+        source: "cyberchef-wiki#flow-control / Explanation"
+      - id: ctf-cyberchef-jumps-app
+        kind: application
+        format: match
+        prompt: "Match each CyberChef flow control operation to its description."
+        tiles: [Label, Jump, Conditional Jump, Return, Comment, Fork]
+        targets:
+          - label: Provides a location for jumps to redirect execution to
+            answer: 0
+          - label: Jumps forwards or backwards to the specified Label
+            answer: 1
+          - label: Jumps to a Label depending on whether the data matches a regular expression
+            answer: 2
+          - label: Ends execution of operations at this point in the recipe
+            answer: 3
+          - label: Has no computational effect and helps readers understand the logic
+            answer: 4
+        explanation: These five descriptions come from the wiki. Fork splits input into branches and is not one of them.
+        source: "cyberchef-wiki#flow-control / Description"
+
+  - id: ctf-encryption-decryption
+    title: Encryption and decryption
+    source: "wiki-cryptography-basics#cryptography / Terminology"
+    variants:
+      - id: ctf-encryption-decryption-def
+        kind: definition
+        format: mcq
+        prompt: What is **decryption**?
+        choices:
+          - The reverse of encryption, moving from unintelligible ciphertext back to plaintext
+          - Converting ordinary information (plaintext) into an unintelligible form (ciphertext)
+          - A one-directional operation that is quick to calculate yet hard to reverse
+          - Detecting steganographically encoded packages
+        answer: 0
+        explanation: Decryption reverses encryption. The second choice describes encryption, and the third is hashing.
+        source: "wiki-cryptography-basics#cryptography / Terminology"
+      - id: ctf-encryption-decryption-sit
+        kind: situational
+        format: mcq
+        prompt: "Alice sends Bob a message that reads as unintelligible nonsense. Bob has the key, and by reversing the process he turns it back into readable text. Which process does Bob perform?"
+        choices: [Decryption, Encryption, Hashing, Steganalysis]
+        answer: 0
+        explanation: Moving from ciphertext back to plaintext is decryption. Alice's step was encryption.
+        source: "wiki-cryptography-basics#cryptography / Overview"
+      - id: ctf-encryption-decryption-app
+        kind: application
+        format: order
+        prompt: "Put the steps of one secure message exchange between Alice and Bob in order."
+        items:
+          - Alice starts with readable information (plaintext)
+          - Alice applies encryption, controlled by the key
+          - The unintelligible ciphertext is sent to Bob
+          - Bob applies decryption, using the key
+          - Bob reads the plaintext
+        explanation: Plaintext becomes ciphertext through encryption, and decryption reverses it back to plaintext.
+        source: "wiki-cryptography-basics#cryptography / Terminology"
+
+  - id: ctf-plaintext-ciphertext
+    title: Plaintext and ciphertext
+    source: "wiki-cryptography-basics#cryptography / Overview"
+    variants:
+      - id: ctf-plaintext-ciphertext-def
+        kind: definition
+        format: mcq
+        prompt: What is **ciphertext**?
+        choices:
+          - Unintelligible nonsense text produced by encrypting readable information
+          - Ordinary readable information before it is encrypted
+          - A secret needed to decrypt a message
+          - A pair of algorithms that carry out encryption and decryption
+        answer: 0
+        explanation: Ciphertext is the unintelligible output of encryption. Readable input is plaintext, the secret is the key, and the algorithm pair is the cipher.
+        source: "wiki-cryptography-basics#cryptography / Overview"
+      - id: ctf-plaintext-ciphertext-sit
+        kind: situational
+        format: mcq
+        prompt: "A trainee is given a letter-shifting exercise. Before shifting, the sentence is ordinary readable text. What is that original readable sentence called?"
+        choices: [Plaintext, Ciphertext, Key, Payload]
+        answer: 0
+        explanation: Readable information before encryption is plaintext. The shifted result is ciphertext.
+        source: "wiki-cryptography-basics#caesar / Overview"
+      - id: ctf-plaintext-ciphertext-ident
+        kind: identification
+        format: typed
+        prompt: "Encryption converts readable information (plaintext) into unintelligible nonsense text, called ____, which can only be read by reversing the process."
+        answers: [ciphertext, cyphertext, cipher text]
+        explanation: The overview calls the unintelligible output ciphertext.
+        source: "wiki-cryptography-basics#cryptography / Overview"
+
+  - id: ctf-key
+    title: Key
+    source: "wiki-cryptography-basics#cryptography / Terminology"
+    variants:
+      - id: ctf-key-def
+        kind: definition
+        format: mcq
+        prompt: In cryptography, what is a **key**?
+        choices:
+          - A secret, ideally known only to the communicants, which is needed to decrypt the ciphertext
+          - A large random, non-secret value hashed with a password
+          - The data that is covertly communicated inside a carrier
+          - A pair of algorithms that carry out encryption and decryption
+        answer: 0
+        explanation: The key controls the cipher in each instance. The pair of algorithms is the cipher, and the non-secret value is a salt.
+        source: "wiki-cryptography-basics#cryptography / Terminology"
+      - id: ctf-key-sit
+        kind: situational
+        format: mcq
+        prompt: "Two students use a letter-shifting scheme. The method is common knowledge, but the number of positions they agreed on is the only thing kept from Eve. What is that number called?"
+        choices: [Key, Plaintext, Ciphertext, Salt]
+        answer: 0
+        explanation: In a Caesar cipher the shift parameter is used as the key. A salt is non-secret and belongs to password hashing.
+        source: "wiki-cryptography-basics#caesar / Example"
+      - id: ctf-key-ident
+        kind: identification
+        format: typed
+        prompt: "The detailed operation of a cipher is controlled both by the algorithm and, in each instance, by a \"____\", a secret ideally known only to the communicants."
+        answers: [key, the key]
+        explanation: The key is the secret needed to decrypt the ciphertext.
+        source: "wiki-cryptography-basics#cryptography / Terminology"
+
+  - id: ctf-caesar
+    title: Caesar cipher
+    source: "wiki-cryptography-basics#caesar / Overview"
+    variants:
+      - id: ctf-caesar-def
+        kind: definition
+        format: mcq
+        prompt: What is a **Caesar cipher**?
+        choices:
+          - A substitution cipher in which each plaintext letter is replaced by a letter a fixed number of positions along the alphabet
+          - An encoding that represents 6 bits per printable character using a 65-character subset
+          - A one-directional operation that maps any input to a fixed-size digest
+          - A way of representing information within another message so it is not evident
+        answer: 0
+        explanation: A Caesar cipher shifts each letter by a fixed number of positions. Base64, hashing and steganography are different kinds of transformation.
+        source: "wiki-cryptography-basics#caesar / Overview"
+      - id: ctf-caesar-sit
+        kind: situational
+        format: mcq
+        prompt: "In a CTF note, every A in the message has become D, every B has become E, and so on, with the same replacement used all the way through the message. Which scheme is this?"
+        choices: [Caesar cipher, Base64 encoding, Hash function, Steganography]
+        answer: 0
+        explanation: A fixed shift of three along the alphabet, kept the same throughout, is a Caesar cipher. It is classed as monoalphabetic substitution.
+        source: "wiki-cryptography-basics#caesar / History and usage"
+      - id: ctf-caesar-app
+        kind: application
+        format: dropdown
+        prompt: "Complete the modular arithmetic for a Caesar cipher with shift n, with letters numbered A = 0 to Z = 25."
+        template: |-
+          En(x) = (x {{0}} n) mod {{1}}
+          Dn(x) = (x {{2}} n) mod {{3}}
+        templateStyle: code
+        blanks:
+          - options: ["+", "-", "*"]
+            answer: 0
+          - options: ["25", "26", "27"]
+            answer: 1
+          - options: ["+", "-", "*"]
+            answer: 1
+          - options: ["25", "26", "27"]
+            answer: 1
+        explanation: Encryption adds the shift and decryption subtracts it, both modulo 26 for the Latin alphabet.
+        source: "wiki-cryptography-basics#caesar / Example"
+
+  - id: ctf-caesar-breaking
+    title: Breaking the Caesar cipher
+    source: "wiki-cryptography-basics#caesar / Breaking the cipher"
+    variants:
+      - id: ctf-caesar-breaking-def
+        kind: definition
+        format: mcq
+        prompt: Why can the Caesar cipher be broken even in a ciphertext-only scenario?
+        choices:
+          - There are only a limited number of possible shifts (25 in English), so each can be tried
+          - Collisions against the algorithm can be calculated within seconds
+          - Its output adds no entropy to the plaintext
+          - Its padding characters reveal the length of the key
+        answer: 0
+        explanation: With only 25 shifts in English, a brute force attack deciphers with each one and keeps the result that makes sense. Quick collisions are the MD5 problem, not the Caesar cipher's.
+        source: "wiki-cryptography-basics#caesar / Breaking the cipher"
+      - id: ctf-caesar-breaking-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst has a long English message encrypted with a letter shift. They graph how often each letter appears in the ciphertext and compare it with the expected English distribution to spot how far the pattern is displaced. Which technique is this?"
+        choices: [Frequency analysis, Steganalysis, Pre-image attack, Magic byte detection]
+        answer: 0
+        explanation: Matching the ciphertext letter distribution with the expected one reveals the shift and is called frequency analysis.
+        source: "wiki-cryptography-basics#caesar / Breaking the cipher"
+      - id: ctf-caesar-breaking-ident
+        kind: identification
+        format: typed
+        prompt: "Because a Caesar cipher has only 25 possible shifts in English, an attacker can decipher with each shift and pick the one that makes sense. This is a ____ force attack."
+        answers: [brute, brute force, brute force attack]
+        explanation: The page says an attacker can mount a brute force attack across the limited shifts.
+        source: "wiki-cryptography-basics#caesar / Breaking the cipher"
+
+  - id: ctf-rot13
+    title: ROT13
+    source: "wiki-cryptography-basics#caesar / Overview"
+    variants:
+      - id: ctf-rot13-def
+        kind: definition
+        format: mcq
+        prompt: What is **ROT13**?
+        choices:
+          - A Caesar shift of thirteen, a simple method of obfuscating text and not seriously used as encryption
+          - A Caesar shift of three, which Julius Caesar used for military messages
+          - A Base32 variant that adds thirteen padding characters
+          - A hash function with a 13-byte digest
+        answer: 0
+        explanation: ROT13 is the Caesar shift of thirteen. A shift of three is the original Caesar example, and ROT13 is unrelated to hashing or Base32.
+        source: "wiki-cryptography-basics#caesar / Overview"
+      - id: ctf-rot13-sit
+        kind: situational
+        format: mcq
+        prompt: "A wargame level goal says the target data is stored in data.txt, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions. Which scheme is that?"
+        choices: [ROT13, Base64, Base32, MD5]
+        answer: 0
+        explanation: A rotation of letters by 13 positions is a Caesar shift of thirteen, known as ROT13.
+        source: "overthewire-bandit#bandit12 / Level Goal"
+      - id: ctf-rot13-ident
+        kind: identification
+        format: typed
+        prompt: "What is the name of the Caesar shift of thirteen, used to obscure text such as spoilers on Usenet?"
+        answers: [ROT13, ROT 13, ROT-13]
+        explanation: The Caesar page says a shift of thirteen is performed in the ROT13 cipher.
+        source: "wiki-cryptography-basics#caesar / Overview"
+
+  - id: ctf-steganography
+    title: Steganography
+    source: "wiki-steganography#Overview"
+    variants:
+      - id: ctf-steganography-def
+        kind: definition
+        format: mcq
+        prompt: What is **steganography**?
+        choices:
+          - Representing information within another message or physical object so that its presence would not be evident to an unsuspecting person
+          - Converting ordinary information into an unintelligible form that only the key holder can read
+          - Mapping an arbitrary binary string to a fixed-size string that is hard to reverse
+          - Representing arbitrary octets in a restricted alphabet of printable characters
+        answer: 0
+        explanation: Steganography hides the presence of the information. Encryption hides its meaning, hashing is one-way, and base encoding only changes its representation.
+        source: "wiki-steganography#Overview"
+      - id: ctf-steganography-sit
+        kind: situational
+        format: mcq
+        prompt: "At a practice site, a sender takes an innocuous image and adjusts the colour of every hundredth pixel so that each change corresponds to a letter. The image looks normal to anyone who is not looking for it. Which technique is this?"
+        choices: [Steganography, Encryption, Hashing, Base64 encoding]
+        answer: 0
+        explanation: The message is concealed inside the image so that nobody suspects it. The source uses exactly this pixel example for digital steganography.
+        source: "wiki-steganography#Overview"
+      - id: ctf-steganography-ident
+        kind: identification
+        format: typed
+        prompt: "Cryptography protects the contents of a message alone. Which practice conceals both the fact that a secret message is being sent and its contents?"
+        answers: [steganography, stego]
+        explanation: The overview contrasts cryptography with steganography, which conceals both the fact and the contents.
+        source: "wiki-steganography#Overview"
+
+  - id: ctf-stego-terms
+    title: Payload, carrier and channel
+    source: "wiki-steganography#Additional terminology"
+    variants:
+      - id: ctf-stego-terms-def
+        kind: definition
+        format: mcq
+        prompt: In steganography, what is the **carrier**?
+        choices:
+          - The signal, stream or data file that hides the payload
+          - The data that is covertly communicated
+          - The type of input, such as a JPEG image
+          - The proportion of elements modified to encode the payload
+        answer: 0
+        explanation: The carrier hides the payload. The payload is the secret data, the channel is the type of input, and the proportion modified is the encoding density.
+        source: "wiki-steganography#Additional terminology"
+      - id: ctf-stego-terms-sit
+        kind: situational
+        format: mcq
+        prompt: "A tester embeds a short text file inside a photo. They want the term for the photo file that holds the text. Which term fits?"
+        choices: [Carrier, Payload, Channel, Encoding density]
+        answer: 0
+        explanation: The photo is the carrier. The text is the payload, and the channel would be the type of input such as JPEG.
+        source: "wiki-steganography#Additional terminology"
+      - id: ctf-stego-terms-app
+        kind: application
+        format: match
+        prompt: "Match each steganography term to its meaning."
+        tiles: [Payload, Carrier, Channel, Encoding density, Suspect]
+        targets:
+          - label: The data covertly communicated
+            answer: 0
+          - label: The signal, stream or data file that hides the payload
+            answer: 1
+          - label: The type of input, such as a JPEG image
+            answer: 2
+          - label: The proportion of bytes, samples or signal elements modified, between 0 and 1
+            answer: 3
+        explanation: These four terms come from the wiki's terminology paragraph. A suspect is a file considered likely to contain a payload.
+        source: "wiki-steganography#Additional terminology"
+
+  - id: ctf-steganalysis
+    title: Steganalysis
+    source: "wiki-steganography#Countermeasures and detection"
+    variants:
+      - id: ctf-steganalysis-def
+        kind: definition
+        format: mcq
+        prompt: What is **steganalysis**?
+        choices:
+          - The detection of steganographically encoded packages
+          - The study of obtaining the meaning of encrypted information without the key
+          - Representing information within another message so it is not evident
+          - The proportion of signal elements modified to encode the payload
+        answer: 0
+        explanation: In computing, steganographically encoded package detection is called steganalysis. Cryptanalysis (second choice) targets encryption.
+        source: "wiki-steganography#Countermeasures and detection"
+      - id: ctf-steganalysis-sit
+        kind: situational
+        format: mcq
+        prompt: "A defender keeps known clean copies of every image on the company website and compares them with the images currently served. The differences, if the carrier is the same, make up a hidden payload. What is this detection work called?"
+        choices: [Steganalysis, Cryptanalysis, Frequency analysis, Brute force]
+        answer: 0
+        explanation: Comparing files with known originals is the simplest steganalysis method. Cryptanalysis concerns encrypted information.
+        source: "wiki-steganography#Countermeasures and detection"
+      - id: ctf-steganalysis-ident
+        kind: identification
+        format: typed
+        prompt: "In computing, the detection of steganographically encoded packages is called ____."
+        answers: [steganalysis]
+        explanation: The page names steganographic package detection steganalysis.
+        source: "wiki-steganography#Countermeasures and detection"
+
+  - id: ctf-stego-lsb
+    title: Hiding data in least significant bits
+    source: "wiki-steganography#Digital messages"
+    variants:
+      - id: ctf-stego-lsb-def
+        kind: definition
+        format: mcq
+        prompt: "The wiki shows an image of a tree that steganographically hides a second image. Where in the tree image's data was the hidden image placed?"
+        choices:
+          - In the two least significant bits of each colour component
+          - In ignored sections of the file
+          - In the spacing and font choice of a text document
+          - In the spectrogram of an audio file
+        answer: 0
+        explanation: The tree image hides a second image in its least significant bits. The other choices are other digital techniques the wiki lists.
+        source: "wiki-steganography#Digital messages"
+      - id: ctf-stego-lsb-sit
+        kind: situational
+        format: mcq
+        prompt: "A sender hides a second image inside an ordinary photo by altering each colour value so slightly that nobody notices the photo has changed. Which part of each colour value is altered?"
+        choices: [Least significant bits, Most significant bits, Ignored sections of a file, Audio spectrogram]
+        answer: 0
+        explanation: Changes to the least significant bits are too small to see, so data can be hidden there. Changing the most significant bits would visibly alter the photo.
+        source: "wiki-steganography#Digital messages"
+      - id: ctf-stego-lsb-ident
+        kind: identification
+        format: typed
+        prompt: "Secret messages can be introduced into the ____ ____ ____ of an image and then hidden. What are these bits called?"
+        answers: [least significant bits, least significant bit, LSB, LSBs]
+        explanation: The wiki says secret messages can be introduced into the least significant bits of an image.
+        source: "wiki-steganography#Countermeasures and detection"
+
+  - id: ctf-sqli
+    title: SQL injection
+    source: "portswigger-sqli#What is SQL injection (SQLi)?"
+    variants:
+      - id: ctf-sqli-def
+        kind: definition
+        format: mcq
+        prompt: What is **SQL injection (SQLi)**?
+        choices:
+          - A web security vulnerability that allows an attacker to interfere with the queries an application makes to its database
+          - A web security vulnerability that allows an attacker to compromise users' interactions by getting a site to return malicious JavaScript
+          - A web attack that induces a victim user to perform actions they do not intend to do
+          - A browser mechanism that aims to mitigate the impact of cross-site scripting
+        answer: 0
+        explanation: SQLi targets the database queries. The second choice is XSS, the third is CSRF, and the last is Content Security Policy.
+        source: "portswigger-sqli#What is SQL injection (SQLi)?"
+      - id: ctf-sqli-sit
+        kind: situational
+        format: mcq
+        prompt: "At shop.example, the product filter builds a database query from the category URL parameter. A tester types a lone apostrophe into that parameter and the site returns a database error page. Which vulnerability class does this point to?"
+        choices: [SQL injection, Reflected XSS, Stored XSS, DOM-based XSS]
+        answer: 0
+        explanation: A database error caused by a single quote suggests user input reaches a SQL query unsafely. The XSS classes concern script returned to browsers.
+        source: "portswigger-sqli#How to detect SQL injection vulnerabilities"
+      - id: ctf-sqli-ident
+        kind: identification
+        format: typed
+        prompt: "A web security vulnerability that allows an attacker to interfere with the queries that an application makes to its database. What is it called?"
+        answers: [SQL injection, SQLi, sql injection]
+        explanation: PortSwigger defines SQL injection (SQLi) exactly this way.
+        source: "portswigger-sqli#What is SQL injection (SQLi)?"
+
+  - id: ctf-sqli-detect
+    title: Detecting SQL injection
+    source: "portswigger-sqli#How to detect SQL injection vulnerabilities"
+    variants:
+      - id: ctf-sqli-detect-def
+        kind: definition
+        format: mcq
+        prompt: Which is one of the manual tests PortSwigger lists for detecting **SQL injection**?
+        choices:
+          - Submit the single quote character and look for errors or other anomalies
+          - Submit a short unique alphanumeric string and find where it is returned in HTTP responses
+          - Use the browser's developer tools to search the DOM for the input
+          - Review the JavaScript for non-HTML-based sinks
+        answer: 0
+        explanation: The single quote test is the first SQLi test listed. The other choices are manual testing steps for XSS.
+        source: "portswigger-sqli#How to detect SQL injection vulnerabilities"
+      - id: ctf-sqli-detect-sit
+        kind: situational
+        format: mcq
+        prompt: "At a practice site the page looks identical whether an injected condition is true or false, and no errors are shown. The tester injects a payload meant to make the database pause, and measures how long the response takes. Which test is this?"
+        choices: [Time delay payloads, Boolean conditions, OAST payloads, Single quote character]
+        answer: 0
+        explanation: Payloads that trigger time delays are detected by differences in the time taken to respond. OAST payloads instead look for an out-of-band network interaction.
+        source: "portswigger-sqli#How to detect SQL injection vulnerabilities"
+      - id: ctf-sqli-detect-ident
+        kind: identification
+        format: typed
+        prompt: "When testing for SQL injection, the ____ character is submitted to each entry point and the tester looks for errors or other anomalies. Which character?"
+        answers: [single quote, the single quote, single quote character, apostrophe, "'"]
+        explanation: PortSwigger lists submitting the single quote character as the first test.
+        source: "portswigger-sqli#How to detect SQL injection vulnerabilities"
+
+  - id: ctf-sqli-union
+    title: SQL injection UNION attacks
+    source: "portswigger-sqli#union-attacks / Overview"
+    variants:
+      - id: ctf-sqli-union-def
+        kind: definition
+        format: mcq
+        prompt: What is a SQL injection **UNION attack**?
+        choices:
+          - Using the UNION keyword to run additional SELECT queries and append their results to the original query
+          - Exploiting a flaw where the application does not return query results or database errors
+          - Injecting data that the application first stores and later uses in a query unsafely
+          - Replacing string concatenation with parameterized queries
+        answer: 0
+        explanation: UNION appends the results of additional SELECT queries. The second choice is blind SQLi, the third second-order SQLi, and the last a prevention method.
+        source: "portswigger-sqli#union-attacks / Overview"
+      - id: ctf-sqli-union-sit
+        kind: situational
+        format: mcq
+        prompt: "At shop.example, a product page displays the product names and descriptions returned by its database query, which has two columns. A tester wants to pull data from a different table into that same page. Which technique fits?"
+        choices: [UNION attack, Blind SQL injection, Second-order SQL injection, Reflected XSS]
+        answer: 0
+        explanation: UNION works when the query results are returned in the application's responses. Blind techniques are for cases where results are not returned.
+        source: "portswigger-sqli#union-attacks / Overview"
+      - id: ctf-sqli-union-app
+        kind: application
+        format: dropdown
+        prompt: Complete the two requirements for a UNION query to work.
+        template: "The individual queries must return the {{0}} number of columns, and the data types in each column must be {{1}} between the individual queries."
+        templateStyle: text
+        blanks:
+          - options: [same, different, increasing]
+            answer: 0
+          - options: [compatible, hashed, identical strings]
+            answer: 0
+        explanation: PortSwigger states both requirements, the same number of columns and compatible data types.
+        source: "portswigger-sqli#union-attacks / Overview"
+
+  - id: ctf-sqli-blind
+    title: Blind SQL injection
+    source: "portswigger-sqli#Blind SQL injection vulnerabilities"
+    variants:
+      - id: ctf-sqli-blind-def
+        kind: definition
+        format: mcq
+        prompt: What is a **blind** SQL injection vulnerability?
+        choices:
+          - The application does not return the results of the SQL query or the details of any database errors in its responses
+          - The application returns the results of the query so UNION can append data from other tables
+          - The application stores input safely and later uses it in a query unsafely
+          - The application builds the query by string concatenation of untrusted input
+        answer: 0
+        explanation: Blind means no query results or database errors come back. Returned results are what a UNION attack needs.
+        source: "portswigger-sqli#Blind SQL injection vulnerabilities"
+      - id: ctf-sqli-blind-sit
+        kind: situational
+        format: mcq
+        prompt: "A tester injects conditions into a search box at shop.example. The site never shows query results or database errors, but its response is a few seconds slower whenever the injected condition is true. Which kind of SQL injection is being exploited?"
+        choices: [Blind SQL injection, UNION attack, Second-order SQL injection, Stored XSS]
+        answer: 0
+        explanation: Inferring the truth of a condition from response time is a blind technique. A UNION attack needs results returned in responses.
+        source: "portswigger-sqli#Blind SQL injection vulnerabilities"
+      - id: ctf-sqli-blind-app
+        kind: application
+        format: match
+        prompt: "Match each technique for exploiting blind SQL injection to its description."
+        tiles:
+          - Conditional response difference
+          - Time delay
+          - OAST (out-of-band interaction)
+          - Parameterized query
+        targets:
+          - label: Change the query logic so the response differs depending on the truth of a single condition
+            answer: 0
+          - label: Conditionally delay processing and infer the condition from the response time
+            answer: 1
+          - label: Trigger an out-of-band network interaction, for example data placed in a DNS lookup
+            answer: 2
+        explanation: These are the three techniques PortSwigger lists. A parameterized query is a defence, not an exploitation technique.
+        source: "portswigger-sqli#Blind SQL injection vulnerabilities"
+
+  - id: ctf-sqli-second-order
+    title: Second-order SQL injection
+    source: "portswigger-sqli#Second-order SQL injection"
+    variants:
+      - id: ctf-sqli-second-order-def
+        kind: definition
+        format: mcq
+        prompt: What is **second-order** SQL injection?
+        choices:
+          - The application stores user input from one request, then later retrieves it and incorporates it into a SQL query unsafely
+          - The application incorporates input from the current HTTP request into a SQL query in an unsafe way
+          - The application does not return query results or database errors in its responses
+          - The application appends results from other tables using the UNION keyword
+        answer: 0
+        explanation: Second-order injection is delayed, since storing the data is safe, but using it later is not. The second choice is first-order SQLi.
+        source: "portswigger-sqli#Second-order SQL injection"
+      - id: ctf-sqli-second-order-sit
+        kind: situational
+        format: mcq
+        prompt: "At a practice site, a registration form saves a user's nickname safely. Weeks later, an admin report page builds a database query from the stored nickname and runs it unsafely because the developer trusted data already in the database. Which kind of SQL injection is this?"
+        choices: [Second-order SQL injection, First-order SQL injection, Blind SQL injection, UNION attack]
+        answer: 0
+        explanation: The unsafe use happens when a later request retrieves stored data. First-order injection uses the current request's input directly.
+        source: "portswigger-sqli#Second-order SQL injection"
+      - id: ctf-sqli-second-order-ident
+        kind: identification
+        format: typed
+        prompt: "Which type of SQL injection, also known as stored SQL injection, occurs when input is saved and later incorporated into a query in an unsafe way by a different request?"
+        answers: [second-order SQL injection, second order SQL injection, second-order, second order, second-order SQLi]
+        explanation: PortSwigger notes that second-order SQL injection is also known as stored SQL injection.
+        source: "portswigger-sqli#Second-order SQL injection"
+
+  - id: ctf-sqli-prevent
+    title: Preventing SQL injection
+    source: "portswigger-sqli#How to prevent SQL injection"
+    variants:
+      - id: ctf-sqli-prevent-def
+        kind: definition
+        format: mcq
+        prompt: What does PortSwigger say prevents most instances of SQL injection?
+        choices:
+          - Parameterized queries (prepared statements) instead of string concatenation
+          - Encoding data on output in HTTP responses
+          - Using the Content-Type and X-Content-Type-Options headers
+          - Using Content Security Policy as a last line of defense
+        answer: 0
+        explanation: Parameterized queries keep user input from interfering with query structure. The other choices are XSS measures.
+        source: "portswigger-sqli#How to prevent SQL injection"
+      - id: ctf-sqli-prevent-sit
+        kind: situational
+        format: mcq
+        prompt: "A shop lets users choose which column to sort by, and the chosen column name is placed straight into the ORDER BY clause of a query. A parameterized query cannot be used for that part of the query. Which approach does PortSwigger suggest instead?"
+        choices: [Whitelisting permitted input values, Parameterized queries, Encoding data on output, Content Security Policy]
+        answer: 0
+        explanation: Parameterized queries cannot handle table names, column names or the ORDER BY clause, so permitted values should be whitelisted or the logic changed.
+        source: "portswigger-sqli#How to prevent SQL injection"
+      - id: ctf-sqli-prevent-app
+        kind: application
+        format: dropdown
+        prompt: Complete this parameterized query.
+        template: |-
+          PreparedStatement statement = connection.prepareStatement("SELECT * FROM products WHERE category = {{0}}");
+          statement.setString({{1}}, input);
+          ResultSet resultSet = statement.executeQuery();
+        templateStyle: code
+        blanks:
+          - options: ["?", "' + input + '", "input"]
+            answer: 0
+          - options: ["1", "0", "input"]
+            answer: 0
+        explanation: The query string is a constant with a ? placeholder, and setString binds the input to parameter 1. Concatenating input into the string would be the vulnerable pattern.
+        source: "portswigger-sqli#How to prevent SQL injection"
+
+  - id: ctf-xss
+    title: Cross-site scripting (XSS)
+    source: "portswigger-xss#What is cross-site scripting (XSS)?"
+    variants:
+      - id: ctf-xss-def
+        kind: definition
+        format: mcq
+        prompt: What is **cross-site scripting (XSS)**?
+        choices:
+          - A web security vulnerability that allows an attacker to compromise the interactions users have with a vulnerable application
+          - A web security vulnerability that allows an attacker to interfere with the queries an application makes to its database
+          - A web attack that induces a victim user to perform actions they do not intend to do
+          - A browser mechanism that aims to mitigate the impact of XSS and some other vulnerabilities
+        answer: 0
+        explanation: XSS lets an attacker compromise user interactions, typically by making the site return malicious JavaScript. The second choice is SQLi, the third CSRF, the last CSP.
+        source: "portswigger-xss#What is cross-site scripting (XSS)?"
+      - id: ctf-xss-sit
+        kind: situational
+        format: mcq
+        prompt: "A news site at news.example mishandles user-supplied content so that visitors' browsers run an attacker's JavaScript in the context of their logged-in sessions. The attacker can then masquerade as those users. Which vulnerability is this?"
+        choices: [Cross-site scripting, SQL injection, CSRF, Content Security Policy]
+        answer: 0
+        explanation: XSS works by manipulating a site so it returns malicious JavaScript, letting the attacker masquerade as the victim. CSRF instead induces the victim to perform unintended actions.
+        source: "portswigger-xss#How does XSS work?"
+      - id: ctf-xss-ident
+        kind: identification
+        format: typed
+        prompt: "A web security vulnerability, abbreviated XSS, that lets an attacker compromise users' interactions with a vulnerable application and circumvent the same origin policy. What is its full name?"
+        answers: [cross-site scripting, cross site scripting]
+        explanation: PortSwigger defines cross-site scripting (also known as XSS) this way.
+        source: "portswigger-xss#What is cross-site scripting (XSS)?"
+
+  - id: ctf-xss-reflected
+    title: Reflected XSS
+    source: "portswigger-xss#Reflected cross-site scripting"
+    variants:
+      - id: ctf-xss-reflected-def
+        kind: definition
+        format: mcq
+        prompt: In **reflected XSS**, where does the malicious script come from?
+        choices:
+          - The current HTTP request
+          - The website's database
+          - Client-side code that processes untrusted data
+          - A parameterized SQL query
+        answer: 0
+        explanation: In reflected XSS the script comes from the current request. Stored XSS takes it from the database, and DOM-based XSS lives in client-side code.
+        source: "portswigger-xss#What are the types of XSS attacks?"
+      - id: ctf-xss-reflected-sit
+        kind: situational
+        format: mcq
+        prompt: "At insecure-website.example, a status page copies the message URL parameter straight into the HTML of its immediate response. An attacker sends a victim a crafted link, and the script runs only when that link is visited. Which type of XSS is this?"
+        choices: [Reflected XSS, Stored XSS, DOM-based XSS, Second-order SQL injection]
+        answer: 0
+        explanation: Data from the HTTP request is included in the immediate response in an unsafe way, which is reflected XSS. Stored XSS would come from later responses.
+        source: "portswigger-xss#Reflected cross-site scripting"
+      - id: ctf-xss-reflected-ident
+        kind: identification
+        format: typed
+        prompt: "The simplest variety of cross-site scripting arises when an application receives data in an HTTP request and includes it in the immediate response in an unsafe way. What is it called?"
+        answers: [reflected XSS, reflected, reflected cross-site scripting, reflected cross site scripting]
+        explanation: PortSwigger calls this variety reflected XSS.
+        source: "portswigger-xss#Reflected cross-site scripting"
+
+  - id: ctf-xss-stored
+    title: Stored XSS
+    source: "portswigger-xss#Stored cross-site scripting"
+    variants:
+      - id: ctf-xss-stored-def
+        kind: definition
+        format: mcq
+        prompt: In **stored XSS**, where does the malicious script come from?
+        choices:
+          - The website's database
+          - The current HTTP request
+          - Client-side code rather than server-side code
+          - The Content Security Policy
+        answer: 0
+        explanation: Stored XSS serves attacker data from the database in later responses. Reflected XSS comes from the current request.
+        source: "portswigger-xss#What are the types of XSS attacks?"
+      - id: ctf-xss-stored-sit
+        kind: situational
+        format: mcq
+        prompt: "A message board at board.example saves each user's post and shows it unprocessed to every visitor who opens the thread. One post contains a script that runs in each viewer's browser, long after it was submitted. Which type of XSS is this?"
+        choices: [Stored XSS, Reflected XSS, DOM-based XSS, First-order SQL injection]
+        answer: 0
+        explanation: The data is saved and then included in later HTTP responses in an unsafe way, which is stored XSS. Reflected XSS would need each victim to follow a crafted request.
+        source: "portswigger-xss#Stored cross-site scripting"
+      - id: ctf-xss-stored-ident
+        kind: identification
+        format: typed
+        prompt: "This type of XSS, also known as persistent or second-order XSS, arises when an application receives data from an untrusted source and includes it in its later HTTP responses in an unsafe way. What is it called?"
+        answers: [stored XSS, stored, stored cross-site scripting, persistent XSS]
+        explanation: PortSwigger lists stored XSS with the alternative names persistent and second-order XSS.
+        source: "portswigger-xss#Stored cross-site scripting"
+
+  - id: ctf-xss-dom
+    title: DOM-based XSS
+    source: "portswigger-xss#DOM-based cross-site scripting"
+    variants:
+      - id: ctf-xss-dom-def
+        kind: definition
+        format: mcq
+        prompt: What is **DOM-based XSS**?
+        choices:
+          - XSS where the vulnerability exists in client-side code rather than server-side code
+          - XSS where the malicious script comes from the current HTTP request
+          - XSS where the malicious script comes from the website's database
+          - XSS that is prevented by encoding data on output in the server's responses
+        answer: 0
+        explanation: DOM-based XSS lies in client-side JavaScript that handles untrusted data unsafely. The other choices are reflected and stored XSS and a server-side defence.
+        source: "portswigger-xss#What are the types of XSS attacks?"
+      - id: ctf-xss-dom-sit
+        kind: situational
+        format: mcq
+        prompt: "A page's own JavaScript reads the value of a search input and writes it into an element's HTML using innerHTML. The server's response never contains the attacker's input. Which type of XSS is this?"
+        choices: [DOM-based XSS, Reflected XSS, Stored XSS, Blind SQL injection]
+        answer: 0
+        explanation: Client-side JavaScript processes untrusted data and writes it back to the DOM, which is DOM-based XSS. The server is not echoing the input.
+        source: "portswigger-xss#DOM-based cross-site scripting"
+      - id: ctf-xss-dom-ident
+        kind: identification
+        format: typed
+        prompt: "This type of XSS, also known as DOM XSS, arises when client-side JavaScript processes data from an untrusted source in an unsafe way, usually by writing it back to the DOM. What is it called?"
+        answers: [DOM-based XSS, DOM based XSS, DOM XSS, DOM-based cross-site scripting, DOM-based]
+        explanation: PortSwigger calls this DOM-based XSS (also known as DOM XSS).
+        source: "portswigger-xss#DOM-based cross-site scripting"
+
+  - id: ctf-xss-prevent
+    title: Preventing XSS
+    source: "portswigger-xss#How to prevent XSS attacks"
+    variants:
+      - id: ctf-xss-prevent-def
+        kind: definition
+        format: mcq
+        prompt: Which XSS prevention measure works at the point where user-controllable data is output in HTTP responses?
+        choices:
+          - Encode data on output so it is not interpreted as active content
+          - Filter input on arrival, as strictly as possible
+          - Use Content Security Policy as a last line of defense
+          - Use the Content-Type and X-Content-Type-Options headers
+        answer: 0
+        explanation: Output encoding applies where data leaves in responses. Input filtering applies where it arrives, and CSP and headers work at the browser and response level.
+        source: "portswigger-xss#How to prevent XSS attacks"
+      - id: ctf-xss-prevent-sit
+        kind: situational
+        format: mcq
+        prompt: "A developer has already filtered input and encoded output, but wants one more browser-level control to reduce the severity of any XSS that still gets through. Which measure is that?"
+        choices: [Content Security Policy, Encode data on output, Filter input on arrival, Use appropriate response headers]
+        answer: 0
+        explanation: PortSwigger calls CSP the last line of defense to reduce the severity of remaining XSS.
+        source: "portswigger-xss#How to prevent XSS attacks"
+      - id: ctf-xss-prevent-app
+        kind: application
+        format: match
+        prompt: "Match each XSS prevention measure to its description."
+        tiles:
+          - Filter input on arrival
+          - Encode data on output
+          - Use appropriate response headers
+          - Content Security Policy
+          - Parameterized queries
+        targets:
+          - label: At the point user input is received, filter as strictly as possible on what is expected or valid
+            answer: 0
+          - label: Where user-controllable data is output in responses, encode it so it is not interpreted as active content
+            answer: 1
+          - label: Use Content-Type and X-Content-Type-Options so browsers interpret responses as intended
+            answer: 2
+          - label: As a last line of defense, reduce the severity of any XSS that still occurs
+            answer: 3
+        explanation: These are the four measures PortSwigger lists. Parameterized queries defend against SQL injection, not XSS.
+        source: "portswigger-xss#How to prevent XSS attacks"
+
+  - id: ctf-enum-goal
+    title: Reading the Level Goal
+    source: "overthewire-bandit#bandit1 / Level Goal"
+    variants:
+      - id: ctf-enum-goal-def
+        kind: definition
+        format: mcq
+        prompt: "Which wording is the Level Goal on the Bandit page for bandit1?"
+        choices:
+          - The password for the next level is stored in a file called readme located in the home directory
+          - The password for the next level is stored in the only human-readable file in the inhere directory
+          - The password for the next level is stored in the file data.txt, where letters have been rotated by 13 positions
+        answer: 0
+        explanation: The bandit1 goal names a file called readme in the home directory. The other two choices are the goals for later levels.
+        source: "overthewire-bandit#bandit1 / Level Goal"
+      - id: ctf-enum-goal-sit
+        kind: situational
+        format: mcq
+        prompt: "A player is looking for the level page whose goal says the target data is in the only human-readable file in a directory called inhere. Which page is it?"
+        choices: [bandit5 Level Goal, bandit1 Level Goal, bandit12 Level Goal, index Note for beginners]
+        answer: 0
+        explanation: The bandit5 Level Goal describes the only human-readable file in the inhere directory.
+        source: "overthewire-bandit#bandit5 / Level Goal"
+      - id: ctf-enum-goal-ident
+        kind: identification
+        format: typed
+        prompt: "Each Bandit level page has a section stating where the next password is stored. What is that section titled?"
+        answers: [Level Goal, the Level Goal]
+        explanation: The pages use the heading "Level Goal" for this statement.
+        source: "overthewire-bandit#bandit1 / Level Goal"
+
+  - id: ctf-enum-commands
+    title: Commands listed for each level
+    source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
+    variants:
+      - id: ctf-enum-commands-def
+        kind: definition
+        format: mcq
+        prompt: Which set of commands does the Bandit page for bandit1 list under "Commands you may need to solve this level"?
+        choices:
+          - ls, cd, cat, file, du, find
+          - grep, sort, uniq, strings, base64, tr, tar, gzip, bzip2, xxd
+          - ls, cd, cat, grep, sort, xxd
+        answer: 0
+        explanation: The bandit1 page lists ls, cd, cat, file, du and find. The second choice is the bandit12 list.
+        source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
+      - id: ctf-enum-commands-sit
+        kind: situational
+        format: mcq
+        prompt: "On the level page whose goal says letters have been rotated by 13 positions, which of these commands is listed under \"Commands you may need to solve this level\"?"
+        choices: [tr, du, cd, find]
+        answer: 0
+        explanation: The bandit12 list includes tr. The commands du, cd and find appear on the earlier level lists but not on the bandit12 list.
+        source: "overthewire-bandit#bandit12 / Commands you may need to solve this level"
+      - id: ctf-enum-commands-app
+        kind: application
+        format: multi
+        prompt: "Which three of these commands are listed under \"Commands you may need to solve this level\" on the bandit12 page? (Choose three.)"
+        choices: [tr, base64, xxd, du, cd, find]
+        answers: [0, 1, 2]
+        explanation: "The bandit12 page lists grep, sort, uniq, strings, base64, tr, tar, gzip, bzip2 and xxd. The commands du, cd and find appear on the bandit1 and bandit5 pages instead."
+        source: "overthewire-bandit#bandit12 / Commands you may need to solve this level"
+
+  - id: ctf-enum-docs
+    title: Using man and help
+    source: "overthewire-bandit#index / Note for beginners"
+    variants:
+      - id: ctf-enum-docs-def
+        kind: definition
+        format: mcq
+        prompt: What does the Bandit beginners' note say to do when a command has no man page?
+        choices:
+          - It might be a shell built-in, so use the "help <X>" command
+          - Join the chat before trying anything else
+          - Use the "reset" command to clean up the terminal
+          - Start over from Level 0
+        answer: 0
+        explanation: The note's second suggestion is help <X> for shell built-ins, for example help cd. Chat is the last resort, and reset is for a messed-up terminal.
+        source: "overthewire-bandit#index / Note for beginners"
+      - id: ctf-enum-docs-sit
+        kind: situational
+        format: mcq
+        prompt: "A player runs the manual for cd and finds there is no man page for it. Which command should they try next, following the beginners' note?"
+        choices: [help cd, man man, reset, du cd]
+        answer: 0
+        explanation: With no man page, the command may be a shell built-in, so help cd applies. man man opens the manual for man itself.
+        source: "overthewire-bandit#index / Note for beginners"
+      - id: ctf-enum-docs-app
+        kind: application
+        format: dropdown
+        prompt: Complete the two documentation commands from the beginners' note.
+        template: "Try the manual by entering '{{0}} ls'. If there is no man page, the command might be a shell built-in, so use '{{1}} cd'."
+        templateStyle: text
+        blanks:
+          - options: [man, help, reset]
+            answer: 0
+          - options: [help, man, reset]
+            answer: 0
+        explanation: man shows the manual page for a command, and help covers shell built-ins such as cd.
+        source: "overthewire-bandit#index / Note for beginners"
+
+  - id: ctf-enum-notes
+    title: Keeping notes
+    source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
+    variants:
+      - id: ctf-enum-notes-def
+        kind: definition
+        format: mcq
+        prompt: According to the bandit1 page, what happens if you do not save level passwords yourself?
+        choices:
+          - You will need to start over from bandit0
+          - The game restores them automatically on the next login
+          - You can continue from the previous level without them
+          - They never change, so they can be looked up again
+        answer: 0
+        explanation: Passwords are not saved automatically, so unsaved ones mean starting over from bandit0. The page also says they occasionally change.
+        source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
+      - id: ctf-enum-notes-sit
+        kind: situational
+        format: mcq
+        prompt: "A player finishes a level, closes the terminal and has no record of the password they found. Following the page's guidance, what must they do?"
+        choices: ["Start over from bandit0", "Resume at the next level automatically", "Ask the previous level's page to restore it", "Use the man page to recover it"]
+        answer: 0
+        explanation: Level passwords are not saved automatically, so without notes the player must start over from bandit0.
+        source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
+      - id: ctf-enum-notes-ident
+        kind: identification
+        format: typed
+        prompt: "TIP: Create a file for ____ and passwords on your local machine. What goes in the blank?"
+        answers: [notes, notes and passwords]
+        explanation: The tip recommends a file for notes and passwords, since detailed notes help when returning to later problems.
+        source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"

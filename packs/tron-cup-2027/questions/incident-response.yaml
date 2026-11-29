@@ -1,0 +1,920 @@
+concepts:
+  - id: ir-event
+    title: Events and incidents
+    source: nist-sp800-61r3#10
+    variants:
+      - id: ir-event-def
+        kind: definition
+        format: mcq
+        source: nist-sp800-61r3#47
+        prompt: "What is a **cybersecurity incident**?"
+        choices:
+          - "An occurrence that actually or imminently jeopardizes, without lawful authority, the integrity, confidentiality, or availability of information or an information system"
+          - "Any observable occurrence involving computing assets, including physical and virtual platforms, networks, services, and cloud environments"
+          - "Any event with a potentially negative impact on cybersecurity"
+          - "Technical artifacts or observables that suggest that an attack is imminent or is currently underway or that a compromise may have already occurred"
+        answer: 0
+        explanation: "The glossary defines a cybersecurity incident as an occurrence that actually or imminently jeopardizes integrity, confidentiality, or availability without lawful authority. The tempting wrong choice is the adverse event, which only has a potentially negative impact."
+      - id: ir-event-sit
+        kind: situational
+        format: mcq
+        prompt: "A botnet at Delmar Logistics sends so many connection requests to its internet-facing web portal that the portal is actually unavailable to legitimate customers for 3 hours. Which term does SP 800-61r3 use for this occurrence?"
+        choices:
+          - "Cybersecurity incident"
+          - "Event"
+          - "Adverse cybersecurity event"
+          - "Indicator of compromise"
+        answer: 0
+        explanation: "The source lists this botnet scenario as an example of an incident, because availability is actually jeopardized without lawful authority. An adverse cybersecurity event only has a potentially negative impact."
+      - id: ir-event-ident
+        kind: identification
+        format: typed
+        prompt: "Any observable occurrence involving computing assets, including physical and virtual platforms, networks, services, and cloud environments, is called an ____."
+        answers: ["event", "an event"]
+        explanation: "The glossary defines an event this way. User login attempts and software update installations are examples; an adverse event is the subset with a negative consequence."
+
+  - id: ir-lifecycle-model
+    title: The incident response life cycle model
+    source: nist-sp800-61r3#12
+    variants:
+      - id: ir-lifecycle-model-def
+        kind: definition
+        format: mcq
+        source: nist-sp800-61r3#13
+        prompt: "On what is the high-level incident response life cycle model in SP 800-61r3 based?"
+        choices:
+          - "The six CSF 2.0 Functions"
+          - "A circular cycle in which formal post-incident activities feed the preparation stage"
+          - "The four types of risk responses: Accept, Mitigate, Transfer, and Avoid"
+          - "A separate team of personnel performing intermittent activities"
+        answer: 0
+        explanation: "Fig. 2 shows a model based on the six CSF 2.0 Functions. The circular cycle fed by post-incident activities is the previous version's model."
+      - id: ir-lifecycle-model-sit
+        kind: situational
+        format: mcq
+        source: nist-sp800-61r3#13
+        prompt: "Ridgeway Hospital's ransomware recoveries now take weeks. Its CISO wants lessons shared as soon as they are identified, not after recovery concludes, and fed into every part of the risk management program. Which model fits the source's current view?"
+        choices:
+          - "A model based on the six CSF 2.0 Functions, with continuous improvement through ID.IM"
+          - "The previous circular model, in which post-incident activities feed the preparation stage afterwards"
+          - "A single static publication that captures every detailed response procedure"
+          - "A model that treats response as intermittent work for a separate team"
+        answer: 0
+        explanation: "The source says lessons should often be shared as soon as they are identified, which the Improvement Category (ID.IM) and the dashed lines in the CSF-based model reflect. The other choices describe the previous model or what the source says is no longer feasible."
+      - id: ir-lifecycle-model-app
+        kind: application
+        format: order
+        source: nist-sp800-61r3#14
+        prompt: "Put the previous SP 800-61 incident response life cycle phases in the order the source lists them."
+        items:
+          - "Preparation"
+          - "Detection & Analysis"
+          - "Containment, Eradication & Recovery"
+          - "Post-Incident Activity"
+        explanation: "Table 1 lists the phases in this order, and in the previous circular model post-incident activities feed back into preparation."
+
+  - id: ir-preparation
+    title: Preparation phase
+    source: nist-sp800-61r3#14
+    variants:
+      - id: ir-preparation-def
+        kind: definition
+        format: mcq
+        prompt: "In the source's mapping of the previous life cycle to CSF 2.0, which Functions correspond to the **Preparation** phase?"
+        choices:
+          - "Govern, Identify (all Categories), and Protect"
+          - "Detect and Identify (Improvement Category)"
+          - "Respond, Recover, and Identify (Improvement Category)"
+          - "Identify (Improvement Category) only"
+        answer: 0
+        explanation: "Table 1 maps Preparation to Govern, Identify (all Categories), and Protect. The other choices are the mappings of the later phases."
+      - id: ir-preparation-sit
+        kind: situational
+        format: mcq
+        prompt: "Before any incident has occurred, the CISO of Calloway Manufacturing approves an incident response policy, completes an inventory of its assets, and restricts access to its plant network. Which phase of the previous life cycle model do these activities belong to?"
+        choices:
+          - "Preparation"
+          - "Detection & Analysis"
+          - "Containment, Eradication & Recovery"
+          - "Post-Incident Activity"
+        answer: 0
+        explanation: "Policy (Govern), asset inventory (Identify), and safeguards (Protect) are the Functions that Table 1 maps to Preparation. Post-Incident Activity comes only after an incident."
+      - id: ir-preparation-ident
+        kind: identification
+        format: typed
+        source: nist-sp800-61r3#18
+        prompt: "In the Community Profile, Table 2 covers ____ (Govern, Identify, and Protect) and Lessons Learned (Identify-Improvement)."
+        answers: ["Preparation", "preparation"]
+        explanation: "The source says Table 2 covers Preparation (Govern, Identify, and Protect) and Lessons Learned (Identify-Improvement), while Table 3 covers Incident Response."
+
+  - id: ir-detection-analysis
+    title: Detection and analysis phase
+    source: nist-sp800-61r3#31
+    variants:
+      - id: ir-detection-analysis-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes the Detect Function, which the previous Detection & Analysis phase maps to?"
+        choices:
+          - "All of the monitoring and analysis activities performed to find and characterize potentially adverse events and, in turn, find cybersecurity incidents"
+          - "All of the activities performed to prevent the expansion of an incident and mitigate its effects"
+          - "All of the activities that restore systems to normal operations and confirm they function normally"
+          - "All of the activities that establish the policy and risk management strategy for incident response"
+        answer: 0
+        explanation: "The Detect note in the Community Profile says it encompasses all of the monitoring and analysis activities that find and characterize potentially adverse events. Preventing expansion is containment and restoring is recovery."
+      - id: ir-detection-analysis-sit
+        kind: situational
+        format: mcq
+        source: nist-sp800-61r3#34
+        prompt: "Overnight, Wrenfield University's monitoring tools flag 12,000 events. Analysts filter them, study the collected data, and declare that an incident has occurred on a registrar server. Which phase of the previous life cycle model is this?"
+        choices:
+          - "Detection & Analysis"
+          - "Preparation"
+          - "Containment, Eradication & Recovery"
+          - "Post-Incident Activity"
+        answer: 0
+        explanation: "Studying monitoring data and declaring when an incident has occurred is adverse event analysis, in the Detect Function. Containment would start only after the incident is declared."
+      - id: ir-detection-analysis-ident
+        kind: identification
+        format: typed
+        source: nist-sp800-61r3#14
+        prompt: "The previous model's phase that maps to the Detect Function is named for finding possible attacks and examining them: \"____ & ____\". Name the phase."
+        answers: ["Detection & Analysis", "Detection and Analysis", "Detection Analysis", "detection and analysis"]
+        explanation: "Table 1 pairs the Detect Function with the Detection & Analysis phase."
+
+  - id: ir-triage
+    title: Triage and prioritization
+    source: nist-sp800-61r3#34
+    variants:
+      - id: ir-triage-def
+        kind: definition
+        format: mcq
+        prompt: "According to RS.MA, what should incident triage, prioritization, escalation, and elevation decisions be based on?"
+        choices:
+          - "A set of risk evaluation factors"
+          - "A first-come, first-served queue of incident reports"
+          - "The sequence of events found during root cause analysis"
+          - "The criteria for automated containment actions"
+        answer: 0
+        explanation: "RS.MA R2 says these decisions should all be based on a set of risk evaluation factors, and R1 says incidents should not be handled first-come, first-served."
+      - id: ir-triage-sit
+        kind: situational
+        format: mcq
+        source: nist-sp800-61r3#35
+        prompt: "At Brightwater City, the SOC lead ranks two open incidents. She weighs how long restoring the payroll server would take, and whether its data could be rebuilt from clean sources at all. Which risk evaluation factor is she applying?"
+        choices:
+          - "Recoverability"
+          - "Asset criticality"
+          - "Functional impact of the incident"
+          - "Stage of observed activity"
+        answer: 0
+        explanation: "How hard and how long restoration would be is recoverability. Asset criticality would instead concern how important the server is to the mission."
+      - id: ir-triage-app
+        kind: application
+        format: multi
+        source: nist-sp800-61r3#35
+        prompt: "Which **two** are listed as example risk evaluation factors? (Choose two.)"
+        choices:
+          - "Stage of observed activity"
+          - "Threat actor characterization"
+          - "The duration of a containment measure"
+          - "The cost of retaining evidence"
+        answers: [0, 1]
+        explanation: "RS.MA N2 lists asset criticality, functional impact, data impact, stage of observed activity, threat actor characterization, and recoverability. The duration of a containment measure and evidence retention cost come from other notes (RS.MI and RS.AN-07)."
+
+  - id: ir-analysis
+    title: Incident analysis
+    source: nist-sp800-61r3#36
+    variants:
+      - id: ir-analysis-def
+        kind: definition
+        format: mcq
+        prompt: "What does the Incident Analysis Category (RS.AN) focus on?"
+        choices:
+          - "Investigating, determining, and documenting what has happened during an incident, as well as how and why it happened"
+          - "Overseeing responses to all incidents and shifting priorities and resources as needed"
+          - "Preventing the expansion of an event and mitigating its effects"
+          - "Coordinating response activities with internal and external stakeholders"
+        answer: 0
+        explanation: "The RS.AN note says it focuses on investigating, determining, and documenting what happened, how, and why. Overseeing responses is RS.MA."
+      - id: ir-analysis-sit
+        kind: situational
+        format: mcq
+        prompt: "After Quill Bank has stopped a breach from spreading, its analysts reconstruct the sequence of events, list which assets were involved at each step, and work out the underlying root cause. Which Category covers this work?"
+        choices:
+          - "Incident Analysis (RS.AN)"
+          - "Incident Management (RS.MA)"
+          - "Incident Mitigation (RS.MI)"
+          - "Adverse Event Analysis (DE.AE)"
+        answer: 0
+        explanation: "RS.AN-03 establishes what has taken place during an incident and its root cause. DE.AE analyzes events to decide whether an incident exists, which has already happened here."
+      - id: ir-analysis-ident
+        kind: identification
+        format: typed
+        prompt: "RS.AN-03: \"Analysis is performed to establish what has taken place during an incident and the ____ ____ of the incident.\""
+        answers: ["root cause", "the root cause"]
+        explanation: "RS.AN-03 asks for what has taken place and the root cause, which RS.AN-03 R3 says should be underlying or systemic."
+
+  - id: ir-containment
+    title: Containment
+    source: nist-sp800-61r3#40
+    variants:
+      - id: ir-containment-def
+        kind: definition
+        format: mcq
+        prompt: "What does **containment** refer to?"
+        choices:
+          - "Preventing the expansion of an incident"
+          - "Mitigating an incident's effects"
+          - "Restoring systems to normal operations"
+          - "Investigating what has happened during an incident"
+        answer: 0
+        explanation: "RS.MI-01 N1 says containment refers to preventing the expansion of an incident. Mitigating effects is eradication, per RS.MI-02."
+      - id: ir-containment-sit
+        kind: situational
+        format: mcq
+        prompt: "At 09:10, Evergreen Retail's SOC finds ransomware on one cashier endpoint. To stop it spreading to the other 400 endpoints, the team transfers that endpoint to an isolated remediation network. Which activity is this?"
+        choices:
+          - "Containment"
+          - "Eradication"
+          - "Recovery"
+          - "Detection & Analysis"
+        answer: 0
+        explanation: "Isolating the endpoint prevents the incident from expanding. Eradication would later remove the malware and persistence mechanisms."
+      - id: ir-containment-ident
+        kind: identification
+        format: typed
+        source: nist-csf-2#27
+        prompt: "Complete subcategory RS.MI-01: \"Incidents are ____.\""
+        answers: ["contained", "are contained"]
+        explanation: "The CSF lists RS.MI-01 as 'Incidents are contained'. RS.MI-02, 'Incidents are eradicated', is the neighbouring subcategory."
+
+  - id: ir-eradication
+    title: Eradication
+    source: nist-sp800-61r3#41
+    variants:
+      - id: ir-eradication-def
+        kind: definition
+        format: mcq
+        prompt: "What does **eradication** refer to?"
+        choices:
+          - "Mitigating an incident's effects, which after containment may mean eliminating persistence mechanisms and entry points"
+          - "Preventing the expansion of an incident, which can avoid overwhelming the organization's resources"
+          - "Restoring systems to normal operations and confirming that they are functioning normally"
+          - "Determining how and why an incident happened and documenting what took place"
+        answer: 0
+        explanation: "RS.MI-02 N1 says eradication refers to mitigating an incident's effects and may be necessary after containment to eliminate persistence mechanisms and entry points. Preventing expansion is containment."
+      - id: ir-eradication-sit
+        kind: situational
+        format: mcq
+        prompt: "Pinecrest Bank has isolated the infected laptops. The incident lead now deletes the malware, disables the two breached user accounts, and patches the exploited VPN flaw on every affected host. Which activity is this?"
+        choices:
+          - "Eradication"
+          - "Containment"
+          - "Recovery"
+          - "Post-Incident Activity"
+        answer: 0
+        explanation: "Deleting malware, disabling breached accounts, and mitigating exploited vulnerabilities are the source's eradication examples. Containment was the earlier isolation step."
+      - id: ir-eradication-ident
+        kind: identification
+        format: typed
+        prompt: "Deleting malware, disabling breached user accounts, and identifying and mitigating all exploited vulnerabilities are examples of which incident activity, performed after containment?"
+        answers: ["eradication", "eradicating", "eradicate"]
+        explanation: "RS.MI-02 N1 gives these as eradication examples that eliminate persistence mechanisms and entry points."
+
+  - id: ir-recovery
+    title: Recovery
+    source: nist-sp800-61r3#41
+    variants:
+      - id: ir-recovery-def
+        kind: definition
+        format: mcq
+        prompt: "What do personnel do during incident recovery?"
+        choices:
+          - "Restore systems to normal operations, confirm that the systems are functioning normally, and (if applicable) remediate vulnerabilities to prevent similar incidents"
+          - "Prevent the expansion of an incident and avoid overwhelming the organization's resources"
+          - "Delete malware, disable breached user accounts, and mitigate exploited vulnerabilities to remove persistence mechanisms"
+          - "Establish the sequence of events and the root cause of the incident"
+        answer: 0
+        explanation: "RC N1 describes recovery as restoring systems, confirming normal function, and remediating vulnerabilities. Removing persistence mechanisms is eradication."
+      - id: ir-recovery-sit
+        kind: situational
+        format: mcq
+        source: nist-sp800-61r3#42
+        prompt: "After the ransomware at Larkspur Clinic has been eradicated, administrators rebuild three servers from clean backups they first checked for integrity, then confirm with system owners that normal operations have resumed. Which activity is this?"
+        choices:
+          - "Recovery"
+          - "Eradication"
+          - "Containment"
+          - "Incident analysis"
+        answer: 0
+        explanation: "RC.RP-03 verifies backup integrity before restoration and RC.RP-04 confirms the return to normal operations. Eradication removed the threat; recovery restores the systems."
+      - id: ir-recovery-app
+        kind: application
+        format: multi
+        prompt: "Which **two** are named in the source as recovery operations? (Choose two.)"
+        choices:
+          - "Restoring systems from clean backups"
+          - "Replacing compromised files with clean versions"
+          - "Quarantining malware"
+          - "Transferring a compromised endpoint to an isolated remediation network"
+        answers: [0, 1]
+        explanation: "RC N2 lists restoring from clean backups and replacing compromised files with clean versions among recovery operations. Quarantining malware and isolating an endpoint are containment actions (RS.MI-01 C1)."
+
+  - id: ir-lessons-learned
+    title: Lessons learned (Post-Incident Activity)
+    source: nist-sp800-61r3#27
+    variants:
+      - id: ir-lessons-learned-def
+        kind: definition
+        format: mcq
+        prompt: "According to the source, how are improvements often identified as an incident's recovery efforts conclude?"
+        choices:
+          - "By creating follow-up reports for incidents or holding 'lessons learned' meetings"
+          - "By declaring incidents when adverse events meet the defined incident criteria"
+          - "By estimating and validating the incident's magnitude"
+          - "By tracking the status of each incident along with its next steps"
+        answer: 0
+        explanation: "ID.IM-03 N3 says improvements are often identified through follow-up reports or lessons learned meetings when recovery is concluding. Magnitude estimates and status tracking happen during the response."
+      - id: ir-lessons-learned-sit
+        kind: situational
+        format: mcq
+        source: nist-sp800-61r3#28
+        prompt: "Two weeks after Marlow Freight's ransomware recovery wrapped up, the CIO convenes everyone involved to review what happened, which actions were taken, and how effective they were, so that improvements can be prioritized. Which phase is this?"
+        choices:
+          - "Lessons Learned (Post-Incident Activity)"
+          - "Preparation"
+          - "Detection & Analysis"
+          - "Containment, Eradication & Recovery"
+        answer: 0
+        explanation: "The meeting identifies and prioritizes improvements to the response program, which Table 1 maps to Post-Incident Activity and the Improvement Category (ID.IM). Preparation would happen before an incident."
+      - id: ir-lessons-learned-ident
+        kind: identification
+        format: typed
+        source: nist-sp800-61r3#18
+        prompt: "Table 2 of the Community Profile covers Preparation (Govern, Identify, and Protect) and ____ ____ (Identify-Improvement)."
+        answers: ["Lessons Learned", "lessons learned", "Post-Incident Activity", "Post Incident Activity"]
+        explanation: "Table 2 pairs Preparation with Lessons Learned (Identify-Improvement). The previous model called the corresponding phase Post-Incident Activity."
+
+  - id: ir-reports
+    title: Incident reports
+    source: nist-sp800-61r3#35
+    variants:
+      - id: ir-reports-def
+        kind: definition
+        format: mcq
+        prompt: "According to RS.MA-02, what is done with incident reports?"
+        choices:
+          - "They are triaged and validated"
+          - "They are categorized and prioritized"
+          - "They are escalated or elevated as needed"
+          - "They are shared with designated internal and external stakeholders"
+        answer: 0
+        explanation: "RS.MA-02 reads 'Incident reports are triaged and validated'. Categorizing and prioritizing is RS.MA-03 and escalation is RS.MA-04."
+      - id: ir-reports-sit
+        kind: situational
+        format: mcq
+        prompt: "A customer tells Orchid Telecom that a service is unavailable. An analyst does a preliminary review of the new incident report to verify that an incident has occurred and to estimate its severity and the urgency of response. Which RS.MA activity is this?"
+        choices:
+          - "Triaging and validating incident reports (RS.MA-02)"
+          - "Categorizing and prioritizing incidents (RS.MA-03)"
+          - "Escalating or elevating incidents (RS.MA-04)"
+          - "Applying the criteria for initiating incident recovery (RS.MA-05)"
+        answer: 0
+        explanation: "RS.MA-02 R1 describes a preliminary review that verifies an incident has occurred and estimates severity and urgency. The more detailed review by incident type is RS.MA-03."
+      - id: ir-reports-app
+        kind: application
+        format: multi
+        source: nist-sp800-61r3#35
+        prompt: "Which **two** statements about incident reporting match the source? (Choose two.)"
+        choices:
+          - "The incident response status should be tracked for each incident, with an incident summary, related indicators of compromise, and next steps"
+          - "Organizations should have mechanisms in place for third parties to report possible incidents"
+          - "Incidents should be handled on a first-come, first-served basis"
+          - "Incident response records can be opened by any employee"
+        answers: [0, 1]
+        explanation: "RS.MA R3 says to track the status of each incident, and RS.MA-02 R2 says to have third-party reporting mechanisms. RS.MA R1 rejects first-come, first-served handling, and RS.AN-06 R1 limits access to authorized personnel."
+  - id: ir-reporting-comm
+    title: Incident response reporting and communication
+    source: nist-sp800-61r3#38
+    variants:
+      - id: ir-reporting-comm-def
+        kind: definition
+        format: mcq
+        source: nist-csf-2#27
+        prompt: "What is the Incident Response Reporting and Communication Category (RS.CO)?"
+        choices:
+          - "Response activities are coordinated with internal and external stakeholders as required by laws, regulations, or policies"
+          - "Responses to detected cybersecurity incidents are managed"
+          - "Activities are performed to prevent expansion of an event and mitigate its effects"
+          - "Restoration activities are coordinated with internal and external parties"
+        answer: 0
+        explanation: "The CSF defines RS.CO as coordination with stakeholders as required by laws, regulations, or policies. The last choice is RC.CO, the recovery-phase counterpart."
+      - id: ir-reporting-comm-sit
+        kind: situational
+        format: mcq
+        prompt: "A breach exposes customer records at Gridline Energy. Its legal team formally informs the affected customers and the state regulator, as required by law. Which of the four kinds of reporting and communication activity is this?"
+        choices:
+          - "Incident notification"
+          - "Incident coordination"
+          - "Public communication"
+          - "Incident information sharing"
+        answer: 0
+        explanation: "Incident notification involves formally informing affected customers, employees, partners, regulators, or others. Public communication is aimed at the public, such as answering media inquiries."
+      - id: ir-reporting-comm-app
+        kind: application
+        format: match
+        prompt: "Match each kind of reporting and communication activity to its description."
+        tiles:
+          - "Communicating current and planned response activities among parties with incident response roles"
+          - "Formally informing affected customers, employees, partners, regulators, or others"
+          - "Communicating to the public about an incident's status, such as responding to media inquiries"
+          - "Sharing cybersecurity threat information with others, usually voluntarily"
+          - "Declaring that an incident has occurred when events meet the incident criteria"
+        targets:
+          - label: "Incident coordination"
+            answer: 0
+          - label: "Incident notification"
+            answer: 1
+          - label: "Public communication"
+            answer: 2
+          - label: "Incident information sharing"
+            answer: 3
+        explanation: "RS.CO N1 names these four categories of activity. Declaring an incident belongs to the Detect Function (DE.AE-08), so it is the extra tile."
+
+  - id: ir-csf-structure
+    title: CSF Core structure
+    source: nist-csf-2#8
+    variants:
+      - id: ir-csf-structure-def
+        kind: definition
+        format: mcq
+        prompt: "How are the outcomes of the CSF Core arranged?"
+        choices:
+          - "By Function, then Category, and finally Subcategory"
+          - "By Tier, then Profile, and finally Function"
+          - "By Category, then Function, and finally Tier"
+          - "By Profile, then Subcategory, and finally Tier"
+        answer: 0
+        explanation: "The CSF Core is arranged by Function, then Category, and finally Subcategory. Tiers and Profiles are separate CSF components."
+      - id: ir-csf-structure-sit
+        kind: situational
+        format: mcq
+        prompt: "A Cobalt Systems auditor reads 'RS.MI' in a gap report and asks what level it is. Her colleague explains it is a set of related cybersecurity outcomes that collectively make up the Respond group. Which level of the CSF Core is RS.MI?"
+        choices:
+          - "Category"
+          - "Function"
+          - "Subcategory"
+          - "Tier"
+        answer: 0
+        explanation: "Categories are related cybersecurity outcomes that collectively comprise a Function, and RS.MI (Incident Mitigation) is a Category of Respond. RS.MI-01 would be a Subcategory."
+      - id: ir-csf-structure-ident
+        kind: identification
+        format: typed
+        source: nist-csf-2#31
+        prompt: "The highest level of organization for cybersecurity outcomes in the CSF Core, of which there are six, is called a ____."
+        answers: ["Function", "CSF Function", "a Function", "functions"]
+        explanation: "The CSF glossary defines a Function as the highest level of organization for cybersecurity outcomes. A Category sits below it."
+
+  - id: ir-prep-vs-response
+    title: Preparation Functions versus incident response Functions
+    source: nist-sp800-61r3#13
+    variants:
+      - id: ir-prep-vs-response-def
+        kind: definition
+        format: mcq
+        prompt: "In the SP 800-61r3 life cycle model based on CSF 2.0, which Functions make up the incident response itself?"
+        choices:
+          - "Detect, Respond, and Recover"
+          - "Govern, Identify, and Protect"
+          - "Govern, Detect, and Respond"
+          - "Identify, Protect, and Respond"
+        answer: 0
+        explanation: "The source places incident response in Detect, Respond, and Recover. Govern, Identify, and Protect are broader preparation activities that also support it."
+      - id: ir-prep-vs-response-sit
+        kind: situational
+        format: mcq
+        prompt: "Larchmont Water's CISO says 'Our asset inventory and our access control reviews are not part of incident response itself, but they support it.' Which grouping of Functions does she mean?"
+        choices:
+          - "Govern, Identify, and Protect"
+          - "Detect, Respond, and Recover"
+          - "Detect only"
+          - "Respond and Recover only"
+        answer: 0
+        explanation: "Asset inventories are Identify and access control is Protect, within the preparation activities of Govern, Identify, and Protect. Detect, Respond, and Recover are the incident response itself."
+      - id: ir-prep-vs-response-app
+        kind: application
+        format: multi
+        prompt: "Which **three** Functions make up the incident response itself, rather than the preparation activities? (Choose three.)"
+        choices:
+          - "Detect"
+          - "Respond"
+          - "Recover"
+          - "Govern"
+          - "Protect"
+        answers: [0, 1, 2]
+        explanation: "The source says the preparation activities of Govern, Identify, and Protect are not part of the incident response itself, while Detect, Respond, and Recover are."
+  - id: ir-community-profile
+    title: CSF Community Profile
+    source: nist-sp800-61r3#18
+    variants:
+      - id: ir-community-profile-def
+        kind: definition
+        format: mcq
+        prompt: "What is a CSF **Community Profile**?"
+        choices:
+          - "A baseline of CSF outcomes created and published to address shared interests and goals for reducing cybersecurity risk among a number of organizations"
+          - "A part of an Organizational Profile that specifies the Core outcomes an organization is currently achieving"
+          - "A part of an Organizational Profile that specifies the desired Core outcomes an organization has selected and prioritized"
+          - "A characterization of the rigor of an organization's cybersecurity risk governance and management practices"
+        answer: 0
+        explanation: "SP 800-61r3 defines a Community Profile as a baseline of CSF outcomes for shared interests among organizations. The Current Profile, Target Profile, and Tier descriptions in the other choices are in the CSF glossary."
+      - id: ir-community-profile-sit
+        kind: situational
+        format: mcq
+        prompt: "Nadia, a security lead at Tidewater Energy, is reading Table 3 and sees that some rows are marked as directly supporting incident response activities for most organizations, without being core activities. Which priority does NIST give those rows?"
+        choices:
+          - "Medium"
+          - "High"
+          - "Low"
+          - "Recommendation (R)"
+        answer: 0
+        explanation: "Medium rows directly support incident response; High rows function as core activities and Low rows only indirectly support it. R is a recommendation item, not a priority."
+      - id: ir-community-profile-app
+        kind: application
+        format: match
+        prompt: "Match each table of the Community Profile to what it covers."
+        tiles:
+          - "Preparation (Govern, Identify, and Protect) and Lessons Learned (Identify-Improvement)"
+          - "Incident Response (Detect, Respond, and Recover)"
+          - "Four Tiers: Partial, Risk Informed, Repeatable, and Adaptive"
+        targets:
+          - label: "Table 2"
+            answer: 0
+          - label: "Table 3"
+            answer: 1
+        explanation: "Table 2 covers Preparation and Lessons Learned, and Table 3 covers Incident Response. The Tiers belong to the CSF, not to the Community Profile tables."
+  - id: ir-govern
+    title: Govern Function
+    source: nist-csf-2#8
+    variants:
+      - id: ir-govern-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **Govern (GV)** Function?"
+        choices:
+          - "The organization's cybersecurity risk management strategy, expectations, and policy are established, communicated, and monitored"
+          - "The organization's current cybersecurity risks are understood"
+          - "Safeguards to manage the organization's cybersecurity risks are used"
+          - "Possible cybersecurity attacks and compromises are found and analyzed"
+        answer: 0
+        explanation: "The CSF describes Govern this way. Identify is understanding current risks, Protect is safeguards, and Detect is finding and analyzing attacks."
+      - id: ir-govern-sit
+        kind: situational
+        format: mcq
+        prompt: "The board of Alder Health sets a risk appetite statement, assigns accountability for cybersecurity to its leadership, and reviews last quarter's strategy outcomes against policy. Which Function do these outcomes belong to?"
+        choices:
+          - "Govern"
+          - "Identify"
+          - "Protect"
+          - "Respond"
+        answer: 0
+        explanation: "Risk appetite, roles and accountability, policy, and oversight are Govern Categories. Identify would instead cover understanding assets and risks."
+      - id: ir-govern-ident
+        kind: identification
+        format: typed
+        source: nist-csf-2#9
+        prompt: "In the CSF wheel, this Function sits in the center because it informs how an organization will implement the other five Functions. Name it."
+        answers: ["Govern", "GV", "govern"]
+        explanation: "The CSF places Govern at the center of the wheel."
+
+  - id: ir-identify
+    title: Identify Function
+    source: nist-csf-2#8
+    variants:
+      - id: ir-identify-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **Identify (ID)** Function?"
+        choices:
+          - "The organization's current cybersecurity risks are understood"
+          - "The organization's cybersecurity risk management strategy, expectations, and policy are established, communicated, and monitored"
+          - "Safeguards to manage the organization's cybersecurity risks are used"
+          - "Assets and operations affected by a cybersecurity incident are restored"
+        answer: 0
+        explanation: "The CSF describes Identify as understanding current cybersecurity risks. Strategy and policy is Govern."
+      - id: ir-identify-sit
+        kind: situational
+        format: mcq
+        prompt: "Redstone Logistics inventories its hardware and software, records that its VPN appliance has an unpatched vulnerability, and ranks its critical suppliers. Which Function is this work part of?"
+        choices:
+          - "Identify"
+          - "Govern"
+          - "Protect"
+          - "Detect"
+        answer: 0
+        explanation: "Asset inventories (ID.AM) and vulnerability and supplier risk assessment (ID.RA) are Identify Categories. Protect would apply safeguards to those assets."
+      - id: ir-identify-ident
+        kind: identification
+        format: typed
+        source: nist-csf-2#20
+        prompt: "The Categories of this Function are Asset Management, Risk Assessment, and Improvement. Name the Function."
+        answers: ["Identify", "ID", "identify"]
+        explanation: "Table 1 of the CSF lists Asset Management (ID.AM), Risk Assessment (ID.RA), and Improvement (ID.IM) under Identify."
+
+  - id: ir-protect
+    title: Protect Function
+    source: nist-csf-2#9
+    variants:
+      - id: ir-protect-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **Protect (PR)** Function?"
+        choices:
+          - "Safeguards to manage the organization's cybersecurity risks are used"
+          - "The organization's current cybersecurity risks are understood"
+          - "Actions regarding a detected cybersecurity incident are taken"
+          - "Assets and operations affected by a cybersecurity incident are restored"
+        answer: 0
+        explanation: "The CSF describes Protect as using safeguards. Understanding risks is Identify and taking actions on a detected incident is Respond."
+      - id: ir-protect-sit
+        kind: situational
+        format: mcq
+        prompt: "Maple Bank limits access to its logical assets to authorized users, runs awareness training for all personnel, and manages data to protect its confidentiality, integrity, and availability. Which Function do these outcomes belong to?"
+        choices:
+          - "Protect"
+          - "Identify"
+          - "Detect"
+          - "Govern"
+        answer: 0
+        explanation: "Access control, awareness and training, and data security are Protect Categories (PR.AA, PR.AT, PR.DS)."
+      - id: ir-protect-ident
+        kind: identification
+        format: typed
+        source: nist-csf-2#20
+        prompt: "The Categories of this Function include Identity Management, Authentication, and Access Control; Awareness and Training; Data Security; Platform Security; and Technology Infrastructure Resilience. Name the Function."
+        answers: ["Protect", "PR", "protect"]
+        explanation: "Table 1 of the CSF lists these five Categories under Protect."
+
+  - id: ir-detect
+    title: Detect Function
+    source: nist-csf-2#9
+    variants:
+      - id: ir-detect-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **Detect (DE)** Function?"
+        choices:
+          - "Possible cybersecurity attacks and compromises are found and analyzed"
+          - "Actions regarding a detected cybersecurity incident are taken"
+          - "Safeguards to manage the organization's cybersecurity risks are used"
+          - "The organization's current cybersecurity risks are understood"
+        answer: 0
+        explanation: "The CSF describes Detect as finding and analyzing possible attacks and compromises. Taking actions on a detected incident is Respond."
+      - id: ir-detect-sit
+        kind: situational
+        format: mcq
+        prompt: "On Tuesday, network monitoring at Ironwood Insurance flags an unusual stream of outbound traffic from a database server. Analysts correlate logs from several sources to judge whether it is an attack. Which Function is at work?"
+        choices:
+          - "Detect"
+          - "Respond"
+          - "Protect"
+          - "Identify"
+        answer: 0
+        explanation: "Finding and analyzing anomalies is Detect. Respond begins once an incident has been detected and declared."
+      - id: ir-detect-ident
+        kind: identification
+        format: typed
+        prompt: "This Function enables the timely discovery and analysis of anomalies, indicators of compromise, and other potentially adverse events, and it supports successful incident response and recovery activities. Name it."
+        answers: ["Detect", "DE", "detect"]
+        explanation: "The CSF says Detect supports successful incident response and recovery activities."
+
+  - id: ir-respond
+    title: Respond Function
+    source: nist-csf-2#9
+    variants:
+      - id: ir-respond-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **Respond (RS)** Function?"
+        choices:
+          - "Actions regarding a detected cybersecurity incident are taken"
+          - "Possible cybersecurity attacks and compromises are found and analyzed"
+          - "Assets and operations affected by a cybersecurity incident are restored"
+          - "Safeguards to manage the organization's cybersecurity risks are used"
+        answer: 0
+        explanation: "The CSF describes Respond as taking actions regarding a detected incident. Restoration is Recover."
+      - id: ir-respond-sit
+        kind: situational
+        format: mcq
+        prompt: "Bayview Hospital's analysts have confirmed an active intrusion. They triage it, assign an incident lead, notify the regulator, and contain it. Which Function covers these actions?"
+        choices:
+          - "Respond"
+          - "Detect"
+          - "Recover"
+          - "Protect"
+        answer: 0
+        explanation: "Incident management, reporting, communication, and mitigation are Respond outcomes. The intrusion was already detected."
+      - id: ir-respond-ident
+        kind: identification
+        format: typed
+        prompt: "This Function supports the ability to contain the effects of cybersecurity incidents, and its outcomes cover incident management, analysis, mitigation, reporting, and communication. Name it."
+        answers: ["Respond", "RS", "respond"]
+        explanation: "The CSF says Respond supports the ability to contain the effects of incidents."
+
+  - id: ir-recover
+    title: Recover Function
+    source: nist-csf-2#9
+    variants:
+      - id: ir-recover-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **Recover (RC)** Function?"
+        choices:
+          - "Assets and operations affected by a cybersecurity incident are restored"
+          - "Actions regarding a detected cybersecurity incident are taken"
+          - "Possible cybersecurity attacks and compromises are found and analyzed"
+          - "The organization's current cybersecurity risks are understood"
+        answer: 0
+        explanation: "The CSF describes Recover as restoring assets and operations affected by an incident. Taking actions on a detected incident is Respond."
+      - id: ir-recover-sit
+        kind: situational
+        format: mcq
+        prompt: "Summit Utility has eradicated an intrusion. Teams now restore its billing systems from verified backups, confirm normal operating status, and publish an approved recovery update for customers. Which Function covers these outcomes?"
+        choices:
+          - "Recover"
+          - "Respond"
+          - "Protect"
+          - "Identify"
+        answer: 0
+        explanation: "Restoring systems, confirming normal operating status, and public recovery updates are Recover outcomes (RC.RP and RC.CO)."
+      - id: ir-recover-ident
+        kind: identification
+        format: typed
+        prompt: "This Function supports the timely restoration of normal operations to reduce the effects of cybersecurity incidents and enable appropriate communication during recovery efforts. Name it."
+        answers: ["Recover", "RC", "recover"]
+        explanation: "The CSF says Recover supports the timely restoration of normal operations."
+
+  - id: ir-cat-detect
+    title: Detect Categories
+    source: nist-csf-2#26
+    variants:
+      - id: ir-cat-detect-def
+        kind: definition
+        format: mcq
+        prompt: "What is **Adverse Event Analysis (DE.AE)**?"
+        choices:
+          - "Anomalies, indicators of compromise, and other potentially adverse events are analyzed to characterize the events and detect cybersecurity incidents"
+          - "Assets are monitored to find anomalies, indicators of compromise, and other potentially adverse events"
+          - "Investigations are conducted to ensure effective response and support forensics and recovery activities"
+          - "Responses to detected cybersecurity incidents are managed"
+        answer: 0
+        explanation: "DE.AE analyzes potentially adverse events to detect incidents. Monitoring assets to find those events is Continuous Monitoring (DE.CM)."
+      - id: ir-cat-detect-sit
+        kind: situational
+        format: mcq
+        prompt: "Quarry Bank keeps sensors on its network services and watches the activity of its managed-service provider around the clock, so that anomalies and indicators of compromise are found. Which Category does this describe?"
+        choices:
+          - "Continuous Monitoring (DE.CM)"
+          - "Adverse Event Analysis (DE.AE)"
+          - "Incident Analysis (RS.AN)"
+          - "Incident Management (RS.MA)"
+        answer: 0
+        explanation: "Monitoring assets and service provider activities to find potentially adverse events is DE.CM. Analyzing what the monitoring finds is DE.AE."
+      - id: ir-cat-detect-ident
+        kind: identification
+        format: typed
+        prompt: "DE.AE-08: \"Incidents are declared when adverse events meet the defined ____ ____.\""
+        answers: ["incident criteria", "defined incident criteria"]
+        explanation: "DE.AE-08 ties the declaration of an incident to defined incident criteria, which starts the response."
+
+  - id: ir-cat-respond
+    title: Respond Categories
+    source: nist-csf-2#27
+    variants:
+      - id: ir-cat-respond-def
+        kind: definition
+        format: mcq
+        prompt: "What is **Incident Management (RS.MA)**?"
+        choices:
+          - "Responses to detected cybersecurity incidents are managed"
+          - "Investigations are conducted to ensure effective response and support forensics and recovery activities"
+          - "Activities are performed to prevent expansion of an event and mitigate its effects"
+          - "Response activities are coordinated with internal and external stakeholders as required by laws, regulations, or policies"
+        answer: 0
+        explanation: "RS.MA covers managing responses to detected incidents, including triage, prioritization, escalation, and initiating recovery. The other choices are RS.AN, RS.MI, and RS.CO."
+      - id: ir-cat-respond-sit
+        kind: situational
+        format: mcq
+        prompt: "At Cascade Foods, the response team works to prevent a ransomware outbreak from spreading beyond the finance subnet and to mitigate its effects. Which Respond Category covers these activities?"
+        choices:
+          - "Incident Mitigation (RS.MI)"
+          - "Incident Management (RS.MA)"
+          - "Incident Analysis (RS.AN)"
+          - "Incident Response Reporting and Communication (RS.CO)"
+        answer: 0
+        explanation: "RS.MI covers preventing expansion of an event and mitigating its effects, with containment and eradication subcategories. RS.MA is about managing and prioritizing the response."
+      - id: ir-cat-respond-app
+        kind: application
+        format: match
+        prompt: "Match each Respond Category to its description."
+        tiles:
+          - "Responses to detected cybersecurity incidents are managed"
+          - "Investigations are conducted to ensure effective response and support forensics and recovery activities"
+          - "Response activities are coordinated with internal and external stakeholders as required by laws, regulations, or policies"
+          - "Activities are performed to prevent expansion of an event and mitigate its effects"
+          - "Restoration activities are coordinated with internal and external parties"
+        targets:
+          - label: "Incident Management (RS.MA)"
+            answer: 0
+          - label: "Incident Analysis (RS.AN)"
+            answer: 1
+          - label: "Incident Response Reporting and Communication (RS.CO)"
+            answer: 2
+          - label: "Incident Mitigation (RS.MI)"
+            answer: 3
+        explanation: "These are the CSF descriptions of the four Respond Categories. The extra tile describes Incident Recovery Communication (RC.CO), a Recover Category."
+
+  - id: ir-cat-recover
+    title: Recover Categories
+    source: nist-csf-2#27
+    variants:
+      - id: ir-cat-recover-def
+        kind: definition
+        format: mcq
+        prompt: "What is **Incident Recovery Plan Execution (RC.RP)**?"
+        choices:
+          - "Restoration activities are performed to ensure operational availability of systems and services affected by cybersecurity incidents"
+          - "Restoration activities are coordinated with internal and external parties"
+          - "Activities are performed to prevent expansion of an event and mitigate its effects"
+          - "Responses to detected cybersecurity incidents are managed"
+        answer: 0
+        explanation: "RC.RP is performing restoration to ensure operational availability. RC.CO is the communication counterpart, coordinating restoration with internal and external parties."
+      - id: ir-cat-recover-sit
+        kind: situational
+        format: mcq
+        source: nist-csf-2#28
+        prompt: "While Dunmore Council restores its systems after an incident, it sends restoration progress to its critical suppliers and posts a public recovery update through approved channels. Which Category covers this communication?"
+        choices:
+          - "Incident Recovery Communication (RC.CO)"
+          - "Incident Recovery Plan Execution (RC.RP)"
+          - "Incident Response Reporting and Communication (RS.CO)"
+          - "Incident Mitigation (RS.MI)"
+        answer: 0
+        explanation: "RC.CO coordinates restoration activities with internal and external parties, and RC.CO-03 and RC.CO-04 cover progress and public updates. RS.CO covers communication during the response."
+      - id: ir-cat-recover-ident
+        kind: identification
+        format: typed
+        source: nist-csf-2#28
+        prompt: "RC.RP-06: \"The end of incident recovery is declared based on ____, and incident-related documentation is completed.\""
+        answers: ["criteria"]
+        explanation: "RC.RP-06 declares the end of recovery based on criteria and completes incident-related documentation, such as the after-action report."
+
+  - id: ir-cat-prep
+    title: Govern, Identify, and Protect Categories
+    source: nist-csf-2#20
+    variants:
+      - id: ir-cat-prep-def
+        kind: definition
+        format: mcq
+        source: nist-csf-2#24
+        prompt: "What is the **Improvement (ID.IM)** Category?"
+        choices:
+          - "Improvements to organizational cybersecurity risk management processes, procedures and activities are identified across all CSF Functions"
+          - "Results of organization-wide cybersecurity risk management activities and performance are used to inform, improve, and adjust the risk management strategy"
+          - "The cybersecurity risk to the organization, assets, and individuals is understood by the organization"
+          - "The organization's personnel are provided with cybersecurity awareness and training so that they can perform their cybersecurity-related tasks"
+        answer: 0
+        explanation: "ID.IM identifies improvements across all Functions. The Oversight Category (GV.OV) uses results to adjust the risk management strategy, which is a different level of action."
+      - id: ir-cat-prep-sit
+        kind: situational
+        format: mcq
+        source: nist-csf-2#24
+        prompt: "After a tabletop exercise with its cloud provider, Orion Labs finds gaps in the plans and procedures that affect its detection, response, and recovery work. Which Category covers identifying these gaps for improvement?"
+        choices:
+          - "Improvement (ID.IM)"
+          - "Oversight (GV.OV)"
+          - "Risk Assessment (ID.RA)"
+          - "Asset Management (ID.AM)"
+        answer: 0
+        explanation: "ID.IM-02 identifies improvements from security tests and exercises, including those with suppliers and third parties. GV.OV reviews strategy outcomes."
+      - id: ir-cat-prep-app
+        kind: application
+        format: match
+        prompt: "Match each Category to its Function."
+        tiles:
+          - "Govern"
+          - "Identify"
+          - "Protect"
+          - "Detect"
+          - "Recover"
+        targets:
+          - label: "Policy (GV.PO)"
+            answer: 0
+          - label: "Asset Management (ID.AM)"
+            answer: 1
+          - label: "Data Security (PR.DS)"
+            answer: 2
+          - label: "Continuous Monitoring (DE.CM)"
+            answer: 3
+        explanation: "Table 1 of the CSF puts Policy under Govern, Asset Management under Identify, Data Security under Protect, and Continuous Monitoring under Detect. Recover is the extra tile, because none of the listed Categories belongs to it."

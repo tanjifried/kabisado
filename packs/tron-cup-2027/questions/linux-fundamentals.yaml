@@ -1,0 +1,2364 @@
+concepts:
+  # ---------------------------------------------------------------- ls
+  - id: lx-ls
+    title: ls lists directory contents
+    source: "linux-man-pages#ls / NAME"
+    variants:
+      - id: lx-ls-def
+        kind: definition
+        format: mcq
+        prompt: What does the `ls` command do?
+        choices:
+          - List directory contents
+          - Concatenate files and print on the standard output
+          - Print lines that match patterns
+          - Search for files in a directory hierarchy
+        answer: 0
+        explanation: "`ls` is \"list directory contents\". `cat` concatenates files, `grep` prints matching lines and `find` searches a directory hierarchy."
+      - id: lx-ls-sit
+        kind: situational
+        format: mcq
+        prompt: Dana has just logged in to a Linux server and wants to see which files are in the current directory. Which command shows them?
+        choices: [ls, cat, grep, ps]
+        answer: 0
+        explanation: "`ls` lists information about the FILEs, using the current directory by default. `cat` would print file contents, not names."
+      - id: lx-ls-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose manual page NAME line reads \"____ - list directory contents\"."
+        answers: [ls]
+        explanation: "The NAME line is \"ls - list directory contents\"."
+
+  - id: lx-ls-all
+    title: ls -a and -A show hidden entries
+    source: "linux-man-pages#ls / DESCRIPTION"
+    variants:
+      - id: lx-ls-all-def
+        kind: definition
+        format: mcq
+        prompt: What does `ls -a` (`--all`) do?
+        choices:
+          - Do not ignore entries starting with .
+          - Do not list implied . and ..
+          - Use a long listing format
+          - List directories themselves, not their contents
+        answer: 0
+        explanation: "`-a` means \"do not ignore entries starting with .\". The tempting `-A` is the near twin that also drops the implied . and .."
+      - id: lx-ls-all-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst inspects a compromised home directory for planted dotfiles. She wants every hidden entry shown but does not want the implied current- and parent-directory entries cluttering the output. Which command fits?
+        choices: ["`ls -a`", "`ls -A`", "`ls -l`", "`ls -d`"]
+        answer: 1
+        explanation: "`-A` (`--almost-all`) means \"do not list implied . and ..\"; `-a` would include them."
+      - id: lx-ls-all-ident
+        kind: identification
+        format: typed
+        prompt: "Which ls option (long form `--almost-all`, short form one letter) says \"do not list implied . and ..\"? Give the short option."
+        answers: ["-A", "A", "ls -A"]
+        explanation: "`-A, --almost-all` is \"do not list implied . and ..\"."
+
+  - id: lx-ls-long
+    title: ls -l long listing and related formats
+    source: "linux-man-pages#ls / DESCRIPTION"
+    variants:
+      - id: lx-ls-long-def
+        kind: definition
+        format: mcq
+        prompt: What does `ls -l` do?
+        choices:
+          - Use a long listing format
+          - List entries by columns
+          - List one file per line
+          - Print the index number of each file
+        answer: 0
+        explanation: "`-l` is \"use a long listing format\". `-C` lists by columns, `-1` lists one file per line and `-i` prints inode numbers."
+      - id: lx-ls-long-sit
+        kind: situational
+        format: mcq
+        prompt: Sam is reading a long listing of /var/backups and the raw byte counts are hard to read. He wants sizes shown as 1K, 234M or 2G. What should he add to the long listing?
+        choices: ["`-h`", "`-S`", "`-R`", "`-r`"]
+        answer: 0
+        explanation: "`-h` (`--human-readable`), with `-l` and `-s`, prints sizes like 1K 234M 2G. `-S` only sorts by size."
+      - id: lx-ls-long-match
+        kind: application
+        format: match
+        prompt: Match each `ls` option to what it does.
+        tiles:
+          - use a long listing format
+          - with -l and -s, print sizes like 1K 234M 2G etc.
+          - like -l, but list numeric user and group IDs
+          - list one file per line
+          - sort by file size, largest first
+        targets:
+          - { label: "-l", answer: 0 }
+          - { label: "-h", answer: 1 }
+          - { label: "-n", answer: 2 }
+          - { label: "-1", answer: 3 }
+        explanation: "These are the manual page descriptions of `-l`, `-h`, `-n` and `-1`; \"sort by file size, largest first\" is `-S`, a distractor here."
+
+  - id: lx-ls-sort
+    title: ls sorting and recursion options
+    source: "linux-man-pages#ls / DESCRIPTION"
+    variants:
+      - id: lx-ls-sort-def
+        kind: definition
+        format: mcq
+        prompt: What does `ls -S` do?
+        choices:
+          - Sort by file size, largest first
+          - Sort by time, newest first
+          - Reverse order while sorting
+          - Do not sort directory entries
+        answer: 0
+        explanation: "`-S` is \"sort by file size, largest first\". `-t` sorts by time, `-r` reverses and `-U` does not sort."
+      - id: lx-ls-sort-sit
+        kind: situational
+        format: mcq
+        prompt: After a suspected breach, Marcus wants the most recently changed entries at the top of a directory listing. Which option sorts that way?
+        choices: ["`-S`", "`-t`", "`-r`", "`-U`"]
+        answer: 1
+        explanation: "`-t` is \"sort by time, newest first\". `-S` sorts by size and `-U` leaves entries unsorted."
+      - id: lx-ls-sort-match
+        kind: application
+        format: match
+        prompt: Match each `ls` option to its effect.
+        tiles:
+          - sort by file size, largest first
+          - sort by time, newest first
+          - reverse order while sorting
+          - do not sort directory entries
+          - list subdirectories recursively
+        targets:
+          - { label: "-S", answer: 0 }
+          - { label: "-t", answer: 1 }
+          - { label: "-r", answer: 2 }
+          - { label: "-U", answer: 3 }
+        explanation: "These four are the manual page descriptions; \"list subdirectories recursively\" is `-R`, a distractor."
+
+  # ---------------------------------------------------------------- pwd, cd
+  - id: lx-pwd
+    title: pwd prints the working directory
+    source: "bash-builtins#4.1 Bourne Shell Builtins ¶"
+    variants:
+      - id: lx-pwd-def
+        kind: definition
+        format: mcq
+        prompt: What does `pwd` do?
+        choices:
+          - Print the absolute pathname of the current working directory
+          - Change the current working directory to directory
+          - List information about the FILEs (the current directory by default)
+          - Search for files in a directory hierarchy
+        answer: 0
+        explanation: "`pwd` prints the absolute pathname of the current working directory; `cd` changes it and `ls` lists it."
+      - id: lx-pwd-sit
+        kind: situational
+        format: mcq
+        prompt: Lee has opened several terminals and moved around a lot. He no longer knows which directory this shell is in and wants its full path printed. Which command does that?
+        choices: [pwd, cd, ls, find]
+        answer: 0
+        explanation: "`pwd` prints the full path of the current working directory. `ls` shows what is in it, not where it is."
+      - id: lx-pwd-ident
+        kind: identification
+        format: typed
+        prompt: "Name the shell command that prints the absolute pathname of the current working directory."
+        answers: [pwd]
+        explanation: "The Bash manual describes `pwd` as printing the absolute pathname of the current working directory."
+
+  - id: lx-cd
+    title: cd changes the working directory
+    source: "bash-builtins#4.1 Bourne Shell Builtins ¶"
+    variants:
+      - id: lx-cd-def
+        kind: definition
+        format: mcq
+        prompt: What does `cd` do?
+        choices:
+          - Change the current working directory
+          - Print the absolute pathname of the current working directory
+          - List directory contents
+          - Change file mode bits
+        answer: 0
+        explanation: "`cd` changes the current working directory to directory. `pwd` only prints it and `chmod` changes file mode bits."
+      - id: lx-cd-sit
+        kind: situational
+        format: mcq
+        prompt: Tomas is deep inside /var/log/apache2/old and wants to return to his home directory without typing a path. Which command, run with no argument, does that?
+        choices: [cd, pwd, ls, find]
+        answer: 0
+        explanation: "If no directory is supplied, `cd` uses the value of the HOME shell variable."
+      - id: lx-cd-ident
+        kind: identification
+        format: typed
+        prompt: "Name the shell builtin, inherited from the Bourne Shell, that uses the value of the HOME shell variable when no directory is supplied."
+        answers: [cd]
+        explanation: "\"If directory is not supplied, the value of the HOME shell variable is used as directory.\""
+
+  - id: lx-cd-dash
+    title: cd - and the PWD and OLDPWD variables
+    source: "bash-builtins#4.1 Bourne Shell Builtins ¶"
+    variants:
+      - id: lx-cd-dash-def
+        kind: definition
+        format: mcq
+        prompt: What does `cd -` do?
+        choices:
+          - Converts the directory to $OLDPWD before attempting the directory change
+          - Uses the value of the HOME shell variable as the directory
+          - Removes the immediately preceding pathname component
+          - Prints the absolute pathname of the current working directory
+        answer: 0
+        explanation: "\"If directory is '-', it is converted to $OLDPWD\". Plain `cd` uses HOME, and `..` removes the preceding component."
+      - id: lx-cd-dash-sit
+        kind: situational
+        format: mcq
+        prompt: Nadia moved from /etc/nginx to /var/log/nginx and now wants to jump straight back to /etc/nginx. Which command returns her there?
+        choices: ["`cd -`", "`cd ..`", "`cd`", "`pwd`"]
+        answer: 0
+        explanation: "`cd -` goes to $OLDPWD, the directory she was in before. `cd ..` would go to /var/log and plain `cd` to her home directory."
+      - id: lx-cd-dash-dropdown
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about a successful directory change.
+        template: "After a successful change, cd sets {{0}} to the new directory name, and sets {{1}} to the value of the current working directory before the change."
+        templateStyle: text
+        blanks:
+          - { options: [PWD, OLDPWD, HOME, CDPATH], answer: 0 }
+          - { options: [OLDPWD, PWD, HOME, CDPATH], answer: 0 }
+        explanation: "\"cd sets the value of the PWD environment variable to the new directory name, and sets the OLDPWD environment variable to the value of the current working directory before the change.\""
+
+  # ---------------------------------------------------------------- cat
+  - id: lx-cat
+    title: cat concatenates files
+    source: "man-cat#NAME"
+    variants:
+      - id: lx-cat-def
+        kind: definition
+        format: mcq
+        prompt: What does `cat` do?
+        choices:
+          - Concatenate files and print on the standard output
+          - List directory contents
+          - Print lines that match patterns
+          - Search for files in a directory hierarchy
+        answer: 0
+        explanation: "The NAME line is \"cat - concatenate files and print on the standard output\"."
+      - id: lx-cat-sit
+        kind: situational
+        format: mcq
+        prompt: Eve runs a command with no file name at all. It simply copies whatever she types on the keyboard back to the screen, line by line. Which command is it?
+        choices: [cat, ls, find, ps]
+        answer: 0
+        explanation: "With no FILE, or when FILE is -, `cat` reads standard input and writes it to standard output."
+        source: "man-cat#DESCRIPTION"
+      - id: lx-cat-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command: \"With no FILE, or when FILE is -, read standard input.\""
+        answers: [cat]
+        explanation: "That sentence is from the `cat` DESCRIPTION; its example `cat f - g` outputs f, then standard input, then g."
+        source: "man-cat#DESCRIPTION"
+
+  - id: lx-cat-opts
+    title: cat numbering and display options
+    source: "man-cat#DESCRIPTION"
+    variants:
+      - id: lx-cat-opts-def
+        kind: definition
+        format: mcq
+        prompt: What does `cat -n` do?
+        choices:
+          - Number all output lines
+          - Number nonempty output lines, overrides -n
+          - Suppress repeated empty output lines
+          - Display TAB characters as ^I
+        answer: 0
+        explanation: "`-n` numbers all output lines; `-b` numbers only nonempty lines and overrides `-n`."
+      - id: lx-cat-opts-sit
+        kind: situational
+        format: mcq
+        prompt: A log file has long runs of blank lines between entries. Ayo wants each run squeezed down so the output is shorter. Which option does that?
+        choices: ["`cat -s`", "`cat -n`", "`cat -b`", "`cat -E`"]
+        answer: 0
+        explanation: "`-s` (`--squeeze-blank`) suppresses repeated empty output lines."
+      - id: lx-cat-opts-match
+        kind: application
+        format: match
+        prompt: Match each `cat` option to its effect.
+        tiles:
+          - number all output lines
+          - number nonempty output lines, overrides -n
+          - suppress repeated empty output lines
+          - display $ or ^M$ at end of each line
+          - equivalent to -vET
+        targets:
+          - { label: "-n", answer: 0 }
+          - { label: "-b", answer: 1 }
+          - { label: "-s", answer: 2 }
+          - { label: "-E", answer: 3 }
+        explanation: "These are the `cat` DESCRIPTION wordings; \"equivalent to -vET\" is `-A`, a distractor."
+
+  # ---------------------------------------------------------------- grep
+  - id: lx-grep
+    title: grep prints matching lines
+    source: "linux-man-pages#grep / NAME"
+    variants:
+      - id: lx-grep-def
+        kind: definition
+        format: mcq
+        prompt: What does `grep` do?
+        choices:
+          - Print lines that match patterns
+          - List directory contents
+          - Search for files in a directory hierarchy
+          - Concatenate files and print on the standard output
+        answer: 0
+        explanation: "The NAME line is \"grep - print lines that match patterns\". `find` searches for files, not lines."
+      - id: lx-grep-sit
+        kind: situational
+        format: mcq
+        prompt: During an incident, Kim must pull out every line of /var/log/auth.log that contains the text Failed password. Which command prints only those lines?
+        choices: [grep, cat, ls, ps]
+        answer: 0
+        explanation: "`grep` prints each line that matches a pattern; `cat` would print the whole file."
+      - id: lx-grep-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose NAME line reads \"____ - print lines that match patterns\"."
+        answers: [grep]
+        explanation: "The NAME line is \"grep - print lines that match patterns\"."
+
+  - id: lx-grep-match
+    title: grep matching control
+    source: "linux-man-pages#grep / OPTIONS"
+    variants:
+      - id: lx-grep-match-def
+        kind: definition
+        format: mcq
+        prompt: What does `grep -v` (`--invert-match`) do?
+        choices:
+          - Invert the sense of matching, to select non-matching lines
+          - Ignore case distinctions in patterns and input data
+          - Select only those lines containing matches that form whole words
+          - Select only those matches that exactly match the whole line
+        answer: 0
+        explanation: "`-v` selects non-matching lines. `-i` ignores case, `-w` matches whole words and `-x` matches the whole line."
+      - id: lx-grep-match-sit
+        kind: situational
+        format: mcq
+        prompt: An auditor has a web log full of health-check requests. She wants to see every line that does NOT contain the word healthcheck. Which option fits?
+        choices: ["`grep -v`", "`grep -i`", "`grep -w`", "`grep -x`"]
+        answer: 0
+        explanation: "`-v` inverts the match so only non-matching lines are selected."
+      - id: lx-grep-match-match
+        kind: application
+        format: match
+        prompt: Match each `grep` matching-control option to its description.
+        tiles:
+          - ignore case distinctions in patterns and input data
+          - invert the sense of matching, to select non-matching lines
+          - select only those lines containing matches that form whole words
+          - select only those matches that exactly match the whole line
+          - print a count of matching lines for each input file
+        targets:
+          - { label: "-i", answer: 0 }
+          - { label: "-v", answer: 1 }
+          - { label: "-w", answer: 2 }
+          - { label: "-x", answer: 3 }
+        explanation: "Counting matching lines is `-c`, an output-control option and a distractor here."
+
+  - id: lx-grep-output
+    title: grep output control
+    source: "linux-man-pages#grep / OPTIONS"
+    variants:
+      - id: lx-grep-output-def
+        kind: definition
+        format: mcq
+        prompt: What does `grep -c` (`--count`) do?
+        choices:
+          - Suppress normal output; instead print a count of matching lines for each input file
+          - Suppress normal output; instead print the name of each input file from which output would normally have been printed
+          - Print only the matched (non-empty) parts of a matching line
+          - Prefix each line of output with the 1-based line number within its input file
+        answer: 0
+        explanation: "`-c` prints a count. `-l` prints file names, `-o` prints only the matched parts and `-n` adds line numbers."
+      - id: lx-grep-output-sit
+        kind: situational
+        format: mcq
+        prompt: Forty log files sit in /var/log/app. Rosa wants only the names of the files that mention the address 10.0.0.5, not the matching lines. Which option does that?
+        choices: ["`grep -l`", "`grep -c`", "`grep -n`", "`grep -o`"]
+        answer: 0
+        explanation: "`-l` (`--files-with-matches`) prints the name of each input file from which output would normally have been printed."
+      - id: lx-grep-output-match
+        kind: application
+        format: match
+        prompt: Match each `grep` option to what it prints.
+        tiles:
+          - a count of matching lines for each input file
+          - the name of each input file from which output would normally have been printed
+          - each line prefixed with its 1-based line number
+          - only the matched (non-empty) parts of a matching line
+          - the name of each input file from which no output would normally have been printed
+        targets:
+          - { label: "-c", answer: 0 }
+          - { label: "-l", answer: 1 }
+          - { label: "-n", answer: 2 }
+          - { label: "-o", answer: 3 }
+        explanation: "`-L` (files without a match) is the distractor tile."
+
+  - id: lx-grep-context
+    title: grep context lines
+    source: "linux-man-pages#grep / OPTIONS"
+    variants:
+      - id: lx-grep-context-def
+        kind: definition
+        format: mcq
+        prompt: What does `grep -A NUM` print?
+        choices:
+          - NUM lines of trailing context after matching lines
+          - NUM lines of leading context before matching lines
+          - NUM lines of output context
+          - A count of matching lines
+        answer: 0
+        explanation: "`-A` is trailing context after a match, `-B` is leading context before it and `-C` is context on both sides."
+      - id: lx-grep-context-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst finds a sudo line in a log and wants to see the 3 lines that came just before it, to learn what led up to it. Which option prints leading context?
+        choices: ["`grep -B 3`", "`grep -A 3`", "`grep -c`", "`grep -o`"]
+        answer: 0
+        explanation: "`-B NUM` prints NUM lines of leading context before matching lines."
+      - id: lx-grep-context-match
+        kind: application
+        format: match
+        prompt: Match each `grep` option to its description.
+        tiles:
+          - print NUM lines of trailing context after matching lines
+          - print NUM lines of leading context before matching lines
+          - print NUM lines of output context
+          - stop reading a file after NUM matching lines
+        targets:
+          - { label: "-A NUM", answer: 0 }
+          - { label: "-B NUM", answer: 1 }
+          - { label: "-C NUM", answer: 2 }
+        explanation: "`-m NUM` (stop reading a file after NUM matching lines) is the distractor tile."
+
+  - id: lx-grep-regex
+    title: grep pattern syntax options
+    source: "linux-man-pages#grep / OPTIONS"
+    variants:
+      - id: lx-grep-regex-def
+        kind: definition
+        format: mcq
+        prompt: What does `grep -F` (`--fixed-strings`) do?
+        choices:
+          - Interpret PATTERNS as fixed strings, not regular expressions
+          - Interpret PATTERNS as extended regular expressions
+          - Interpret PATTERNS as basic regular expressions
+          - Interpret PATTERNS as Perl-compatible regular expressions
+        answer: 0
+        explanation: "`-F` is fixed strings; `-E` is EREs, `-G` is BREs (the default) and `-P` is PCREs."
+      - id: lx-grep-regex-sit
+        kind: situational
+        format: mcq
+        prompt: Hiro searches a log for the literal text 1.2.3.4 and does not want the dots to act as regular-expression wildcards. Which option treats the pattern as plain text?
+        choices: ["`grep -F`", "`grep -E`", "`grep -G`", "`grep -P`"]
+        answer: 0
+        explanation: "`-F` interprets PATTERNS as fixed strings, not regular expressions."
+      - id: lx-grep-regex-match
+        kind: application
+        format: match
+        prompt: Match each `grep` option to how it interprets PATTERNS.
+        tiles:
+          - extended regular expressions (EREs)
+          - fixed strings, not regular expressions
+          - basic regular expressions (BREs), the default
+          - Perl-compatible regular expressions (PCREs)
+        targets:
+          - { label: "-E", answer: 0 }
+          - { label: "-F", answer: 1 }
+          - { label: "-G", answer: 2 }
+          - { label: "-P", answer: 3 }
+        explanation: "Each of the four options selects a different pattern syntax; BRE is the default."
+
+  - id: lx-grep-recursive
+    title: grep -r and -R search directories
+    source: "linux-man-pages#grep / OPTIONS"
+    variants:
+      - id: lx-grep-recursive-def
+        kind: definition
+        format: mcq
+        prompt: What does `grep -r` (`--recursive`) do?
+        choices:
+          - Read all files under each directory, recursively, following symbolic links only if they are on the command line
+          - Read all files under each directory, recursively, following all symbolic links
+          - Print the file name for each match
+          - Search only files whose base name matches GLOB
+        answer: 0
+        explanation: "`-r` follows symbolic links only on the command line. `-R` follows all of them."
+      - id: lx-grep-recursive-sit
+        kind: situational
+        format: mcq
+        prompt: Gabe must search the whole /etc tree, but must not follow symbolic links found inside it; only links named on the command line may be followed. Which option fits?
+        choices: ["`grep -r`", "`grep -R`", "`grep -l`", "`grep -H`"]
+        answer: 0
+        explanation: "`-r` follows symbolic links only if they are on the command line; `-R` follows all symbolic links."
+      - id: lx-grep-recursive-ident
+        kind: identification
+        format: typed
+        prompt: "Which grep option (short form, uppercase) reads all files under each directory recursively and follows all symbolic links, unlike -r?"
+        answers: ["-R", "R", "--dereference-recursive"]
+        explanation: "`-R, --dereference-recursive` follows all symbolic links, unlike `-r`."
+
+  # ---------------------------------------------------------------- find
+  - id: lx-find
+    title: find searches a directory hierarchy
+    source: "linux-man-pages#find / NAME"
+    variants:
+      - id: lx-find-def
+        kind: definition
+        format: mcq
+        prompt: What does `find` do?
+        choices:
+          - Search for files in a directory hierarchy
+          - List directory contents
+          - Print lines that match patterns
+          - Change file mode bits
+        answer: 0
+        explanation: "The NAME line is \"find - search for files in a directory hierarchy\". `grep` searches inside files; `find` walks the tree."
+      - id: lx-find-sit
+        kind: situational
+        format: mcq
+        prompt: Imani needs to locate every file called backdoor.php anywhere beneath /var/www, however deeply it is nested, by walking the directory tree. Which command does that?
+        choices: [find, ls, cat, chmod]
+        answer: 0
+        explanation: "`find` searches the tree rooted at each starting-point by evaluating an expression. If no starting-point is given, `.` is assumed."
+      - id: lx-find-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose NAME line reads \"____ - search for files in a directory hierarchy\"."
+        answers: [find]
+        explanation: "The NAME line is \"find - search for files in a directory hierarchy\"."
+
+  - id: lx-find-parts
+    title: "find expression: tests, actions and options"
+    source: "linux-man-pages#find / EXPRESSION"
+    variants:
+      - id: lx-find-parts-def
+        kind: definition
+        format: mcq
+        prompt: In a `find` expression, what are tests?
+        choices:
+          - They return a true or false value, usually on the basis of some property of a file
+          - They have side effects and return either true or false
+          - They affect only tests or actions which follow them
+          - They join together the other items within the expression
+        answer: 0
+        explanation: "Tests return true or false from a file property. Actions have side effects, positional options affect later items and operators join items."
+      - id: lx-find-parts-sit
+        kind: situational
+        format: mcq
+        prompt: "In `find /tmp -name core -print`, what kind of expression item is `-print`?"
+        choices: [Test, Action, Global option, Operator]
+        answer: 1
+        explanation: "Actions have side effects such as printing something on the standard output; `-print` is the page's own example."
+      - id: lx-find-parts-match
+        kind: application
+        format: match
+        prompt: Match each example item from the manual page to its kind of expression item.
+        tiles: [Test, Action, Global option, Positional option, Operator, Starting point]
+        targets:
+          - { label: "-empty", answer: 0 }
+          - { label: "-print", answer: 1 }
+          - { label: "-depth", answer: 2 }
+          - { label: "-regextype", answer: 3 }
+          - { label: "-o (logical OR)", answer: 4 }
+        explanation: "The page uses -empty (test), -print (action), -depth (global option), -regextype (positional option) and -o (operator)."
+
+  - id: lx-find-name
+    title: find -name and -iname
+    source: "linux-man-pages#find / EXPRESSION"
+    variants:
+      - id: lx-find-name-def
+        kind: definition
+        format: mcq
+        prompt: What does the `find` test `-name pattern` match?
+        choices:
+          - The base of the file name (the path with the leading directories removed) matches the shell pattern
+          - The file is owned by user uname
+          - The file's data was last modified less than, more than or exactly n*24 hours ago
+          - The file is of type c
+        answer: 0
+        explanation: "`-name` matches the base of the file name against a shell pattern. The others are `-user`, `-mtime` and `-type`."
+      - id: lx-find-name-sit
+        kind: situational
+        format: mcq
+        prompt: Priya needs every file whose name ends in .log, and wants LOG, Log and log endings all to count. Which test does that?
+        choices: ["`-iname '*.log'`", "`-name '*.log'`", "`-type f`", "`-user log`"]
+        answer: 0
+        explanation: "`-iname` is like `-name`, but the match is case insensitive."
+      - id: lx-find-name-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command so it finds regular files named like *.php below /var/www.
+        template: |-
+          find /var/www {{0}} '*.php' {{1}} f
+        blanks:
+          - { options: ["-name", "-type", "-user", "-size"], answer: 0 }
+          - { options: ["-type", "-name", "-perm", "-mtime"], answer: 0 }
+        explanation: "`-name` takes a shell pattern (quoted to protect it from the shell) and `-type f` selects regular files."
+
+  - id: lx-find-type
+    title: find -type letters
+    source: "linux-man-pages#find / EXPRESSION"
+    variants:
+      - id: lx-find-type-def
+        kind: definition
+        format: mcq
+        prompt: What does `find -type f` match?
+        choices: [A regular file, A directory, A symbolic link, A socket]
+        answer: 0
+        explanation: "In `-type c`, `f` is a regular file, `d` a directory, `l` a symbolic link and `s` a socket."
+      - id: lx-find-type-sit
+        kind: situational
+        format: mcq
+        prompt: Elena suspects that links planted under /opt redirect programs to other locations. She wants only the symbolic links listed. Which test selects them?
+        choices: ["`-type l`", "`-type d`", "`-type f`", "`-type s`"]
+        answer: 0
+        explanation: "`-type l` matches a symbolic link."
+      - id: lx-find-type-match
+        kind: application
+        format: match
+        prompt: Match each `-type` letter to the file type it selects.
+        tiles:
+          - regular file
+          - directory
+          - symbolic link
+          - socket
+          - named pipe (FIFO)
+          - block (buffered) special
+        targets:
+          - { label: "f", answer: 0 }
+          - { label: "d", answer: 1 }
+          - { label: "l", answer: 2 }
+          - { label: "s", answer: 3 }
+          - { label: "p", answer: 4 }
+        explanation: "`b` is block special; it is the distractor."
+
+  - id: lx-find-num
+    title: find numeric arguments +n, -n and n
+    source: "linux-man-pages#find / EXPRESSION"
+    variants:
+      - id: lx-find-num-def
+        kind: definition
+        format: mcq
+        prompt: For a `find` test such as `-size`, `-mtime` or `-uid`, what does the numeric argument `+n` mean?
+        choices: [Greater than n, Less than n, Exactly n]
+        answer: 0
+        explanation: "`+n` is greater than n, `-n` is less than n and plain `n` is exactly n."
+      - id: lx-find-num-sit
+        kind: situational
+        format: mcq
+        prompt: Omar hunts for oversized archives that may be staged for exfiltration. He wants regular files under /data that use more than 100 MiB. Which test does that?
+        choices: ["`-size +100M`", "`-size -100M`", "`-size 100M`", "`-mtime +100`"]
+        answer: 0
+        explanation: "`-size n[cwbkMG]` with a leading `+` means more than n units; `M` is mebibytes."
+      - id: lx-find-num-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command to find regular files modified less than 7*24 hours ago and using more than 5 MiB.
+        template: |-
+          find /srv -type f -mtime {{0}}7 -size {{1}}5M
+        blanks:
+          - { options: ["-", "+", "="], answer: 0 }
+          - { options: ["+", "-", "="], answer: 0 }
+        explanation: "A leading `-` means less than n and a leading `+` means greater than n; with no sign the test means exactly n."
+
+  - id: lx-find-perm
+    title: find -perm forms
+    source: "linux-man-pages#find / EXPRESSION"
+    variants:
+      - id: lx-find-perm-def
+        kind: definition
+        format: mcq
+        prompt: What does `find -perm -mode` match?
+        choices:
+          - Files with all of the permission bits mode set
+          - Files whose permission bits are exactly mode
+          - Files with any of the permission bits mode set
+          - Files which are readable by the current user
+        answer: 0
+        explanation: "`-perm -mode` means all of the bits are set; `-perm mode` is exact and `-perm /mode` means any."
+      - id: lx-find-perm-sit
+        kind: situational
+        format: mcq
+        prompt: For a world-writable audit, Chen wants every file where user, group and other all have write permission, whatever other bits are also set. Which test does that?
+        choices: ["`-perm -222`", "`-perm 222`", "`-perm /222`", "`-perm +222`"]
+        answer: 0
+        explanation: "`-perm 222` is an exact match and `/222` matches if any bit is set. `+mode` is no longer supported."
+      - id: lx-find-perm-match
+        kind: application
+        format: match
+        prompt: Match each `-perm` form to its meaning.
+        tiles:
+          - permission bits are exactly mode
+          - all of the permission bits mode are set
+          - any of the permission bits mode are set
+          - no longer supported; use -perm /mode instead
+          - matches files which are readable by the current user
+        targets:
+          - { label: "-perm mode", answer: 0 }
+          - { label: "-perm -mode", answer: 1 }
+          - { label: "-perm /mode", answer: 2 }
+          - { label: "-perm +mode", answer: 3 }
+        explanation: "`-readable` is a separate test and the distractor tile."
+
+  - id: lx-find-exec
+    title: find -exec and -print
+    source: "linux-man-pages#find / EXPRESSION"
+    variants:
+      - id: lx-find-exec-def
+        kind: definition
+        format: mcq
+        prompt: What does the `find` action `-exec command ;` do?
+        choices:
+          - Runs the command once for each matched file, replacing {} with the current file name
+          - Prints the full file name on the standard output, followed by a newline
+          - Descends at most levels of directories below the starting-points
+          - Appends each selected file name at the end of one command line
+        answer: 0
+        explanation: "With `;` the command runs once per matched file. The `{} +` variant appends the names instead, so it runs far fewer times."
+      - id: lx-find-exec-sit
+        kind: situational
+        format: mcq
+        prompt: "Dev wants the `file` command run on every file under the current directory, one separate invocation per matched file. Which action does that?"
+        choices: ["`-exec file '{}' \\;`", "`-exec file '{}' +`", "`-print`", "`-print0`"]
+        answer: 0
+        explanation: "`-exec command ;` runs once for each matched file; `-exec command {} +` builds a single command line."
+      - id: lx-find-exec-ident
+        kind: identification
+        format: typed
+        prompt: "Name the find action that prints the full file name on the standard output, followed by a newline (and is used when no expression is given)."
+        answers: ["-print", "print"]
+        explanation: "\"-print True; print the full file name on the standard output, followed by a newline.\""
+
+  # ---------------------------------------------------------------- chmod
+  - id: lx-chmod
+    title: chmod changes file mode bits
+    source: "linux-man-pages#chmod / NAME"
+    variants:
+      - id: lx-chmod-def
+        kind: definition
+        format: mcq
+        prompt: What does `chmod` do?
+        choices:
+          - Change file mode bits
+          - Change the current working directory
+          - Execute a command as another user
+          - List directory contents
+        answer: 0
+        explanation: "The NAME line is \"chmod - change file mode bits\"."
+      - id: lx-chmod-sit
+        kind: situational
+        format: mcq
+        prompt: Aisha must stop other users from writing to /opt/app/deploy.sh by altering the file's permission bits. Which command changes them?
+        choices: [chmod, ls, sudo, ps]
+        answer: 0
+        explanation: "`chmod` changes the file mode bits of each given file. `ls` only shows them."
+      - id: lx-chmod-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose NAME line reads \"____ - change file mode bits\"."
+        answers: [chmod]
+        explanation: "The NAME line is \"chmod - change file mode bits\"."
+
+  - id: lx-chmod-sym
+    title: chmod symbolic modes
+    source: "linux-man-pages#chmod / DESCRIPTION"
+    variants:
+      - id: lx-chmod-sym-def
+        kind: definition
+        format: mcq
+        prompt: In a `chmod` symbolic mode, what does the letter `g` select?
+        choices:
+          - Other users in the file's group
+          - The user who owns the file
+          - Other users not in the file's group
+          - All users
+        answer: 0
+        explanation: "`u` is the owner, `g` is other users in the file's group, `o` is other users not in the group and `a` is all users."
+      - id: lx-chmod-sym-sit
+        kind: situational
+        format: mcq
+        prompt: Marcus wants members of the file's group to be able to write to it, leaving every other permission bit and every other class of user unchanged. Which command does that?
+        choices: ["`chmod g+w`", "`chmod o+w`", "`chmod a+w`", "`chmod u-w`"]
+        answer: 0
+        explanation: "`g` selects the file's group and `+` adds the selected bits to the existing ones."
+      - id: lx-chmod-sym-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command so that execute permission is removed for all users.
+        template: |-
+          chmod {{0}}{{1}}{{2}} script.sh
+        blanks:
+          - { options: [u, g, o, a], answer: 3 }
+          - { options: ["+", "-", "="], answer: 1 }
+          - { options: [r, w, x, s], answer: 2 }
+        explanation: "`a` is all users, `-` removes the selected bits and `x` is execute (or search for directories)."
+
+  - id: lx-chmod-octal
+    title: chmod octal modes
+    source: "linux-man-pages#chmod / DESCRIPTION"
+    variants:
+      - id: lx-chmod-octal-def
+        kind: definition
+        format: mcq
+        prompt: In a numeric chmod mode, which bit values are added up to make each digit?
+        choices: ["4, 2 and 1", "1, 2 and 3", "7, 5 and 1", "8, 4 and 2"]
+        answer: 0
+        explanation: "A numeric mode is derived by adding up the bits with values 4, 2 and 1: read is 4, write is 2 and execute is 1."
+      - id: lx-chmod-octal-sit
+        kind: situational
+        format: mcq
+        prompt: Wei wants /etc/app.conf to give its owner read and write, its group read only, and everyone else nothing. Which numeric mode does that?
+        choices: ["`chmod 640`", "`chmod 604`", "`chmod 460`", "`chmod 046`"]
+        answer: 0
+        explanation: "Owner 4+2 = 6, group 4, others 0, giving 640."
+      - id: lx-chmod-octal-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Pick the digits so the owner gets read, write and execute, the group gets read and execute, and other users get nothing.
+        template: |-
+          chmod {{0}}{{1}}{{2}} tool.sh
+        blanks:
+          - { options: ["7", "6", "5", "4"], answer: 0 }
+          - { options: ["5", "7", "4", "1"], answer: 0 }
+          - { options: ["0", "1", "4", "7"], answer: 0 }
+        explanation: "Owner 4+2+1 = 7, group 4+1 = 5, other 0, giving 750."
+
+  - id: lx-chmod-special
+    title: chmod symbolic permission letters and the sticky bit
+    source: "linux-man-pages#chmod / RESTRICTED DELETION FLAG OR STICKY BIT"
+    variants:
+      - id: lx-chmod-special-def
+        kind: definition
+        format: mcq
+        prompt: What does the restricted deletion flag (sticky bit) do for a directory?
+        choices:
+          - It prevents unprivileged users from removing or renaming a file in the directory unless they own the file or the directory
+          - It sets the user or group ID on execution
+          - It executes or searches only if the file is a directory or already has execute permission for some user
+          - It causes the selected file mode bits to be removed
+        answer: 0
+        explanation: "The sticky bit is commonly found on world-writable directories like /tmp. The distractors describe `s`, `X` and the `-` operator."
+      - id: lx-chmod-special-sit
+        kind: situational
+        format: mcq
+        prompt: "A shared upload directory is world-writable so any user can create files, but users must not be able to remove or rename files that belong to others. Which mode letter provides that protection?"
+        choices: ["`t`", "`s`", "`x`", "`r`"]
+        answer: 0
+        explanation: "`t` is the restricted deletion flag or sticky bit; `s` sets the user or group ID on execution."
+        source: "linux-man-pages#chmod / DESCRIPTION"
+      - id: lx-chmod-special-match
+        kind: application
+        format: match
+        prompt: Match each chmod permission letter to its meaning.
+        tiles:
+          - read
+          - write
+          - execute (or search for directories)
+          - set user or group ID on execution
+          - restricted deletion flag or sticky bit
+          - other users not in the file's group
+        targets:
+          - { label: "r", answer: 0 }
+          - { label: "w", answer: 1 }
+          - { label: "x", answer: 2 }
+          - { label: "s", answer: 3 }
+          - { label: "t", answer: 4 }
+        explanation: "The letters rwxXst select file mode bits; \"other users not in the file's group\" is `o`, a distractor."
+        source: "linux-man-pages#chmod / DESCRIPTION"
+
+  # ---------------------------------------------------------------- ps
+  - id: lx-ps
+    title: ps reports a snapshot of processes
+    source: "linux-man-pages#ps / NAME"
+    variants:
+      - id: lx-ps-def
+        kind: definition
+        format: mcq
+        prompt: What does `ps` do?
+        choices:
+          - Report a snapshot of the current processes
+          - Investigate sockets
+          - Show and manipulate routing, network devices, interfaces and tunnels
+          - Print the log entries stored in the journal
+        answer: 0
+        explanation: "The NAME line is \"ps - report a snapshot of the current processes\". For repetitive updates, use `top` instead."
+      - id: lx-ps-sit
+        kind: situational
+        format: mcq
+        prompt: Lena wants a single, one-off listing of what is running on the server right now, not a socket list and not a log. Which command gives it?
+        choices: [ps, ss, ip, journalctl]
+        answer: 0
+        explanation: "`ps` displays information about a selection of the active processes; `ss` lists sockets and `journalctl` reads logs."
+      - id: lx-ps-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose NAME line reads \"____ - report a snapshot of the current processes\"."
+        answers: [ps]
+        explanation: "The NAME line is \"ps - report a snapshot of the current processes\"."
+
+  - id: lx-ps-default
+    title: ps default selection and output
+    source: "linux-man-pages#ps / DESCRIPTION"
+    variants:
+      - id: lx-ps-default-def
+        kind: definition
+        format: mcq
+        prompt: What does `ps` with no options select and display by default?
+        choices:
+          - Processes with your effective user ID on the same terminal, showing PID, TTY, TIME and CMD
+          - Every process on the system, showing the user and command arguments
+          - Only running processes, showing PID and state
+          - Only processes owned by root, showing PID and CMD
+        answer: 0
+        explanation: "By default ps selects processes with the same effective user ID as the current user and associated with the same terminal as the invoker."
+      - id: lx-ps-default-sit
+        kind: situational
+        format: mcq
+        prompt: Hassan wants a quick view limited to his own processes on his current terminal, showing PID, TTY, CPU TIME and the executable name. Which invocation gives that default view?
+        choices: ["`ps`", "`ps -e`", "`ps ax`", "`ps -ef`"]
+        answer: 0
+        explanation: "Plain `ps` uses the default selection. `-e`, `ax` and `-ef` select all processes."
+      - id: lx-ps-default-app
+        kind: application
+        format: multi
+        prompt: "Which two statements are true of the default `ps` output? (Choose two.)"
+        choices:
+          - "It displays the process ID (PID)."
+          - "It displays the terminal associated with the process (TTY)."
+          - "Its output is sorted by default."
+          - "It selects all processes on the system by default."
+        answers: [0, 1]
+        explanation: "The default display shows PID, TTY, TIME and CMD. Output is unsorted by default and the selection is limited to your terminal and effective user ID."
+  - id: lx-ps-all
+    title: ps all processes, Unix and BSD syntax
+    source: "linux-man-pages#ps / EXAMPLES"
+    variants:
+      - id: lx-ps-all-def
+        kind: definition
+        format: mcq
+        prompt: What does `ps -e` do?
+        choices:
+          - Select all processes
+          - Select all processes except session leaders
+          - Restrict the selection to only running processes
+          - Select all processes associated with this terminal
+        answer: 0
+        explanation: "`-e` selects all processes and is identical to `-A`. `-d` excludes session leaders, `r` restricts to running and `T` selects this terminal."
+        source: "linux-man-pages#ps / SIMPLE PROCESS SELECTION"
+      - id: lx-ps-all-sit
+        kind: situational
+        format: mcq
+        prompt: On an unfamiliar host Jo wants to see every process from every user, written in BSD style with no leading dash. Which command is it?
+        choices: ["`ps ax`", "`ps -ef`", "`ps -e`", "`ps -C`"]
+        answer: 0
+        explanation: "BSD options must not be used with a dash, so `ps ax` is the BSD form; `-e` and `-ef` are Unix options."
+      - id: lx-ps-all-app
+        kind: application
+        format: multi
+        prompt: "Which two commands are written with Unix options (preceded by a dash)? (Choose two.)"
+        choices:
+          - "`ps -ef`"
+          - "`ps ax`"
+          - "`ps -eF`"
+          - "`ps axu`"
+        answers: [0, 2]
+        explanation: "Unix options may be grouped and must be preceded by a dash; BSD options such as `ax` and `axu` must not be used with a dash."
+        source: "linux-man-pages#ps / DESCRIPTION"
+  - id: lx-ps-state
+    title: ps process state codes
+    source: "linux-man-pages#ps / PROCESS STATE CODES"
+    variants:
+      - id: lx-ps-state-def
+        kind: definition
+        format: mcq
+        prompt: What does the process state code `Z` mean in the STAT column of `ps`?
+        choices:
+          - Defunct (zombie) process, terminated but not reaped by its parent
+          - Uninterruptible sleep (usually I/O)
+          - Stopped by job control signal
+          - Interruptible sleep (waiting for an event to complete)
+        answer: 0
+        explanation: "`Z` is a defunct (zombie) process. `D` is uninterruptible sleep, `T` is stopped and `S` is interruptible sleep."
+      - id: lx-ps-state-sit
+        kind: situational
+        format: mcq
+        prompt: A defender sees a process that has already terminated, but whose parent never collected its exit. Which STAT code does ps show for it?
+        choices: ["`Z`", "`D`", "`T`", "`S`"]
+        answer: 0
+        explanation: "`Z` marks a process that is terminated but not reaped by its parent."
+      - id: lx-ps-state-match
+        kind: application
+        format: match
+        prompt: Match each ps process state code to its meaning.
+        tiles:
+          - uninterruptible sleep (usually I/O)
+          - running or runnable (on run queue)
+          - interruptible sleep (waiting for an event to complete)
+          - stopped by job control signal
+          - defunct ("zombie") process
+          - dead (should never be seen)
+        targets:
+          - { label: "D", answer: 0 }
+          - { label: "R", answer: 1 }
+          - { label: "S", answer: 2 }
+          - { label: "T", answer: 3 }
+          - { label: "Z", answer: 4 }
+        explanation: "`X` (dead, should never be seen) is the distractor tile."
+
+  # ---------------------------------------------------------------- ss
+  - id: lx-ss
+    title: ss investigates sockets
+    source: "linux-man-pages#ss / NAME"
+    variants:
+      - id: lx-ss-def
+        kind: definition
+        format: mcq
+        prompt: What is `ss` used for?
+        choices:
+          - Dumping socket statistics, showing information similar to netstat
+          - Reporting a snapshot of the current processes
+          - Printing the log entries stored in the journal
+          - Showing and manipulating routing and network devices
+        answer: 0
+        explanation: "\"ss is used to dump socket statistics. It allows showing information similar to netstat.\""
+        source: "linux-man-pages#ss / DESCRIPTION"
+      - id: lx-ss-sit
+        kind: situational
+        format: mcq
+        prompt: A defender wants to see which network connections the server currently has open, in the style of the older netstat tool, with plenty of TCP state detail. Which command does that?
+        choices: [ss, ps, ip, journalctl]
+        answer: 0
+        explanation: "`ss` can display more TCP and state information than other tools."
+        source: "linux-man-pages#ss / DESCRIPTION"
+      - id: lx-ss-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose NAME line reads \"____ - another utility to investigate sockets\"."
+        answers: [ss]
+        explanation: "The NAME line is \"ss - another utility to investigate sockets\"."
+
+  - id: lx-ss-default
+    title: ss with no options
+    source: "linux-man-pages#ss / OPTIONS"
+    variants:
+      - id: lx-ss-default-def
+        kind: definition
+        format: mcq
+        prompt: What does `ss` display when no option is used?
+        choices:
+          - A list of open non-listening sockets that have established connections
+          - Only listening sockets
+          - Both listening and non-listening sockets
+          - Only TCP sockets
+        answer: 0
+        explanation: "With no option, ss lists open non-listening sockets (TCP, UNIX, UDP) that have established connections. `-l` and `-a` change that."
+      - id: lx-ss-default-sit
+        kind: situational
+        format: mcq
+        prompt: Pete wants a quick look at only the sockets that currently have established connections, leaving out the ones merely waiting for connections. Which invocation does that by default?
+        choices: ["`ss`", "`ss -l`", "`ss -a`", "`ss -p`"]
+        answer: 0
+        explanation: "Plain `ss` omits listening sockets; `-l` shows only listening sockets and `-a` shows both."
+      - id: lx-ss-default-app
+        kind: application
+        format: multi
+        prompt: "Which three statements about `ss` options are true? (Choose three.)"
+        choices:
+          - "`ss` with no option lists listening sockets."
+          - "`ss -l` displays only listening sockets."
+          - "`ss -a` displays both listening and non-listening sockets."
+          - "`ss -p` shows processes using sockets."
+        answers: [1, 2, 3]
+        explanation: "Listening sockets are omitted by default; `-l` shows only them and `-a` shows everything."
+  - id: lx-ss-listen
+    title: ss -l and -a
+    source: "linux-man-pages#ss / OPTIONS"
+    variants:
+      - id: lx-ss-listen-def
+        kind: definition
+        format: mcq
+        prompt: What does `ss -l` (`--listening`) display?
+        choices:
+          - Only listening sockets (omitted by default)
+          - Both listening and non-listening sockets
+          - Processes using sockets
+          - Sockets without resolving service names
+        answer: 0
+        explanation: "`-l` shows only listening sockets. `-a` shows both, `-p` shows processes and `-n` skips name resolution."
+      - id: lx-ss-listen-sit
+        kind: situational
+        format: mcq
+        prompt: During a port audit, an admin needs the list of sockets that are waiting for incoming connections, and nothing else. Which option gives that?
+        choices: ["`ss -l`", "`ss -a`", "`ss -p`", "`ss -n`"]
+        answer: 0
+        explanation: "`-l` displays only listening sockets; `-a` would add established ones."
+      - id: lx-ss-listen-ident
+        kind: identification
+        format: typed
+        prompt: "Which ss option (short form) displays both listening and non-listening sockets (for TCP, established connections too)?"
+        answers: ["-a", "a", "--all"]
+        explanation: "`-a, --all` displays both listening and non-listening sockets."
+
+  - id: lx-ss-proto
+    title: ss socket-type options
+    source: "linux-man-pages#ss / OPTIONS"
+    variants:
+      - id: lx-ss-proto-def
+        kind: definition
+        format: mcq
+        prompt: What does `ss -u` (`--udp`) display?
+        choices: [UDP sockets, TCP sockets, Unix domain sockets, Raw sockets]
+        answer: 0
+        explanation: "`-u` UDP, `-t` TCP, `-x` Unix domain and `-w` raw sockets."
+      - id: lx-ss-proto-sit
+        kind: situational
+        format: mcq
+        prompt: Troubleshooting a local X server, Rita wants only the sockets that local processes use to talk to each other through file system paths. Which option selects them?
+        choices: ["`ss -x`", "`ss -t`", "`ss -u`", "`ss -4`"]
+        answer: 0
+        explanation: "`-x, --unix` displays Unix domain sockets."
+      - id: lx-ss-proto-match
+        kind: application
+        format: match
+        prompt: Match each `ss` option to what it displays.
+        tiles:
+          - TCP sockets
+          - UDP sockets
+          - Unix domain sockets
+          - only IP version 4 sockets
+          - only IP version 6 sockets
+          - processes using sockets
+        targets:
+          - { label: "-t", answer: 0 }
+          - { label: "-u", answer: 1 }
+          - { label: "-x", answer: 2 }
+          - { label: "-4", answer: 3 }
+          - { label: "-6", answer: 4 }
+        explanation: "`-p` (processes using sockets) is the distractor tile."
+
+  - id: lx-ss-np
+    title: ss -n and -p
+    source: "linux-man-pages#ss / OPTIONS"
+    variants:
+      - id: lx-ss-np-def
+        kind: definition
+        format: mcq
+        prompt: What does `ss -p` (`--processes`) do?
+        choices:
+          - Show processes using sockets
+          - Do not try to resolve service names
+          - Display only listening sockets
+          - Show socket memory usage
+        answer: 0
+        explanation: "`-p` shows processes using sockets; `-n` skips name resolution, `-l` lists listening sockets and `-m` shows memory usage."
+      - id: lx-ss-np-sit
+        kind: situational
+        format: mcq
+        prompt: ss shows an established connection on port 4444 and Jade wants to know which program owns it. Which option adds that information?
+        choices: ["`ss -p`", "`ss -n`", "`ss -l`", "`ss -t`"]
+        answer: 0
+        explanation: "`-p` shows the processes using the sockets."
+      - id: lx-ss-np-ident
+        kind: identification
+        format: typed
+        prompt: "Which ss option (short form) means \"do not try to resolve service names\"?"
+        answers: ["-n", "n", "--numeric"]
+        explanation: "`-n, --numeric` does not try to resolve service names."
+
+  # ---------------------------------------------------------------- ip
+  - id: lx-ip
+    title: ip shows and manipulates networking
+    source: "linux-man-pages#ip / NAME"
+    variants:
+      - id: lx-ip-def
+        kind: definition
+        format: mcq
+        prompt: What does `ip` do?
+        choices:
+          - Show and manipulate routing, network devices, interfaces and tunnels
+          - Dump socket statistics
+          - Control the systemd system and service manager
+          - Report a snapshot of the current processes
+        answer: 0
+        explanation: "The NAME line is \"ip - show / manipulate routing, network devices, interfaces and tunnels\"."
+      - id: lx-ip-sit
+        kind: situational
+        format: mcq
+        prompt: A defender needs to view and change a Linux host's interfaces and routing table. Which command is built for that?
+        choices: [ip, ss, ps, systemctl]
+        answer: 0
+        explanation: "`ip` works on routing, network devices, interfaces and tunnels; `ss` only reports sockets."
+      - id: lx-ip-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose NAME line reads \"____ - show / manipulate routing, network devices, interfaces and tunnels\"."
+        answers: [ip]
+        explanation: "The NAME line is \"ip - show / manipulate routing, network devices, interfaces and tunnels\"."
+
+  - id: lx-ip-syntax
+    title: ip OBJECT COMMAND syntax
+    source: "linux-man-pages#ip / IP - COMMAND SYNTAX"
+    variants:
+      - id: lx-ip-syntax-def
+        kind: definition
+        format: mcq
+        prompt: In `ip OBJECT COMMAND`, what does the COMMAND specify?
+        choices:
+          - The action to perform on the object
+          - The kind of thing being managed, such as address or route
+          - The protocol family to use
+          - The output format
+        answer: 0
+        explanation: "COMMAND specifies the action; as a rule you can add, delete and show (or list) objects. The OBJECT names the thing."
+      - id: lx-ip-syntax-sit
+        kind: situational
+        format: mcq
+        prompt: Ivan wants to type the shortest accepted form of the object name that stands for IP addresses on a device. Which abbreviation is the shortest the manual page allows?
+        choices: [a, addr, address, l]
+        answer: 0
+        explanation: "\"address can be abbreviated as addr or just a.\" `l` is not an address abbreviation."
+      - id: lx-ip-syntax-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command to show the routing table entries.
+        template: |-
+          ip {{0}} {{1}}
+        blanks:
+          - { options: [route, link, address, neighbour], answer: 0 }
+          - { options: [show, add, delete], answer: 0 }
+        explanation: "`route` is a routing table entry, and `show` (or `list`) displays objects. With no command, a default such as list is assumed."
+
+  - id: lx-ip-addr
+    title: ip address
+    source: "linux-man-pages#ip / IP - COMMAND SYNTAX"
+    variants:
+      - id: lx-ip-addr-def
+        kind: definition
+        format: mcq
+        prompt: In `ip`, what is the `address` object?
+        choices:
+          - Protocol (IP or IPv6) address on a device
+          - Network device
+          - Routing table entry
+          - ARP or NDISC cache entries
+        answer: 0
+        explanation: "`address` is a protocol address on a device; `link` is the device, `route` a routing entry and `neighbour` the ARP or NDISC cache."
+      - id: lx-ip-addr-sit
+        kind: situational
+        format: mcq
+        prompt: A defender needs a quick list of the addresses assigned to all of a host's network interfaces. Which command shows it?
+        choices: ["`ip addr`", "`ip link`", "`ip route`", "`ip neigh`"]
+        answer: 0
+        explanation: "`ip addr` shows addresses assigned to all network interfaces."
+        source: "linux-man-pages#ip / EXAMPLES"
+      - id: lx-ip-addr-ident
+        kind: identification
+        format: typed
+        prompt: "Which `ip` command, from the manual page examples, \"shows addresses assigned to all network interfaces\"? Give the full command."
+        answers: ["ip addr", "ip address", "ip a"]
+        explanation: "`ip addr` shows addresses assigned to all network interfaces; `address` may be abbreviated `addr` or `a`."
+        source: "linux-man-pages#ip / EXAMPLES"
+
+  - id: lx-ip-link
+    title: ip link
+    source: "linux-man-pages#ip / EXAMPLES"
+    variants:
+      - id: lx-ip-link-def
+        kind: definition
+        format: mcq
+        prompt: In `ip`, what is the `link` object?
+        choices:
+          - Network device
+          - Protocol (IP or IPv6) address on a device
+          - Routing table entry
+          - Multicast address
+        answer: 0
+        explanation: "`link` is a network device. `ip link set x up` brings interface x up."
+        source: "linux-man-pages#ip / IP - COMMAND SYNTAX"
+      - id: lx-ip-link-sit
+        kind: situational
+        format: mcq
+        prompt: The interface eth1 on a server is administratively down and must be brought up. Which command does that?
+        choices: ["`ip link set eth1 up`", "`ip link set eth1 down`", "`ip route`", "`ip neigh`"]
+        answer: 0
+        explanation: "`ip link set x up` brings up interface x and `ip link set x down` brings it down."
+      - id: lx-ip-link-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command that brings down interface x.
+        template: |-
+          ip {{0}} set x {{1}}
+        blanks:
+          - { options: [link, addr, route, neigh], answer: 0 }
+          - { options: [down, up, add], answer: 0 }
+        explanation: "The manual page example is `ip link set x down`."
+
+  - id: lx-ip-route
+    title: ip objects overview
+    source: "linux-man-pages#ip / IP - COMMAND SYNTAX"
+    variants:
+      - id: lx-ip-route-def
+        kind: definition
+        format: mcq
+        prompt: In `ip`, what is the `route` object?
+        choices:
+          - Routing table entry
+          - Rule in routing policy database
+          - Network device
+          - Protocol (IP or IPv6) address on a device
+        answer: 0
+        explanation: "`route` is a routing table entry; `rule` is a rule in the routing policy database."
+      - id: lx-ip-route-sit
+        kind: situational
+        format: mcq
+        prompt: A defender wants to check the host's routing table, for example the default gateway. Which command shows the table routes?
+        choices: ["`ip route`", "`ip addr`", "`ip neigh`", "`ip link`"]
+        answer: 0
+        explanation: "`ip route` shows table routes."
+        source: "linux-man-pages#ip / EXAMPLES"
+      - id: lx-ip-route-match
+        kind: application
+        format: match
+        prompt: Match each `ip` object to what it is.
+        tiles:
+          - protocol (IP or IPv6) address on a device
+          - network device
+          - routing table entry
+          - manage ARP or NDISC cache entries
+          - multicast address
+        targets:
+          - { label: "address", answer: 0 }
+          - { label: "link", answer: 1 }
+          - { label: "route", answer: 2 }
+          - { label: "neighbour", answer: 3 }
+        explanation: "`maddress` (multicast address) is the distractor tile."
+
+  - id: lx-ip-neigh
+    title: ip neighbour
+    source: "linux-man-pages#ip / IP - COMMAND SYNTAX"
+    variants:
+      - id: lx-ip-neigh-def
+        kind: definition
+        format: mcq
+        prompt: What does the `neighbour` object manage in `ip`?
+        choices:
+          - ARP or NDISC cache entries
+          - Routing table entries
+          - Network devices
+          - Protocol (IP or IPv6) addresses
+        answer: 0
+        explanation: "`neighbour` is \"manage ARP or NDISC cache entries\"."
+      - id: lx-ip-neigh-sit
+        kind: situational
+        format: mcq
+        prompt: A defender suspects ARP spoofing and wants to see the kernel's current table of neighbouring hosts. Which command shows it?
+        choices: ["`ip neigh`", "`ip route`", "`ip addr`", "`ip link`"]
+        answer: 0
+        explanation: "`ip neigh` shows the current neighbour table in kernel."
+        source: "linux-man-pages#ip / EXAMPLES"
+      - id: lx-ip-neigh-ident
+        kind: identification
+        format: typed
+        prompt: "Which `ip` command, from the manual page examples, \"shows the current neighbour table in kernel\"? Give the full command."
+        answers: ["ip neigh", "ip neighbour"]
+        explanation: "`ip neigh` shows the current neighbour table in kernel."
+        source: "linux-man-pages#ip / EXAMPLES"
+
+  - id: lx-ip-opts
+    title: ip options
+    source: "linux-man-pages#ip / OPTIONS"
+    variants:
+      - id: lx-ip-opts-def
+        kind: definition
+        format: mcq
+        prompt: What does `ip -br` (`-brief`) do?
+        choices:
+          - Print only basic information in a tabular format for better readability
+          - Output results in JavaScript Object Notation (JSON)
+          - Output each record on a single line
+          - Output more information
+        answer: 0
+        explanation: "`-br` prints basic information in a tabular format. `-j` is JSON, `-o` is one line per record and `-s` is more information."
+      - id: lx-ip-opts-sit
+        kind: situational
+        format: mcq
+        prompt: Mina wants `ip addr` output that a script can parse as structured data. Which option should she add?
+        choices: ["`-j`", "`-br`", "`-o`", "`-4`"]
+        answer: 0
+        explanation: "`-j` (`-json`) outputs results in JSON."
+      - id: lx-ip-opts-match
+        kind: application
+        format: match
+        prompt: Match each `ip` option to its effect.
+        tiles:
+          - shortcut for -family inet
+          - shortcut for -family inet6
+          - print only basic information in a tabular format
+          - output results in JSON
+          - output each record on a single line
+        targets:
+          - { label: "-4", answer: 0 }
+          - { label: "-6", answer: 1 }
+          - { label: "-br", answer: 2 }
+          - { label: "-j", answer: 3 }
+        explanation: "`-o` (one record per line) is the distractor tile."
+
+  # ---------------------------------------------------------------- systemctl
+  - id: lx-systemctl
+    title: systemctl controls systemd
+    source: "linux-man-pages#systemctl / NAME"
+    variants:
+      - id: lx-systemctl-def
+        kind: definition
+        format: mcq
+        prompt: What does `systemctl` do?
+        choices:
+          - Control the systemd system and service manager
+          - Print the log entries stored in the journal
+          - Execute a command as another user
+          - Report a snapshot of the current processes
+        answer: 0
+        explanation: "The NAME line is \"systemctl - Control the systemd system and service manager\". `journalctl` reads the journal."
+      - id: lx-systemctl-sit
+        kind: situational
+        format: mcq
+        prompt: Tara must start, stop and inspect the services that the init system manages on a server. Which command does that?
+        choices: [systemctl, journalctl, sudo, ps]
+        answer: 0
+        explanation: "`systemctl` introspects and controls the state of the systemd system and service manager."
+        source: "linux-man-pages#systemctl / DESCRIPTION"
+      - id: lx-systemctl-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command whose NAME line reads \"____ - Control the systemd system and service manager\"."
+        answers: [systemctl]
+        explanation: "The NAME line is \"systemctl - Control the systemd system and service manager\"."
+
+  - id: lx-systemctl-status
+    title: systemctl status
+    source: "linux-man-pages#systemctl / COMMANDS"
+    variants:
+      - id: lx-systemctl-status-def
+        kind: definition
+        format: mcq
+        prompt: What does `systemctl status` show?
+        choices:
+          - Runtime status information about the whole system or one or more units, followed by the most recent log data from the journal
+          - The units that systemd currently has in memory, filtered by pattern
+          - Whether any of the specified units are active (running)
+          - The current enable status of the specified unit files
+        answer: 0
+        explanation: "`status` adds the most recent journal log data. `list-units` lists units, `is-active` checks running state and `is-enabled` checks enablement."
+      - id: lx-systemctl-status-sit
+        kind: situational
+        format: mcq
+        prompt: Zoe wants to know whether nginx is running and also see its last few log lines, in a single command. Which one does that?
+        choices: ["`systemctl status nginx`", "`systemctl is-active nginx`", "`systemctl list-units`", "`journalctl -f`"]
+        answer: 0
+        explanation: "`status` shows runtime status followed by the most recent journal data; `is-active` only prints the state."
+      - id: lx-systemctl-status-ident
+        kind: identification
+        format: typed
+        prompt: "Which systemctl command shows runtime status information about units, followed by most recent log data from the journal?"
+        answers: ["status", "systemctl status"]
+        explanation: "\"Show runtime status information about the whole system or about one or more units followed by most recent log data from the journal.\""
+
+  - id: lx-systemctl-start-stop
+    title: systemctl start and stop
+    source: "linux-man-pages#systemctl / COMMANDS"
+    variants:
+      - id: lx-systemctl-start-stop-def
+        kind: definition
+        format: mcq
+        prompt: What does `systemctl stop` do?
+        choices:
+          - Stop (deactivate) one or more units
+          - Stop and then start one or more units
+          - Start (activate) one or more units
+          - Remove all symlinks to the unit files
+        answer: 0
+        explanation: "`stop` deactivates units; `start` activates them, `restart` does both and `disable` removes symlinks."
+      - id: lx-systemctl-start-stop-sit
+        kind: situational
+        format: mcq
+        prompt: A web service has been compromised and must be shut down right now. Which command stops the running unit?
+        choices: ["`systemctl stop`", "`systemctl start`", "`systemctl restart`", "`systemctl daemon-reload`"]
+        answer: 0
+        explanation: "`stop` deactivates the unit immediately; `restart` would start it again."
+      - id: lx-systemctl-start-stop-dropdown
+        kind: application
+        format: dropdown
+        prompt: Complete the two commands.
+        template: "To bring a service up: systemctl {{0}} sshd. To shut it down: systemctl {{1}} sshd."
+        templateStyle: text
+        blanks:
+          - { options: [start, stop, restart, reload], answer: 0 }
+          - { options: [stop, start, restart, reload], answer: 0 }
+        explanation: "`start` activates and `stop` deactivates the specified units."
+
+  - id: lx-systemctl-restart
+    title: systemctl restart and try-restart
+    source: "linux-man-pages#systemctl / COMMANDS"
+    variants:
+      - id: lx-systemctl-restart-def
+        kind: definition
+        format: mcq
+        prompt: What does `systemctl restart` do?
+        choices:
+          - Stop and then start one or more units; units not running yet are started
+          - Stop and then start units only if they are running; do nothing if not running
+          - Ask units to reload their configuration
+          - Reload units if they support it, and if not, stop and then start them
+        answer: 0
+        explanation: "`restart` also starts units that are not yet running. `try-restart` does nothing for units that are not running."
+      - id: lx-systemctl-restart-sit
+        kind: situational
+        format: mcq
+        prompt: A helper service may or may not be running right now. Arjun wants it bounced if it is running, and wants nothing at all to happen if it is stopped. Which command does that?
+        choices: ["`try-restart`", "`restart`", "`reload`", "`reload-or-restart`"]
+        answer: 0
+        explanation: "`try-restart` stops and starts units only if they are running; `restart` would also start a stopped unit."
+      - id: lx-systemctl-restart-match
+        kind: application
+        format: match
+        prompt: Match each systemctl command to what it does.
+        tiles:
+          - stop and then start units; start them if not running
+          - stop and then start units only if they are running
+          - ask units to reload their configuration
+          - reload if supported, otherwise stop and then start
+          - start (activate) units
+        targets:
+          - { label: "restart", answer: 0 }
+          - { label: "try-restart", answer: 1 }
+          - { label: "reload", answer: 2 }
+          - { label: "reload-or-restart", answer: 3 }
+        explanation: "`start` (activate units) is the distractor tile."
+
+  - id: lx-systemctl-reload
+    title: systemctl reload versus daemon-reload
+    source: "linux-man-pages#systemctl / COMMANDS"
+    variants:
+      - id: lx-systemctl-reload-def
+        kind: definition
+        format: mcq
+        prompt: What does `systemctl reload` reload?
+        choices:
+          - The service-specific configuration, not the systemd unit file
+          - The systemd manager configuration, including all unit files
+          - The failed state of the specified units
+          - Nothing; it stops and starts the units
+        answer: 0
+        explanation: "For Apache, `reload` reloads httpd.conf in the web server, not the apache.service unit file."
+      - id: lx-systemctl-reload-sit
+        kind: situational
+        format: mcq
+        prompt: An admin edited the apache.service unit file itself, not Apache's own configuration, and needs systemd to re-read all unit files. Which command does that?
+        choices: ["`daemon-reload`", "`reload`", "`restart`", "`try-restart`"]
+        answer: 0
+        explanation: "`daemon-reload` reloads the systemd manager configuration and all unit files; `reload` only asks a service to re-read its own configuration."
+      - id: lx-systemctl-reload-ident
+        kind: identification
+        format: typed
+        prompt: "Which systemctl command reloads the systemd manager configuration: it reruns all generators, reloads all unit files and recreates the entire dependency tree?"
+        answers: ["daemon-reload", "systemctl daemon-reload"]
+        explanation: "`daemon-reload` should not be confused with `reload`."
+
+  - id: lx-systemctl-enable
+    title: systemctl enable and disable
+    source: "linux-man-pages#systemctl / COMMANDS"
+    variants:
+      - id: lx-systemctl-enable-def
+        kind: definition
+        format: mcq
+        prompt: What does `systemctl enable` do?
+        choices:
+          - Create symlinks encoded in the [Install] sections of the unit files; it does not start the units
+          - Link the unit files to /dev/null, making it impossible to start them
+          - Start (activate) one or more units
+          - Remove all symlinks to the unit files
+        answer: 0
+        explanation: "`enable` creates symlinks but does not start the units unless `--now` is used. `mask` links to /dev/null and `disable` removes the symlinks."
+      - id: lx-systemctl-enable-sit
+        kind: situational
+        format: mcq
+        prompt: Luca runs a command that creates the [Install] symlinks for backup.service. Afterwards `systemctl is-active backup.service` reports that it is not running. Which command did he run?
+        choices: ["`systemctl enable`", "`systemctl start`", "`systemctl restart`", "`systemctl reload`"]
+        answer: 0
+        explanation: "`enable` does not start the units; combine it with `--now` or run `start` later."
+      - id: lx-systemctl-enable-ident
+        kind: identification
+        format: typed
+        prompt: "Which systemctl command removes all symlinks to the unit files and so undoes `enable`, without implicitly stopping the units?"
+        answers: ["disable", "systemctl disable"]
+        explanation: "`disable` undoes the changes made by `enable`; it does not stop the units unless `--now` is used."
+
+  - id: lx-systemctl-mask
+    title: systemctl mask and unmask
+    source: "linux-man-pages#systemctl / COMMANDS"
+    variants:
+      - id: lx-systemctl-mask-def
+        kind: definition
+        format: mcq
+        prompt: What does `systemctl mask` do?
+        choices:
+          - Link the unit files to /dev/null, making it impossible to start them
+          - Remove all symlinks to the unit files
+          - Undo the effect of mask
+          - Reset the failed state of the specified units
+        answer: 0
+        explanation: "`mask` is a stronger version of `disable`. `unmask` undoes it and `reset-failed` clears the failed state."
+      - id: lx-systemctl-mask-sit
+        kind: situational
+        format: mcq
+        prompt: A vendor-shipped legacy service must never run again, not through enablement and not by anyone starting it manually. Plain disabling is not strong enough. Which command should the admin use?
+        choices: ["`mask`", "`disable`", "`stop`", "`unmask`"]
+        answer: 0
+        explanation: "`mask` prohibits all kinds of activation, including enablement and manual activation."
+      - id: lx-systemctl-mask-app
+        kind: application
+        format: multi
+        prompt: "Which three statements about `mask` and `disable` are true? (Choose three.)"
+        choices:
+          - "`mask` links the unit files to /dev/null."
+          - "`mask` is a stronger version of `disable`."
+          - "`unmask` undoes the effect of `mask`."
+          - "A disabled unit can never be started manually."
+        answers: [0, 1, 2]
+        explanation: "`disable` only removes symlinks; `mask` is what prevents manual activation."
+  - id: lx-systemctl-active
+    title: systemctl unit ACTIVE states
+    source: "linux-man-pages#systemctl / COMMANDS"
+    variants:
+      - id: lx-systemctl-active-def
+        kind: definition
+        format: mcq
+        prompt: In `systemctl list-units`, what does the ACTIVE state `failed` mean?
+        choices:
+          - Similar to inactive, but the unit failed in some way (error code on exit, crash, timeout, or too many restarts)
+          - Started, bound, plugged in, depending on the unit type
+          - Stopped, unbound, unplugged, depending on the unit type
+          - Changing from inactive to active
+        answer: 0
+        explanation: "`failed` is like inactive but the unit failed in some way. The other choices describe `active`, `inactive` and `activating`."
+      - id: lx-systemctl-active-sit
+        kind: situational
+        format: mcq
+        prompt: A web service process crashed with a segmentation fault and nobody restarted it. Which ACTIVE state does `systemctl list-units` report for it?
+        choices: [failed, inactive, deactivating, activating]
+        answer: 0
+        explanation: "A unit whose process returned an error code, crashed or timed out is `failed`, not merely `inactive`."
+      - id: lx-systemctl-active-match
+        kind: application
+        format: match
+        prompt: Match each ACTIVE state to its description.
+        tiles:
+          - started, bound, plugged in, depending on the unit type
+          - stopped, unbound, unplugged, depending on the unit type
+          - the unit failed in some way
+          - changing from inactive to active
+          - changing from active to inactive
+          - unit is active and it is reloading its configuration
+        targets:
+          - { label: "active", answer: 0 }
+          - { label: "inactive", answer: 1 }
+          - { label: "failed", answer: 2 }
+          - { label: "activating", answer: 3 }
+          - { label: "deactivating", answer: 4 }
+        explanation: "`reloading` (unit is active and reloading its configuration) is the distractor tile."
+
+  # ---------------------------------------------------------------- journalctl
+  - id: lx-journalctl
+    title: journalctl reads the journal
+    source: "linux-man-pages#journalctl / DESCRIPTION"
+    variants:
+      - id: lx-journalctl-def
+        kind: definition
+        format: mcq
+        prompt: What does `journalctl` do?
+        choices:
+          - Print the log entries stored in the journal by systemd-journald
+          - Control the systemd system and service manager
+          - Print lines that match patterns
+          - Dump socket statistics
+        answer: 0
+        explanation: "\"journalctl is used to print the log entries stored in the journal by systemd-journald.service\". `systemctl` controls services."
+      - id: lx-journalctl-sit
+        kind: situational
+        format: mcq
+        prompt: Sam needs to read the log entries that systemd-managed services have written, ordered from the oldest collected. Which command shows them?
+        choices: [journalctl, systemctl, grep, ss]
+        answer: 0
+        explanation: "Called without parameters, `journalctl` shows the journal accessible to the calling user, starting with the oldest entry collected."
+      - id: lx-journalctl-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command that, when called without parameters, shows the contents of the journal accessible to the calling user, starting with the oldest entry collected."
+        answers: [journalctl]
+        explanation: "That is the first behaviour described in the `journalctl` DESCRIPTION."
+
+  - id: lx-journalctl-unit
+    title: journalctl -u
+    source: "linux-man-pages#journalctl / FILTERING OPTIONS"
+    variants:
+      - id: lx-journalctl-unit-def
+        kind: definition
+        format: mcq
+        prompt: What does `journalctl -u` (`--unit=`) do?
+        choices:
+          - Show messages for the specified systemd unit (such as a service unit)
+          - Show messages from a specific boot
+          - Show only kernel messages
+          - Show only the most recent entries and continuously print new ones
+        answer: 0
+        explanation: "`-u` filters by unit; `-b` filters by boot, `-k` shows kernel messages and `-f` follows."
+      - id: lx-journalctl-unit-sit
+        kind: situational
+        format: mcq
+        prompt: Sam needs only the log lines produced by sshd.service, not the rest of the journal. Which option narrows the output that way?
+        choices: ["`journalctl -u sshd`", "`journalctl -b`", "`journalctl -k`", "`journalctl -f`"]
+        answer: 0
+        explanation: "`-u UNIT` shows messages for the specified systemd unit."
+      - id: lx-journalctl-unit-ident
+        kind: identification
+        format: typed
+        prompt: "Which journalctl option (short form) shows messages for the specified systemd unit, such as a service unit?"
+        answers: ["-u", "u", "--unit"]
+        explanation: "`-u, --unit=UNIT|PATTERN`."
+
+  - id: lx-journalctl-follow
+    title: journalctl -f
+    source: "linux-man-pages#journalctl / OUTPUT OPTIONS"
+    variants:
+      - id: lx-journalctl-follow-def
+        kind: definition
+        format: mcq
+        prompt: What does `journalctl -f` (`--follow`) do?
+        choices:
+          - Show only the most recent journal entries, and continuously print new entries as they are appended, until Ctrl-C is hit
+          - Show messages from a specific boot
+          - Reverse output so that the newest entries are displayed first
+          - Show only kernel messages
+        answer: 0
+        explanation: "`-f` follows the journal live. `-r` only reverses the order and `-b` selects a boot."
+      - id: lx-journalctl-follow-sit
+        kind: situational
+        format: mcq
+        prompt: A defender is watching an Apache server during a brute-force attempt and wants new log lines to appear on screen as they are written, until she presses Ctrl-C. Which command does that?
+        choices: ["`journalctl -f -u apache`", "`journalctl -r -u apache`", "`journalctl -b -u apache`", "`journalctl -k -u apache`"]
+        answer: 0
+        explanation: "`-f` prints new entries as they arrive. `-r` merely shows the newest entries first."
+        source: "linux-man-pages#journalctl / EXAMPLES"
+      - id: lx-journalctl-follow-ident
+        kind: identification
+        format: typed
+        prompt: "Which journalctl option (short form) continuously prints new journal entries until Ctrl-C is hit?"
+        answers: ["-f", "f", "--follow"]
+        explanation: "`-f, --follow`."
+
+  - id: lx-journalctl-boot
+    title: journalctl -b and -k
+    source: "linux-man-pages#journalctl / FILTERING OPTIONS"
+    variants:
+      - id: lx-journalctl-boot-def
+        kind: definition
+        format: mcq
+        prompt: What does `journalctl -b` (`--boot`) do?
+        choices:
+          - Show messages from a specific boot (the current boot if the argument is empty)
+          - Show only kernel messages
+          - Show messages for the specified systemd unit
+          - Show entries on or newer than the specified date
+        answer: 0
+        explanation: "`-b` filters by boot. `-k` shows kernel messages, `-u` filters by unit and `-S` filters by date."
+      - id: lx-journalctl-boot-sit
+        kind: situational
+        format: mcq
+        prompt: After a crash and reboot, an analyst needs the kernel log from the boot before the current one (as in `journalctl -k -b -1`). Which option chooses that boot?
+        choices: ["`-b`", "`-S`", "`-u`", "`-p`"]
+        answer: 0
+        explanation: "`-b` selects a boot, and `-1` is an offset to the previous one; `-k` shows only kernel messages."
+        source: "linux-man-pages#journalctl / EXAMPLES"
+      - id: lx-journalctl-boot-ident
+        kind: identification
+        format: typed
+        prompt: "Which journalctl option (short form) shows only kernel messages?"
+        answers: ["-k", "k", "--dmesg"]
+        explanation: "`-k, --dmesg` shows only kernel messages."
+
+  - id: lx-journalctl-priority
+    title: journalctl -p priority levels
+    source: "linux-man-pages#journalctl / FILTERING OPTIONS"
+    variants:
+      - id: lx-journalctl-priority-def
+        kind: definition
+        format: mcq
+        prompt: With `journalctl -p`, if a single log level is specified, which messages are shown?
+        choices:
+          - Messages with that level or a lower (hence more important) level
+          - Only messages with exactly that level
+          - Messages with that level or a higher number
+          - Messages from the current boot only
+        answer: 0
+        explanation: "\"If a single log level is specified, all messages with this log level or a lower (hence more important) log level are shown.\""
+      - id: lx-journalctl-priority-sit
+        kind: situational
+        format: mcq
+        prompt: During triage, Lena wants only serious problems, meaning error level and anything more severe, and no warnings, notices or info lines. Which option does that?
+        choices: ["`-p err`", "`-p warning`", "`-p info`", "`-p debug`"]
+        answer: 0
+        explanation: "`-p err` shows err (3) and the lower, more important levels crit, alert and emerg."
+      - id: lx-journalctl-priority-order
+        kind: application
+        format: order
+        prompt: Put the syslog log levels in numeric order, from 0 to 7.
+        items: [emerg, alert, crit, err, warning, notice, info, debug]
+        explanation: "The levels are emerg (0), alert (1), crit (2), err (3), warning (4), notice (5), info (6) and debug (7)."
+
+  - id: lx-journalctl-since
+    title: journalctl --since and --until
+    source: "linux-man-pages#journalctl / FILTERING OPTIONS"
+    variants:
+      - id: lx-journalctl-since-def
+        kind: definition
+        format: mcq
+        prompt: What does `journalctl --since=` (`-S`) do?
+        choices:
+          - Start showing entries on or newer than the specified date
+          - Show entries on or older than the specified date
+          - Show the most recent entries and limit the number shown
+          - Show messages from a specific boot
+        answer: 0
+        explanation: "`-S, --since=` is on or newer than the date; `-U, --until=` is on or older than it."
+      - id: lx-journalctl-since-sit
+        kind: situational
+        format: mcq
+        prompt: An investigator needs every entry logged from 18:00 today up to the present moment. Which option sets that lower bound?
+        choices: ["`-S`", "`-U`", "`-n`", "`-b`"]
+        answer: 0
+        explanation: "`-S` starts at the given date or time; `-U` would set an upper bound instead."
+      - id: lx-journalctl-since-ident
+        kind: identification
+        format: typed
+        prompt: "Which journalctl option (long form, with equals sign) shows entries on or older than the specified date?"
+        answers: ["--until=", "--until", "-U"]
+        explanation: "`-U, --until=` shows entries on or older than the specified date."
+
+  - id: lx-journalctl-lines
+    title: journalctl -n, -r and -x
+    source: "linux-man-pages#journalctl / OUTPUT OPTIONS"
+    variants:
+      - id: lx-journalctl-lines-def
+        kind: definition
+        format: mcq
+        prompt: What does `journalctl -n` (`--lines=`) do?
+        choices:
+          - Show the most recent journal events and limit the number of events shown
+          - Reverse output so that the newest entries are displayed first
+          - Augment log lines with explanation texts from the message catalog
+          - Show only the most recent entries and continuously print new ones
+        answer: 0
+        explanation: "`-n` limits the number of events shown (default 10). `-r` reverses, `-x` adds catalog text and `-f` follows."
+      - id: lx-journalctl-lines-sit
+        kind: situational
+        format: mcq
+        prompt: Rosa wants only the last 50 journal events to paste into a ticket. Which option limits the output that way?
+        choices: ["`-n 50`", "`-r`", "`-x`", "`-f`"]
+        answer: 0
+        explanation: "`-n` takes a positive integer, or `all` to disable the limit."
+      - id: lx-journalctl-lines-match
+        kind: application
+        format: match
+        prompt: Match each journalctl option to its effect.
+        tiles:
+          - show the most recent events and limit the number shown
+          - newest entries are displayed first
+          - add explanation texts from the message catalog
+          - continuously print new entries as they are appended, until Ctrl-C is hit
+          - show messages for the specified unit
+        targets:
+          - { label: "-n", answer: 0 }
+          - { label: "-r", answer: 1 }
+          - { label: "-x", answer: 2 }
+          - { label: "-f", answer: 3 }
+        explanation: "`-u` (messages for the specified unit) is the distractor tile."
+
+  # ---------------------------------------------------------------- sudo
+  - id: lx-sudo
+    title: sudo runs a command as another user
+    source: "linux-man-pages#sudo / NAME"
+    variants:
+      - id: lx-sudo-def
+        kind: definition
+        format: mcq
+        prompt: What does `sudo` do?
+        choices:
+          - Execute a command as another user
+          - Change file mode bits
+          - Control the systemd system and service manager
+          - Log in to a remote machine
+        answer: 0
+        explanation: "The NAME line is \"sudo, sudoedit - execute a command as another user\"."
+      - id: lx-sudo-sit
+        kind: situational
+        format: mcq
+        prompt: A regular user must read /var/log/auth.log, which only root can read, without logging in as root. Which command runs one command with the needed privileges?
+        choices: [sudo, chmod, ssh, systemctl]
+        answer: 0
+        explanation: "`sudo` allows a permitted user to execute a command as the superuser or another user, as the security policy specifies."
+        source: "linux-man-pages#sudo / DESCRIPTION"
+      - id: lx-sudo-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command that \"allows a permitted user to execute a command as the superuser or another user, as specified by the security policy\"."
+        answers: [sudo]
+        explanation: "That is the opening sentence of the `sudo` DESCRIPTION."
+        source: "linux-man-pages#sudo / DESCRIPTION"
+
+  - id: lx-sudo-user
+    title: sudo -u
+    source: "linux-man-pages#sudo / DESCRIPTION"
+    variants:
+      - id: lx-sudo-user-def
+        kind: definition
+        format: mcq
+        prompt: What does `sudo -u user` do?
+        choices:
+          - Run the command as a user other than the default target user (usually root)
+          - Run the shell specified by the SHELL environment variable
+          - List the privileges for the invoking user on the current host
+          - Update the user's cached credentials
+        answer: 0
+        explanation: "`-u user` picks a different target user. `-s` runs a shell, `-l` lists privileges and `-v` updates cached credentials."
+      - id: lx-sudo-user-sit
+        kind: situational
+        format: mcq
+        prompt: Jess must list the home directory of the user yaz, and the command must run as yaz, not as root. Which command does that?
+        choices: ["`sudo -u yaz ls ~yaz`", "`sudo ls ~yaz`", "`sudo -l`", "`sudo -i`"]
+        answer: 0
+        explanation: "`-u yaz` runs the command as yaz; without it the default target user, usually root, is used."
+        source: "linux-man-pages#sudo / EXAMPLES"
+      - id: lx-sudo-user-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command so `ls` runs as the user yaz.
+        template: |-
+          sudo {{0}} yaz ls ~yaz
+        blanks:
+          - { options: ["-u", "-l", "-i", "-v"], answer: 0 }
+        explanation: "The manual page example is `sudo -u yaz ls ~yaz`."
+        source: "linux-man-pages#sudo / EXAMPLES"
+
+  - id: lx-sudo-cache
+    title: sudo credential caching
+    source: "linux-man-pages#sudo / DESCRIPTION"
+    variants:
+      - id: lx-sudo-cache-def
+        kind: definition
+        format: mcq
+        prompt: What does `sudo -v` do?
+        choices:
+          - Update the user's cached credentials, authenticating if necessary, without running a command
+          - Invalidate the user's cached credentials for the current session
+          - Remove every cached credential for the user
+          - List the privileges for the invoking user
+        answer: 0
+        explanation: "`-v` extends the cache (5 minutes by default for sudoers). `-k` invalidates the current session's credentials and `-K` removes all of them."
+      - id: lx-sudo-cache-sit
+        kind: situational
+        format: mcq
+        prompt: Rhea authenticated with sudo three minutes ago and starts a long task in two minutes. She wants the default 5-minute window extended without running any command. Which option does that?
+        choices: ["`sudo -v`", "`sudo -k`", "`sudo -K`", "`sudo -l`"]
+        answer: 0
+        explanation: "`-v` updates the cached credentials; `-k` and `-K` would throw them away."
+      - id: lx-sudo-cache-match
+        kind: application
+        format: match
+        prompt: Match each sudo option to its effect on cached credentials.
+        tiles:
+          - update the cached credentials without running a command
+          - invalidate the cached credentials for the current session
+          - remove every cached credential for the user
+          - list the privileges for the invoking user
+        targets:
+          - { label: "-v", answer: 0 }
+          - { label: "-k", answer: 1 }
+          - { label: "-K", answer: 2 }
+        explanation: "`-l` lists privileges and does not touch the cache; it is the distractor tile."
+
+  - id: lx-sudo-list
+    title: sudo -l
+    source: "linux-man-pages#sudo / DESCRIPTION"
+    variants:
+      - id: lx-sudo-list-def
+        kind: definition
+        format: mcq
+        prompt: What does `sudo -l` (`--list`) do when no command is given?
+        choices:
+          - List the privileges for the invoking user on the current host
+          - Update the user's cached credentials
+          - Avoid prompting the user for input of any kind
+          - Edit one or more files instead of running a command
+        answer: 0
+        explanation: "`-l` lists privileges; `-v` updates the cache, `-n` avoids prompts and `-e` edits files."
+      - id: lx-sudo-list-sit
+        kind: situational
+        format: mcq
+        prompt: A new admin wants to see which commands the sudo policy allows her to run on this host, without actually running any of them. Which option shows that?
+        choices: ["`sudo -l`", "`sudo -v`", "`sudo -e`", "`sudo -n`"]
+        answer: 0
+        explanation: "With no command, `-l` lists the privileges of the invoking user on the current host."
+      - id: lx-sudo-list-ident
+        kind: identification
+        format: typed
+        prompt: "Which sudo option (long form, two dashes) lists the privileges for the invoking user on the current host?"
+        answers: ["--list", "-l", "list"]
+        explanation: "`-l, --list`."
+
+  - id: lx-sudo-shell
+    title: sudo -i and -s
+    source: "linux-man-pages#sudo / DESCRIPTION"
+    variants:
+      - id: lx-sudo-shell-def
+        kind: definition
+        format: mcq
+        prompt: What does `sudo -i` (`--login`) do?
+        choices:
+          - Run the target user's shell as a login shell, so files such as .profile or .bash_profile are read
+          - Run the shell specified by the SHELL environment variable if it is set
+          - Run the given command in the background
+          - Edit one or more files instead of running a command
+        answer: 0
+        explanation: "`-i` runs a login shell. `-s` runs the shell named by SHELL, `-b` backgrounds and `-e` edits."
+      - id: lx-sudo-shell-sit
+        kind: situational
+        format: mcq
+        prompt: An admin needs a root shell that has read root's own .bash_profile, so root's login environment is set up. Which option provides it?
+        choices: ["`sudo -i`", "`sudo -s`", "`sudo -e`", "`sudo -b`"]
+        answer: 0
+        explanation: "`-i` reads login-specific resource files such as .profile and .bash_profile; `-s` does not run a login shell."
+      - id: lx-sudo-shell-app
+        kind: application
+        format: multi
+        prompt: "Which two statements describe `sudo -i`? (Choose two.)"
+        choices:
+          - "Login-specific resource files such as .profile or .bash_profile will be read."
+          - "It runs the shell specified by the SHELL environment variable if it is set."
+          - "It runs the shell specified by the target user's password database entry as a login shell."
+          - "It edits one or more files instead of running a command."
+        answers: [0, 2]
+        explanation: "`-i, --login` runs a login shell; `-s, --shell` runs the SHELL variable's shell or the invoking user's password database shell."
+  - id: lx-sudo-policy
+    title: sudoers policy and visudo
+    source: "linux-man-pages#sudo / DESCRIPTION"
+    variants:
+      - id: lx-sudo-policy-def
+        kind: definition
+        format: mcq
+        prompt: What is the default security policy for `sudo`?
+        choices: [sudoers, askpass, visudo, sudoedit]
+        answer: 0
+        explanation: "\"The default security policy is sudoers, which is configured via the file /etc/sudoers, or via LDAP.\" `visudo` is the editing utility, not the policy."
+      - id: lx-sudo-policy-sit
+        kind: situational
+        format: mcq
+        prompt: An admin must change /etc/sudoers, and a single typo could lock everyone out of sudo. Which utility should be used so that no syntax errors are introduced?
+        choices: [visudo, sudoedit, sudoers, askpass]
+        answer: 0
+        explanation: "Changes to the sudoers files should be made using the `visudo` utility, which ensures that no syntax errors are introduced."
+      - id: lx-sudo-policy-ident
+        kind: identification
+        format: typed
+        prompt: "Name the utility that should be used to change the sudoers configuration files so that no syntax errors are introduced."
+        answers: [visudo]
+        explanation: "The `sudo` DESCRIPTION names `visudo(8)` for this purpose."
+
+  # ---------------------------------------------------------------- ssh
+  - id: lx-ssh
+    title: ssh is the remote login client
+    source: "linux-man-pages#ssh / DESCRIPTION"
+    variants:
+      - id: lx-ssh-def
+        kind: definition
+        format: mcq
+        prompt: What is `ssh`?
+        choices:
+          - A program for logging into a remote machine and for executing commands on a remote machine
+          - A utility to dump socket statistics
+          - A program that allows a permitted user to execute a command as the superuser
+          - A tool that prints the log entries stored in the journal
+        answer: 0
+        explanation: "The ssh DESCRIPTION says it logs into and runs commands on a remote machine, providing secure encrypted communications between two untrusted hosts over an insecure network."
+      - id: lx-ssh-sit
+        kind: situational
+        format: mcq
+        prompt: Kai needs to log in to a server across an untrusted network, with all traffic encrypted. Which command does that?
+        choices: [ssh, sudo, ip, ss]
+        answer: 0
+        explanation: "`ssh` is the OpenSSH remote login client. `sudo` only changes the user on the same machine."
+      - id: lx-ssh-ident
+        kind: identification
+        format: typed
+        prompt: "Name the OpenSSH remote login client (NAME line: \"____ - OpenSSH remote login client\")."
+        answers: [ssh]
+        explanation: "The NAME line is \"ssh - OpenSSH remote login client\"."
+        source: "linux-man-pages#ssh / NAME"
+
+  - id: lx-ssh-dest
+    title: ssh destination, user and port
+    source: "linux-man-pages#ssh / DESCRIPTION"
+    variants:
+      - id: lx-ssh-dest-def
+        kind: definition
+        format: mcq
+        prompt: How may the destination of an `ssh` connection be specified?
+        choices:
+          - As [user@]hostname or as a URI of the form ssh://[user@]hostname[:port]
+          - As host:port followed by a user name
+          - As a path to a configuration file only
+          - As a user name only, with the host taken from the environment
+        answer: 0
+        explanation: "The DESCRIPTION gives exactly two forms: `[user@]hostname` and `ssh://[user@]hostname[:port]`."
+      - id: lx-ssh-dest-sit
+        kind: situational
+        format: mcq
+        prompt: Pia must log in to 10.0.0.9 as the user ops on port 2222, written as a URI. Which command is correct?
+        choices:
+          - "`ssh ssh://ops@10.0.0.9:2222`"
+          - "`ssh ops:10.0.0.9@2222`"
+          - "`ssh 2222@ops/10.0.0.9`"
+          - "`ssh -u ops 10.0.0.9`"
+        answer: 0
+        explanation: "The URI form is `ssh://[user@]hostname[:port]`."
+      - id: lx-ssh-dest-dropdown
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command to log in as ops on port 2222.
+        template: |-
+          ssh {{0}} ops {{1}} 2222 10.0.0.9
+        blanks:
+          - { options: ["-l", "-p", "-i", "-v"], answer: 0 }
+          - { options: ["-p", "-l", "-N", "-q"], answer: 0 }
+        explanation: "`-l login_name` gives the user to log in as; `-p port` gives the port on the remote host."
+
+  - id: lx-ssh-command
+    title: ssh with a remote command
+    source: "linux-man-pages#ssh / DESCRIPTION"
+    variants:
+      - id: lx-ssh-command-def
+        kind: definition
+        format: mcq
+        prompt: What happens when a command is given on the `ssh` command line?
+        choices:
+          - It is executed on the remote host instead of a login shell
+          - It is executed on the local host before connecting
+          - It opens a second login shell on the remote host
+          - It is sent to the local ssh-agent
+        answer: 0
+        explanation: "\"If a command is specified, it will be executed on the remote host instead of a login shell.\""
+      - id: lx-ssh-command-sit
+        kind: situational
+        format: mcq
+        prompt: Rob wants to run uptime on web01 and get the output back without opening an interactive shell there. Which command does that?
+        choices: ["`ssh web01 uptime`", "`ssh -N web01`", "`ssh -q web01`", "`ssh -v web01`"]
+        answer: 0
+        explanation: "A command after the destination runs on the remote host. `-N` runs no remote command at all."
+      - id: lx-ssh-command-ident
+        kind: identification
+        format: typed
+        prompt: "Which ssh option (short form, uppercase) means \"do not execute a remote command\" and is useful for just forwarding ports?"
+        answers: ["-N", "N"]
+        explanation: "`-N` does not execute a remote command."
+
+  - id: lx-ssh-auth
+    title: ssh authentication methods
+    source: "linux-man-pages#ssh / AUTHENTICATION"
+    variants:
+      - id: lx-ssh-auth-def
+        kind: definition
+        format: mcq
+        prompt: Which ssh authentication method works because the server knows a public key and only the user knows the private key?
+        choices:
+          - Public key authentication
+          - Host-based authentication
+          - Keyboard-interactive authentication
+          - Password authentication
+        answer: 0
+        explanation: "In public key authentication each user creates a public/private key pair; the server knows the public key and only the user knows the private key."
+      - id: lx-ssh-auth-sit
+        kind: situational
+        format: mcq
+        prompt: During login a server sends an arbitrary challenge text and prompts for a response, possibly several times. Which ssh authentication method is this?
+        choices:
+          - Keyboard-interactive authentication
+          - Public key authentication
+          - Host-based authentication
+          - Password authentication
+        answer: 0
+        explanation: "Keyboard-interactive authentication has the server send an arbitrary challenge and prompt for a response, possibly multiple times."
+      - id: lx-ssh-auth-order
+        kind: application
+        format: order
+        prompt: Put the ssh authentication methods in the order they are tried by default.
+        items:
+          - GSSAPI-based authentication
+          - Host-based authentication
+          - Public key authentication
+          - Keyboard-interactive authentication
+          - Password authentication
+        explanation: "The methods are listed, and tried, in this order unless PreferredAuthentications changes it."
+
+  - id: lx-ssh-pubkey
+    title: ssh key pair and authorized_keys
+    source: "linux-man-pages#ssh / AUTHENTICATION"
+    variants:
+      - id: lx-ssh-pubkey-def
+        kind: definition
+        format: mcq
+        prompt: What does the file ~/.ssh/authorized_keys hold?
+        choices:
+          - The public keys that are permitted for logging in
+          - The host keys of every server the user has connected to
+          - The user's private key
+          - The alternative per-user configuration
+        answer: 0
+        explanation: "`authorized_keys` lists the permitted public keys. Host keys are in `known_hosts`."
+      - id: lx-ssh-pubkey-sit
+        kind: situational
+        format: mcq
+        prompt: Nora generated a key pair with ssh-keygen and wants password-less logins to the server prod. Where on prod must she place her public key?
+        choices: ["`~/.ssh/authorized_keys`", "`~/.ssh/known_hosts`", "`~/.ssh/id_rsa`", "`~/.ssh/config`"]
+        answer: 0
+        explanation: "The user copies the public key to ~/.ssh/authorized_keys in their home directory on the remote machine; then they can log in without giving the password."
+      - id: lx-ssh-pubkey-ident
+        kind: identification
+        format: typed
+        prompt: "Name the program a user runs to create their public/private key pair for ssh authentication."
+        answers: [ssh-keygen]
+        explanation: "\"The user creates their key pair by running ssh-keygen(1).\""
+
+  - id: lx-ssh-hostkeys
+    title: ssh known_hosts and host key checks
+    source: "linux-man-pages#ssh / AUTHENTICATION"
+    variants:
+      - id: lx-ssh-hostkeys-def
+        kind: definition
+        format: mcq
+        prompt: What is stored in ~/.ssh/known_hosts?
+        choices:
+          - Host keys for the hosts ssh has been used with
+          - The public keys permitted for logging in
+          - The user's private key
+          - The alternative per-user configuration file
+        answer: 0
+        explanation: "\"Host keys are stored in ~/.ssh/known_hosts in the user's home directory.\" `authorized_keys` holds permitted user keys."
+      - id: lx-ssh-hostkeys-sit
+        kind: situational
+        format: mcq
+        prompt: Alex connects to a server she has used before. ssh warns that the host's identification has changed and disables password authentication. What is ssh guarding against?
+        choices:
+          - Server spoofing or man-in-the-middle attacks
+          - Port forwarding abuse
+          - Cached credentials expiring
+          - Compression of stdin and stdout
+        answer: 0
+        explanation: "If a host's identification changes, ssh warns and disables password authentication to prevent server spoofing or man-in-the-middle attacks."
+      - id: lx-ssh-hostkeys-app
+        kind: application
+        format: multi
+        prompt: "Which three statements about ssh host keys are true? (Choose three.)"
+        choices:
+          - "New hosts are automatically added to the user's known_hosts file."
+          - "If a host's identification changes, ssh warns and disables password authentication."
+          - "The file /etc/ssh/ssh_known_hosts is automatically checked for known hosts."
+          - "ssh silently accepts a changed host key."
+        answers: [0, 1, 2]
+        explanation: "ssh checks a database of host identification and warns when it changes."
+  - id: lx-ssh-fwd
+    title: ssh port forwarding -L, -R and -D
+    source: "linux-man-pages#ssh / DESCRIPTION"
+    variants:
+      - id: lx-ssh-fwd-def
+        kind: definition
+        format: mcq
+        prompt: What does `ssh -L` do?
+        choices:
+          - Forward connections to a given port on the local (client) host to a given host and port on the remote side
+          - Forward connections to a given port on the remote (server) host to the local side
+          - Specify local dynamic application-level port forwarding, with ssh acting as a SOCKS server
+          - Do not execute a remote command
+        answer: 0
+        explanation: "`-L` is local forwarding, `-R` is remote forwarding and `-D` is dynamic forwarding."
+      - id: lx-ssh-fwd-sit
+        kind: situational
+        format: mcq
+        prompt: Connections made to port 6667 on Pinky's own workstation must travel through the SSH connection and come out at an IRC server on the far side. Which option sets that up?
+        choices: ["`-L`", "`-R`", "`-D`", "`-N`"]
+        answer: 0
+        explanation: "`-L` forwards a port on the local (client) host to a host and port on the remote side."
+      - id: lx-ssh-fwd-match
+        kind: application
+        format: match
+        prompt: Match each ssh option to its description.
+        tiles:
+          - forward a local (client) port to a host and port on the remote side
+          - forward a remote (server) port to the local side
+          - dynamic application-level forwarding, with ssh acting as a SOCKS server
+          - do not execute a remote command
+        targets:
+          - { label: "-L", answer: 0 }
+          - { label: "-R", answer: 1 }
+          - { label: "-D", answer: 2 }
+        explanation: "`-N` (do not execute a remote command) is the distractor tile."
+
+  - id: lx-ssh-exit
+    title: ssh exit status and escape character
+    source: "linux-man-pages#ssh / EXIT STATUS"
+    variants:
+      - id: lx-ssh-exit-def
+        kind: definition
+        format: mcq
+        prompt: What exit status does `ssh` return if an error occurred?
+        choices: ["255", "1", "2", "0"]
+        answer: 0
+        explanation: "\"ssh exits with the exit status of the remote command or with 255 if an error occurred.\""
+      - id: lx-ssh-exit-sit
+        kind: situational
+        format: mcq
+        prompt: Hana's script runs `ssh db01 ./backup.sh`. The remote script finishes normally and returns 0. What exit status does ssh itself report?
+        choices:
+          - "0, the exit status of the remote command"
+          - "255, because ssh always reports 255"
+          - "1, because a login shell was skipped"
+          - "2, because the session had no pseudo-terminal"
+        answer: 0
+        explanation: "ssh exits with the exit status of the remote command, or 255 if an error occurred."
+      - id: lx-ssh-exit-ident
+        kind: identification
+        format: typed
+        prompt: "In an ssh session with a pseudo-terminal, which typed sequence (default escape character followed by a dot, at the start of a line) disconnects?"
+        answers: ["~.", "~ ."]
+        explanation: "\"~. Disconnect.\" The escape character is only recognized at the beginning of a line."
+        source: "linux-man-pages#ssh / ESCAPE CHARACTERS"

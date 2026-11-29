@@ -1,0 +1,838 @@
+concepts:
+  # ---------------------------------------------------------------- WHOIS
+  - id: osint-whois
+    title: WHOIS
+    source: "rfc3912#1 Introduction"
+    variants:
+      - id: osint-whois-def
+        kind: definition
+        format: mcq
+        prompt: What is **WHOIS**?
+        choices:
+          - A TCP-based transaction-oriented query/response protocol widely used to provide information services to Internet users
+          - A mechanism that transfers the entire contents of a DNS zone between name servers over a reliable transport
+          - A command-line application that reads and writes meta information in image and document files
+          - A resource record type that holds descriptive text strings for a domain name
+        answer: 0
+        explanation: WHOIS is a TCP-based transaction-oriented query/response protocol, originally used for information about registered domain names. Zone transfer is AXFR, and reading file metadata is ExifTool.
+      - id: osint-whois-sit
+        kind: situational
+        format: mcq
+        prompt: "Mina, a blue-team analyst, receives a link to a newly registered lookalike domain, pay-verify.example. She wants the registration information published for that domain name through a text query/response service. Which does she use?"
+        choices:
+          - WHOIS
+          - AXFR
+          - A PTR lookup
+          - ExifTool
+        answer: 0
+        explanation: WHOIS provides information about registered domain names. AXFR copies a whole zone from a name server, and a PTR lookup maps an address to a name.
+      - id: osint-whois-ident
+        kind: identification
+        format: typed
+        prompt: "A TCP-based transaction-oriented query/response protocol that delivers its content in a human-readable format and was originally used for \"white pages\" services and information about registered domain names. What is it called?"
+        answers: [WHOIS, whois protocol, the WHOIS protocol]
+        explanation: The introduction of RFC 3912 describes WHOIS in exactly these terms.
+
+  - id: osint-whois-exchange
+    title: WHOIS query format and exchange
+    source: "rfc3912#2 Protocol Specification"
+    variants:
+      - id: osint-whois-exchange-def
+        kind: definition
+        format: mcq
+        prompt: How does a WHOIS client know that the server's response has been fully received?
+        choices:
+          - The WHOIS server closes its connection as soon as the output is finished
+          - The server sends a line ending in ASCII CR and then ASCII LF
+          - The response begins and ends with the same SOA record
+          - The server returns a response code that terminates the session
+        answer: 0
+        explanation: "The closed TCP connection is the indication to the client that the response has been received. A CR or LF does not mark the end because the response might contain more than one line. The SOA-bracketed ending belongs to AXFR."
+      - id: osint-whois-exchange-sit
+        kind: situational
+        format: mcq
+        prompt: "Mina writes a script that sends the query text for a domain, terminated with CR and LF, to a WHOIS server on TCP port 43. The reply spans 40 lines, but her script stops reading after the first CR LF and keeps only one line. What should the script do instead?"
+        choices:
+          - Keep reading until the server closes the TCP connection
+          - Keep reading until it sees a blank line
+          - Keep reading until the SOA record appears a second time
+          - Keep reading until the server sets the TC bit
+        answer: 0
+        explanation: The response might contain more than one line, so CR or LF does not indicate the end. The server closes the connection when finished, which signals the client. The SOA and TC details belong to DNS zone transfers.
+      - id: osint-whois-exchange-app
+        kind: application
+        format: order
+        source: "rfc3912#3 Protocol Example"
+        prompt: Put the steps of a WHOIS request in order.
+        items:
+          - The client opens a TCP connection to the WHOIS server
+          - The client sends the query text terminated by CR and LF
+          - The server replies with text content, possibly several lines
+          - The server closes the connection, telling the client the response is complete
+        explanation: The example in RFC 3912 shows the TCP open, the query, the answer lines, and then the server closing the connection.
+
+  - id: osint-whois-security
+    title: WHOIS security limits
+    source: "rfc3912#5 Security Considerations"
+    variants:
+      - id: osint-whois-security-def
+        kind: definition
+        format: mcq
+        prompt: Which describes the security provisions of the WHOIS protocol?
+        choices:
+          - It has no provisions for strong security and lacks access control, integrity, and confidentiality
+          - It provides strong security by authenticating each client with a shared key before answering
+          - It provides integrity by signing each response so that tampering can be detected
+          - It provides confidentiality by encrypting the TCP connection between client and server
+        answer: 0
+        explanation: RFC 3912 says WHOIS lacks mechanisms for access control, integrity, and confidentiality. TSIG-style keys and signatures are mentioned in the AXFR authorization section, not for WHOIS.
+      - id: osint-whois-security-sit
+        kind: situational
+        format: mcq
+        prompt: "A contractor proposes publishing the company's unreleased server inventory through a WHOIS service because it is quick to set up and clients are easy to write. What is the right assessment?"
+        choices:
+          - Not suitable, since WHOIS has no access control or confidentiality and should carry only non-sensitive, public information
+          - Suitable, since a WHOIS server closes the TCP connection after each reply, which protects the data
+          - Suitable, since requests terminated with CR and LF are authenticated by the server
+          - Not suitable, since WHOIS cannot return more than one line of text
+        answer: 0
+        explanation: WHOIS-based services should only be used for information that is non-sensitive and intended to be accessible to everyone. A closed connection is only an end-of-response signal, and multi-line responses are allowed.
+      - id: osint-whois-security-app
+        kind: application
+        format: dropdown
+        prompt: Complete the statement from RFC 3912.
+        template: "WHOIS lacks mechanisms for {{0}}, integrity, and {{1}}. Accordingly, WHOIS-based services should only be used for {{2}} information intended to be accessible to everyone."
+        blanks:
+          - options: [access control, caching, routing]
+            answer: 0
+          - options: [confidentiality, compression, scalability]
+            answer: 0
+          - options: [non-sensitive, sensitive, internal]
+            answer: 0
+        explanation: The RFC names access control, integrity, and confidentiality as missing, and limits use to non-sensitive information.
+
+  # ------------------------------------------------- DNS resource records
+  - id: osint-dns-rr-format
+    title: Resource record format
+    source: "rfc1035#4.1.3 Resource record format"
+    variants:
+      - id: osint-dns-rr-format-def
+        kind: definition
+        format: mcq
+        prompt: In a DNS resource record, what is the **RDATA** field?
+        choices:
+          - A variable length string of octets that describes the resource
+          - An unsigned 16 bit integer that specifies the length in octets of the data field
+          - Two octets containing one of the RR type codes
+          - The time interval that the record may be cached before it should be discarded
+        answer: 0
+        explanation: RDATA is a variable length string of octets that describes the resource. The length integer is RDLENGTH, the type codes are TYPE, and the caching interval is TTL.
+      - id: osint-dns-rr-format-sit
+        kind: situational
+        format: mcq
+        prompt: "Priya inspects a DNS answer for a suspicious host. One record shows a value of 0 in the field that says how long the record may be cached, so resolvers may use it only for the transaction in progress. Which field is that?"
+        choices:
+          - TTL
+          - RDLENGTH
+          - CLASS
+          - NAME
+        answer: 0
+        explanation: TTL is the interval in seconds that a record may be cached; zero means the record can only be used for the transaction in progress. RDLENGTH only gives the length of RDATA.
+      - id: osint-dns-rr-format-app
+        kind: application
+        format: match
+        prompt: Match each resource record field to its description.
+        tiles:
+          - a domain name to which this resource record pertains
+          - two octets containing one of the RR type codes
+          - the time interval (in seconds) that the record may be cached before it should be discarded
+          - a variable length string of octets that describes the resource
+          - an unsigned 16 bit integer that specifies the length in octets of the RDATA field
+        targets:
+          - label: NAME
+            answer: 0
+          - label: TYPE
+            answer: 1
+          - label: TTL
+            answer: 2
+          - label: RDATA
+            answer: 3
+        explanation: The fifth tile describes RDLENGTH, which is not one of the targets and is the distractor.
+
+  - id: osint-dns-a
+    title: A record
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-dns-a-def
+        kind: definition
+        format: mcq
+        prompt: What does an **A** record hold?
+        choices:
+          - A host address
+          - An authoritative name server
+          - The canonical name for an alias
+          - A domain name pointer
+        answer: 0
+        explanation: TYPE A is "a host address", a 32 bit Internet address. NS, CNAME and PTR are the sibling types.
+      - id: osint-dns-a-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.4.1 A RDATA format"
+        prompt: "Dana queries a suspicious domain and sees three separate records at the same owner name, each holding a different 32 bit Internet address of the one host. Which record type is she looking at?"
+        choices:
+          - A
+          - NS
+          - CNAME
+          - PTR
+        answer: 0
+        explanation: Hosts that have multiple Internet addresses will have multiple A records. A CNAME would give an alias name rather than addresses.
+      - id: osint-dns-a-ident
+        kind: identification
+        format: typed
+        prompt: "The resource record type, TYPE value 1, described as \"a host address\". What is its mnemonic?"
+        answers: [A, A record, A RR]
+        explanation: TYPE value 1 is A.
+
+  - id: osint-dns-ns
+    title: NS record
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-dns-ns-def
+        kind: definition
+        format: mcq
+        prompt: What does an **NS** record hold?
+        choices:
+          - An authoritative name server
+          - A host address
+          - Text strings
+          - The start of a zone of authority
+        answer: 0
+        explanation: TYPE NS is "an authoritative name server". SOA, not NS, marks the start of a zone of authority.
+      - id: osint-dns-ns-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.11 NS RDATA format"
+        prompt: "Ravi wants to know which host should be expected to be authoritative for the zone that starts at corp-update.example, before he tests that server. Which record type names that host?"
+        choices:
+          - NS
+          - MX
+          - TXT
+          - PTR
+        answer: 0
+        explanation: The NS RR states that the named host should be expected to have a zone starting at the owner name. MX names a host for mail only.
+      - id: osint-dns-ns-ident
+        kind: identification
+        format: typed
+        prompt: "The resource record type, TYPE value 2, described as \"an authoritative name server\". What is its mnemonic?"
+        answers: [NS, NS record, NS RR]
+        explanation: TYPE value 2 is NS.
+
+  - id: osint-dns-mx
+    title: MX record
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-dns-mx-def
+        kind: definition
+        format: mcq
+        prompt: What does an **MX** record specify?
+        choices:
+          - Mail exchange
+          - A host address
+          - The canonical name for an alias
+          - Text strings
+        answer: 0
+        explanation: TYPE MX is "mail exchange". Its RDATA holds a PREFERENCE and an EXCHANGE host.
+      - id: osint-dns-mx-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.9 MX RDATA format"
+        prompt: "Priya finds two records at the same owner name for a phishing domain, one with PREFERENCE 10 and one with PREFERENCE 20, each naming a host willing to take its mail. Which type is this, and which host is preferred?"
+        choices:
+          - MX, and the PREFERENCE 10 host is preferred
+          - MX, and the PREFERENCE 20 host is preferred
+          - NS, and the PREFERENCE 10 host is preferred
+          - TXT, and the PREFERENCE 20 host is preferred
+        answer: 0
+        explanation: In an MX record, lower PREFERENCE values are preferred. NS and TXT records have no PREFERENCE field.
+      - id: osint-dns-mx-ident
+        kind: identification
+        format: typed
+        prompt: "The resource record type, TYPE value 15, described as \"mail exchange\". What is its mnemonic?"
+        answers: [MX, MX record, MX RR]
+        explanation: TYPE value 15 is MX.
+
+  - id: osint-dns-cname
+    title: CNAME record
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-dns-cname-def
+        kind: definition
+        format: mcq
+        prompt: What does a **CNAME** record hold?
+        choices:
+          - The canonical name for an alias
+          - A host address
+          - An authoritative name server
+          - A domain name pointer
+        answer: 0
+        explanation: TYPE CNAME is "the canonical name for an alias". The owner name is the alias.
+      - id: osint-dns-cname-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.1 CNAME RDATA format"
+        prompt: "Lena finds that www.shop-example.test has a record whose data is another domain name, web1.host-example.test, and that the owner name is just an alternative name for that host. Which record type is it?"
+        choices:
+          - CNAME
+          - A
+          - PTR
+          - NS
+        answer: 0
+        explanation: A CNAME specifies the canonical or primary name for the owner, and the owner name is an alias. A PTR also holds a name, but it points into a special domain rather than defining an alias.
+      - id: osint-dns-cname-ident
+        kind: identification
+        format: typed
+        prompt: "The resource record type, TYPE value 5, described as \"the canonical name for an alias\". What is its mnemonic?"
+        answers: [CNAME, CNAME record, CNAME RR]
+        explanation: TYPE value 5 is CNAME.
+
+  - id: osint-dns-txt
+    title: TXT record
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-dns-txt-def
+        kind: definition
+        format: mcq
+        prompt: What does a **TXT** record hold?
+        choices:
+          - Text strings
+          - A host address
+          - Mail exchange
+          - Host information
+        answer: 0
+        explanation: TYPE TXT is "text strings". TXT RRs are used to hold descriptive text.
+      - id: osint-dns-txt-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.14 TXT RDATA format"
+        prompt: "Priya queries a suspicious domain and gets a record whose data is one or more character-strings of descriptive text, with no address or hostname, and whose meaning depends on the domain where it is found. Which type is it?"
+        choices:
+          - TXT
+          - A
+          - MX
+          - SOA
+        answer: 0
+        explanation: TXT-DATA is one or more character-strings, and the semantics of the text depends on the domain where it is found.
+      - id: osint-dns-txt-ident
+        kind: identification
+        format: typed
+        prompt: "The resource record type, TYPE value 16, described as \"text strings\". What is its mnemonic?"
+        answers: [TXT, TXT record, TXT RR]
+        explanation: TYPE value 16 is TXT.
+
+  - id: osint-dns-ptr
+    title: PTR record
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-dns-ptr-def
+        kind: definition
+        format: mcq
+        prompt: What does a **PTR** record hold?
+        choices:
+          - A domain name pointer
+          - The canonical name for an alias
+          - A host address
+          - An authoritative name server
+        answer: 0
+        explanation: TYPE PTR is "a domain name pointer". A CNAME identifies an alias, which PTR does not imply.
+      - id: osint-dns-ptr-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.12 PTR RDATA format"
+        prompt: "A firewall log shows traffic to 192.0.2.77. Mina queries the special IN-ADDR.ARPA domain for that address, mapping the address back to a host name. Which record type does the answer use?"
+        choices:
+          - PTR
+          - A
+          - NS
+          - CNAME
+        answer: 0
+        explanation: PTR RRs are used in special domains to point to some other location in the domain space, with IN-ADDR.ARPA as the example. An A record maps in the opposite direction, from name to address.
+      - id: osint-dns-ptr-ident
+        kind: identification
+        format: typed
+        prompt: "The resource record type, TYPE value 12, described as \"a domain name pointer\". What is its mnemonic?"
+        answers: [PTR, PTR record, PTR RR]
+        explanation: TYPE value 12 is PTR.
+
+  - id: osint-dns-soa
+    title: SOA record
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-dns-soa-def
+        kind: definition
+        format: mcq
+        prompt: What does an **SOA** record mark?
+        choices:
+          - The start of a zone of authority
+          - An authoritative name server
+          - A host address
+          - Mail exchange
+        answer: 0
+        explanation: TYPE SOA "marks the start of a zone of authority". NS only names an authoritative server.
+      - id: osint-dns-soa-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.13 SOA RDATA format"
+        prompt: "Dana reads a record whose data carries MNAME, RNAME, SERIAL, REFRESH, RETRY, EXPIRE and MINIMUM fields. Which type is it?"
+        choices:
+          - SOA
+          - NS
+          - TXT
+          - PTR
+        answer: 0
+        explanation: Those seven fields are the SOA RDATA format.
+      - id: osint-dns-soa-ident
+        kind: identification
+        format: typed
+        prompt: "The resource record type, TYPE value 6, described as \"marks the start of a zone of authority\". What is its mnemonic?"
+        answers: [SOA, SOA record, SOA RR, start of authority]
+        explanation: TYPE value 6 is SOA.
+
+  - id: osint-dns-qtype
+    title: QTYPE values
+    source: "rfc1035#3.2.3 QTYPE values"
+    variants:
+      - id: osint-dns-qtype-def
+        kind: definition
+        format: mcq
+        prompt: What are **QTYPE** fields?
+        choices:
+          - Fields that appear in the question part of a query; QTYPEs are a superset of TYPEs
+          - Fields that appear in resource records; QTYPEs are a subset of TYPEs
+          - Fields that appear in the question section; QCLASS values are a superset of QTYPEs
+          - Fields that appear in resource records and give the class of the data they hold
+        answer: 0
+        explanation: QTYPE fields appear in the question part of a query, and all TYPEs are valid QTYPEs. TYPE appears in resource records, and CLASS gives the class of the data.
+      - id: osint-dns-qtype-sit
+        kind: situational
+        format: mcq
+        prompt: "Ravi wants every record a name server holds for one name returned by a single ordinary question, not a full copy of the zone. Which QTYPE does he put in the question?"
+        choices:
+          - "* (255)"
+          - AXFR (252)
+          - MAILB (253)
+          - MAILA (254)
+        answer: 0
+        explanation: "* is \"a request for all records\". AXFR (252) requests a transfer of an entire zone, which is a different operation."
+      - id: osint-dns-qtype-app
+        kind: application
+        format: match
+        prompt: Match each QTYPE to the request it makes.
+        tiles:
+          - A request for a transfer of an entire zone
+          - A request for mailbox-related records (MB, MG or MR)
+          - A request for all records
+          - A request for mail agent RRs (Obsolete - see MX)
+          - A host address
+        targets:
+          - label: AXFR (252)
+            answer: 0
+          - label: MAILB (253)
+            answer: 1
+          - label: "* (255)"
+            answer: 2
+          - label: MAILA (254)
+            answer: 3
+        explanation: The last tile, "a host address", is the meaning of the A TYPE, not a QTYPE request, so it is the distractor.
+
+  # ------------------------------------------------------- Zone transfer
+  - id: osint-axfr
+    title: AXFR query
+    source: "rfc5936#2.1.2 Question Section"
+    variants:
+      - id: osint-axfr-def
+        kind: definition
+        format: mcq
+        prompt: In the Question section of an AXFR query, what does **QNAME** hold?
+        choices:
+          - The name of the zone requested
+          - AXFR (= 252), the pseudo-RR type for zone transfer
+          - The class of the zone requested
+          - The SOA resource record of the zone
+        answer: 0
+        explanation: QNAME is the name of the zone requested. QTYPE is AXFR (= 252) and QCLASS is the class of the zone requested.
+      - id: osint-axfr-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.2.3 QTYPE values"
+        prompt: "Priya's team is auditing its own authoritative server. She needs a complete copy of every record in the zone corp.example, rather than the answer to one lookup. Which request does she send?"
+        choices:
+          - An AXFR query
+          - An A record lookup
+          - An NS record lookup
+          - A WHOIS query
+        answer: 0
+        explanation: AXFR is "a request for a transfer of an entire zone". An A or NS lookup returns only records of one type, and WHOIS is a separate TCP protocol on port 43.
+      - id: osint-axfr-ident
+        kind: identification
+        format: typed
+        source: "rfc5936#2.1.2 Question Section"
+        prompt: "The QTYPE with value 252, described as \"the pseudo-RR type for zone transfer\". What is it?"
+        answers: [AXFR, AXFR (252), Authoritative Transfer, "252"]
+        explanation: QTYPE AXFR (= 252) is the pseudo-RR type for zone transfer.
+
+  - id: osint-axfr-tcp
+    title: AXFR transport
+    source: "rfc5936#4 Transport"
+    variants:
+      - id: osint-axfr-tcp-def
+        kind: definition
+        format: mcq
+        prompt: Which transport are AXFR sessions restricted to?
+        choices:
+          - TCP
+          - UDP
+          - Either TCP or UDP, chosen by the AXFR client
+          - TCP port 43, as used by WHOIS
+        answer: 0
+        explanation: "AXFR sessions are currently restricted to TCP; RFC 1034 says \"TCP or some other reliable protocol must be used\" because accuracy is essential. Port 43 belongs to WHOIS."
+      - id: osint-axfr-tcp-sit
+        kind: situational
+        format: mcq
+        prompt: "Sam's outbound firewall rule allows only UDP to the DNS server, and his zone transfer test against ns1.corp.example never receives zone data. Which transport must the rule also allow for the transfer?"
+        choices:
+          - TCP
+          - UDP with the TC bit set
+          - UDP with larger EDNS0 messages
+          - TCP port 43
+        answer: 0
+        explanation: AXFR sessions are restricted to TCP. The TC bit is never set by an AXFR server, and port 43 is WHOIS.
+      - id: osint-axfr-tcp-ident
+        kind: identification
+        format: typed
+        prompt: "AXFR sessions are restricted to this reliable transport protocol, because accuracy is essential. Name it."
+        answers: [TCP, Transmission Control Protocol]
+        explanation: RFC 5936 states that AXFR sessions are currently restricted to TCP.
+
+  - id: osint-axfr-response
+    title: AXFR response
+    source: "rfc5936#2.2 AXFR Response"
+    variants:
+      - id: osint-axfr-response-def
+        kind: definition
+        format: mcq
+        prompt: Which statement about an AXFR response that transfers a zone's contents is correct?
+        choices:
+          - The first message MUST begin with the SOA record of the zone, and the last message MUST conclude with the same SOA record
+          - Each intermediate message MUST begin with the SOA record of the zone
+          - The records MUST be sent sorted by owner name
+          - Clients MUST reject any response that contains a duplicate record
+        answer: 0
+        explanation: Intermediate messages MUST NOT contain the SOA. Zone contents are an unordered set of RRs, and clients MUST ignore duplicate RRs rather than reject the response.
+      - id: osint-axfr-response-sit
+        kind: situational
+        format: mcq
+        prompt: "Lena captures a transfer of corp.example. The records arrive in no particular order, and one A record appears in two different messages. What does the specification require of her client?"
+        choices:
+          - Accept any ordering and grouping of the non-SOA records and ignore the duplicate
+          - Discard the transfer because the records are not grouped by name
+          - Discard the transfer because a record was sent twice
+          - Keep both copies of the duplicate record
+        answer: 0
+        explanation: Clients MUST accept any ordering and grouping of the non-SOA RRs, and MUST ignore any duplicate RRs received.
+      - id: osint-axfr-response-app
+        kind: application
+        format: order
+        prompt: Put the parts of an AXFR response that transfers a zone's contents in order.
+        items:
+          - The first message begins with the SOA resource record of the zone
+          - Intermediate messages carry the other resource records, without the SOA
+          - The last message concludes with the same SOA resource record
+        explanation: The first message MUST begin with the zone's SOA, intermediate messages MUST NOT contain it, and the last message MUST conclude with the same SOA.
+
+  - id: osint-axfr-refused
+    title: Refused zone transfers
+    source: "rfc5936#5 Authorization"
+    variants:
+      - id: osint-axfr-refused-def
+        kind: definition
+        format: mcq
+        prompt: What default does RFC 5936 say a general-purpose DNS implementation should apply to AXFR requests?
+        choices:
+          - It SHOULD NOT have a default policy for AXFR requests to be "open to all"
+          - It SHOULD answer every AXFR request from any client by default
+          - It MUST restrict AXFR to requests that arrive over UDP
+          - It MUST close the TCP connection for every AXFR request
+        answer: 0
+        explanation: A zone administrator can restrict AXFR, and the default should not be "open to all". The transport is TCP, not UDP.
+      - id: osint-axfr-refused-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#4.1.1 Header section format"
+        prompt: "Ravi sends an AXFR query for corp.example from an outside address, and the server replies with a single message whose RCODE is 5. What does that mean?"
+        choices:
+          - The name server refuses to perform the operation for policy reasons
+          - The domain name referenced in the query does not exist
+          - The name server was unable to interpret the query
+          - The name server does not support the requested kind of query
+        answer: 0
+        explanation: "RCODE 5 is Refused: the name server refuses the operation for policy reasons, for example a zone transfer for a particular requester. Name Error (3) means the name does not exist, and Format error (1) means the query could not be interpreted."
+      - id: osint-axfr-refused-ident
+        kind: identification
+        format: typed
+        source: "rfc1035#4.1.1 Header section format"
+        prompt: "The DNS response code 5, which means the name server refuses to perform the specified operation for policy reasons (for example a zone transfer). What is its name?"
+        answers: [Refused, RCODE 5, REFUSED]
+        explanation: RCODE 5 is Refused.
+
+  # ----------------------------------------------------- File metadata
+  - id: osint-exif-metadata
+    title: ExifTool and meta information
+    source: "exiftool-docs#Overview"
+    variants:
+      - id: osint-exif-metadata-def
+        kind: definition
+        format: mcq
+        prompt: What is **exiftool**?
+        choices:
+          - A command-line tool to read and write meta information in files
+          - A protocol that returns domain registration information over TCP
+          - A mechanism that copies a DNS zone between name servers
+          - A format for sharing indicators of compromise
+        answer: 0
+        explanation: The NAME line reads "exiftool - Read and write meta information in files". WHOIS and AXFR are network protocols.
+      - id: osint-exif-metadata-sit
+        kind: situational
+        format: mcq
+        prompt: "An employee posts IMG_4412.jpg on a public forum. Mina wants to see the embedded EXIF, GPS and XMP information in that photo from the command line. Which tool does she use?"
+        choices:
+          - ExifTool
+          - A WHOIS client
+          - An AXFR client
+          - A PTR lookup
+        answer: 0
+        explanation: ExifTool reads meta information such as EXIF, GPS and XMP from files. WHOIS, AXFR and PTR lookups work on domains and addresses.
+      - id: osint-exif-metadata-ident
+        kind: identification
+        format: typed
+        prompt: "The command-line application whose NAME line reads \"Read and write meta information in files\". What is it called?"
+        answers: [exiftool, ExifTool, Image::ExifTool]
+        explanation: The documentation page is for the exiftool application.
+
+  - id: osint-exif-read-all
+    title: Reading all metadata
+    source: "exiftool-docs#Advanced formatting feature"
+    variants:
+      - id: osint-exif-read-all-def
+        kind: definition
+        format: mcq
+        prompt: What does the command `exiftool -a -u -g1 a.jpg` do?
+        choices:
+          - Prints all meta information in an image, including duplicate and unknown tags, sorted by group (for family 1)
+          - Prints common meta information for all images in a directory
+          - Prints the ImageSize and ExposureTime tag names and values
+          - Saves the thumbnail image from the file to a separate file
+        answer: 0
+        explanation: This is the first READING EXAMPLE. The other choices are the -common, -s and -b -ThumbnailImage examples.
+      - id: osint-exif-read-all-sit
+        kind: situational
+        format: mcq
+        prompt: "Mina suspects a leaked photo, leak.jpg, carries same-named tags that the default output suppresses and tags ExifTool does not recognise. She wants everything shown, grouped by group. Which command does she run?"
+        choices:
+          - exiftool -a -u -g1 leak.jpg
+          - exiftool -common leak.jpg
+          - exiftool -s -ImageSize leak.jpg
+          - exiftool -b -ThumbnailImage leak.jpg
+        answer: 0
+        explanation: "-a allows duplicate tags, -u extracts unknown tags, and -g1 groups the output. -common shows only common EXIF information."
+      - id: osint-exif-read-all-app
+        kind: application
+        format: dropdown
+        templateStyle: code
+        source: "exiftool-docs#Processing control"
+        prompt: Complete the command so that it shows duplicate tags, unknown tags, and output organized by group.
+        template: "exiftool {{0}} {{1}} {{2}} a.jpg"
+        blanks:
+          - options: ["-a", "-r", "-x"]
+            answer: 0
+          - options: ["-u", "-b", "-s"]
+            answer: 0
+          - options: ["-g1", "-T", "-q"]
+            answer: 0
+        explanation: "-a (duplicates) allows duplicate tags, -u (unknown) extracts unknown tags, and -g organizes output by tag group. -r only recurses into subdirectories."
+
+  - id: osint-exif-geotag
+    title: Geotagging with ExifTool
+    source: "exiftool-docs#Special features"
+    variants:
+      - id: osint-exif-geotag-def
+        kind: definition
+        format: mcq
+        prompt: What does the ExifTool option `-geotag TRKFILE` do?
+        choices:
+          - Geotags images from the specified GPS track log file
+          - Compares the metadata of one file with another file
+          - Copies tag values from a source file to the file
+          - Deletes all meta information from the file
+        answer: 0
+        explanation: "-geotag geotags images from the specified GPS track log file. Comparing is -diff, copying is -tagsFromFile."
+      - id: osint-exif-geotag-sit
+        kind: situational
+        format: mcq
+        prompt: "A field team returns with a GPX track log and a folder of photos that have no position. Lena needs to write GPS position tags into the images from the track log. Which ExifTool option does that?"
+        choices:
+          - "-geotag"
+          - "-diff"
+          - "-tagsFromFile"
+          - "-restore_original"
+        answer: 0
+        explanation: "-geotag takes a GPS track log and writes GPS tags such as GPSLatitude and GPSLongitude. -diff only compares files."
+      - id: osint-exif-geotag-ident
+        kind: identification
+        format: typed
+        prompt: "The ExifTool option that geotags images from the specified GPS track log file. Give the option."
+        answers: ["-geotag", geotag, "-geotag TRKFILE"]
+        explanation: The Special features section describes -geotag TRKFILE.
+
+  - id: osint-exif-diff
+    title: Comparing metadata with -diff
+    source: "exiftool-docs#Special features"
+    variants:
+      - id: osint-exif-diff-def
+        kind: definition
+        format: mcq
+        prompt: What does the ExifTool option `-diff FILE2` do?
+        choices:
+          - Compares the metadata in FILE with FILE2
+          - Geotags FILE from the track log FILE2
+          - Copies the tag values of FILE2 into FILE
+          - Restores FILE from its original copy
+        answer: 0
+        explanation: "-diff compares metadata in FILE with FILE2. Copying is -tagsFromFile and restoring is -restore_original."
+      - id: osint-exif-diff-sit
+        kind: situational
+        format: mcq
+        prompt: "Mina has the company's original press photo and a copy posted on a lookalike domain. She wants to see which tags differ between the two files. Which option does she add?"
+        choices:
+          - "-diff"
+          - "-geotag"
+          - "-delete_original"
+          - "-tagsFromFile"
+        answer: 0
+        explanation: "-diff compares metadata between two files. -tagsFromFile would change the file by copying tags into it."
+      - id: osint-exif-diff-ident
+        kind: identification
+        format: typed
+        prompt: "The ExifTool option, followed by a second file name, that compares metadata in FILE with FILE2. Give the option."
+        answers: ["-diff", diff, "-diff FILE2"]
+        explanation: The Special features section describes -diff FILE2.
+
+  - id: osint-exif-delete
+    title: Deleting metadata
+    source: "exiftool-docs#Tag operations"
+    variants:
+      - id: osint-exif-delete-def
+        kind: definition
+        format: mcq
+        prompt: In ExifTool, what does `-TAG=` with no value after the equals sign do?
+        choices:
+          - Deletes the tag
+          - Extracts the tag
+          - Excludes the tag from the extracted information
+          - Copies the tag from another file
+        answer: 0
+        explanation: "-TAG=[VALUE] writes a new value for the tag, or deletes the tag if no VALUE is given. -TAG extracts it and --TAG excludes it."
+      - id: osint-exif-delete-sit
+        kind: situational
+        format: mcq
+        prompt: "Before publishing site photos, Lena must remove every piece of embedded metadata, including GPS position, not just one field. Which command does she use?"
+        choices:
+          - exiftool -all= photo.jpg
+          - exiftool -comment= photo.jpg
+          - exiftool -all photo.jpg
+          - exiftool -tagsFromFile @ photo.jpg
+        answer: 0
+        explanation: "A tag name of All is often used when deleting all metadata (-All=). -comment= removes only the comment, and -all with no equals sign extracts the information."
+      - id: osint-exif-delete-app
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: "Complete the command that deletes all metadata and then recovers only the Artist tag from the original file."
+        template: "exiftool {{0}} {{1}} @ {{2}} photo.jpg"
+        blanks:
+          - options: ["-all=", "-all", "--all"]
+            answer: 0
+          - options: ["-tagsfromfile", "-diff", "-geotag"]
+            answer: 0
+          - options: ["-artist", "-artist=", "--artist"]
+            answer: 0
+        explanation: "The source gives -all= -tagsfromfile @ -artist as the way to recover individual tags after a group delete. After -tagsFromFile, -artist names the tag to copy, while -artist= would delete it."
+
+  - id: osint-exif-original
+    title: The _original copies
+    source: "exiftool-docs#Overview"
+    variants:
+      - id: osint-exif-original-def
+        kind: definition
+        format: mcq
+        prompt: By default, what happens to the original files when ExifTool writes or deletes metadata?
+        choices:
+          - They are preserved with _original appended to their names
+          - They are overwritten and no copy is kept
+          - They are moved into a separate backup directory
+          - They are deleted once the new files are written
+        answer: 0
+        explanation: By default the original files are preserved with _original appended to their names, so verify the new files before erasing the originals.
+      - id: osint-exif-original-sit
+        kind: situational
+        format: mcq
+        source: "exiftool-docs#Utilities"
+        prompt: "Lena scrubbed the metadata from a folder of photos and has verified the results. The folder still holds files such as site.jpg_original, which still contain the old metadata. Which option deletes those copies?"
+        choices:
+          - "-delete_original"
+          - "-restore_original"
+          - "-all="
+          - "-diff"
+        answer: 0
+        explanation: "-delete_original deletes the _original copies, and prompts for confirmation unless a trailing ! is used. -restore_original would put the old, unscrubbed files back."
+      - id: osint-exif-original-ident
+        kind: identification
+        format: typed
+        source: "exiftool-docs#Utilities"
+        prompt: "The ExifTool utility option that deletes the _original copies of all files specified on the command line (it prompts for confirmation unless a trailing ! is used). Give the option."
+        answers: ["-delete_original", delete_original, "-delete_original!"]
+        explanation: The Utilities section describes -delete_original[!].
+
+  # ------------------------------------------------------ Indicators
+  - id: osint-ioc
+    title: Indicator of compromise
+    source: "wiki-ioc#Overview"
+    variants:
+      - id: osint-ioc-def
+        kind: definition
+        format: mcq
+        prompt: What is an **indicator of compromise (IoC)**?
+        choices:
+          - A technical artifact or observable event on a network or system that suggests a cyberattack is imminent or in progress, or that a compromise may already have occurred
+          - A DNS record type that marks the start of a zone of authority for a domain name
+          - A TCP-based protocol that returns human-readable information about registered domain names
+          - A metadata tag that holds the GPS position where an image was taken
+        answer: 0
+        explanation: An IoC is a technical artifact or observable event that suggests an attack is imminent or in progress, or that a compromise may already have occurred.
+      - id: osint-ioc-sit
+        kind: situational
+        format: mcq
+        source: "wiki-ioc#Types of indicators"
+        prompt: "During an investigation Priya finds that the domain pay-verify.example is associated with a botnet command-and-control server, and she records it in the incident notes for her team to watch for. What is she recording?"
+        choices:
+          - An indicator of compromise
+          - A zone transfer
+          - A WHOIS response
+          - An SOA record
+        answer: 0
+        explanation: Malicious URLs or domain names associated with botnet command-and-control servers are common IoCs.
+      - id: osint-ioc-ident
+        kind: identification
+        format: typed
+        prompt: "A technical artifact or observable event that suggests a cyberattack is imminent or in progress, or that a compromise may already have occurred, abbreviated IoC. What is the full term?"
+        answers: [indicator of compromise, an indicator of compromise, IoC, IOC, indicators of compromise]
+        explanation: The Wikipedia overview defines the indicator of compromise in these terms.

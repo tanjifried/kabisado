@@ -1,0 +1,860 @@
+concepts:
+  # ---------------- Denial of service ----------------
+  - id: atk-dos
+    title: Denial-of-service (DoS) attack
+    source: wiki-dos#Overview
+    variants:
+      - id: atk-dos-def
+        kind: definition
+        format: mcq
+        prompt: Which describes a **denial-of-service attack**?
+        choices:
+          - A cyberattack in which the perpetrator seeks to make a machine or network resource unavailable to its intended users
+          - A technique in which an attacker sends spoofed messages onto a LAN to associate their MAC address with another host's IP address
+          - A scenario where an attacker secretly relays and possibly alters communications between two parties
+          - A form of hacking in which corrupt data is introduced into a DNS resolver's cache
+        answer: 0
+        explanation: A DoS attack tries to make a resource unavailable to its intended users, typically by flooding it with superfluous requests. The ARP and DNS options describe spoofing attacks.
+      - id: atk-dos-sit
+        kind: situational
+        format: mcq
+        prompt: At 09:12 the shop server `198.51.100.20` becomes unreachable. Logs show about 40,000 superfluous requests per minute, every one from the single address `203.0.113.77`. Which attack, in the sources' classification, is this?
+        choices:
+          - Denial of service (DoS)
+          - Distributed denial of service (DDoS)
+          - Reflected attack (DRDoS)
+          - ARP spoofing
+        answer: 0
+        explanation: "An attack mounted from a single host is classified as a DoS attack. It becomes a DDoS only when many systems attack simultaneously."
+      - id: atk-dos-ident
+        kind: identification
+        format: typed
+        prompt: "A cyberattack in which the perpetrator seeks to make a machine or network resource unavailable to its intended users by temporarily or indefinitely disrupting services of a host connected to a network. Name the attack (or its abbreviation)."
+        answers: [denial-of-service, denial of service, denial-of-service attack, denial of service attack, DoS, DoS attack]
+        explanation: That is the Wikipedia definition of a denial-of-service (DoS) attack.
+
+  - id: atk-ddos
+    title: Distributed DoS (DDoS)
+    source: wiki-dos#Overview
+    variants:
+      - id: atk-ddos-def
+        kind: definition
+        format: mcq
+        prompt: What distinguishes a **distributed denial-of-service attack**?
+        choices:
+          - The incoming traffic flooding the victim originates from many different sources
+          - The attacker sends forged requests so that replies flood the target
+          - A flood of SYN packets leaves half-open connections on a server
+          - Spoofed replies overwrite entries in a host's address cache
+        answer: 0
+        explanation: In a DDoS the flood originates from many sources, so blocking a single source is insufficient. The reflected-attack option is a form of DDoS, but it is defined by forged source addresses.
+      - id: atk-ddos-sit
+        kind: situational
+        format: mcq
+        prompt: "The ticketing site `tickets.example.org` is flooded with requests. Analysts trace them to about 900 CCTV cameras on many different networks, each sending a modest stream. Blocking any single source address barely helps. Which attack is this?"
+        choices:
+          - Distributed denial of service (DDoS)
+          - Denial of service from a single host (DoS)
+          - ARP spoofing
+          - Man-in-the-middle
+        answer: 0
+        explanation: Multiple systems flooding one target is a DDoS. An attack from a single host would be a plain DoS, and blocking its one source would work.
+      - id: atk-ddos-app
+        kind: application
+        format: order
+        prompt: Order the layers of a **Stacheldraht**-style DDoS, from the attacker to the victim.
+        items:
+          - The attacker uses a client program
+          - The client connects to handlers, which are compromised systems
+          - The handlers issue commands to the zombie agents
+          - The zombie agents carry out the attack on the victim
+        explanation: "The attacker uses a client program to connect to handlers, which issue commands to the zombie agents, which in turn facilitate the DDoS attack."
+        source: wiki-dos#Distributed DoS attack
+
+  - id: atk-dos-signs
+    title: Signs of a DoS attack
+    source: wiki-dos#Symptoms
+    variants:
+      - id: atk-dos-signs-def
+        kind: definition
+        format: mcq
+        prompt: Which list gives the symptoms of a DoS attack identified by US-CERT?
+        choices:
+          - Unusually slow network performance, unavailability of a particular website, or inability to access any website
+          - Several IP addresses associated with one MAC address, or an ARP entry that changes
+          - A DNS server returning an incorrect IP address, or a server certificate that changed recently
+          - A full backlog of half-open connections with all established connections broken
+        answer: 0
+        explanation: These three symptoms are the US-CERT list. The other choices mix in signs of ARP spoofing, DNS spoofing or MITM, or misstate the SYN flood.
+      - id: atk-dos-signs-sit
+        kind: situational
+        format: mcq
+        prompt: "Staff at the Denver office report that files open very slowly and `portal.example.com` will not load. The monitoring dashboard shows millions of superfluous requests per minute arriving at the web server `192.0.2.80`. No user has been sent to a wrong site. Which attack do these signs point to?"
+        choices:
+          - Denial of service
+          - DNS spoofing
+          - Man-in-the-middle
+          - ARP spoofing
+        answer: 0
+        explanation: Slow performance and an unavailable site, together with a flood of superfluous requests, are DoS signs. DNS spoofing would send users to a wrong site instead.
+      - id: atk-dos-signs-app
+        kind: application
+        format: multi
+        prompt: Which three are DoS symptoms identified by US-CERT? (Choose three.)
+        choices:
+          - Unusually slow network performance when opening files or accessing websites
+          - Unavailability of a particular website
+          - Inability to access any website
+          - A notification that an ARP entry has changed
+          - A server certificate that has been changed recently
+        answers: [0, 1, 2]
+        explanation: US-CERT lists slow performance, an unavailable website and inability to access any website. ARP-entry changes belong to ARP spoofing detection and certificate changes to MITM forensics.
+  - id: atk-reflected
+    title: Reflected attack (DRDoS)
+    source: wiki-dos#Reflected attack
+    variants:
+      - id: atk-reflected-def
+        kind: definition
+        format: mcq
+        prompt: What is a **reflected attack**?
+        choices:
+          - Forged requests are sent to many computers that reply, with the source address set to the victim so the replies flood the target
+          - Many compromised hosts flood the target directly from their own addresses
+          - A flood of SYN segments from addresses that never answer the SYN-ACKs
+          - A forged DNS response that makes a resolver cache a false address
+        answer: 0
+        explanation: In a reflected attack the source address is spoofed to be the victim's, so the replies from many computers all go to the target. A plain DDoS has bots sending directly.
+      - id: atk-reflected-sit
+        kind: situational
+        format: mcq
+        prompt: "An attacker sends echo requests whose source address is forged as the victim `198.51.100.9` to the broadcast address of a misconfigured network, `203.0.113.255`. Dozens of hosts there reply, and all the replies arrive at `198.51.100.9`. Which attack is this?"
+        choices:
+          - Reflected attack
+          - SYN flood
+          - ARP spoofing
+          - DNS spoofing
+        answer: 0
+        explanation: The forged source address makes the replies go to the victim, which is the defining feature of a reflected attack. A SYN flood leaves half-open connections rather than reflected replies.
+      - id: atk-reflected-ident
+        kind: identification
+        format: typed
+        prompt: "A form of DDoS in which forged requests with the victim's source address are sent to a very large number of computers that reply to the requests. Give its abbreviation or name."
+        answers: [DRDoS, distributed reflective denial-of-service, distributed reflective denial of service, distributed reflective denial-of-service attack, reflected attack, reflected DDoS]
+        explanation: The source calls this the reflected attack form, sometimes called a distributed reflective denial-of-service (DRDoS) attack.
+
+  - id: atk-dos-defences
+    title: Blackholing, sinkholing and upstream filtering
+    source: wiki-dos#Blackholing and sinkholing
+    variants:
+      - id: atk-dos-defences-def
+        kind: definition
+        format: mcq
+        prompt: What is **blackhole routing**?
+        choices:
+          - All traffic to the attacked DNS or IP address is sent to a black hole (a null interface or a non-existent server)
+          - All traffic destined to the victim is diverted through a cleaning center that passes only legitimate traffic
+          - Traffic is routed to a valid IP address that analyzes it and rejects bad packets
+          - Incoming UDP traffic on a vulnerable port is blocked at the firewall
+        answer: 0
+        explanation: Blackhole routing sends the attacked address's traffic to a null interface or non-existent server. The sinkhole option is the closest wrong choice, since a sinkhole analyzes traffic rather than discarding it.
+      - id: atk-dos-defences-sit
+        kind: situational
+        format: mcq
+        prompt: "Under a heavy flood aimed at `203.0.113.10`, the ISP's operators configure their routers so that every packet addressed to that IP goes to a null interface, protecting the rest of the network. Which defence is this?"
+        choices:
+          - Blackhole routing
+          - Upstream filtering
+          - DNS sinkhole
+          - Blocking vulnerable ports
+        answer: 0
+        explanation: Sending all traffic for the attacked address to a null interface is blackhole routing. Upstream filtering would pass the clean traffic on, and a sinkhole would analyze rather than discard.
+      - id: atk-dos-defences-app
+        kind: application
+        format: match
+        prompt: Match each DoS defence to its description.
+        tiles:
+          - Upstream filtering
+          - Blackhole routing
+          - DNS sinkhole
+          - Reducing the SYN-RECEIVED timer
+        targets:
+          - label: Traffic is diverted through a cleaning or scrubbing center, which passes only legitimate traffic to the victim
+            answer: 0
+          - label: All traffic to the attacked address is sent to a null interface or non-existent server
+            answer: 1
+          - label: Traffic is routed to a valid IP address that analyzes it and rejects bad packets
+            answer: 2
+        explanation: These three descriptions come from the DoS defence list. Reducing the SYN-RECEIVED timer is a SYN flood tactic, not one of these.
+        source: wiki-dos#Upstream filtering
+
+  # ---------------- SYN flooding ----------------
+  - id: atk-syn-flood
+    title: TCP SYN flooding
+    source: rfc4987#1 Introduction
+    variants:
+      - id: atk-syn-flood-def
+        kind: definition
+        format: mcq
+        prompt: What is the **SYN flooding attack**?
+        choices:
+          - A denial-of-service method that makes a host retain state for bogus half-connections until none are left for legitimate ones
+          - A technique that associates the attacker's MAC address with another host's IP address
+          - A scenario where an attacker secretly relays communications between two parties
+          - A method that sends forged requests so replies from many computers flood the victim
+        answer: 0
+        explanation: SYN flooding exploits the state TCP retains after receiving a SYN to a LISTEN port. The reflected attack also floods, but it does so with replies sent to a forged address.
+      - id: atk-syn-flood-sit
+        kind: situational
+        format: mcq
+        prompt: "The mail gateway `192.0.2.25` stops accepting new connections on port 25. Its connection table is full of entries waiting for a final reply, and the SYN-ACKs it sent to addresses like `203.0.113.4` and `203.0.113.5` are never answered. Which attack fits?"
+        choices:
+          - SYN flooding
+          - ARP spoofing
+          - DNS spoofing
+          - Man-in-the-middle
+        answer: 0
+        explanation: Bogus half-open connections from spoofed, unresponsive addresses fill the backlog, so legitimate requests are rejected. The other attacks do not leave half-open connections.
+      - id: atk-syn-flood-app
+        kind: application
+        format: order
+        prompt: Put the steps of a SYN flood in the order they occur.
+        items:
+          - A host sends a flood of TCP SYN packets, often with a forged sender address
+          - The server treats each as a connection request and spawns a half-open connection
+          - The server sends back a TCP SYN-ACK and waits for a response
+          - Because the sender address is forged, the response never comes
+          - The half-open connections exhaust the server's available connections, so legitimate requests go unanswered
+        explanation: This is the sequence described under "SYN flood". The spoofed sender is why the final ACK never arrives.
+        source: wiki-dos#SYN flood
+
+  - id: atk-syn-signs
+    title: Signs of a SYN flood
+    source: rfc4987#2.2 Theory of Operation
+    variants:
+      - id: atk-syn-signs-def
+        kind: definition
+        format: mcq
+        prompt: Which connections does a SYN flood prevent?
+        choices:
+          - Only the establishment of new incoming connections to the victim port
+          - Outgoing connection requests from the victim host
+          - Previously established connections to the victim port
+          - All traffic on the network segment
+        answer: 0
+        explanation: The attack is directed at a particular listening application, and does not impact outgoing connection requests or previously established connections to the victim port.
+      - id: atk-syn-signs-sit
+        kind: situational
+        format: mcq
+        prompt: "On `web01` (`198.51.100.30`) a client session to port 443 opened an hour ago still works, and the server can make outbound requests. But every new inbound connection to port 443 times out. All the half-open entries come from one source address, `203.0.113.99`. Which attack is this?"
+        choices:
+          - SYN flooding
+          - Distributed denial of service
+          - ARP spoofing
+          - DNS spoofing
+        answer: 0
+        explanation: Only new incoming connections to the victim port fail, and a single source address for the spoofed SYNs is the easier-to-identify form. A DDoS describes many sources flooding a target, not this single-source, half-open pattern.
+      - id: atk-syn-signs-app
+        kind: application
+        format: multi
+        prompt: Which two statements about a SYN flood are given in RFC 4987? (Choose two.)
+        choices:
+          - The attack exhausts the backlog of half-open connections associated with a port number
+          - Using one source address for all spoofed SYNs makes the segments somewhat easier to identify and filter
+          - Previously established connections to the victim port are dropped
+          - The attack is directed at the whole network rather than at a listening application
+        answers: [0, 1]
+        explanation: The attack targets a listening application's backlog, and a single source address makes it easier to identify. It blocks only new incoming connections and does not hit the whole network.
+  - id: atk-syn-filtering
+    title: Filtering against spoofed SYNs
+    source: rfc4987#3.1 Filtering
+    variants:
+      - id: atk-syn-filtering-def
+        kind: definition
+        format: mcq
+        prompt: Why is **filtering** an effective defence against SYN flooding, according to RFC 4987?
+        choices:
+          - Without an army of controlled hosts the attack needs spoofed source IP addresses, and filtering removes that ability without modifying TCP
+          - It shortens the time half-open connections stay in the backlog
+          - It allocates no state at all for connections in SYN-RECEIVED
+          - It moves connection establishment onto a screening proxy
+        answer: 0
+        explanation: Filtering removes the attacker's ability to send spoofed IP packets. The other choices are the SYN-RECEIVED timer, SYN cookies and firewall/proxy defences.
+      - id: atk-syn-filtering-sit
+        kind: situational
+        format: mcq
+        prompt: "An ISP edge router drops any packet from customer `203.0.113.0/24` whose source address is outside that prefix. The ISP's goal is to stop its customers launching SYN floods with forged addresses. Which defence is this?"
+        choices:
+          - Filtering
+          - SYN cache
+          - SYN cookies
+          - Recycling the oldest half-open TCB
+        answer: 0
+        explanation: Packet filtering on IP addresses removes the ability to send spoofed packets. The other options are host-side defences that do not remove spoofing.
+      - id: atk-syn-filtering-ident
+        kind: identification
+        format: typed
+        prompt: "Filtering inbound traffic is known as ____ filtering. (One word.)"
+        answers: [ingress, ingress filtering]
+        explanation: NIST SP 800-41 says that filtering inbound traffic is ingress filtering, and filtering outgoing traffic is egress filtering.
+        source: nist-sp800-41r1#Page 13
+
+  - id: atk-syn-cache
+    title: SYN cache
+    source: rfc4987#3.5 SYN Cache
+    variants:
+      - id: atk-syn-cache-def
+        kind: definition
+        format: mcq
+        prompt: What is the **SYN cache** defence?
+        choices:
+          - It minimizes the state a SYN allocates by not immediately allocating a full TCB, delaying full allocation until the connection is fully established
+          - It allocates no state at all for SYN-RECEIVED connections and encodes it in the SYN-ACK sequence number
+          - It lets incoming SYNs overwrite the oldest half-open TCB once the backlog is exhausted
+          - It increases the backlog so more half-open connections can be held
+        answer: 0
+        explanation: The SYN cache delays full state allocation. SYN cookies are the closest wrong choice, as they keep no state at all.
+      - id: atk-syn-cache-sit
+        kind: situational
+        format: mcq
+        prompt: "A host hashes secret bits together with each SYN's IP addresses and ports to choose a slot in a global hash table, and stores only a small incomplete entry there. When one slot's bucket limit is reached, the oldest entry in that bucket is dropped. Which defence is this?"
+        choices:
+          - SYN cache
+          - SYN cookies
+          - Increasing the backlog
+          - Reducing the SYN-RECEIVED timer
+        answer: 0
+        explanation: A hashed global table with a bucket limit is the SYN cache. SYN cookies store nothing for the half-open connection.
+      - id: atk-syn-cache-ident
+        kind: identification
+        format: typed
+        prompt: "A defence where secret bits are hashed with a segment's IP addresses and TCP ports to place the incomplete TCB in a global hash table, bounding both CPU time and memory. Name it (two words)."
+        answers: [SYN cache, the SYN cache]
+        explanation: The secret bits prevent an attacker from targeting specific hash values, which is why the SYN cache bounds CPU time and memory.
+
+  - id: atk-syn-cookies
+    title: SYN cookies
+    source: rfc4987#3.6 SYN Cookies
+    variants:
+      - id: atk-syn-cookies-def
+        kind: definition
+        format: mcq
+        prompt: What are **SYN cookies**?
+        choices:
+          - A defence that allocates no state at all for connections in SYN-RECEIVED, encoding it into the sequence number sent on the SYN-ACK
+          - A defence that delays full TCB allocation by storing an incomplete entry in a hashed table
+          - A defence that screens connection attempts at a firewall and proxies them to the host
+          - A defence that shortens the lifetime of half-open connections
+        answer: 0
+        explanation: SYN cookies encode the needed state in the SYN-ACK sequence number. The SYN cache still stores an incomplete TCB.
+      - id: atk-syn-cookies-sit
+        kind: situational
+        format: mcq
+        prompt: "During a flood, the kernel of `app02` keeps nothing in memory for new SYNs. It sends SYN-ACKs whose sequence numbers encode the connection details, and rebuilds the connection only if the returning ACK carries a valid acknowledgement number. Which defence is this?"
+        choices:
+          - SYN cookies
+          - SYN cache
+          - Recycling the oldest half-open TCB
+          - Filtering
+        answer: 0
+        explanation: Reconstructing state from the acknowledgement number of the handshake-completing ACK is the SYN cookie technique. A SYN cache would keep an incomplete entry.
+      - id: atk-syn-cookies-app
+        kind: application
+        format: multi
+        prompt: Which two are drawbacks of SYN cookies named in RFC 4987? (Choose two.)
+        choices:
+          - Commonly implemented schemes are incompatible with some TCP options
+          - Application data piggybacked on the SYN segment is not handled
+          - The data structures do not scale past backlogs of a few hundred
+          - They can prevent some legitimate connections from becoming fully established because of a shorter timer
+        answers: [0, 1]
+        explanation: RFC 4987 lists incompatibility with some TCP options and not handling data on the SYN. The other two are drawbacks of larger backlogs and shorter SYN-RECEIVED timers.
+
+  - id: atk-syn-weak
+    title: Weak SYN flood defences
+    source: rfc4987#3.3 Reducing SYN-RECEIVED Timer
+    variants:
+      - id: atk-syn-weak-def
+        kind: definition
+        format: mcq
+        prompt: What does the SYN flood defence of **recycling the oldest half-open TCB** do?
+        choices:
+          - Once the entire backlog is exhausted, it allows incoming SYNs to overwrite the oldest half-open entry
+          - It shortens the timeout between receiving a SYN and reaping the TCB created for it
+          - It uses a larger backlog so more half-open connections can be held
+          - It delays full state allocation until the connection has been fully established
+        answer: 0
+        explanation: Recycling the oldest half-open TCB can fail when the attacking packet rate is high or the backlog small, so RFC 4987 says it is not robust. Reducing the timer instead shortens how long TCBs live.
+        source: rfc4987#3.4 Recycling the Oldest Half-Open TCB
+      - id: atk-syn-weak-sit
+        kind: situational
+        format: mcq
+        prompt: "To cope with a flood, an admin cuts the lifetime of half-open entries on `srv-a` from 75 seconds to a few seconds. Some slow but legitimate clients now fail to connect, and the attacker simply sends SYN barrages more often. Which defence is this?"
+        choices:
+          - Reducing the SYN-RECEIVED timer
+          - Recycling the oldest half-open TCB
+          - Increasing the backlog
+          - SYN cookies
+        answer: 0
+        explanation: Reducing the timer can stop some legitimate connections from establishing, and the attacker only needs to raise the barrage frequency proportionally.
+        source: rfc4987#3.3 Reducing SYN-RECEIVED Timer
+      - id: atk-syn-weak-app
+        kind: application
+        format: match
+        prompt: Match each SYN flood defence to the weakness RFC 4987 gives for it.
+        tiles:
+          - Increasing the backlog
+          - Reducing the SYN-RECEIVED timer
+          - Recycling the oldest half-open TCB
+          - Filtering
+        targets:
+          - label: The implementation was not designed to scale past a few hundred, and its data structures are inefficient with larger backlogs
+            answer: 0
+          - label: Can prevent some legitimate connections from establishing, and the attacker only raises the barrage frequency proportionally
+            answer: 1
+          - label: Can fail when the attacking packet rate is high or the backlog is small
+            answer: 2
+        explanation: Each weakness is stated in RFC 4987 sections 3.2 to 3.4. Filtering is perfectly effective where applied; its limit is that global deployment is not guaranteed.
+        source: rfc4987#3.2 Increasing Backlog
+
+  # ---------------- ARP spoofing ----------------
+  - id: atk-arp-spoofing
+    title: ARP spoofing
+    source: wiki-arp-spoofing#Overview
+    variants:
+      - id: atk-arp-spoofing-def
+        kind: definition
+        format: mcq
+        prompt: What is **ARP spoofing**?
+        choices:
+          - A technique by which an attacker sends spoofed ARP messages onto a LAN, generally to associate their MAC address with the IP address of another host
+          - A form of hacking in which corrupt data is introduced into a DNS resolver's cache
+          - A denial-of-service method that exhausts the backlog of half-open connections
+          - A scenario where an attacker relays communications between two parties who believe they talk directly
+        answer: 0
+        explanation: ARP spoofing sends spoofed ARP messages so traffic meant for one IP address goes to the attacker. The MITM option is something it can enable, not its definition.
+      - id: atk-arp-spoofing-sit
+        kind: situational
+        format: mcq
+        prompt: "On the office LAN `10.0.0.0/24`, workstations suddenly map the gateway `10.0.0.1` to the MAC address of the laptop at `10.0.0.77`. The laptop forwards everything to the real gateway while copying it. The attacker has no access beyond this segment. Which attack is this?"
+        choices:
+          - ARP spoofing
+          - DNS spoofing
+          - SYN flooding
+          - Reflected attack
+        answer: 0
+        explanation: Associating the attacker's MAC with the gateway's IP on the local segment is ARP spoofing. DNS spoofing instead corrupts name-to-address records.
+      - id: atk-arp-spoofing-ident
+        kind: identification
+        format: typed
+        prompt: "A technique by which an attacker sends (spoofed) Address Resolution Protocol messages onto a local area network, generally to associate their own MAC address with the IP address of another host such as the default gateway. Name the attack."
+        answers: [ARP spoofing, ARP cache poisoning, ARP poisoning, ARP poison routing, ARP spoof]
+        explanation: The source names it ARP spoofing, also ARP cache poisoning or ARP poison routing.
+
+  - id: atk-arp-weakness
+    title: Why ARP spoofing works
+    source: wiki-arp-spoofing#ARP vulnerabilities
+    variants:
+      - id: atk-arp-weakness-def
+        kind: definition
+        format: mcq
+        prompt: Which behaviour of ARP is the vulnerability that allows ARP spoofing?
+        choices:
+          - There is no method by which a host can authenticate the peer from which a packet originated
+          - A server keeps state for every SYN it receives
+          - A resolver caches records it received for names it never asked about
+          - Only the server is authenticated in most connections
+        answer: 0
+        explanation: ARP has no authentication of the sender, and hosts cache any reply. The other choices are properties of SYN handling, DNS caching and TLS.
+      - id: atk-arp-weakness-sit
+        kind: situational
+        format: mcq
+        prompt: "Host `10.0.0.15` never sent an ARP request, yet an ARP reply from `10.0.0.77` arrives. The host stores it, overwriting an unexpired entry for `10.0.0.1`. Which property of ARP made this possible?"
+        choices:
+          - ARP is stateless and hosts cache any reply they receive
+          - ARP replies are signed with a certificate
+          - ARP requires a three-way handshake before caching
+          - ARP caches only replies to requests that the host sent
+        answer: 0
+        explanation: Hosts cache any ARP reply regardless of whether they requested it, and unexpired entries are overwritten. The last choice states the opposite.
+      - id: atk-arp-weakness-app
+        kind: application
+        format: multi
+        prompt: Which two statements about ARP are given in the source? (Choose two.)
+        choices:
+          - ARP is a stateless protocol
+          - An unexpired cache entry can be overwritten by a new ARP reply
+          - Hosts cache an ARP reply only if they requested it
+          - ARP lets a host authenticate the peer that sent a packet
+        answers: [0, 1]
+        explanation: ARP is stateless and new replies overwrite even unexpired entries. Hosts cache any reply, even unrequested ones, and ARP has no authentication method.
+  - id: atk-arp-signs
+    title: Signs of ARP spoofing
+    source: wiki-arp-spoofing#Detection and prevention software
+    variants:
+      - id: atk-arp-signs-def
+        kind: definition
+        format: mcq
+        prompt: Which observation may indicate an ARP spoof attack, although it has legitimate uses?
+        choices:
+          - Multiple IP addresses associated with a single MAC address
+          - A server certificate that was changed recently
+          - A backlog full of half-open connections
+          - Unusually slow network performance
+        answer: 0
+        explanation: Several IP addresses tied to one MAC address may indicate ARP spoofing. The other choices are signs of MITM, SYN flooding and DoS.
+      - id: atk-arp-signs-sit
+        kind: situational
+        format: mcq
+        prompt: "A network engineer dumps the switch's ARP data on `10.0.0.0/24`. `10.0.0.1`, `10.0.0.45` and `10.0.0.46` all map to the same MAC address, `de:ad:be:ef:00:77`. No flood of traffic is visible. Which attack does this most suggest?"
+        choices:
+          - ARP spoofing
+          - DNS spoofing
+          - Denial of service by flooding
+          - SYN flooding
+        answer: 0
+        explanation: One MAC with several IP addresses is the cited sign of ARP spoofing. Flooding attacks would show traffic volume rather than address mappings.
+      - id: atk-arp-signs-app
+        kind: application
+        format: multi
+        prompt: Which two are named as ways to notice ARP spoofing? (Choose two.)
+        choices:
+          - Several IP addresses associated with a single MAC address
+          - A notification sent when an ARP entry changes
+          - A certificate that is self signed
+          - A backlog full of bogus half-open connections
+        answers: [0, 1]
+        explanation: The source names multiple IP addresses on one MAC and a passive listener that notifies when an ARP entry changes. The others belong to MITM and SYN flood.
+
+  - id: atk-arp-defences
+    title: ARP spoofing defences
+    source: wiki-arp-spoofing#Static ARP entries
+    variants:
+      - id: atk-arp-defences-def
+        kind: definition
+        format: mcq
+        prompt: What are **static ARP entries** as a defence?
+        choices:
+          - Static, read-only entries for critical services in a host's ARP cache, so hosts need not send ARP requests for them
+          - Software that cross-checks ARP responses and blocks uncertified ones
+          - Digital signatures that determine the authenticity of DNS data
+          - Hashed secret bits that choose where an incomplete connection is stored
+        answer: 0
+        explanation: Static read-only entries are the simplest form of certification. The cross-checking option is detection and prevention software.
+      - id: atk-arp-defences-sit
+        kind: situational
+        format: mcq
+        prompt: "A switch vendor adds a feature: it cross-checks each ARP response against the DHCP server's records and blocks responses it cannot certify. Which defence is this?"
+        choices:
+          - Detection and prevention software
+          - Static ARP entries
+          - DNSSEC
+          - SYN cookies
+        answer: 0
+        explanation: Detection software generally relies on certification or cross-checking of ARP responses, may integrate with the DHCP server, and may sit in Ethernet switches. Static entries are fixed by hand.
+        source: wiki-arp-spoofing#Detection and prevention software
+      - id: atk-arp-defences-app
+        kind: application
+        format: typed
+        prompt: "An admin sets static ARP entries so that every one of the 50 machines on a LAN has an entry for every other machine. Using the source's formula of n^2 - n, how many ARP entries must be configured in total? (A number.)"
+        answers: ["2450"]
+        explanation: With n = 50, n^2 - n = 2500 - 50 = 2450 (49 entries on each of 50 machines). This is why static entries do not scale to large networks.
+
+  # ---------------- DNS spoofing ----------------
+  - id: atk-dns-spoofing
+    title: DNS spoofing
+    source: wiki-dns-spoofing#Overview
+    variants:
+      - id: atk-dns-spoofing-def
+        kind: definition
+        format: mcq
+        prompt: What is **DNS spoofing**?
+        choices:
+          - Corrupt DNS data introduced into a resolver's cache, so the name server returns an incorrect result record and traffic is diverted
+          - Spoofed ARP messages that associate an attacker's MAC address with another host's IP address
+          - A flood of TCP SYN packets that fills a server's connection backlog
+          - An attacker secretly relaying messages between two parties who think they communicate directly
+        answer: 0
+        explanation: DNS spoofing (DNS cache poisoning) puts corrupt DNS data into the resolver's cache. The ARP option is its LAN-level counterpart for IP-to-MAC mappings.
+      - id: atk-dns-spoofing-sit
+        kind: situational
+        format: mcq
+        prompt: "The company resolver `10.1.1.53` caches a forged answer that maps `bank.example` to `203.0.113.99`. Every user of that resolver who types the bank's name now lands on a look-alike site run by the attacker. Their own machines' ARP tables are unchanged. Which attack is this?"
+        choices:
+          - DNS spoofing
+          - ARP spoofing
+          - Reflected attack
+          - SYN flooding
+        answer: 0
+        explanation: A false translation cached by the DNS server diverts traffic to the attacker's computer. No ARP mappings are involved.
+      - id: atk-dns-spoofing-ident
+        kind: identification
+        format: typed
+        prompt: "Corrupt Domain Name System data is introduced into the DNS resolver's cache, causing the name server to return an incorrect IP address. Name the attack (either of its two names)."
+        answers: [DNS spoofing, DNS cache poisoning, DNS poisoning, DNS spoof, cache poisoning]
+        explanation: The source says DNS spoofing is also referred to as DNS cache poisoning. A server that caches the false data is considered poisoned.
+
+  - id: atk-dns-variants
+    title: DNS cache poisoning variants
+    source: wiki-dns-spoofing#Variants
+    variants:
+      - id: atk-dns-variants-def
+        kind: definition
+        format: mcq
+        prompt: In the first variant of DNS cache poisoning, what does the attacker do?
+        choices:
+          - Redirects the name server of the attacker's domain to the name server of the target domain, and assigns that name server an address the attacker chooses
+          - Redirects the name server of an unrelated domain to an address the attacker specifies, in response to a query for the attacker's own domain
+          - Replaces a public key in transit and relays the substitute to the other party
+          - Floods the backlog with SYN segments from unresponsive addresses
+        answer: 0
+        explanation: The first variant redirects the attacker domain's name server to the target domain's name server. The second variant redirects an unrelated domain's NS record.
+        source: wiki-dns-spoofing#Redirect the target domain's name server
+      - id: atk-dns-variants-sit
+        kind: situational
+        format: mcq
+        prompt: "A resolver asks for `subdomain.attacker.example`. The reply has no answer, but its authority section says `attacker.example NS ns.target.example`, and its additional section gives an A record placing `ns.target.example` at the attacker's address. A vulnerable server caches the A record. Which variant is this?"
+        choices:
+          - Redirect the target domain's name server
+          - Redirect the NS record to another target domain
+          - Replace the server's key with the attacker's own
+          - Reply to a forged request with the victim's source address
+        answer: 0
+        explanation: The authority section assigns the attacker's domain an NS of ns.target.example, and the cached A record lets the attacker resolve the whole target.example domain.
+        source: wiki-dns-spoofing#Redirect the target domain's name server
+      - id: atk-dns-variants-app
+        kind: application
+        format: dropdown
+        prompt: Complete the description of the two variants.
+        template: "In the first variant the authority section names {{0}} as the NS of attacker.example; in the second it names {{1}} as the NS of target.example."
+        templateStyle: text
+        blanks:
+          - options: [ns.target.example, ns.attacker.example, w.x.y.z]
+            answer: 0
+          - options: [ns.target.example, ns.attacker.example, w.x.y.z]
+            answer: 1
+        explanation: In the first variant attacker.example is given NS ns.target.example, and in the second target.example is given NS ns.attacker.example. The address w.x.y.z is the attacker's IP, not a name server name.
+        source: wiki-dns-spoofing#Redirect the NS record to another target domain
+
+  - id: atk-dnssec
+    title: DNSSEC
+    source: wiki-dns-spoofing#Prevention and mitigation
+    variants:
+      - id: atk-dnssec-def
+        kind: definition
+        format: mcq
+        prompt: How does **DNSSEC** counter cache poisoning?
+        choices:
+          - It uses cryptographic digital signatures signed with a trusted public key certificate to determine the authenticity of data
+          - It sets static, read-only entries for critical services in a cache
+          - It encodes connection state into the sequence number of the SYN-ACK
+          - It diverts all traffic through a scrubbing center
+        answer: 0
+        explanation: DNSSEC authenticates DNS data with signatures. Static read-only entries are the ARP defence.
+      - id: atk-dnssec-sit
+        kind: situational
+        format: mcq
+        prompt: "The admins of `ns1.corp.example` want their resolver to check that every answer really came from an authoritative source, by verifying cryptographic signatures on DNS records. Which measure should they enable?"
+        choices:
+          - DNSSEC
+          - Static ARP entries
+          - SYN cache
+          - Blackhole routing
+        answer: 0
+        explanation: DNSSEC extends DNS with signatures to authenticate records. The other options are defences against ARP spoofing, SYN floods and DoS.
+      - id: atk-dnssec-ident
+        kind: identification
+        format: typed
+        prompt: "An extension of the DNS protocol that uses cryptographic digital signatures signed with a trusted public key certificate to determine the authenticity of data, and can counter cache poisoning attacks. Give its abbreviation."
+        answers: [DNSSEC, Secure DNS, DNS Security Extensions]
+        explanation: The source calls it Secure DNS (DNSSEC).
+
+  - id: atk-dns-mitigations
+    title: DNS spoofing mitigations
+    source: wiki-dns-spoofing#Prevention and mitigation
+    variants:
+      - id: atk-dns-mitigations-def
+        kind: definition
+        format: mcq
+        prompt: Which measure helps prevent many DNS cache poisoning attacks by being less trusting of other servers?
+        choices:
+          - Ignoring any returned DNS records that are not directly relevant to the query
+          - Increasing the backlog of half-open connections
+          - Setting static ARP entries on every host
+          - Authenticating only the server in each connection
+        answer: 0
+        explanation: Many attacks are prevented by ignoring records that are not directly relevant to the query. Source port randomization is another measure.
+      - id: atk-dns-mitigations-sit
+        kind: situational
+        format: mcq
+        prompt: "A resolver asks about `www.attacker.example`. The reply also carries an unrelated A record for `ns.target.example`. The updated name server software discards that unrelated record instead of caching it. Which measure is at work?"
+        choices:
+          - Ignoring records not directly relevant to the query
+          - DNSSEC signature validation
+          - Source port randomization
+          - End-to-end validation with TLS
+        answer: 0
+        explanation: Discarding records that are not directly relevant to the query is the measure the source describes. DNSSEC would instead check signatures.
+      - id: atk-dns-mitigations-app
+        kind: application
+        format: multi
+        prompt: Which two are named as ways to counter DNS race and cache poisoning attacks? (Choose two.)
+        choices:
+          - Source port randomization using cryptographically secure random numbers
+          - DNSSEC digital signatures
+          - Reducing the SYN-RECEIVED timer
+          - Static read-only ARP entries
+        answers: [0, 1]
+        explanation: Source port randomization and DNSSEC are both named. The other two are SYN flood and ARP spoofing defences.
+
+  # ---------------- Man in the middle ----------------
+  - id: atk-mitm
+    title: Man-in-the-middle (MITM)
+    source: wiki-mitm#Overview
+    variants:
+      - id: atk-mitm-def
+        kind: definition
+        format: mcq
+        prompt: What is a **man-in-the-middle (MITM) attack**?
+        choices:
+          - A scenario where an attacker secretly relays and possibly alters the communications between two parties who believe they are directly communicating with each other
+          - A technique where spoofed messages tie the attacker's MAC address to another host's IP address on a LAN
+          - A cyberattack that makes a resource unavailable to its intended users
+          - Corrupt data introduced into a resolver's cache so it returns an incorrect result
+        answer: 0
+        explanation: A MITM attacker relays, and may alter, messages between two parties who think they talk directly. ARP spoofing and DNS spoofing are listed as types that can fall into the MITM category.
+      - id: atk-mitm-sit
+        kind: situational
+        format: mcq
+        prompt: "At a cafe with an unencrypted Wi-Fi network, an attacker's laptop makes one connection to a customer's phone and another to the server `203.0.113.8`, then forwards messages between them. Both believe they are talking directly. Which attack is this?"
+        choices:
+          - Man-in-the-middle
+          - Distributed denial of service
+          - SYN flooding
+          - Reflected attack
+        answer: 0
+        explanation: Independent connections to each victim with relaying of messages is active eavesdropping, a form of MITM. Nothing is flooded or made unavailable.
+      - id: atk-mitm-ident
+        kind: identification
+        format: typed
+        prompt: "An attacker secretly relays and possibly alters the communications between two parties who believe they are directly communicating with each other. Name the attack (or its alternative name)."
+        answers: [man-in-the-middle, man in the middle, man-in-the-middle attack, man in the middle attack, MITM, MITM attack, on-path attack, on path attack]
+        explanation: The source calls it a man-in-the-middle (MITM) attack, or on-path attack.
+
+  - id: atk-mitm-steps
+    title: Key substitution by Mallory
+    source: wiki-mitm#Example
+    variants:
+      - id: atk-mitm-steps-def
+        kind: definition
+        format: mcq
+        prompt: In the Alice, Bob and Mallory example, which key does Alice use to encrypt her message?
+        choices:
+          - Mallory's key, which she believes is Bob's
+          - Bob's real key, received directly from Bob
+          - Her own key, which Mallory then replaces
+          - A key negotiated with a certificate authority
+        answer: 0
+        explanation: Mallory replaces Bob's key with her own and relays it to Alice as Bob's, so Alice's message can be decrypted by Mallory.
+      - id: atk-mitm-steps-sit
+        kind: situational
+        format: mcq
+        prompt: "Priya asks the file server `10.2.2.8` for its public key. An attacker on the path swaps in a key she controls. Priya encrypts a message with it, the attacker decrypts and reads it, re-encrypts it with the server's real key and forwards it. Which two goals does this serve, in the source's terms?"
+        choices:
+          - Breaking confidentiality, with the option to deliver false messages under the sender's guise (breaking non-repudiation)
+          - Exhausting the backlog of half-open connections, so that new users are refused
+          - Associating a MAC address with a gateway IP, so that traffic is redirected
+          - Caching a false translation, so that users reach another website
+        answer: 0
+        explanation: The source says Mallory eavesdrops (breaking confidentiality) and can deliver a false message to Bob under the guise of Alice (breaking non-repudiation).
+      - id: atk-mitm-steps-app
+        kind: application
+        format: order
+        prompt: Order the steps of the MITM key-substitution example.
+        items:
+          - Alice asks Bob for his key and Mallory intercepts the message
+          - Mallory relays the message to Bob, who cannot tell it is not from Alice
+          - Bob responds with his encryption key
+          - Mallory replaces Bob's key with her own and relays it to Alice as Bob's
+          - Alice encrypts a message with what she believes is Bob's key
+          - Mallory decrypts, reads and possibly modifies it, re-encrypts with Bob's key and forwards it
+        explanation: The attacker intercepts the request, swaps the key in the reply, then decrypts and re-encrypts the message in transit.
+
+  - id: atk-mitm-signs
+    title: Signs of MITM
+    source: wiki-mitm#Tamper detection
+    variants:
+      - id: atk-mitm-signs-def
+        kind: definition
+        format: mcq
+        prompt: How can latency examination reveal a MITM attack?
+        choices:
+          - A transaction that takes an abnormal length of time to reach the other party could indicate a third party inserting additional latency
+          - Several IP addresses appear tied to one MAC address
+          - Half-open connections pile up in the backlog
+          - A DNS server begins returning incorrect IP addresses
+        answer: 0
+        explanation: The source says abnormal transaction time may indicate a third party interfering, for example on long calculations such as hash functions. The other choices are signs of ARP spoofing, SYN flooding and DNS spoofing.
+      - id: atk-mitm-signs-sit
+        kind: situational
+        format: mcq
+        prompt: "Two partner systems normally complete a long hash-based exchange in about 12 seconds. Today the same exchange takes 41 seconds, although the rest of the network performs normally and no flood of requests is seen. Which attack does the abnormal delay point to?"
+        choices:
+          - Man-in-the-middle
+          - Denial of service
+          - SYN flooding
+          - DNS spoofing
+        answer: 0
+        explanation: An abnormal delay on one transaction between two parties can indicate a third party inserting latency. A DoS would slow the whole network or make resources unavailable.
+      - id: atk-mitm-signs-app
+        kind: application
+        format: multi
+        prompt: Which three items does the source list as evidence to analyze when investigating a suspected MITM attack? (Choose three.)
+        choices:
+          - Whether the server's certificate has been changed recently
+          - Whether the server's certificate is self signed
+          - Whether other clients elsewhere on the Internet received the same certificate
+          - Whether several IP addresses map to one MAC address
+          - Whether the half-open backlog is full
+          - Whether the network is unusually slow
+        answers: [0, 1, 2]
+        explanation: These certificate checks are in the forensic list. The others are signs of ARP spoofing, SYN flooding and DoS.
+        source: wiki-mitm#Forensic analysis
+
+  - id: atk-mitm-defences
+    title: MITM defences
+    source: wiki-mitm#Defense and detection
+    variants:
+      - id: atk-mitm-defences-def
+        kind: definition
+        format: mcq
+        prompt: By which two means can MITM attacks be prevented or detected?
+        choices:
+          - Authentication and tamper detection
+          - Filtering and recycling half-open entries
+          - Static entries and port randomization
+          - Blackholing and sinkholing
+        answer: 0
+        explanation: The source says authentication and tamper detection. Authentication gives certainty about the source, whereas tamper detection only shows evidence of alteration.
+      - id: atk-mitm-defences-sit
+        kind: situational
+        format: mcq
+        prompt: "A client `10.0.0.9` opens TLS connections to `vpn.example.com`. Only the server proves its identity, so an attacker can still impersonate the client. The team wants both the server and the client to validate each other, ending the session if either check fails. What should they use?"
+        choices:
+          - Mutual authentication
+          - Latency examination
+          - DNSSEC
+          - Static ARP entries
+        answer: 0
+        explanation: Mutual authentication covers both ends of a MITM attack. The default of most connections is to authenticate only the server, so attacks can still occur.
+        source: wiki-mitm#Authentication
+      - id: atk-mitm-defences-app
+        kind: application
+        format: multi
+        prompt: Which two measures does the source list under tamper detection? (Choose two.)
+        choices:
+          - Latency examination of transaction times
+          - Quantum cryptography, in theory, using the no-cloning theorem
+          - Certificates issued and verified by a trusted certificate authority
+          - Mutual authentication of server and client
+        answers: [0, 1]
+        explanation: Latency examination and quantum cryptography are listed under tamper detection. Certificates and mutual authentication are under authentication.

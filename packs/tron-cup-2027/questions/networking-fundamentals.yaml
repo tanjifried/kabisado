@@ -1,0 +1,2206 @@
+concepts:
+  # ---------------------------------------------------------------- OSI
+  - id: net-osi-layers
+    title: The seven OSI layers
+    source: "osi-model#Layer architecture"
+    variants:
+      - id: net-osi-layers-def
+        kind: definition
+        format: mcq
+        prompt: Which list gives the OSI layers in order from layer 1 up to layer 7?
+        choices:
+          - "Physical, Network, Data link, Transport, Session, Presentation, Application"
+          - "Physical, Data link, Network, Transport, Session, Presentation, Application"
+          - "Physical, Data link, Network, Transport, Presentation, Session, Application"
+          - "Application, Presentation, Session, Transport, Network, Data link, Physical"
+        answer: 1
+        explanation: "Layer 1 is Physical, then Data link, Network, Transport, Session, Presentation and Application at layer 7. The last choice is the same layers listed from layer 7 down."
+      - id: net-osi-layers-sit
+        kind: situational
+        format: mcq
+        prompt: A technician traces an intermittent link fault to incorrect media termination and EMI noise on a cable run. Which OSI layer is the problem at?
+        choices:
+          - Physical
+          - Data link
+          - Network
+          - Transport
+        answer: 0
+        explanation: "Common physical layer problems are often related to incorrect media termination, EMI or noise interference, and misconfigured NICs and hubs. The data link layer deals with frames between directly connected nodes."
+        source: "osi-model#Layer 1: Physical layer"
+      - id: net-osi-layers-app
+        kind: application
+        format: order
+        prompt: Put the OSI layers in order from layer 7 down to layer 1.
+        items:
+          - Application
+          - Presentation
+          - Session
+          - Transport
+          - Network
+          - Data link
+          - Physical
+        explanation: "Layer 7 is Application and layer 1 is Physical; Session sits above Transport and Presentation sits between Session and Application."
+
+  - id: net-osi-pdu
+    title: PDU names by OSI layer
+    source: "osi-model#Layer architecture"
+    variants:
+      - id: net-osi-pdu-def
+        kind: definition
+        format: mcq
+        prompt: What is the protocol data unit (PDU) at the OSI Data link layer called?
+        choices:
+          - Segment
+          - Packet
+          - Frame
+          - Bit
+        answer: 2
+        explanation: "The Data link layer PDU is the frame. Segment is the transport layer PDU, packet or datagram the network layer PDU, and bit the physical layer PDU."
+      - id: net-osi-pdu-sit
+        kind: situational
+        format: mcq
+        prompt: A sender's TCP stack divides a long data stream into smaller chunks so each fits within the maximum transmission unit. What are these chunks called?
+        choices:
+          - Frames
+          - Segments
+          - Bits
+          - Datagrams
+        answer: 1
+        explanation: "The transport layer breaks long streams into smaller chunks called segments. Frames belong to the data link layer."
+        source: "osi-model#Layer 4: Transport layer"
+      - id: net-osi-pdu-app
+        kind: application
+        format: match
+        prompt: Match each OSI layer to its PDU.
+        tiles:
+          - Bit, Symbol
+          - Frame
+          - Segment
+          - Data
+          - Packet, Datagram
+        targets:
+          - label: Physical
+            answer: 0
+          - label: Data link
+            answer: 1
+          - label: Transport
+            answer: 2
+          - label: Application
+            answer: 3
+        explanation: "Physical uses bits or symbols, Data link uses frames, Transport uses segments and Application uses data. Packet or datagram belongs to the Network layer, which is not a target here."
+
+  - id: net-osi-encapsulation
+    title: PDU, SDU and encapsulation
+    source: "osi-model#Definitions"
+    variants:
+      - id: net-osi-encapsulation-def
+        kind: definition
+        format: mcq
+        prompt: In the OSI model, what is a service data unit (SDU)?
+        choices:
+          - The unit exchanged between two layer N peers by means of a layer N protocol
+          - The header or footer that a layer adds around its data
+          - The payload that a PDU contains, to which protocol-related headers or footers are added
+          - The raw bit stream sent over the physical medium
+        answer: 2
+        explanation: "Each PDU contains a payload, called the SDU, along with protocol-related headers or footers. The first choice describes the PDU itself."
+      - id: net-osi-encapsulation-sit
+        kind: situational
+        format: mcq
+        prompt: A frame arrives at Dana's workstation and travels up the stack toward the application. What happens at each layer on the way up?
+        choices:
+          - The layer adds its own header and passes the PDU upward
+          - The layer strips its header or footer and passes the SDU upward
+          - The layer converts the data back into a bit stream
+          - The layer passes the PDU upward unchanged
+        answer: 1
+        explanation: "At the receiving device the data passes from lowest to highest layer as a series of SDUs, successively stripped of each layer's header or footer. Adding headers happens on the sending side."
+      - id: net-osi-encapsulation-app
+        kind: application
+        format: order
+        prompt: Put the steps of OSI encapsulation on the sending device in order.
+        items:
+          - The data is composed at the topmost layer (layer N) into a PDU
+          - The PDU is passed to layer N-1, where it is known as the SDU
+          - At layer N-1 the SDU is concatenated with a header, a footer, or both, producing a layer N-1 PDU
+          - The process continues until the lowermost layer, from which the data is transmitted
+        explanation: "Each layer wraps the PDU from the layer above as its SDU and adds its own header or footer, until the lowest layer transmits the result."
+
+  - id: net-osi-layer-functions
+    title: Functions of the OSI layers
+    source: "osi-model#Layer architecture"
+    variants:
+      - id: net-osi-layer-functions-def
+        kind: definition
+        format: mcq
+        prompt: Which describes the OSI Data link layer?
+        choices:
+          - Structuring and managing a multi-node network, including addressing, routing and traffic control
+          - Transmission of data frames between two nodes connected by a physical layer
+          - Reliable transmission of data segments between points on a network, including segmentation, acknowledgement and multiplexing
+          - Managing communication sessions between two nodes
+        answer: 1
+        explanation: "The Data link layer transmits data frames between two nodes connected by a physical layer. The first choice is the Network layer and the third is the Transport layer."
+      - id: net-osi-layer-functions-sit
+        kind: situational
+        format: mcq
+        prompt: Priya's team needs a function that chooses a path for traffic toward a destination in another network, using destination addresses and possibly passing through intermediate nodes. Which OSI layer provides it?
+        choices:
+          - Data link
+          - Transport
+          - Network
+          - Session
+        answer: 2
+        explanation: "The Network layer covers addressing, routing and traffic control between multiple nodes and networks. The Data link layer only moves frames between directly connected nodes."
+        source: "osi-model#Layer 3: Network layer"
+      - id: net-osi-layer-functions-app
+        kind: application
+        format: match
+        prompt: Match each OSI layer to its function.
+        tiles:
+          - Translation of data between a networking service and an application, including character encoding, data compression and encryption/decryption
+          - Managing communication sessions, i.e. continuous exchange of information in the form of multiple back-and-forth transmissions between two nodes
+          - Reliable transmission of data segments between points on a network
+          - Transmission of data frames between two nodes connected by a physical layer
+          - High-level protocols such as for resource sharing or remote file access, e.g. HTTP
+          - Transmission and reception of raw bit streams over a physical medium
+        targets:
+          - label: Presentation
+            answer: 0
+          - label: Session
+            answer: 1
+          - label: Transport
+            answer: 2
+          - label: Data link
+            answer: 3
+          - label: Application
+            answer: 4
+        explanation: "Each description is taken from the layer table. The raw bit stream description belongs to the Physical layer, which is not a target."
+
+  - id: net-osi-transport
+    title: OSI transport layer
+    source: "osi-model#Layer 4: Transport layer"
+    variants:
+      - id: net-osi-transport-def
+        kind: definition
+        format: mcq
+        prompt: Which describes the OSI transport layer?
+        choices:
+          - Transferring variable-length data sequences from a source host to a destination host, from one application to another
+          - Transferring packets from one node to another connected in different networks
+          - Detecting and possibly correcting errors that occur in the physical layer
+          - Establishing data formatting and translation into a format specified by the application layer
+        answer: 0
+        explanation: "The transport layer moves data from one application to another across a network, and may be connection-oriented or connectionless. Packet transfer between networks is the network layer."
+      - id: net-osi-transport-sit
+        kind: situational
+        format: mcq
+        prompt: A documentation team must file TCP and UDP under one OSI layer, even though they were not developed under the OSI model. Which layer do they commonly go under?
+        choices:
+          - Network
+          - Session
+          - Transport
+          - Application
+        answer: 2
+        explanation: "TCP and UDP are commonly categorized as layer 4 protocols within OSI. IP is the network layer protocol."
+      - id: net-osi-transport-ident
+        kind: identification
+        format: typed
+        prompt: "The process of dividing data into smaller chunks to fit the maximum transmission unit is called ____ (an optional function of the transport layer)."
+        answers:
+          - segmentation
+        explanation: "The process of dividing data into segments is called segmentation, and it is an optional function of the transport layer."
+
+  # ---------------------------------------------------------------- TCP/IP
+  - id: net-tcpip-layers
+    title: The four TCP/IP layers
+    source: "tcpip-model#Key architectural principles"
+    variants:
+      - id: net-tcpip-layers-def
+        kind: definition
+        format: mcq
+        prompt: Which four abstraction layers do RFC 1122 and 1123 outline for the Internet protocol suite?
+        choices:
+          - Physical, network, transport, application
+          - Link, IP (internet), transport, application
+          - Link, internet, session, application
+          - Data link, network, transport, presentation
+        answer: 1
+        explanation: "The link layer, IP layer, transport layer and application layer. The suite has no separate session or presentation layer."
+        source: "tcpip-model#Overview"
+      - id: net-tcpip-layers-sit
+        kind: situational
+        format: mcq
+        prompt: A protocol operates only within the scope of the local network connection, where hosts communicate without any intervening routers. Which TCP/IP layer is it in?
+        choices:
+          - Internet
+          - Transport
+          - Application
+          - Link
+        answer: 3
+        explanation: "The link layer defines networking methods within the local link, which includes all hosts accessible without traversing a router. The internet layer exchanges datagrams across network boundaries."
+        source: "tcpip-model#Link layer"
+      - id: net-tcpip-layers-app
+        kind: application
+        format: order
+        prompt: Order the TCP/IP layers from lowest to highest.
+        items:
+          - Link
+          - Internet
+          - Transport
+          - Application
+        explanation: "The link layer is the lowest component layer of the suite and the application layer is the highest."
+
+  - id: net-tcpip-osi-map
+    title: Comparing TCP/IP with OSI
+    source: "osi-model#Comparison with TCP/IP model"
+    variants:
+      - id: net-tcpip-osi-map-def
+        kind: definition
+        format: mcq
+        prompt: The Internet application layer maps to which OSI layers?
+        choices:
+          - Application, presentation, and most of the session layer
+          - Application layer only
+          - Session and transport layers
+          - Presentation and data link layers
+        answer: 0
+        explanation: "The Internet application layer maps to the OSI application layer, presentation layer, and most of the session layer."
+      - id: net-tcpip-osi-map-sit
+        kind: situational
+        format: mcq
+        prompt: Lena is mapping an OSI diagram onto a TCP/IP stack. Where do the OSI session and presentation layers go?
+        choices:
+          - Into the TCP/IP transport layer
+          - Into the TCP/IP application layer
+          - Into the TCP/IP internet layer
+          - Into the TCP/IP link layer
+        answer: 1
+        explanation: "The session and presentation layers of OSI are considered included in the application layer of TCP/IP. TCP/IP defines no separate layers for them."
+        source: "tcpip-model#Comparison of TCP/IP and OSI layering"
+      - id: net-tcpip-osi-map-app
+        kind: application
+        format: match
+        prompt: Match each TCP/IP layer to its closest OSI counterpart.
+        tiles:
+          - Data link layer
+          - A subset of the network layer
+          - Transport layer
+          - Application, presentation and most of the session layers
+          - Presentation layer only
+        targets:
+          - label: Link
+            answer: 0
+          - label: Internet
+            answer: 1
+          - label: Transport
+            answer: 2
+          - label: Application
+            answer: 3
+        explanation: "The link layer corresponds to OSI Data link, the internet layer to a subset of OSI Network, and transport to transport. Presentation layer only is not a match for any target."
+
+  # ---------------------------------------------------------------- IPv4
+  - id: net-ipv4-address
+    title: IPv4 address structure
+    source: "rfc791#2.3 Function Description"
+    variants:
+      - id: net-ipv4-address-def
+        kind: definition
+        format: mcq
+        prompt: How does RFC 791 describe an internet (IPv4) address?
+        choices:
+          - Fixed length of six octets (48 bits), assigned to a network interface
+          - Fixed length of four octets (32 bits), beginning with a network number followed by a local address
+          - Fixed length of sixteen octets (128 bits), written in hexadecimal
+          - Two octets (16 bits) that identify a service on a host
+        answer: 1
+        explanation: "Addresses are fixed length of four octets (32 bits), a network number followed by the local address. Six octets is the Ethernet address length and 16 bits is a port."
+      - id: net-ipv4-address-sit
+        kind: situational
+        format: mcq
+        prompt: A vendor describes its original addressing scheme as using 32-bit addresses capable of identifying approximately four billion hosts. Which scheme is that?
+        choices:
+          - IPv6
+          - Ethernet MAC addressing
+          - TCP port numbering
+          - IPv4
+        answer: 3
+        explanation: "IPv4 uses a 32-bit IP address and can identify approximately four billion hosts. IPv6 uses 128-bit addresses."
+        source: "tcpip-model#Internet layer"
+      - id: net-ipv4-address-app
+        kind: application
+        format: typed
+        prompt: An IPv4 address is made of four octets. How many bits is that in total?
+        answers:
+          - "32"
+          - 32 bits
+          - thirty-two
+        explanation: "IPv4 addresses are four octets, or 32 bits."
+
+  - id: net-ipv4-classes
+    title: IPv4 address classes A, B and C
+    source: "rfc791#3.2 Discussion"
+    variants:
+      - id: net-ipv4-classes-def
+        kind: definition
+        format: mcq
+        prompt: In RFC 791, which describes a class B address?
+        choices:
+          - High order bit zero, 7 bits of network, 24 bits of local address
+          - High order bits one-zero, 14 bits of network, 16 bits of local address
+          - High order bits one-one-zero, 21 bits of network, 8 bits of local address
+          - High order bits one-one-one, an escape to extended addressing mode
+        answer: 1
+        explanation: "Class B starts with the bits 10, then 14 network bits and 16 local address bits. The first choice is class A and the third is class C."
+      - id: net-ipv4-classes-sit
+        kind: situational
+        format: mcq
+        prompt: A router sees an address whose first octet is 10110000 in binary. Under RFC 791, which class is it?
+        choices:
+          - Class A
+          - Class B
+          - Class C
+          - Escape to extended addressing mode
+        answer: 1
+        explanation: "The two high order bits are one-zero, which is class B. Class A begins with a single zero bit and class C with 110."
+      - id: net-ipv4-classes-app
+        kind: application
+        format: match
+        prompt: Match each class to its high order bits.
+        tiles:
+          - "0"
+          - "10"
+          - "110"
+          - "111"
+          - "01"
+        targets:
+          - label: Class A
+            answer: 0
+          - label: Class B
+            answer: 1
+          - label: Class C
+            answer: 2
+          - label: Escape to extended addressing mode
+            answer: 3
+        explanation: "Class A starts with 0, B with 10, C with 110, and 111 is the escape to extended addressing mode. No class starts with 01. RFC 4632 writes Class A as '00', which disagrees with RFC 791."
+
+  - id: net-ipv4-header
+    title: IPv4 TTL and Protocol fields
+    source: "rfc791#3.1 Internet Header Format"
+    variants:
+      - id: net-ipv4-header-def
+        kind: definition
+        format: mcq
+        prompt: What does the IPv4 Time to Live field indicate?
+        choices:
+          - The next level protocol used in the data portion of the datagram
+          - A checksum on the header only
+          - The maximum time the datagram is allowed to remain in the internet system
+          - The 32-bit address of the sender
+        answer: 2
+        explanation: "TTL is the maximum time the datagram may remain in the internet system, and it must be destroyed at zero. The first choice describes the Protocol field."
+      - id: net-ipv4-header-sit
+        kind: situational
+        format: mcq
+        prompt: A misconfigured pair of gateways forwards the same undeliverable datagram back and forth. Which header field makes sure it is eventually discarded?
+        choices:
+          - Protocol
+          - Header Checksum
+          - Source Address
+          - Time to Live
+        answer: 3
+        explanation: "Every module that processes a datagram must decrease the TTL by at least one, and a datagram with TTL zero must be destroyed, so undeliverable datagrams are discarded."
+      - id: net-ipv4-header-ident
+        kind: identification
+        format: typed
+        prompt: "The IPv4 header field that indicates the next level protocol used in the data portion of the datagram is the ____ field."
+        answers:
+          - Protocol
+          - Protocol field
+        explanation: "The Protocol field indicates the next level protocol used in the data portion of the datagram."
+
+  # ---------------------------------------------------------------- CIDR
+  - id: net-cidr-notation
+    title: CIDR prefix notation
+    source: "rfc4632#3.1 Basic Concept and Prefix Notation"
+    variants:
+      - id: net-cidr-notation-def
+        kind: definition
+        format: mcq
+        prompt: In CIDR notation such as 192.168.99.0/24, what does the number after the slash describe?
+        choices:
+          - The number of addresses in the block
+          - The number of hosts currently on the site
+          - The number of significant bits
+          - The number of octets in the network number
+        answer: 2
+        explanation: "The slash is followed by a decimal value between 0 and 32 that describes the number of significant bits. The number of addresses in the block is a power of two derived from it."
+      - id: net-cidr-notation-sit
+        kind: situational
+        format: mcq
+        prompt: An ISP assigns a branch office the block 192.168.99.0/24. How many of the 32 address bits form the network prefix?
+        choices:
+          - "8"
+          - "16"
+          - "24"
+          - "32"
+        answer: 2
+        explanation: "For 192.168.99.0/24 the most significant 24 bits are ones in the mask and the least significant 8 bits are zeros."
+      - id: net-cidr-notation-app
+        kind: application
+        format: dropdown
+        prompt: Complete the CIDR notation for the legacy networks.
+        template: "The legacy Class B network 172.16.0.0 (mask 255.255.0.0) is the prefix 172.16.0.0/{{0}}, and the legacy Class C network 192.168.99.0 is the prefix 192.168.99.0/{{1}}."
+        blanks:
+          - options: ["8", "16", "24"]
+            answer: 1
+          - options: ["16", "24", "32"]
+            answer: 1
+        explanation: "A /16 mask has 16 one bits and 16 zero bits (255.255.0.0), and a Class C network is a /24."
+
+  - id: net-cidr-block-sizes
+    title: CIDR block sizes
+    source: "rfc4632#3.1 Basic Concept and Prefix Notation"
+    variants:
+      - id: net-cidr-block-sizes-def
+        kind: definition
+        format: mcq
+        prompt: How many addresses are in a /24 block (the legacy Class C)?
+        choices:
+          - "128"
+          - "65536"
+          - "256"
+          - "16777216"
+        answer: 2
+        explanation: "A /24 has 256 addresses. A /16 (legacy Class B) has 65536 and a /8 (legacy Class A) has 16777216."
+      - id: net-cidr-block-sizes-sit
+        kind: situational
+        format: mcq
+        prompt: A network team needs a single block of at least 1000 addresses. Using the RFC 4632 table, which prefix gives the smallest block that still holds at least 1000 addresses?
+        choices:
+          - /24
+          - /23
+          - /22
+          - /21
+        answer: 2
+        explanation: "A /22 holds 1024 addresses. A /23 holds only 512, and a /21 holds 2048, which is larger than needed."
+      - id: net-cidr-block-sizes-app
+        kind: application
+        format: typed
+        prompt: How many addresses are in a /27 block?
+        answers:
+          - "32"
+          - 32 addresses
+        explanation: "In the RFC 4632 table, /27 covers 32 addresses (a /28 covers 16 and a /26 covers 64)."
+
+  - id: net-cidr-classless
+    title: Classless Inter-Domain Routing
+    source: "rfc4632#3 Classless Addressing as a Solution"
+    variants:
+      - id: net-cidr-classless-def
+        kind: definition
+        format: mcq
+        prompt: What replaced the Class A/B/C network assignment system under CIDR?
+        choices:
+          - Fixed blocks of 256 addresses for every site
+          - A single flat address space with no hierarchy
+          - Classless, hierarchical blocks of IP addresses called prefixes
+          - Variable-length 48-bit addresses
+        answer: 2
+        explanation: "The community deprecated Class A/B/C assignment in favor of classless, hierarchical blocks of IP addresses referred to as prefixes."
+      - id: net-cidr-classless-sit
+        kind: situational
+        format: mcq
+        prompt: A mid-sized company needs about 1000 host addresses. A Class C holds at most 254 and a Class B holds up to 65534, which is far too large. Which approach lets a block be sized to actual need?
+        choices:
+          - Assigning another Class B
+          - Classless prefixes with explicit prefix lengths
+          - Using extended addressing mode
+          - Assigning several Class C networks as separate unrelated routes
+        answer: 1
+        explanation: "Classless prefixes allow any power of two-sized block, instead of only three network sizes. The Class B exhaustion problem was one of the three problems CIDR addressed."
+        source: "rfc4632#2 History and Problem Description"
+      - id: net-cidr-classless-ident
+        kind: identification
+        format: typed
+        prompt: "CIDR stands for ____."
+        answers:
+          - Classless Inter-Domain Routing
+          - Classless Inter Domain Routing
+        explanation: "RFC 4632 is titled Classless Inter-Domain Routing (CIDR)."
+        source: "rfc4632#Front matter"
+
+  - id: net-default-route
+    title: Host route and default route
+    source: "rfc4632#3.1 Basic Concept and Prefix Notation"
+    variants:
+      - id: net-default-route-def
+        kind: definition
+        format: mcq
+        prompt: In the RFC 4632 prefix table, which prefix is labelled the default route?
+        choices:
+          - n.n.n.n/32
+          - 0.0.0.0/0
+          - n.n.n.x/31
+          - n.0.0.0/8
+        answer: 1
+        explanation: "0.0.0.0/0 covers all 4294967296 addresses and is labelled the default route. /32 is the host route and /31 the p2p link."
+      - id: net-default-route-sit
+        kind: situational
+        format: mcq
+        prompt: An engineer wants a route entry that matches exactly one host address. Which prefix length does that?
+        choices:
+          - /0
+          - /24
+          - /31
+          - /32
+        answer: 3
+        explanation: "A /32 contains a single address and is labelled a host route. A /31 holds two addresses (a p2p link)."
+      - id: net-default-route-ident
+        kind: identification
+        format: typed
+        prompt: "The prefix 0.0.0.0/0 is labelled the ____ ____ in RFC 4632."
+        answers:
+          - default route
+        explanation: "0.0.0.0/0 is the default route, covering the whole 32-bit address space."
+
+  # ---------------------------------------------------------------- Private ranges
+  - id: net-private-ranges
+    title: RFC 1918 private address ranges
+    source: "rfc1918#3 Private Address Space"
+    variants:
+      - id: net-private-ranges-def
+        kind: definition
+        format: mcq
+        prompt: Which of these is one of the three blocks IANA reserved for private internets?
+        choices:
+          - 172.0.0.0 - 172.15.255.255
+          - 11.0.0.0 - 11.255.255.255
+          - 172.16.0.0 - 172.31.255.255
+          - 192.0.0.0 - 192.168.255.255
+        answer: 2
+        explanation: "The reserved blocks are 10.0.0.0/8, 172.16.0.0 - 172.31.255.255 (172.16/12) and 192.168.0.0/16. The 192.168 block is a /16, not the whole 192 range."
+      - id: net-private-ranges-sit
+        kind: situational
+        format: mcq
+        prompt: During an audit Raj finds four hosts on an internal segment. Which address is inside a reserved private block?
+        choices:
+          - 172.32.5.9
+          - 192.169.1.4
+          - 172.20.5.9
+          - 11.2.3.4
+        answer: 2
+        explanation: "172.20.5.9 lies inside 172.16.0.0 - 172.31.255.255. 172.32.x.x, 192.169.x.x and 11.x.x.x are just outside the private blocks."
+      - id: net-private-ranges-app
+        kind: application
+        format: match
+        prompt: Match each private range to its RFC 1918 name.
+        tiles:
+          - 10.0.0.0 - 10.255.255.255
+          - 172.16.0.0 - 172.31.255.255
+          - 192.168.0.0 - 192.168.255.255
+          - 172.0.0.0 - 172.15.255.255
+        targets:
+          - label: 24-bit block
+            answer: 0
+          - label: 20-bit block
+            answer: 1
+          - label: 16-bit block
+            answer: 2
+        explanation: "RFC 1918 calls 10/8 the 24-bit block, 172.16/12 the 20-bit block and 192.168/16 the 16-bit block. 172.0.0.0 - 172.15.255.255 is outside all three blocks."
+
+  - id: net-private-behaviour
+    title: How private addresses behave
+    source: "rfc1918#3 Private Address Space"
+    variants:
+      - id: net-private-behaviour-def
+        kind: definition
+        format: mcq
+        prompt: Which statement about private address space is true per RFC 1918?
+        choices:
+          - Addresses are globally unique and assigned by an Internet registry on request
+          - Addresses are unique only within the enterprise, or the set of enterprises that cooperate
+          - Use requires coordination with IANA before deployment
+          - Packets with private addresses are routed across inter-enterprise links like public addresses
+        answer: 1
+        explanation: "Private addresses will only be unique within the enterprise, and can be used without coordination with IANA or a registry."
+      - id: net-private-behaviour-sit
+        kind: situational
+        format: mcq
+        prompt: An ISP border router receives a routing advertisement for 10.4.0.0/16 from a customer. What is it expected to do?
+        choices:
+          - Propagate it to the ISP's other customers
+          - Convert it to a public prefix
+          - Reject (filter out) it, without treating this as a routing protocol error
+          - Reject it and raise a routing protocol error
+        answer: 2
+        explanation: "Routers not using private address space, especially ISPs, are expected to filter out routing information about private networks, and the rejection shall not be treated as a routing protocol error."
+      - id: net-private-behaviour-app
+        kind: application
+        format: multi
+        prompt: "Which two statements about private hosts are true? (Choose two.)"
+        choices:
+          - "Private hosts can communicate with all other hosts inside the enterprise"
+          - "Private hosts can have IP connectivity to hosts outside the enterprise"
+          - "Private hosts can still reach external services through mediating gateways such as application layer gateways"
+          - "An enterprise that requests addresses for external connectivity can be assigned 10.0.0.0/8"
+        answers: [0, 2]
+        explanation: "Private hosts have no IP connectivity outside the enterprise, though gateways can mediate access. Addresses for external connectivity will never come from the private blocks."
+
+  # ---------------------------------------------------------------- TCP / UDP
+  - id: net-tcp-vs-udp
+    title: TCP versus UDP
+    source: "tcpip-model#Transport layer"
+    variants:
+      - id: net-tcp-vs-udp-def
+        kind: definition
+        format: mcq
+        prompt: Which describes UDP?
+        choices:
+          - A connection-oriented protocol that provides a reliable byte stream
+          - A protocol that discards duplicate data and resends lost packets
+          - A protocol providing flow control, connection establishment and congestion control
+          - A connectionless, best-effort, unreliable datagram protocol that uses a checksum for error detection
+        answer: 3
+        explanation: "UDP is a connectionless datagram protocol and, like IP, best-effort and unreliable; reliability is addressed only through error detection with a checksum. The other choices describe TCP."
+      - id: net-tcp-vs-udp-sit
+        kind: situational
+        format: mcq
+        prompt: A VoIP service cares more about on-time arrival of audio than about retransmitting lost packets. Which protocol does it use?
+        choices:
+          - TCP
+          - UDP
+          - ARP
+          - DHCP
+        answer: 1
+        explanation: "UDP is typically used for applications such as streaming media where on-time arrival is more important than reliability. TCP's reliability comes from resending lost packets."
+      - id: net-tcp-vs-udp-app
+        kind: application
+        format: multi
+        prompt: "Which two statements describe TCP? (Choose two.)"
+        choices:
+          - "Lost or discarded packets are resent"
+          - "Delivery and duplicate protection are not guaranteed"
+          - "Connection-oriented, providing flow control and connection establishment"
+          - "Suited to simple query/response applications such as DNS lookups, where the overhead of setting up a reliable connection is disproportionately large"
+        answers: [0, 2]
+        explanation: "TCP is connection-oriented and reliable. UDP is connectionless, so delivery is not guaranteed, which suits DNS lookups."
+
+  - id: net-tcp-reliability
+    title: TCP reliability and the window
+    source: "rfc793#2.6 Reliable Communication"
+    variants:
+      - id: net-tcp-reliability-def
+        kind: definition
+        format: mcq
+        prompt: How does TCP make transmission reliable?
+        choices:
+          - By broadcasting every segment to all stations
+          - By sending every segment twice
+          - By checksums alone, with no retransmission
+          - By sequence numbers and acknowledgments, retransmitting data not acknowledged before a timer runs out
+        answer: 3
+        explanation: "Transmission is made reliable via the use of sequence numbers and acknowledgments, with unacknowledged segments retransmitted when the timer runs out."
+      - id: net-tcp-reliability-sit
+        kind: situational
+        format: mcq
+        prompt: Host A sends a TCP segment with data, but no acknowledgment arrives before the timer expires. What does TCP do?
+        choices:
+          - Retransmit the segment
+          - Send a RST and abort
+          - Close the connection with a FIN
+          - Drop the data silently and continue
+        answer: 0
+        explanation: "TCP keeps a copy on a retransmission queue and starts a timer; if the acknowledgment is not received before the timer runs out, the segment is retransmitted."
+      - id: net-tcp-reliability-ident
+        kind: identification
+        format: typed
+        prompt: "The TCP header field in which the receiving TCP reports the number of data octets it is currently prepared to receive, used for flow control, is called the ____."
+        answers:
+          - window
+          - Window field
+        explanation: "The receiving TCP reports a window to the sending TCP, specifying the number of octets, starting with the acknowledgment number, it is prepared to receive."
+
+  - id: net-udp-header
+    title: UDP header and protocol number
+    source: "rfc768#Front matter"
+    variants:
+      - id: net-udp-header-def
+        kind: definition
+        format: mcq
+        prompt: The UDP Length field is the length in octets of the datagram including the header and data. What is its minimum value?
+        choices:
+          - "4"
+          - "8"
+          - "16"
+          - "20"
+        answer: 1
+        explanation: "The UDP header has four 16-bit fields (source port, destination port, length, checksum), so the minimum length is eight."
+      - id: net-udp-header-sit
+        kind: situational
+        format: mcq
+        prompt: A UDP sender does not expect any reply and does not use the optional source port field. What value is inserted?
+        choices:
+          - "0"
+          - "17"
+          - "53"
+          - "8"
+        answer: 0
+        explanation: "Source Port is optional; if not used, a value of zero is inserted. 17 is the IP protocol number for UDP."
+      - id: net-udp-header-ident
+        kind: identification
+        format: typed
+        prompt: "UDP is IP protocol number ____."
+        answers:
+          - "17"
+          - seventeen
+        explanation: "UDP is protocol 17 (21 octal) when used in the Internet Protocol."
+        source: "rfc768#28 Aug 1980"
+
+  # ---------------------------------------------------------------- Handshake and flags
+  - id: net-tcp-handshake
+    title: TCP three-way handshake
+    source: "rfc793#3.4 Establishing a connection"
+    variants:
+      - id: net-tcp-handshake-def
+        kind: definition
+        format: mcq
+        prompt: What is the TCP three-way handshake?
+        choices:
+          - The procedure used to close a connection by exchanging FIN segments
+          - The procedure used to establish a connection, using the SYN control flag and an exchange of three messages
+          - The procedure that maps an IP address to a hardware address with a broadcast request
+          - The procedure by which a client locates a server with a broadcast and accepts an offer
+        answer: 1
+        explanation: "The three-way handshake is the procedure used to establish a connection, using SYN and three messages. Closing uses FIN."
+        source: "rfc793#2.7 Connection Establishment and Clearing"
+      - id: net-tcp-handshake-sit
+        kind: situational
+        format: mcq
+        prompt: Host A sent a segment with SYN and sequence 100. Host B replied with SYN,ACK and acknowledgment 101. What does A send to complete the connection?
+        choices:
+          - A segment with FIN
+          - A second SYN with sequence 101
+          - A RST segment
+          - An empty segment containing an ACK for B's SYN
+        answer: 3
+        explanation: "At line 4 of the RFC's figure, TCP A responds with an empty segment containing an ACK for TCP B's SYN, and the connection is established."
+      - id: net-tcp-handshake-app
+        kind: application
+        format: order
+        prompt: Put the three messages of the TCP handshake in order.
+        items:
+          - The client sends a segment with the SYN flag
+          - The server replies with a segment with the SYN and ACK flags
+          - The client replies with a segment with the ACK flag
+        explanation: "SYN, then SYN,ACK, then ACK. The ACK does not occupy sequence number space."
+
+  - id: net-tcp-flags
+    title: TCP control flags
+    source: "rfc793#3.1 Header Format"
+    variants:
+      - id: net-tcp-flags-def
+        kind: definition
+        format: mcq
+        prompt: Which TCP control bit means no more data from the sender?
+        choices:
+          - RST
+          - SYN
+          - PSH
+          - FIN
+        answer: 3
+        explanation: "FIN means no more data from sender. RST resets the connection and SYN synchronizes sequence numbers."
+      - id: net-tcp-flags-sit
+        kind: situational
+        format: mcq
+        prompt: TCP A receives a SYN,ACK whose acknowledgment field is wrong, because an old duplicate SYN reached B. TCP A wants B to abandon that half-built connection. Which control flag does it send?
+        choices:
+          - FIN
+          - URG
+          - RST
+          - PSH
+        answer: 2
+        explanation: "TCP A detects that the ACK field is incorrect and returns a RST, which makes TCP B return to LISTEN. FIN is for orderly closing."
+        source: "rfc793#3.4 Establishing a connection"
+      - id: net-tcp-flags-app
+        kind: application
+        format: match
+        prompt: Match each TCP control bit to its meaning.
+        tiles:
+          - Acknowledgment field significant
+          - Push Function
+          - Reset the connection
+          - Synchronize sequence numbers
+          - No more data from sender
+          - Urgent Pointer field significant
+        targets:
+          - label: ACK
+            answer: 0
+          - label: PSH
+            answer: 1
+          - label: RST
+            answer: 2
+          - label: SYN
+            answer: 3
+          - label: FIN
+            answer: 4
+        explanation: "The six control bits are URG, ACK, PSH, RST, SYN and FIN. URG, which is not a target, means Urgent Pointer field significant."
+
+  - id: net-tcp-seq-ack
+    title: Sequence and acknowledgment numbers
+    source: "rfc793#3.1 Header Format"
+    variants:
+      - id: net-tcp-seq-ack-def
+        kind: definition
+        format: mcq
+        prompt: If the ACK control bit is set, what does the TCP Acknowledgment Number field contain?
+        choices:
+          - The sequence number of the first data octet in this segment
+          - The number of octets the sender is willing to accept
+          - The initial sequence number chosen when the connection began
+          - The next sequence number the sender of the segment is expecting to receive
+        answer: 3
+        explanation: "The acknowledgment number is the next sequence number the sender expects to receive. The first choice is the Sequence Number field and the second is the Window."
+      - id: net-tcp-seq-ack-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst captures a segment from TCP A with the SYN flag and sequence number 100. In the SYN,ACK reply from TCP B, what acknowledgment number acknowledges that SYN?
+        choices:
+          - "99"
+          - "100"
+          - "101"
+          - "300"
+        answer: 2
+        explanation: "The SYN occupies sequence 100, so B's acknowledgment of 101 means it expects 101 next."
+        source: "rfc793#3.4 Establishing a connection"
+      - id: net-tcp-seq-ack-app
+        kind: application
+        format: typed
+        prompt: A TCP sends a segment with the SYN flag and an initial sequence number (ISN) of 2000. What is the sequence number of the first data octet it sends afterwards?
+        answers:
+          - "2001"
+        explanation: "If SYN is present the sequence number is the initial sequence number (ISN) and the first data octet is ISN+1."
+
+  # ---------------------------------------------------------------- Ports
+  - id: net-ports
+    title: Network ports and sockets
+    source: "tcpip-model#Transport layer"
+    variants:
+      - id: net-ports-def
+        kind: definition
+        format: mcq
+        prompt: What is a network port in the TCP/IP transport layer?
+        choices:
+          - A 48-bit address assigned to a network interface
+          - A numbered logical construct allocated for each of the communication channels an application needs
+          - The 32-bit address of a host on an IP network
+          - A physical connector on a switch
+        answer: 1
+        explanation: "The transport layer establishes the network port, a numbered logical construct for each communication channel an application needs. A MAC address identifies an interface."
+      - id: net-ports-sit
+        kind: situational
+        format: mcq
+        prompt: One server at a single IP address runs both a web service and a DNS service. How are arriving packets directed to the correct service?
+        choices:
+          - By the TCP or UDP port in the packet
+          - By the TTL in the IP header
+          - By the Ethernet address
+          - By the DHCP lease
+        answer: 0
+        explanation: "Applications at a given network address are distinguished by their TCP or UDP port."
+      - id: net-ports-ident
+        kind: identification
+        format: typed
+        prompt: "An internet address concatenated with a port identifier forms a ____ that is unique throughout all connected networks."
+        answers:
+          - socket
+        explanation: "TCP concatenates an internet address with a port identifier to create a socket. A connection is fully specified by the pair of sockets at the ends."
+        source: "rfc793#2.7 Connection Establishment and Clearing"
+
+  - id: net-well-known-ports
+    title: Well-known ports
+    source: "tcpip-model#Application layer"
+    variants:
+      - id: net-well-known-ports-def
+        kind: definition
+        format: mcq
+        prompt: Which service uses server port 23, as given in the TCP/IP model source?
+        choices:
+          - HTTP
+          - DNS
+          - Telnet
+          - HTTPS
+        answer: 2
+        explanation: "The source gives HTTP on server port 80 and Telnet on server port 23."
+      - id: net-well-known-ports-sit
+        kind: situational
+        format: mcq
+        prompt: A user types an address beginning with http:// and gives no port number. Which server port does the client use by default?
+        choices:
+          - TCP 443
+          - UDP 53
+          - TCP 80
+          - TCP 23
+        answer: 2
+        explanation: "For an http URI with no port, TCP port 80 is the default. TCP 443 is the default for https."
+        source: "rfc9110#4.2 HTTP-Related URI Schemes"
+      - id: net-well-known-ports-app
+        kind: application
+        format: match
+        prompt: Match each service to its default server port.
+        tiles:
+          - "80"
+          - "443"
+          - "53"
+          - "23"
+          - "21"
+        targets:
+          - label: HTTP
+            answer: 0
+          - label: HTTP over TLS (https)
+            answer: 1
+          - label: DNS (UDP and TCP)
+            answer: 2
+          - label: Telnet
+            answer: 3
+        explanation: "HTTP uses 80, https uses 443, DNS uses 53 on both UDP and TCP, and Telnet uses 23. Port 21 is not stated for any of these."
+        source: "rfc9110#4.2 HTTP-Related URI Schemes"
+
+  # ---------------------------------------------------------------- DNS
+  - id: net-dns-resolver
+    title: DNS resolver
+    source: "rfc1035#2.1 Overview"
+    variants:
+      - id: net-dns-resolver-def
+        kind: definition
+        format: mcq
+        prompt: In DNS, what is a resolver?
+        choices:
+          - The complete database for a particular pruned subtree of the domain space
+          - A local agent that retrieves information associated with a domain name
+          - A record type that marks the start of a zone of authority
+          - A host that passes DHCP messages between clients and servers
+        answer: 1
+        explanation: "The resolver is the local agent that retrieves information associated with a domain name. The first choice describes a zone."
+      - id: net-dns-resolver-sit
+        kind: situational
+        format: mcq
+        prompt: A laptop asks its configured name server about a host and gets back a referral to another name server, which the laptop's software then asks in turn, hiding all of this from the user. Which component is doing the work?
+        choices:
+          - A zone
+          - A relay agent
+          - A resolver
+          - An MX record
+        answer: 2
+        explanation: "The resolver receives either the information or a referral and uses referrals to learn about other name servers, hiding the distribution of data from the user."
+      - id: net-dns-resolver-ident
+        kind: identification
+        format: typed
+        prompt: "The local agent that takes a domain name and a query type and retrieves the information, hiding how data is distributed among name servers, is called a ____."
+        answers:
+          - resolver
+        explanation: "The resolver is responsible for hiding the distribution of data among name servers from the user."
+
+  - id: net-dns-zones
+    title: Zones and cached data
+    source: "rfc1035#2.1 Overview"
+    variants:
+      - id: net-dns-zones-def
+        kind: definition
+        format: mcq
+        prompt: What is a DNS zone?
+        choices:
+          - Data acquired by a local resolver and eventually discarded by a timeout
+          - The complete database for a particular pruned subtree of the domain space
+          - The local agent that retrieves information for a domain name
+          - A host willing to act as a mail exchange
+        answer: 1
+        explanation: "Zones are sets of authoritative data, each the complete database for a pruned subtree of the domain space. The first choice is cached data."
+      - id: net-dns-zones-sit
+        kind: situational
+        format: mcq
+        prompt: A name server holds records it earlier learned for a non-local domain through a local resolver, and will eventually discard them after a timeout. What kind of data is this?
+        choices:
+          - Authoritative data
+          - Cached data
+          - SOA data
+          - A PTR record
+        answer: 1
+        explanation: "The second kind of data name servers manage is cached data acquired by a local resolver, which is eventually discarded by a timeout. Zone data is authoritative."
+      - id: net-dns-zones-app
+        kind: application
+        format: multi
+        prompt: "Which two statements describe cached data? (Choose two.)"
+        choices:
+          - "Held in a zone, the complete database for a pruned subtree of the domain space"
+          - "Acquired by a local resolver and eventually discarded by a timeout"
+          - "Obtained from master files stored locally or in another name server"
+          - "May be incomplete, but speeds up repeated access to non-local data"
+        answers: [1, 3]
+        explanation: "Zone data is authoritative and comes from master files or other name servers. Cached data may be incomplete but improves performance."
+
+  - id: net-dns-record-types
+    title: DNS record types
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: net-dns-record-types-def
+        kind: definition
+        format: mcq
+        prompt: Which DNS record type holds a host address?
+        choices:
+          - NS
+          - CNAME
+          - A
+          - PTR
+        answer: 2
+        explanation: "TYPE A (1) is a host address. NS is an authoritative name server, CNAME the canonical name for an alias and PTR a domain name pointer."
+      - id: net-dns-record-types-sit
+        kind: situational
+        format: mcq
+        prompt: An administrator wants to attach a descriptive text string to a name in the zone. Which record type holds descriptive text?
+        choices:
+          - SOA
+          - TXT
+          - A
+          - PTR
+        answer: 1
+        explanation: "TXT RRs hold descriptive text, and the semantics of the text depend on the domain where it is found."
+        source: "rfc1035#3.3.14 TXT RDATA format"
+      - id: net-dns-record-types-app
+        kind: application
+        format: match
+        prompt: Match each DNS record type to its meaning.
+        tiles:
+          - a host address
+          - an authoritative name server
+          - marks the start of a zone of authority
+          - a domain name pointer
+          - text strings
+          - mail exchange
+        targets:
+          - label: A
+            answer: 0
+          - label: NS
+            answer: 1
+          - label: SOA
+            answer: 2
+          - label: PTR
+            answer: 3
+          - label: TXT
+            answer: 4
+        explanation: "Meanings are from the TYPE table. Mail exchange belongs to MX, which is not a target."
+
+  - id: net-dns-cname
+    title: CNAME record
+    source: "rfc1035#3.3.1 CNAME RDATA format"
+    variants:
+      - id: net-dns-cname-def
+        kind: definition
+        format: mcq
+        prompt: What does a CNAME record hold?
+        choices:
+          - A 32-bit Internet address
+          - A mail exchange host with a preference
+          - The name of an authoritative name server
+          - The canonical or primary name for the owner, where the owner name is an alias
+        answer: 3
+        explanation: "CNAME holds a domain name that specifies the canonical or primary name for the owner; the owner name is an alias."
+      - id: net-dns-cname-sit
+        kind: situational
+        format: mcq
+        prompt: The name www.example.test should simply point to the primary name web01.example.test rather than carry its own address. Which record type at www.example.test does that?
+        choices:
+          - A
+          - PTR
+          - NS
+          - CNAME
+        answer: 3
+        explanation: "A CNAME names the canonical name for the owner. An A record would hold an address directly."
+      - id: net-dns-cname-ident
+        kind: identification
+        format: typed
+        prompt: "The record type (TYPE 5) whose owner name is an alias, with data giving the primary name for that owner, is ____."
+        answers:
+          - CNAME
+          - canonical name
+        explanation: "CNAME is the canonical name for an alias."
+        source: "rfc1035#3.2.2 TYPE values"
+
+  - id: net-dns-mx
+    title: MX record
+    source: "rfc1035#3.3.9 MX RDATA format"
+    variants:
+      - id: net-dns-mx-def
+        kind: definition
+        format: mcq
+        prompt: In an MX record, how are PREFERENCE values treated?
+        choices:
+          - Higher values are preferred
+          - Lower values are preferred
+          - All values are preferred equally
+          - Values give the cache time in seconds
+        answer: 1
+        explanation: "PREFERENCE is a 16 bit integer giving the preference among MX RRs at the same owner; lower values are preferred."
+      - id: net-dns-mx-sit
+        kind: situational
+        format: mcq
+        prompt: example.org publishes two MX records, mx1.example.org with preference 10 and mx2.example.org with preference 20. Which mail exchange should senders try first?
+        choices:
+          - mx2.example.org
+          - They are tried at random
+          - mx1.example.org
+          - Neither, because MX records are ignored
+        answer: 2
+        explanation: "Lower preference values are preferred, so preference 10 beats preference 20."
+      - id: net-dns-mx-ident
+        kind: identification
+        format: typed
+        prompt: "The record type (TYPE 15) that holds a 16 bit PREFERENCE and an EXCHANGE host for the owner name is ____."
+        answers:
+          - MX
+          - mail exchange
+        explanation: "MX is mail exchange, with a PREFERENCE and an EXCHANGE host."
+        source: "rfc1035#3.2.2 TYPE values"
+
+  - id: net-dns-ptr
+    title: PTR records and IN-ADDR.ARPA
+    source: "rfc1035#3.5 IN-ADDR.ARPA domain"
+    variants:
+      - id: net-dns-ptr-def
+        kind: definition
+        format: mcq
+        prompt: What is the IN-ADDR.ARPA domain used for?
+        choices:
+          - Mapping a host name to a mail exchange
+          - Locating the authoritative name server for a zone
+          - Transferring an entire zone
+          - Mapping an Internet address to a host name
+        answer: 3
+        explanation: "The IN-ADDR.ARPA domain provides a guaranteed method for host address to host name mapping. Address nodes hold pointers to primary host names."
+      - id: net-dns-ptr-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst has the address 10.2.0.52 and wants the host name. Which domain name is queried?
+        choices:
+          - 10.2.0.52.IN-ADDR.ARPA
+          - 0.52.10.2.IN-ADDR.ARPA
+          - 52.0.2.10.IN-ADDR.ARPA
+          - IN-ADDR.ARPA.10.2.0.52
+        answer: 2
+        explanation: "Data for 10.2.0.52 is located at 52.0.2.10.IN-ADDR.ARPA; the octets are reversed."
+      - id: net-dns-ptr-ident
+        kind: identification
+        format: typed
+        prompt: "The record type (TYPE 12) whose data is a domain name pointing to some other location in the domain name space, as used under IN-ADDR.ARPA, is ____."
+        answers:
+          - PTR
+          - pointer
+        explanation: "PTR records point to some other location in the domain name space, as in IN-ADDR.ARPA."
+        source: "rfc1035#3.2.2 TYPE values"
+
+  - id: net-dns-query
+    title: DNS query and message sections
+    source: "rfc1035#4.1 Format"
+    variants:
+      - id: net-dns-query-def
+        kind: definition
+        format: mcq
+        prompt: Which three fields make up a DNS question?
+        choices:
+          - ID, QR and Opcode
+          - NAME, TYPE and CLASS
+          - QNAME, QTYPE and QCLASS
+          - QDCOUNT, ANCOUNT and NSCOUNT
+        answer: 2
+        explanation: "The question section carries a query type (QTYPE), a query class (QCLASS) and a query domain name (QNAME). NAME, TYPE and CLASS are fields of a resource record."
+        source: "rfc1035#4.1.2 Question section format"
+      - id: net-dns-query-sit
+        kind: situational
+        format: mcq
+        prompt: A resolver builds a question asking for the address of a host. Which question field carries the kind of record being requested?
+        choices:
+          - QNAME
+          - QTYPE
+          - QCLASS
+          - RCODE
+        answer: 1
+        explanation: "QTYPE is a two octet code specifying the type of the query. QNAME is the domain name asked about and QCLASS is the class, such as IN."
+        source: "rfc1035#4.1.2 Question section format"
+      - id: net-dns-query-app
+        kind: application
+        format: order
+        prompt: Put the sections of a DNS message in order.
+        items:
+          - Header
+          - Question
+          - Answer
+          - Authority
+          - Additional
+        explanation: "A DNS message has a Header, Question, Answer, Authority and Additional section. The header is always present."
+
+  - id: net-dns-flags
+    title: DNS header flags
+    source: "rfc1035#4.1.1 Header section format"
+    variants:
+      - id: net-dns-flags-def
+        kind: definition
+        format: mcq
+        prompt: What does the RD bit in a DNS header mean?
+        choices:
+          - The message is a response
+          - Recursion Desired, which directs the name server to pursue the query recursively
+          - The message was truncated
+          - The responding server is an authority for the name
+        answer: 1
+        explanation: "RD is Recursion Desired. QR marks a response, TC truncation and AA an authoritative answer."
+      - id: net-dns-flags-sit
+        kind: situational
+        format: mcq
+        prompt: A DNS response sent over UDP would exceed 512 bytes, so the server sends a shortened message. Which header bit is set to show this?
+        choices:
+          - AA
+          - RD
+          - RA
+          - TC
+        answer: 3
+        explanation: "TC (truncation) specifies the message was truncated; UDP messages longer than 512 bytes are truncated and the TC bit is set."
+        source: "rfc1035#4.2.1 UDP usage"
+      - id: net-dns-flags-app
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about DNS header bits.
+        template: "The {{0}} bit is 0 in a query and 1 in a response; the {{1}} bit says the responding server is an authority for the name; the {{2}} bit is set or cleared in a response to show whether recursion is supported."
+        blanks:
+          - options: [QR, RD, TC]
+            answer: 0
+          - options: [AA, RA, QR]
+            answer: 0
+          - options: [RD, RA, AA]
+            answer: 1
+        explanation: "QR distinguishes query from response, AA is Authoritative Answer and RA is Recursion Available."
+
+  - id: net-dns-rcode
+    title: DNS response codes
+    source: "rfc1035#4.1.1 Header section format"
+    variants:
+      - id: net-dns-rcode-def
+        kind: definition
+        format: mcq
+        prompt: What does RCODE 3, Name Error, signify?
+        choices:
+          - The name server was unable to interpret the query
+          - The domain name referenced in the query does not exist
+          - The name server was unable to process the query due to a problem with the server
+          - The name server refuses to perform the operation for policy reasons
+        answer: 1
+        explanation: "RCODE 3 is meaningful only for responses from an authoritative name server and means the queried domain name does not exist. The others are 1 (Format error), 2 (Server failure) and 5 (Refused)."
+      - id: net-dns-rcode-sit
+        kind: situational
+        format: mcq
+        prompt: A name server declines to transfer a zone to an unknown requester because of local policy. Which response code does it return?
+        choices:
+          - Format error
+          - Server failure
+          - Name Error
+          - Refused
+        answer: 3
+        explanation: "RCODE 5, Refused, means the server refuses the operation for policy reasons, for example a zone transfer for particular data."
+      - id: net-dns-rcode-ident
+        kind: identification
+        format: typed
+        prompt: "The DNS response code 3, meaning the domain name in the query does not exist, is called ____ Error."
+        answers:
+          - Name
+          - Name Error
+          - NXDOMAIN
+        explanation: "RCODE 3 is Name Error, meaningful only for responses from an authoritative name server."
+
+  - id: net-dns-transport
+    title: DNS transport and port 53
+    source: "rfc1035#4.2 Transport"
+    variants:
+      - id: net-dns-transport-def
+        kind: definition
+        format: mcq
+        prompt: Which transport and port does the preferred method for standard DNS queries use?
+        choices:
+          - TCP port 80
+          - UDP port 53
+          - TCP port 443
+          - UDP port 23
+        answer: 1
+        explanation: "Datagrams are preferred for queries, using UDP server port 53. TCP port 53 is also supported."
+      - id: net-dns-transport-sit
+        kind: situational
+        format: mcq
+        prompt: A secondary name server must refresh a full copy of a zone from the primary. Which transport must it use?
+        choices:
+          - UDP port 53, with the TC bit set
+          - TCP port 53
+          - UDP port 80
+          - Either, with no preference
+        answer: 1
+        explanation: "Zone refresh activities must use virtual circuits (TCP) because of the need for reliable transfer. UDP is not acceptable for zone transfers."
+      - id: net-dns-transport-ident
+        kind: identification
+        format: typed
+        prompt: "DNS name servers listen on server port number ____ for both UDP and TCP."
+        answers:
+          - "53"
+        explanation: "The Internet supports name server access using TCP on server port 53 and UDP on port 53."
+
+  # ---------------------------------------------------------------- DHCP
+  - id: net-dhcp-purpose
+    title: DHCP purpose
+    source: "rfc2131#1 Introduction"
+    variants:
+      - id: net-dhcp-purpose-def
+        kind: definition
+        format: mcq
+        prompt: What does DHCP provide?
+        choices:
+          - Translation of IP addresses to Ethernet addresses
+          - Mapping of domain names to addresses
+          - Configuration parameters to Internet hosts, with a mechanism for allocating network addresses
+          - Reliable ordered delivery of byte streams
+        answer: 2
+        explanation: "DHCP delivers host-specific configuration parameters from a server to a host and allocates network addresses to hosts. Address translation is ARP and name mapping is DNS."
+      - id: net-dhcp-purpose-sit
+        kind: situational
+        format: mcq
+        prompt: A new laptop joins the office LAN with no static address. It must obtain an IP address, and other parameters such as the name server to use, automatically from a server. Which protocol does this?
+        choices:
+          - DHCP
+          - ARP
+          - DNS
+          - TCP
+        answer: 0
+        explanation: "DHCP is a client-server protocol where servers allocate network addresses and deliver configuration parameters to dynamically configured hosts."
+      - id: net-dhcp-purpose-ident
+        kind: identification
+        format: typed
+        prompt: "DHCP stands for ____."
+        answers:
+          - Dynamic Host Configuration Protocol
+        explanation: "RFC 2131 defines the Dynamic Host Configuration Protocol (DHCP)."
+
+  - id: net-dhcp-dora
+    title: DHCP discover, offer, request, acknowledge
+    source: "rfc2131#3.1 Client-server interaction - allocating a network address"
+    variants:
+      - id: net-dhcp-dora-def
+        kind: definition
+        format: mcq
+        prompt: Which DHCP message does a client broadcast to locate available servers?
+        choices:
+          - DHCPOFFER
+          - DHCPDISCOVER
+          - DHCPREQUEST
+          - DHCPACK
+        answer: 1
+        explanation: "DHCPDISCOVER is the client broadcast to locate available servers. DHCPOFFER is the server's response."
+      - id: net-dhcp-dora-sit
+        kind: situational
+        format: mcq
+        prompt: A client has received two DHCPOFFER messages and picks the first server. Which message does it broadcast next, naming the chosen server in the server identifier option?
+        choices:
+          - DHCPACK
+          - DHCPDECLINE
+          - DHCPDISCOVER
+          - DHCPREQUEST
+        answer: 3
+        explanation: "The client broadcasts DHCPREQUEST including the server identifier option; the other servers treat it as a declined offer. DHCPACK comes from the server."
+      - id: net-dhcp-dora-app
+        kind: application
+        format: order
+        prompt: Put the DHCP address allocation messages in order.
+        items:
+          - DHCPDISCOVER
+          - DHCPOFFER
+          - DHCPREQUEST
+          - DHCPACK
+        explanation: "The client broadcasts DHCPDISCOVER, a server answers with DHCPOFFER, the client broadcasts DHCPREQUEST, and the selected server commits with DHCPACK."
+
+  - id: net-dhcp-messages
+    title: Other DHCP messages
+    source: "rfc2131#3.1 Client-server interaction - allocating a network address"
+    variants:
+      - id: net-dhcp-messages-def
+        kind: definition
+        format: mcq
+        prompt: What does a DHCPNAK message indicate?
+        choices:
+          - The client's notion of its network address is incorrect or its lease has expired
+          - The network address is already in use
+          - The client is relinquishing its address and cancelling the remaining lease
+          - The client is asking only for local configuration parameters
+        answer: 0
+        explanation: "DHCPNAK goes from server to client when the client's notion of its address is incorrect (for example it moved subnet) or the lease expired. The other choices describe DHCPDECLINE, DHCPRELEASE and DHCPINFORM."
+      - id: net-dhcp-messages-sit
+        kind: situational
+        format: mcq
+        prompt: After receiving a DHCPACK, a client runs an ARP check and finds that the assigned address is already in use on the LAN. Which message must it send?
+        choices:
+          - DHCPRELEASE
+          - DHCPDECLINE
+          - DHCPNAK
+          - DHCPINFORM
+        answer: 1
+        explanation: "If the client detects through ARP that the address is in use, it MUST send DHCPDECLINE and restart the configuration process. DHCPRELEASE is for an address it no longer needs."
+      - id: net-dhcp-messages-app
+        kind: application
+        format: match
+        prompt: Match each DHCP message to its use.
+        tiles:
+          - Server to client, the client's notion of its address is incorrect or its lease has expired
+          - Client to server, the address is already in use
+          - Client to server, relinquishing the address and cancelling the remaining lease
+          - Client to server, asking only for local configuration parameters because the address is externally configured
+          - Client broadcast to locate available servers
+        targets:
+          - label: DHCPNAK
+            answer: 0
+          - label: DHCPDECLINE
+            answer: 1
+          - label: DHCPRELEASE
+            answer: 2
+          - label: DHCPINFORM
+            answer: 3
+        explanation: "Each use is taken from the DHCP message table. The broadcast to locate servers is DHCPDISCOVER, not a target."
+
+  - id: net-dhcp-lease
+    title: DHCP lease and binding
+    source: "rfc2131#2.2 Dynamic allocation of network addresses"
+    variants:
+      - id: net-dhcp-lease-def
+        kind: definition
+        format: mcq
+        prompt: In DHCP, what is a lease?
+        choices:
+          - A collection of configuration parameters, including at least an IP address, bound to a client
+          - The period over which a network address is allocated to a client
+          - The number of seconds since the client began address acquisition
+          - A host or router that passes DHCP messages between clients and servers
+        answer: 1
+        explanation: "The period over which a network address is allocated to a client is a lease. The first choice is a binding and the last is a relay agent."
+      - id: net-dhcp-lease-sit
+        kind: situational
+        format: mcq
+        prompt: An administrator wants a particular device to keep its address permanently rather than for a limited time. What can the client ask for?
+        choices:
+          - A DHCPINFORM
+          - A DHCPDECLINE
+          - A relay agent
+          - An infinite lease
+        answer: 3
+        explanation: "The client may ask for a permanent assignment by asking for an infinite lease, though a server may still give lengthy but non-infinite leases."
+      - id: net-dhcp-lease-ident
+        kind: identification
+        format: typed
+        prompt: "A collection of configuration parameters, including at least an IP address, associated with or 'bound to' a DHCP client and managed by DHCP servers is called a ____."
+        answers:
+          - binding
+        explanation: "RFC 2131 terminology defines a binding as that collection of parameters."
+        source: "rfc2131#1.5 Terminology"
+
+  - id: net-dhcp-security
+    title: DHCP security weaknesses
+    source: "rfc2131#7 Security Considerations"
+    variants:
+      - id: net-dhcp-security-def
+        kind: definition
+        format: mcq
+        prompt: How does RFC 2131 characterize the security of DHCP in its current form?
+        choices:
+          - Quite insecure, as it is built directly on UDP and IP and unauthorized servers are easily set up
+          - Secure, since every server authenticates with keys
+          - Secure, because clients ignore unsolicited replies
+          - Insecure only for BOOTP clients
+        answer: 0
+        explanation: "DHCP is built directly on UDP and IP, which are inherently insecure, so DHCP in its current form is quite insecure."
+      - id: net-dhcp-security-sit
+        kind: situational
+        format: mcq
+        prompt: A rogue device on the guest VLAN answers DHCPDISCOVER messages and hands out its own name server address. Which risk from the RFC is this?
+        choices:
+          - A malicious client claiming all dynamically allocated resources
+          - An unauthorized DHCP server sending false configuration information such as spoof nameservers
+          - A client masquerading as a legitimate client to retrieve its information
+          - A relay agent forwarding messages to the wrong subnet
+        answer: 1
+        explanation: "Unauthorized DHCP servers can send incorrect addresses, routing information or domain nameserver addresses (spoof nameservers). The other risks involve malicious clients."
+      - id: net-dhcp-security-app
+        kind: application
+        format: multi
+        prompt: "Which two are risks stated in the RFC 2131 security considerations? (Choose two.)"
+        choices:
+          - "An unauthorized DHCP server can send incorrect routing information, including spoof routers"
+          - "A malicious client could claim all dynamically allocated resources, denying them to legitimate clients"
+          - "Because DHCP is built on UDP and IP, it is protected against spoofed replies"
+          - "Unauthorized DHCP servers are difficult to set up"
+        answers: [0, 1]
+        explanation: "Unauthorized DHCP servers can send incorrect routing information, including spoof routers, and a malicious client could claim all resources for itself, denying them to legitimate clients. DHCP is built on UDP and IP, which are inherently insecure, so it is not protected against spoofed replies."
+
+  # ---------------------------------------------------------------- HTTP / HTTPS
+  - id: net-http-model
+    title: HTTP is stateless request/response
+    source: "rfc9110#3.3 Connections, Clients, and Servers"
+    variants:
+      - id: net-http-model-def
+        kind: definition
+        format: mcq
+        prompt: What does it mean that HTTP is a stateless protocol?
+        choices:
+          - Each connection can carry only one request
+          - The server stores a session record for every client
+          - Each request message's semantics can be understood in isolation
+          - Messages are never cached
+        answer: 2
+        explanation: "HTTP is stateless, meaning each request message's semantics can be understood in isolation, regardless of the connection."
+      - id: net-http-model-sit
+        kind: situational
+        format: mcq
+        prompt: A load balancer spreads two requests from one connection across different backend servers without breaking anything. Which HTTP design property makes this possible?
+        choices:
+          - Idempotent methods
+          - Safe methods
+          - Stateless design
+          - CONNECT tunneling
+        answer: 2
+        explanation: "Many implementations depend on HTTP's stateless design to reuse proxied connections or dynamically load balance requests across multiple servers."
+      - id: net-http-model-ident
+        kind: identification
+        format: typed
+        prompt: "HTTP is described as a ____, application-level, request/response protocol, because each request can be understood in isolation."
+        answers:
+          - stateless
+        explanation: "RFC 9110 calls HTTP a family of stateless, application-level, request/response protocols."
+        source: "rfc9110#1.1 Purpose"
+
+  - id: net-http-methods
+    title: HTTP request methods
+    source: "rfc9110#9.1 Overview"
+    variants:
+      - id: net-http-methods-def
+        kind: definition
+        format: mcq
+        prompt: What does the DELETE method request?
+        choices:
+          - Replace all current representations of the target resource with the request content
+          - Establish a tunnel to the server identified by the target resource
+          - Describe the communication options for the target resource
+          - Remove all current representations of the target resource
+        answer: 3
+        explanation: "DELETE removes all current representations of the target resource. The first choice is PUT."
+      - id: net-http-methods-sit
+        kind: situational
+        format: mcq
+        prompt: A monitoring script wants to check whether a page exists and when it last changed, without downloading its body. Which method fits?
+        choices:
+          - HEAD
+          - GET
+          - TRACE
+          - POST
+        answer: 0
+        explanation: "HEAD is the same as GET but the server must not send content, so it obtains metadata without transferring the representation."
+        source: "rfc9110#9.3.2 HEAD"
+      - id: net-http-methods-app
+        kind: application
+        format: match
+        prompt: Match each HTTP method to its description.
+        tiles:
+          - Transfer a current representation of the target resource
+          - Perform resource-specific processing on the request content
+          - Replace all current representations of the target resource with the request content
+          - Establish a tunnel to the server identified by the target resource
+          - Perform a message loop-back test along the path to the target resource
+          - Remove all current representations of the target resource
+        targets:
+          - label: GET
+            answer: 0
+          - label: POST
+            answer: 1
+          - label: PUT
+            answer: 2
+          - label: CONNECT
+            answer: 3
+          - label: TRACE
+            answer: 4
+        explanation: "Descriptions come from the method table. Removing representations is DELETE, which is not a target."
+
+  - id: net-http-safe
+    title: Safe and idempotent methods
+    source: "rfc9110#9.2.1 Safe Methods"
+    variants:
+      - id: net-http-safe-def
+        kind: definition
+        format: mcq
+        prompt: Which methods does RFC 9110 define as safe?
+        choices:
+          - GET, HEAD, POST and OPTIONS
+          - GET, PUT, DELETE and HEAD
+          - GET, HEAD, OPTIONS and TRACE
+          - PUT, DELETE, OPTIONS and TRACE
+        answer: 2
+        explanation: "Safe methods are essentially read-only: GET, HEAD, OPTIONS and TRACE. PUT and DELETE are idempotent but not safe."
+      - id: net-http-safe-sit
+        kind: situational
+        format: mcq
+        prompt: A client library may automatically repeat a request if a failure occurs before the response is read. Which of these methods is idempotent but not safe?
+        choices:
+          - POST
+          - GET
+          - CONNECT
+          - PUT
+        answer: 3
+        explanation: "PUT, DELETE and the safe methods are idempotent. GET is safe, while POST and CONNECT are not idempotent."
+        source: "rfc9110#9.2.2 Idempotent Methods"
+      - id: net-http-safe-app
+        kind: application
+        format: multi
+        prompt: "Which three methods are safe? (Choose three.)"
+        choices:
+          - "GET"
+          - "POST"
+          - "PUT"
+          - "HEAD"
+          - "DELETE"
+          - "TRACE"
+        answers: [0, 3, 5]
+        explanation: "GET, HEAD, OPTIONS and TRACE are safe. POST, PUT and DELETE are not, although PUT and DELETE are idempotent."
+
+  - id: net-http-status-classes
+    title: HTTP status code classes
+    source: "rfc9110#15 Status Codes"
+    variants:
+      - id: net-http-status-classes-def
+        kind: definition
+        format: mcq
+        prompt: What does the 4xx status code class indicate?
+        choices:
+          - The request was received, continuing process
+          - Further action needs to be taken to complete the request
+          - The server failed to fulfill an apparently valid request
+          - The request contains bad syntax or cannot be fulfilled
+        answer: 3
+        explanation: "4xx is Client Error. 1xx is Informational, 3xx Redirection and 5xx Server Error."
+      - id: net-http-status-classes-sit
+        kind: situational
+        format: mcq
+        prompt: A client receives the unrecognized status code 471. How must it treat the response?
+        choices:
+          - As 400 (Bad Request)
+          - As 500 (Internal Server Error)
+          - As 200 (OK)
+          - As an invalid code to be discarded
+        answer: 0
+        explanation: "A client must treat an unrecognized status code as the x00 code of its class, from the first digit. 471 is in the 4xx class, so it is treated as 400."
+      - id: net-http-status-classes-app
+        kind: application
+        format: match
+        prompt: Match each status code class to its meaning.
+        tiles:
+          - The request was received, continuing process
+          - Further action needs to be taken in order to complete the request
+          - The request contains bad syntax or cannot be fulfilled
+          - The server failed to fulfill an apparently valid request
+          - The request was successfully received, understood, and accepted
+        targets:
+          - label: 1xx
+            answer: 0
+          - label: 3xx
+            answer: 1
+          - label: 4xx
+            answer: 2
+          - label: 5xx
+            answer: 3
+        explanation: "2xx, Successful, is the meaning left over."
+
+  - id: net-http-status-codes
+    title: Common HTTP status codes
+    source: "rfc9110#15.4 Redirection 3xx"
+    variants:
+      - id: net-http-status-codes-def
+        kind: definition
+        format: mcq
+        prompt: What does status code 301 (Moved Permanently) indicate?
+        choices:
+          - The target resource resides temporarily under a different URI
+          - The target resource has been assigned a new permanent URI
+          - The origin server did not find a current representation of the resource
+          - The server is temporarily unable to handle the request
+        answer: 1
+        explanation: "301 says the target resource has a new permanent URI. The first choice is 302 (Found), the third is 404 and the fourth is 503."
+      - id: net-http-status-codes-sit
+        kind: situational
+        format: mcq
+        prompt: A page temporarily resides under a different URI, and clients should keep using the original URI for future requests. Which status code should the server send?
+        choices:
+          - "301"
+          - "302"
+          - "404"
+          - "503"
+        answer: 1
+        explanation: "302 (Found) says the resource resides temporarily under a different URI, so the client ought to continue to use the target URI. 301 is permanent."
+      - id: net-http-status-codes-app
+        kind: application
+        format: match
+        prompt: Match each status code to its meaning.
+        tiles:
+          - The request has succeeded
+          - The origin server did not find a current representation for the target resource
+          - The server encountered an unexpected condition that prevented it from fulfilling the request
+          - The server is currently unable to handle the request due to a temporary overload or scheduled maintenance
+          - The target resource resides temporarily under a different URI
+        targets:
+          - label: "200"
+            answer: 0
+          - label: "404"
+            answer: 1
+          - label: "500"
+            answer: 2
+          - label: "503"
+            answer: 3
+        explanation: "Meanings come from the status code definitions. The temporary redirect meaning belongs to 302, which is not a target."
+        source: "rfc9110#15.6 Server Error 5xx"
+
+  - id: net-http-client-errors
+    title: 401, 403 and 404
+    source: "rfc9110#15.5 Client Error 4xx"
+    variants:
+      - id: net-http-client-errors-def
+        kind: definition
+        format: mcq
+        prompt: Which status code means the server understood the request but refuses to fulfill it?
+        choices:
+          - 401 Unauthorized
+          - 403 Forbidden
+          - 404 Not Found
+          - 400 Bad Request
+        answer: 1
+        explanation: "403 Forbidden means the server understood the request but refuses to fulfill it. 401 means the request lacks valid authentication credentials."
+      - id: net-http-client-errors-sit
+        kind: situational
+        format: mcq
+        prompt: A request carries no credentials at all, and the server replies with a WWW-Authenticate challenge asking for them. Which status code is it?
+        choices:
+          - 403 Forbidden
+          - 404 Not Found
+          - 401 Unauthorized
+          - 503 Service Unavailable
+        answer: 2
+        explanation: "401 means the request lacks valid authentication credentials, and the server MUST send a WWW-Authenticate challenge."
+      - id: net-http-client-errors-ident
+        kind: identification
+        format: typed
+        prompt: "The three-digit status code meaning the origin server did not find a current representation for the target resource is ____."
+        answers:
+          - "404"
+          - 404 Not Found
+          - Not Found
+        explanation: "404 (Not Found) means the origin server did not find a current representation for the target resource or is not willing to disclose that one exists."
+
+  - id: net-https
+    title: What HTTPS adds
+    source: "rfc9110#4.2 HTTP-Related URI Schemes"
+    variants:
+      - id: net-https-def
+        kind: definition
+        format: mcq
+        prompt: What does the https scheme add compared with http?
+        choices:
+          - Reliable delivery through sequence numbers and acknowledgments
+          - A TLS connection in which the server is authenticated and communication has confidentiality and integrity protection
+          - Faster delivery using UDP datagrams
+          - Tracking of connection state in a firewall state table
+        answer: 1
+        explanation: "https is for servers capable of establishing a TLS connection secured for HTTP, meaning the server is authenticated and all communication has confidentiality and integrity protection."
+      - id: net-https-sit
+        kind: situational
+        format: mcq
+        prompt: A security analyst requires that web traffic is protected from eavesdropping and tampering and that the server is authenticated, using the scheme's default port. Which should be used?
+        choices:
+          - http on TCP 80
+          - https on TCP 443
+          - http on UDP 53
+          - https on TCP 23
+        answer: 1
+        explanation: "https secures HTTP communication with TLS and uses TCP port 443 by default. http on port 80 gives no such protection."
+      - id: net-https-ident
+        kind: identification
+        format: typed
+        prompt: "The default TCP port for the https URI scheme (the reserved port for HTTP over TLS) is ____."
+        answers:
+          - "443"
+          - TCP 443
+        explanation: "If the port is empty or not given in an https URI, TCP port 443 is the default."
+
+  # ---------------------------------------------------------------- ARP
+  - id: net-arp-purpose
+    title: ARP purpose
+    source: "rfc826#Front matter"
+    variants:
+      - id: net-arp-purpose-def
+        kind: definition
+        format: mcq
+        prompt: What does the Address Resolution Protocol do?
+        choices:
+          - Maps domain names to IP addresses
+          - Allocates IP addresses to hosts for a lease
+          - Translates an address in a protocol's address space, such as an IP address, into a 48-bit Ethernet address
+          - Maps an IP address to a host name through IN-ADDR.ARPA
+        answer: 2
+        explanation: "ARP lets hosts build tables that translate an address in protocol P's address space into a 48.bit Ethernet address. Name mapping is DNS and address allocation is DHCP."
+      - id: net-arp-purpose-sit
+        kind: situational
+        format: mcq
+        prompt: Host S has used routing to decide the next hop is 192.168.1.1 on its own Ethernet segment, but its network card needs a 48-bit destination address to send the frame. Which protocol supplies it?
+        choices:
+          - DNS
+          - ARP
+          - DHCP
+          - TCP
+        answer: 1
+        explanation: "The sender must generate a 48.bit Ethernet address for the target, and ARP dynamically distributes the information needed to do so."
+      - id: net-arp-purpose-ident
+        kind: identification
+        format: typed
+        prompt: "ARP stands for ____ Resolution Protocol."
+        answers:
+          - Address
+          - Address Resolution Protocol
+          - Ethernet Address Resolution Protocol
+        explanation: "RFC 826 is titled An Ethernet Address Resolution Protocol."
+
+  - id: net-arp-process
+    title: How ARP resolves an address
+    source: "rfc826#243 Vassar Street"
+    variants:
+      - id: net-arp-process-def
+        kind: definition
+        format: mcq
+        prompt: How does a host ask for a hardware address that is not in its table, using ARP?
+        choices:
+          - It sends a unicast request to the default gateway
+          - It broadcasts an ARP request to all stations on the Ethernet cable
+          - It broadcasts a DHCPDISCOVER message
+          - It queries a PTR record in IN-ADDR.ARPA
+        answer: 1
+        explanation: "The Address Resolution module generates a request packet and broadcasts it to all stations on the Ethernet cable."
+      - id: net-arp-process-sit
+        kind: situational
+        format: mcq
+        prompt: Host A broadcasts an ARP request for 10.0.0.9, and Host B, which owns 10.0.0.9, receives it. What does B do?
+        choices:
+          - Broadcasts a reply to every station
+          - Ignores it, because only the router answers
+          - Sends a DHCPOFFER with its address
+          - Sets the opcode to REPLY and sends the packet to A
+        answer: 3
+        explanation: "B swaps the hardware and protocol fields, putting its own addresses in the sender fields, sets the opcode to REPLY and sends the packet to the new target hardware address."
+      - id: net-arp-process-app
+        kind: application
+        format: order
+        prompt: Put the steps of ARP address resolution in order.
+        items:
+          - The sender looks up the target protocol address in its translation table and finds no entry
+          - The sender broadcasts an ARP request with the opcode REQUEST
+          - The host owning the target protocol address recognizes it
+          - That host sets the opcode to REPLY and sends the reply to the requester
+        explanation: "If the pair is not in the table, a request is broadcast, and the host whose protocol address matches answers with a reply."
+
+  - id: net-arp-fields
+    title: ARP packet fields and opcodes
+    source: "rfc826#243 Vassar Street"
+    variants:
+      - id: net-arp-fields-def
+        kind: definition
+        format: mcq
+        prompt: Which opcode values does ARP define for ar$op?
+        choices:
+          - 1 = REPLY, 2 = REQUEST
+          - 1 = REQUEST, 2 = REPLY
+          - 0 = REQUEST, 1 = REPLY
+          - 2 = REQUEST, 3 = REPLY
+        answer: 1
+        explanation: "ares_op$REQUEST is 1 and ares_op$REPLY is 2."
+      - id: net-arp-fields-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst reads an ARP packet on classic 10Mbit Ethernet and records the hardware type and hardware address length fields, ar$hrd and ar$hln. Which pair is expected?
+        choices:
+          - 6 and 1
+          - 1 and 6
+          - 2 and 4
+          - 1 and 4
+        answer: 1
+        explanation: "For the 10Mbit Ethernet the pair takes the value 1 for hardware type and 6 for the length in bytes of the 48-bit address."
+      - id: net-arp-fields-app
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about ARP packet fields.
+        template: "An ARP opcode of {{0}} is a request and {{1}} is a reply; on 10Mbit Ethernet the hardware address length ar$hln is {{2}} bytes."
+        blanks:
+          - options: ["1", "2", "3"]
+            answer: 0
+          - options: ["1", "2", "3"]
+            answer: 1
+          - options: ["4", "6", "8"]
+            answer: 1
+        explanation: "REQUEST is 1 and REPLY is 2, and a 48-bit Ethernet address is 6 bytes long."
+
+  # ---------------------------------------------------------------- Routing
+  - id: net-name-address-route
+    title: Names, addresses and routes
+    source: "rfc791#2.3 Function Description"
+    variants:
+      - id: net-name-address-route-def
+        kind: definition
+        format: mcq
+        prompt: According to RFC 791, what does an address indicate?
+        choices:
+          - What we seek
+          - How to get there
+          - Which protocol carries the data
+          - Where it is
+        answer: 3
+        explanation: "A name indicates what we seek, an address indicates where it is, and a route indicates how to get there."
+      - id: net-name-address-route-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst writes down three items for one destination, example.org, 203.0.113.7, and 'via gateway G1 then G2'. Using the RFC 791 distinction, which item is the route?
+        choices:
+          - example.org
+          - 203.0.113.7
+          - via gateway G1 then G2
+          - None of these is related to routing
+        answer: 2
+        explanation: "A route indicates how to get there. The name is what is sought and the address is where it is."
+      - id: net-name-address-route-ident
+        kind: identification
+        format: typed
+        prompt: "RFC 791: 'A ____ indicates what we seek. An address indicates where it is. A route indicates how to get there.'"
+        answers:
+          - name
+        explanation: "The higher level protocols map names to addresses."
+
+  - id: net-routing
+    title: Routing and gateways
+    source: "tcpip-model#Internet layer"
+    variants:
+      - id: net-routing-def
+        kind: definition
+        format: mcq
+        prompt: What is routing?
+        choices:
+          - Dividing data into segments to fit the maximum transmission unit
+          - Translating IP addresses into 48-bit Ethernet addresses
+          - Tracking the state of connections in a table
+          - Sending data from the source network to the destination network, supported by hierarchical IP addressing
+        answer: 3
+        explanation: "Internetworking requires sending data from the source network to the destination network. This process is called routing."
+      - id: net-routing-sit
+        kind: situational
+        format: mcq
+        prompt: A datagram arrives at a gateway wrapped in a local network header. The gateway's internet module sees that the destination is a host in a second network. What does it do?
+        choices:
+          - Forward it toward the destination host through the local network interface for that second network
+          - Hand it to the application program in the gateway
+          - Discard it, because only hosts handle datagrams
+          - Broadcast it to every connected network
+        answer: 0
+        explanation: "The internet module determines the datagram is for another network, determines a local net address for the destination host and calls the local network interface for that network."
+        source: "rfc791#2.2 Model of Operation"
+      - id: net-routing-ident
+        kind: identification
+        format: typed
+        prompt: "RFC 791 uses the term ____ for a host that implements the internet protocol to forward datagrams between networks (also called a router)."
+        answers:
+          - gateway
+          - gateways
+          - router
+        explanation: "Gateways implement internet protocol to forward datagrams between networks."
+        source: "rfc791#2.4 Gateways"
+
+  - id: net-longest-match
+    title: Longest-match forwarding
+    source: "rfc4632#5.1 Rules for Route Advertisement"
+    variants:
+      - id: net-longest-match-def
+        kind: definition
+        format: mcq
+        prompt: On what basis is forwarding in the Internet done, according to RFC 4632?
+        choices:
+          - First match in table order
+          - Shortest-prefix match
+          - Longest-match basis
+          - Round robin across all matching routes
+        answer: 2
+        explanation: "Forwarding in the Internet is done on a longest-match basis, so the most specific matching prefix wins."
+      - id: net-longest-match-sit
+        kind: situational
+        format: mcq
+        prompt: A router holds the routes 10.0.0.0/8, 10.1.0.0/16 and 0.0.0.0/0. A packet arrives for 10.1.2.3. Which route does it use?
+        choices:
+          - 10.0.0.0/8
+          - 0.0.0.0/0
+          - All three are used in turn
+          - 10.1.0.0/16
+        answer: 3
+        explanation: "The most specific (longest) matching prefix is 10.1.0.0/16. The /8 and the default route also match but are less specific."
+      - id: net-longest-match-ident
+        kind: identification
+        format: typed
+        prompt: "RFC 4632 states that forwarding in the Internet is done on a ____-match basis."
+        answers:
+          - longest
+          - longest-match
+          - longest match
+        explanation: "Forwarding in the Internet is done on a longest-match basis, so the most specific matching prefix wins."
+
+  # ---------------------------------------------------------------- Firewalls
+  - id: net-fw-packet-filter
+    title: Packet filter firewall
+    source: "nist-sp800-41r1#12"
+    variants:
+      - id: net-fw-packet-filter-def
+        kind: definition
+        format: mcq
+        prompt: What is a packet filter?
+        choices:
+          - Packet filtering that also tracks the state of connections and blocks packets that deviate from the expected state
+          - A routing device that provides access control functionality for host addresses and communication sessions
+          - A set of directives that govern the access control functionality of a firewall
+          - A software-based firewall installed on a desktop or laptop computer
+        answer: 1
+        explanation: "A packet filter is a routing device that provides access control for host addresses and communication sessions; it does not track connection state. The first choice is stateful inspection and the third is a ruleset."
+        source: "nist-sp800-41r1#43"
+      - id: net-fw-packet-filter-sit
+        kind: situational
+        format: mcq
+        prompt: A router with access control lists permits or denies traffic by source IP, destination IP, protocol and port. It keeps no record of earlier packets, so it cannot associate multiple requests in one session. What kind of firewall function is this?
+        choices:
+          - Stateful inspection
+          - Packet filtering (stateless inspection)
+          - Ingress filtering only
+          - Egress filtering only
+        answer: 1
+        explanation: "Packet filters, also known as stateless inspection firewalls, do not keep track of the state of each flow of traffic. Stateful inspection adds a state table."
+      - id: net-fw-packet-filter-app
+        kind: application
+        format: multi
+        prompt: Which two items can a basic packet filter use to decide whether to allow a packet? (Choose two.)
+        choices:
+          - The packet's source IP address
+          - The packet's destination port
+          - The identity of the user sending the traffic
+          - The content of the packet's application data
+        answers: [0, 1]
+        explanation: "Basic packet filters use source and destination address, protocol, possibly ports, and the interface and direction. They are not concerned with packet content, and traditional packet filtering does not see user identities."
+        source: "nist-sp800-41r1#13"
+
+  - id: net-fw-stateful
+    title: Stateful inspection
+    source: "nist-sp800-41r1#14"
+    variants:
+      - id: net-fw-stateful-def
+        kind: definition
+        format: mcq
+        prompt: What is stateful inspection?
+        choices:
+          - A routing device that provides access control for host addresses and communication sessions
+          - Filtering of outgoing traffic
+          - Packet filtering that also tracks the state of connections and blocks packets that deviate from the expected state
+          - A set of directives that govern a firewall's access control
+        answer: 2
+        explanation: "Stateful inspection improves on packet filters by tracking the state of connections and blocking packets that deviate from the expected state. The first choice is a packet filter."
+      - id: net-fw-stateful-sit
+        kind: situational
+        format: mcq
+        prompt: An attacker sends a packet whose TCP header claims it belongs to an established connection, although no handshake ever took place. Which firewall type will first check it against a table of known connections and drop it?
+        choices:
+          - A stateless packet filter
+          - A stateful inspection firewall
+          - A relay agent
+          - A resolver
+        answer: 1
+        explanation: "A stateful firewall verifies that the packet is part of an established connection listed in the state table. A stateless filter has no such table."
+      - id: net-fw-stateful-ident
+        kind: identification
+        format: typed
+        prompt: "Stateful inspection keeps track of each connection in a ____ ____ whose entries typically include source and destination IP addresses, port numbers and connection state."
+        answers:
+          - state table
+        explanation: "Stateful inspection keeps track of each connection in a state table."
+
+  - id: net-fw-ingress-egress
+    title: Ingress and egress filtering
+    source: "nist-sp800-41r1#13"
+    variants:
+      - id: net-fw-ingress-egress-def
+        kind: definition
+        format: mcq
+        prompt: What is egress filtering?
+        choices:
+          - Filtering inbound traffic
+          - Filtering outgoing traffic
+          - Tracking connection state in a table
+          - Filtering only fragmented packets
+        answer: 1
+        explanation: "Outgoing traffic can also be filtered, a process referred to as egress filtering. Filtering inbound traffic is ingress filtering."
+      - id: net-fw-ingress-egress-sit
+        kind: situational
+        format: mcq
+        prompt: A company wants to stop a compromised internal host from launching denial of service attacks on outside targets, and to let out only traffic using the organization's own source IP addresses. Which filtering applies?
+        choices:
+          - Ingress filtering
+          - Egress filtering
+          - Stateful protocol analysis
+          - DHCP relay filtering
+        answer: 1
+        explanation: "Organizations can restrict internal traffic through egress filtering, including preventing DoS attacks from being launched from within and permitting only outbound traffic with their own source addresses."
+      - id: net-fw-ingress-egress-ident
+        kind: identification
+        format: typed
+        prompt: "Filtering inbound traffic is known as ____ filtering."
+        answers:
+          - ingress
+          - ingress filtering
+        explanation: "Filtering inbound traffic is known as ingress filtering."
+
+  - id: net-fw-udp-state
+    title: Stateful inspection of UDP
+    source: "nist-sp800-41r1#14"
+    variants:
+      - id: net-fw-udp-state-def
+        kind: definition
+        format: mcq
+        prompt: How do most stateful inspection firewalls track UDP traffic?
+        choices:
+          - By following the three-way handshake states
+          - By tracking source and destination IP addresses and ports, removing the entry after a preconfigured timeout
+          - By checking sequence numbers on every packet
+          - They cannot allow UDP traffic at all
+        answer: 1
+        explanation: "UDP is connectionless with no formal process for establishing and terminating a connection, so most firewalls track only IP addresses and ports and remove the entry after a timeout."
+      - id: net-fw-udp-state-sit
+        kind: situational
+        format: mcq
+        prompt: A DNS response from an external server reaches a stateful firewall. Under what condition is it allowed through?
+        choices:
+          - Only if the firewall previously saw a corresponding DNS query from an internal source
+          - Always, because DNS uses port 53
+          - Only if it completes a TCP three-way handshake
+          - Only if it is a fragmented packet
+        answer: 0
+        explanation: "A DNS response from an external source is permitted only if the firewall had previously seen a corresponding DNS query from an internal source."
+      - id: net-fw-udp-state-app
+        kind: application
+        format: multi
+        prompt: "Which two statements about stateful inspection are true? (Choose two.)"
+        choices:
+          - "For TCP, a connection moves to established after the three-way handshake completes"
+          - "For UDP, most firewalls know when a session has ended"
+          - "A UDP packet must still match an entry in the state table to pass"
+        answers: [0, 2]
+        explanation: "The firewall cannot tell when a UDP session has ended, so entries are removed after a preconfigured timeout."

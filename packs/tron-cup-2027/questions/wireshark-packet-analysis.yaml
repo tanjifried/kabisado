@@ -1,0 +1,807 @@
+concepts:
+  - id: ws-capture-engine
+    title: Wireshark capture engine
+    source: "wireshark-user-guide#Capturing packets / 4.1. Introduction"
+    variants:
+      - id: ws-capture-engine-def
+        kind: definition
+        format: mcq
+        prompt: Which is a feature of the Wireshark capture engine?
+        choices:
+          - Simultaneously capture from multiple network interfaces
+          - Stop capturing depending on the captured data
+          - Hide packets from the packet list while keeping them in the file
+          - Show only the packets of one TCP stream
+        answer: 0
+        explanation: "The guide lists capturing from multiple network interfaces simultaneously as a feature. Stopping depending on the captured data is the one feature the engine still lacks."
+      - id: ws-capture-engine-sit
+        kind: situational
+        format: mcq
+        prompt: A defender must record traffic on the file server 10.20.0.15 for a week. The disk is small, so the capture should keep writing to a fixed number of files and overwrite the oldest. Which capture engine feature fits?
+        choices:
+          - Ringbuffer
+          - Capture filter
+          - Display filter
+          - Follow TCP Stream
+        answer: 0
+        explanation: "Saving packets in multiple files during a long-term capture, optionally rotating through a fixed number of files, is a ringbuffer. A capture filter only reduces which packets are captured."
+      - id: ws-capture-engine-ident
+        kind: identification
+        format: typed
+        prompt: "Saving packets in multiple files during a long-term capture, rotating through a fixed number of files, is called a \"____\"."
+        answers: [ringbuffer, ring buffer, a ringbuffer, a ring buffer]
+        explanation: "The guide calls this rotation a \"ringbuffer\"."
+
+  - id: ws-capture-filter
+    title: Capture filter
+    source: "wireshark-user-guide#Capture filters / 4.10. Filtering while capturing"
+    variants:
+      - id: ws-capture-filter-def
+        kind: definition
+        format: mcq
+        prompt: What is a capture filter?
+        choices:
+          - A filter, written in the libpcap filter language, that limits the packet capture to packets that match
+          - A filter that changes which packets are displayed while all packets remain in the capture file
+          - A dialog that applies a display filter selecting all packets in the current stream
+          - A filter that rotates through a fixed number of capture files
+        answer: 0
+        explanation: "Wireshark supports limiting the packet capture to packets that match a capture filter, written in the libpcap filter language. Hiding packets in the view is a display filter."
+      - id: ws-capture-filter-sit
+        kind: situational
+        format: mcq
+        prompt: Before starting a capture on 10.0.0.9, an analyst types `tcp port 23 and host 10.0.0.5` into the Filter field of the Capture Options dialog. What kind of filter is this?
+        choices: [Capture filter, Display filter, Follow stream filter, Protocol field filter]
+        answer: 0
+        explanation: "Capture filters are entered in the Filter field of the Capture Options dialog and use libpcap syntax such as `tcp port 23 and host 10.0.0.5`. Display filters go in the display filter toolbar."
+      - id: ws-capture-filter-ident
+        kind: identification
+        format: typed
+        prompt: "Wireshark capture filters are written in the ____ filter language."
+        answers: [libpcap, lib pcap, the libpcap, pcap]
+        explanation: "The guide says capture filters are written in libpcap filter language."
+
+  - id: ws-capture-primitives
+    title: Capture filter primitives
+    source: "wireshark-user-guide#Capture filters / 4.10. Filtering while capturing"
+    variants:
+      - id: ws-capture-primitives-def
+        kind: definition
+        format: mcq
+        prompt: Which capture filter primitive filters on Ethernet host addresses?
+        choices:
+          - "`ether [src|dst] host <ehost>`"
+          - "`[src|dst] host <host>`"
+          - "`gateway host <host>`"
+          - "`[src|dst] net <net>`"
+        answer: 0
+        explanation: "`ether [src|dst] host <ehost>` filters on Ethernet host addresses. `host` filters on an IP address or name, and `gateway host` matches packets that used the host as a gateway."
+      - id: ws-capture-primitives-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst wants to capture only packets whose source or destination address falls in the network 192.168.4.0 with a /24 prefix, not a single machine. Which primitive fits?
+        choices:
+          - "`[src|dst] net <net> [{mask <mask>}|{len <len>}]`"
+          - "`[src|dst] host <host>`"
+          - "`less|greater <length>`"
+          - "`ip|ether proto <protocol>`"
+        answer: 0
+        explanation: "The `net` primitive filters on network numbers and accepts a netmask or CIDR prefix. `host` selects one address or name."
+      - id: ws-capture-primitives-app
+        kind: application
+        format: dropdown
+        prompt: "Complete the capture filter that captures all telnet traffic except that from 10.0.0.5."
+        template: |-
+          tcp port 23 and {{0}} {{1}} host 10.0.0.5
+        templateStyle: code
+        blanks:
+          - options: [not, or, and, ether]
+            answer: 0
+          - options: [src, dst, gateway, net]
+            answer: 0
+        explanation: "The guide's Example 4.2 is `tcp port 23 and not src host 10.0.0.5`. `not` negates the primitive and `src` restricts it to the source address."
+
+  - id: ws-display-filter
+    title: Display filter
+    source: "wireshark-user-guide#Display filters / 6.3. Filtering Packets While Viewing"
+    variants:
+      - id: ws-display-filter-def
+        kind: definition
+        format: mcq
+        prompt: What is a display filter?
+        choices:
+          - A filter used for filtering which packets are displayed
+          - A filter used for filtering when capturing packets
+          - A filter that removes packets from the capture file
+          - A filter written in the libpcap filter language
+        answer: 0
+        explanation: "Display filters are used for filtering which packets are displayed. Capture filters are the ones used while capturing, in libpcap syntax."
+      - id: ws-display-filter-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst opens a saved capture, types `tcp` in the toolbar and presses enter. Packets 1-10 vanish from the list, and she worries they were deleted. What is actually true?
+        choices:
+          - They are only hidden; all packets remain in the capture file
+          - They are permanently removed from the file
+          - They were never captured because of a capture filter
+          - They moved into a separate followed stream
+        answer: 0
+        explanation: "When using a display filter, all packets remain in the capture file; only the display changes. Clearing the filter shows them again."
+      - id: ws-display-filter-ident
+        kind: identification
+        format: typed
+        prompt: "Wireshark has two filtering languages: capture filters and ____ filters. The second kind only changes which packets are shown in the list, never the content of the capture file."
+        answers: [display, display filter, display filters, a display filter]
+        explanation: "The guide names the two languages as capture filters and display filters."
+
+  - id: ws-filter-contrast
+    title: Capture filter versus display filter
+    source: "wireshark-user-guide#Display filters / 6.3. Filtering Packets While Viewing"
+    variants:
+      - id: ws-filter-contrast-def
+        kind: definition
+        format: mcq
+        prompt: Which statement correctly separates the two Wireshark filtering languages?
+        choices:
+          - Capture filters are used when capturing packets; display filters are used for filtering which packets are displayed
+          - Display filters are used when capturing packets; capture filters are used for filtering which packets are displayed
+          - Capture filters hide packets in the view; display filters delete them from the file
+          - Both are used only while a capture is running
+        answer: 0
+        explanation: "Capture filters are used for filtering when capturing packets; display filters for filtering which packets are displayed. Neither language deletes packets from an existing file."
+      - id: ws-filter-contrast-sit
+        kind: situational
+        format: mcq
+        prompt: "Sensor S3 recorded a full capture overnight. In the morning, an analyst wants to look at only the DNS packets, but keep the ability to look at everything else later in the same file. Which filtering does she use?"
+        choices: [Display filter, Capture filter, Ringbuffer, Capture primitive `less|greater`]
+        answer: 0
+        explanation: "A display filter only changes the display, so all packets remain in the file. A capture filter would have to be set before capturing and would have discarded the other packets."
+      - id: ws-filter-contrast-app
+        kind: application
+        format: multi
+        prompt: "Which two statements describe a display filter rather than a capture filter? (Choose two.)"
+        choices:
+          - All packets remain in the capture file after it is applied
+          - It is applied by typing a protocol name such as `tcp` in the display filter toolbar and pressing enter
+          - It is written in the libpcap filter language
+          - It is entered in the Filter field of the Capture Options dialog
+        answers: [0, 1]
+        explanation: "Display filters change only the display of the capture file, not its content, and are typed in the display filter toolbar. Libpcap syntax and the Capture Options dialog belong to capture filters."
+
+  - id: ws-filter-basis
+    title: What display filters select on
+    source: "wireshark-user-guide#Display filters / 6.3. Filtering Packets While Viewing"
+    variants:
+      - id: ws-filter-basis-def
+        kind: definition
+        format: mcq
+        prompt: According to the guide, display filters allow you to only display packets based on which of these?
+        choices:
+          - Protocol, the presence of a field, the values of fields, and a comparison between fields
+          - Only the interface the packet was captured on
+          - Only the packet length
+          - Only the Ethernet and IP broadcast flags
+        answer: 0
+        explanation: "The guide lists protocol, presence of a field, values of fields, and a comparison between fields (and a lot more). The other choices are far narrower."
+      - id: ws-filter-basis-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst wants every HTTP packet that carries a Cookie header, whatever the cookie contains. Which filtering basis is that?
+        choices:
+          - The presence of a field
+          - The values of fields
+          - A comparison between fields
+          - Protocol only
+        answer: 0
+        explanation: "Selecting packets just because a field exists is filtering on the presence of a field. Filtering on a specific value would be the values of fields."
+      - id: ws-filter-basis-ident
+        kind: identification
+        format: typed
+        prompt: "In display filters, protocol and field names are usually in ____ (upper or lower case?)."
+        answers: [lowercase, lower case, lower-case, lowercase letters]
+        explanation: "The guide notes that protocol and field names are usually in lowercase."
+
+  - id: ws-filter-ip-addr
+    title: ip and ip.addr
+    source: "wireshark-display-filters#ip / Display Filter Reference: Internet Protocol Version 4"
+    variants:
+      - id: ws-filter-ip-addr-def
+        kind: definition
+        format: mcq
+        prompt: What does the field `ip.addr` represent?
+        choices:
+          - Source or Destination Address
+          - Source Address only
+          - Destination Address only
+          - Time to Live
+        answer: 0
+        explanation: "The reference lists `ip.addr` as \"Source or Destination Address\". `ip.src` and `ip.dst` are the one-direction fields and `ip.ttl` is Time to Live."
+      - id: ws-filter-ip-addr-sit
+        kind: situational
+        format: mcq
+        prompt: A defender wants every packet involving 203.0.113.50, whether it is the sender or the receiver. Which field covers both directions?
+        choices: ["`ip.addr`", "`ip.src`", "`ip.dst`", "`ip.ttl`"]
+        answer: 0
+        explanation: "`ip.addr` matches the address as either source or destination. `ip.src` would miss packets sent to the host."
+      - id: ws-filter-ip-addr-app
+        kind: application
+        format: match
+        prompt: Match each IP display filter field to what it holds.
+        tiles:
+          - Source or Destination Address
+          - Source Address
+          - Destination Address
+          - Time to Live
+          - Source or Destination Port
+        targets:
+          - label: "`ip.addr`"
+            answer: 0
+          - label: "`ip.src`"
+            answer: 1
+          - label: "`ip.dst`"
+            answer: 2
+          - label: "`ip.ttl`"
+            answer: 3
+        explanation: "These descriptions come from the ip reference page. \"Source or Destination Port\" belongs to `tcp.port`, not to any ip field."
+
+  - id: ws-filter-tcp
+    title: tcp display filter fields
+    source: "wireshark-display-filters#tcp / Display Filter Reference: Transmission Control Protocol"
+    variants:
+      - id: ws-filter-tcp-def
+        kind: definition
+        format: mcq
+        prompt: What does the field `tcp.port` represent?
+        choices:
+          - Source or Destination Port
+          - Source Port only
+          - Destination Port only
+          - Stream index
+        answer: 0
+        explanation: "The reference lists `tcp.port` as \"Source or Destination Port\". `tcp.srcport` and `tcp.dstport` are one direction each, and `tcp.stream` is the Stream index."
+      - id: ws-filter-tcp-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst wants all segments of one specific connection between 10.1.1.20 and 10.1.1.5, as Wireshark numbers connections within the capture. Which field identifies it?
+        choices: ["`tcp.stream`", "`tcp.port`", "`tcp.len`", "`tcp.dstport`"]
+        answer: 0
+        explanation: "`tcp.stream` is the Stream index, one value per connection. Ports can repeat across connections."
+      - id: ws-filter-tcp-app
+        kind: application
+        format: dropdown
+        prompt: "Complete the display filter that shows packets with the Reset flag set."
+        template: |-
+          tcp.flags.{{0}}
+        templateStyle: code
+        blanks:
+          - options: [reset, syn, ack, fin]
+            answer: 0
+        explanation: "The reference lists `tcp.flags.reset` as the Reset Boolean field. `syn`, `ack` and `fin` are sibling flag fields."
+
+  - id: ws-filter-dns
+    title: dns display filter fields
+    source: "wireshark-display-filters#dns / Display Filter Reference: Domain Name System"
+    variants:
+      - id: ws-filter-dns-def
+        kind: definition
+        format: mcq
+        prompt: What does the field `dns.qry.name` hold?
+        choices:
+          - The Name in the query
+          - The Transaction ID
+          - The Reply code
+          - The IPv4 Address in a record
+        answer: 0
+        explanation: "`dns.qry.name` is the query Name. `dns.id` is the Transaction ID, `dns.flags.rcode` the Reply code and `dns.a` an IPv4 Address."
+      - id: ws-filter-dns-sit
+        kind: situational
+        format: mcq
+        prompt: A defender wants to see which hostnames workstation 10.20.0.31 asked the resolver about. Which field carries the name being asked for?
+        choices: ["`dns.qry.name`", "`dns.a`", "`dns.flags.rcode`", "`dns.id`"]
+        answer: 0
+        explanation: "The name being looked up is in the query, `dns.qry.name`. `dns.a` is the address in an answer."
+      - id: ws-filter-dns-app
+        kind: application
+        format: match
+        prompt: Match each DNS display filter field to what it holds.
+        tiles:
+          - Name in the query
+          - Transaction ID
+          - Reply code
+          - Response
+          - Source or Destination Port
+        targets:
+          - label: "`dns.qry.name`"
+            answer: 0
+          - label: "`dns.id`"
+            answer: 1
+          - label: "`dns.flags.rcode`"
+            answer: 2
+          - label: "`dns.flags.response`"
+            answer: 3
+        explanation: "These are the descriptions on the dns reference page. \"Source or Destination Port\" is a tcp or udp description, not a dns field."
+
+  - id: ws-filter-http
+    title: http display filter fields
+    source: "wireshark-display-filters#http / Display Filter Reference: Hypertext Transfer Protocol"
+    variants:
+      - id: ws-filter-http-def
+        kind: definition
+        format: mcq
+        prompt: What does the field `http.response.code` hold?
+        choices:
+          - The Status Code
+          - The Request Method
+          - The Host header value
+          - The User-Agent header value
+        answer: 0
+        explanation: "`http.response.code` is listed as the Status Code. `http.request.method` is the Request Method, `http.host` the Host and `http.user_agent` the User-Agent."
+      - id: ws-filter-http-sit
+        kind: situational
+        format: mcq
+        prompt: A defender wants to know which web clients sent a GET or a POST to the intranet server 10.20.0.80. Which field holds that verb?
+        choices: ["`http.request.method`", "`http.response.code`", "`http.host`", "`http.cookie`"]
+        answer: 0
+        explanation: "The verb is the Request Method, `http.request.method`. `http.response.code` belongs to the server's reply."
+      - id: ws-filter-http-ident
+        kind: identification
+        format: typed
+        prompt: "Name the Boolean display filter field that is true for packets that are HTTP requests (as opposed to responses)."
+        answers: [http.request, "`http.request`"]
+        explanation: "The reference lists `http.request` (Request, Boolean). Its sibling `http.response` is the Boolean for responses."
+
+  - id: ws-filter-others
+    title: udp, arp and icmp filters
+    source: "wireshark-display-filters#icmp / Display Filter Reference: Internet Control Message Protocol"
+    variants:
+      - id: ws-filter-others-def
+        kind: definition
+        format: mcq
+        prompt: Which display filter field holds the ICMP Type?
+        choices: ["`icmp.type`", "`icmp.code`", "`arp.opcode`", "`udp.length`"]
+        answer: 0
+        explanation: "`icmp.type` is the Type field of ICMP. `icmp.code` is the Code, `arp.opcode` the ARP Opcode and `udp.length` the UDP Length."
+      - id: ws-filter-others-sit
+        kind: situational
+        format: mcq
+        prompt: A defender is reviewing ARP packets on the 10.20.0.0 segment and wants to see the Opcode of each one. Which display filter field holds it?
+        choices: ["`arp.opcode`", "`icmp.type`", "`udp.srcport`", "`ip.ttl`"]
+        answer: 0
+        explanation: "The ARP page lists `arp.opcode` (Opcode). The ICMP and UDP fields belong to other protocols."
+        source: "wireshark-display-filters#arp / Display Filter Reference: Address Resolution Protocol"
+      - id: ws-filter-others-ident
+        kind: identification
+        format: typed
+        prompt: "The protocol filter for the User Datagram Protocol is ____."
+        answers: [udp, "`udp`"]
+        explanation: "The reference page for User Datagram Protocol begins with the protocol field name `udp`."
+        source: "wireshark-display-filters#udp / Display Filter Reference: User Datagram Protocol"
+
+  - id: ws-tcp-handshake
+    title: TCP three-way handshake
+    source: "rfc793#3.4 Establishing a connection"
+    variants:
+      - id: ws-tcp-handshake-def
+        kind: definition
+        format: mcq
+        prompt: What is the TCP "three-way handshake"?
+        choices:
+          - The procedure used to establish a connection, using the synchronize (SYN) flag and an exchange of three messages
+          - The procedure used to clear a connection with the FIN flag
+          - The procedure that resets a connection after an old duplicate SYN
+          - The procedure that matches a DNS reply to its query by ID
+        answer: 0
+        explanation: "RFC 793 calls the three-message SYN exchange the three-way handshake, the procedure used to establish a connection. Clearing a connection uses FIN."
+      - id: ws-tcp-handshake-sit
+        kind: situational
+        format: mcq
+        prompt: "In a capture, packet 1 goes from 10.1.1.20:51522 to 10.1.1.5:443 with only the SYN flag set. Packet 2 goes back from 10.1.1.5 with both SYN and ACK set. Packet 3 goes from 10.1.1.20 with only ACK set and no data. At which point is the connection ESTABLISHED on the client side?"
+        choices:
+          - After it receives packet 2 and sends the ACK
+          - Before it sends packet 1
+          - Only after the first data segment
+          - After the server sends a RST
+        answer: 0
+        explanation: "In RFC 793 figure 7, TCP A is ESTABLISHED after the SYN,ACK arrives, when it sends the ACK. A RST would abort rather than establish."
+      - id: ws-tcp-handshake-app
+        kind: application
+        format: order
+        prompt: Put the three segments of a normal TCP handshake in the order they appear in a capture.
+        items:
+          - "Client to server: SYN"
+          - "Server to client: SYN, ACK"
+          - "Client to server: ACK"
+        explanation: "The client sends a SYN, the server answers with a SYN that also acknowledges, and the client's empty ACK completes it."
+
+  - id: ws-handshake-numbers
+    title: Handshake sequence and acknowledgment numbers
+    source: "rfc793#3.4 Establishing a connection"
+    variants:
+      - id: ws-handshake-numbers-def
+        kind: definition
+        format: mcq
+        prompt: In the RFC 793 example, TCP A sends SYN with SEQ=100. Why does TCP B's SYN,ACK carry ACK=101?
+        choices:
+          - TCP B is now expecting to hear sequence 101, acknowledging the SYN which occupied sequence 100
+          - TCP B chose 101 as its own initial sequence number
+          - The ACK flag adds one to every acknowledgment field
+          - The acknowledgment number is always the sequence number plus the segment length in bytes of the data
+        answer: 0
+        explanation: "The acknowledgment field indicates the next sequence expected, 101, acknowledging the SYN that occupied sequence 100. B's own sequence number in the example is 300."
+      - id: ws-handshake-numbers-sit
+        kind: situational
+        format: mcq
+        prompt: "In a capture, the client 10.1.1.20 sends a SYN with sequence number 7000. The server 10.1.1.5 answers with SYN,ACK. Following the RFC 793 pattern, what acknowledgment number does the server's reply carry?"
+        choices: ["7001", "7000", "7002", "7100"]
+        answer: 0
+        explanation: "The SYN occupies one sequence number, so the server acknowledges the next one expected: 7001. 7000 would mean it had not counted the SYN."
+      - id: ws-handshake-numbers-app
+        kind: application
+        format: typed
+        prompt: "In RFC 793 figure 7, TCP A's SYN carries SEQ=100. TCP A then sends an empty ACK for TCP B's SYN, followed by its first data segment. What sequence number does that data segment carry?"
+        answers: ["101", "SEQ=101", "seq 101", "<SEQ=101>"]
+        explanation: "The sequence number is the same as in the ACK segment because the ACK does not occupy sequence number space (otherwise we would wind up ACKing ACKs)."
+
+  - id: ws-tcp-reset
+    title: TCP reset (RST)
+    source: "rfc793#3.1 Header Format"
+    variants:
+      - id: ws-tcp-reset-def
+        kind: definition
+        format: mcq
+        prompt: In the TCP control bits, which flag means "Reset the connection"?
+        choices: [RST, SYN, FIN, PSH]
+        answer: 0
+        explanation: "RFC 793 lists RST: Reset the connection. SYN synchronizes sequence numbers and FIN means no more data from sender."
+      - id: ws-tcp-reset-sit
+        kind: situational
+        format: mcq
+        prompt: In a capture, host 10.1.1.20 receives a SYN,ACK whose acknowledgment number does not match anything it sent. It replies with a segment that makes the other side, still in a pre-established state, return to LISTEN. Which flag is set on that reply?
+        choices: [RST, ACK, FIN, URG]
+        answer: 0
+        explanation: "In RFC 793's old-duplicate-SYN example, TCP A detects the incorrect ACK field and returns a RST, and TCP B returns to LISTEN. A plain ACK would not tear anything down."
+        source: "rfc793#3.4 Establishing a connection"
+      - id: ws-tcp-reset-ident
+        kind: identification
+        format: typed
+        prompt: "Name the Wireshark display filter field, a Boolean, that is set when the Reset flag is on in a TCP segment."
+        answers: [tcp.flags.reset, "`tcp.flags.reset`"]
+        explanation: "The tcp reference page lists `tcp.flags.reset` (Reset, Boolean)."
+        source: "wireshark-display-filters#tcp / Display Filter Reference: Transmission Control Protocol"
+
+  - id: ws-dns-header
+    title: DNS header fields (ID and QR)
+    source: "rfc1035#4.1.1 Header section format"
+    variants:
+      - id: ws-dns-header-def
+        kind: definition
+        format: mcq
+        prompt: What does the DNS header field QR specify?
+        choices:
+          - Whether the message is a query (0) or a response (1)
+          - The 16 bit identifier copied from query to reply
+          - Whether the name server is an authority for the domain name
+          - Whether the message was truncated
+        answer: 0
+        explanation: "QR is a one bit field that specifies whether the message is a query (0) or a response (1). The identifier is ID; the authority bit is AA; truncation is TC."
+      - id: ws-dns-header-sit
+        kind: situational
+        format: mcq
+        prompt: "A capture shows a DNS packet from 10.20.0.31 to the resolver 10.20.0.2 with Transaction ID 0x3a7f, and 40 ms later a packet back with the same value 0x3a7f. Which header field lets the requester match the reply to its outstanding query?"
+        choices: [ID, QR, RCODE, QDCOUNT]
+        answer: 0
+        explanation: "The ID is copied into the corresponding reply and can be used by the requester to match up replies to outstanding queries. QR only says whether a message is a query or a response."
+      - id: ws-dns-header-app
+        kind: application
+        format: match
+        prompt: Match each DNS header field to its description.
+        tiles:
+          - A 16 bit identifier copied into the reply
+          - "A one bit field: query (0) or response (1)"
+          - A 4 bit code set as part of responses
+          - Number of entries in the question section
+          - Number of resource records in the answer section
+        targets:
+          - label: ID
+            answer: 0
+          - label: QR
+            answer: 1
+          - label: RCODE
+            answer: 2
+          - label: QDCOUNT
+            answer: 3
+        explanation: "These follow RFC 1035 section 4.1.1. The tile about the answer section describes ANCOUNT, which is not among the targets."
+
+  - id: ws-dns-question
+    title: DNS question section (QNAME, QTYPE, QCLASS)
+    source: "rfc1035#4.1.2 Question section format"
+    variants:
+      - id: ws-dns-question-def
+        kind: definition
+        format: mcq
+        prompt: What is QNAME in a DNS question?
+        choices:
+          - A domain name represented as a sequence of labels
+          - A two octet code which specifies the type of the query
+          - A two octet code that specifies the class of the query
+          - A 16 bit identifier assigned by the program that generates the query
+        answer: 0
+        explanation: "QNAME is a domain name represented as a sequence of labels. QTYPE is the type code, QCLASS the class code, and the identifier is the header ID."
+      - id: ws-dns-question-sit
+        kind: situational
+        format: mcq
+        prompt: "In a DNS query captured from 10.20.0.31, the question asks about the name mail.example.org with a code meaning mail exchange rather than host address. Which question field holds that code?"
+        choices: [QTYPE, QNAME, QCLASS, QDCOUNT]
+        answer: 0
+        explanation: "QTYPE is the two octet code which specifies the type of the query. QNAME holds the name itself, QCLASS the class such as IN."
+      - id: ws-dns-question-ident
+        kind: identification
+        format: typed
+        prompt: "In the DNS question section, a two octet code that specifies the class of the query, for example IN for the Internet, is called ____."
+        answers: [QCLASS, "query class", "q class"]
+        explanation: "RFC 1035 defines QCLASS as the two octet class code, for example IN for the Internet."
+
+  - id: ws-dns-rcode
+    title: DNS response codes (RCODE)
+    source: "rfc1035#4.1.1 Header section format"
+    variants:
+      - id: ws-dns-rcode-def
+        kind: definition
+        format: mcq
+        prompt: What does DNS RCODE 3 (Name Error) signify?
+        choices:
+          - The domain name referenced in the query does not exist
+          - The name server was unable to interpret the query
+          - The name server refuses to perform the operation for policy reasons
+          - The name server was unable to process the query due to a problem with the name server
+        answer: 0
+        explanation: "Name Error signifies that the domain name referenced in the query does not exist. Format error is 1, Server failure 2 and Refused 5."
+      - id: ws-dns-rcode-sit
+        kind: situational
+        format: mcq
+        prompt: "A capture shows a response to a request from 192.0.2.77 to the name server 10.20.0.2 for a zone transfer. The reply sets RCODE to a value meaning the server will not perform that operation for the particular requester. Which response code is it?"
+        choices: [Refused, Name Error, Format error, Not Implemented]
+        answer: 0
+        explanation: "Refused means the name server refuses the operation for policy reasons, with zone transfer given as an example. Not Implemented means the kind of query is unsupported."
+      - id: ws-dns-rcode-app
+        kind: application
+        format: match
+        prompt: Match each DNS RCODE value to its meaning.
+        tiles:
+          - No error condition
+          - Format error
+          - Name Error
+          - Refused
+          - Server failure
+        targets:
+          - label: RCODE 0
+            answer: 0
+          - label: RCODE 1
+            answer: 1
+          - label: RCODE 3
+            answer: 2
+          - label: RCODE 5
+            answer: 3
+        explanation: "Values from RFC 1035 section 4.1.1: 0 no error, 1 format error, 3 name error, 5 refused. Server failure is 2, which is not a target here."
+
+  - id: ws-dns-transport
+    title: DNS transport (port 53, UDP and TC)
+    source: "rfc1035#4.2.1 UDP usage"
+    variants:
+      - id: ws-dns-transport-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes DNS messages carried by UDP?"
+        choices:
+          - They use server port 53 and are restricted to 512 bytes, longer messages being truncated with the TC bit set
+          - They use server port 53 and carry a two byte length prefix
+          - They use port 80 and are restricted to 512 bytes
+          - They are the required method for zone transfers
+        answer: 0
+        explanation: "RFC 1035 4.2.1: UDP uses server port 53 and messages are restricted to 512 bytes. The two byte length prefix belongs to TCP, and UDP is not acceptable for zone transfers."
+      - id: ws-dns-transport-sit
+        kind: situational
+        format: mcq
+        prompt: "A DNS reply from 10.20.0.2 over UDP port 53 was cut off because the answer was larger than the limit. Which header bit does the capture show set?"
+        choices: [TC, RD, RA, AA]
+        answer: 0
+        explanation: "Longer messages are truncated and the TC (TrunCation) bit is set. RD and RA concern recursion, and AA marks an authoritative answer."
+      - id: ws-dns-transport-ident
+        kind: identification
+        format: typed
+        prompt: "DNS messages sent over UDP or TCP use server port number ____."
+        answers: ["53", "port 53"]
+        explanation: "RFC 1035 states that messages over both UDP and TCP use server port 53 (decimal)."
+
+  - id: ws-http-methods
+    title: HTTP GET and POST in a capture
+    source: "rfc9110#9.3.1 GET"
+    variants:
+      - id: ws-http-methods-def
+        kind: definition
+        format: mcq
+        prompt: What does the HTTP GET method do?
+        choices:
+          - Requests transfer of a current selected representation for the target resource
+          - Requests that the target resource process the representation enclosed in the request
+          - Requests the same response as GET without transferring the content
+          - Requests that the target resource be deleted
+        answer: 0
+        explanation: "RFC 9110 9.3.1: the GET method requests transfer of a current selected representation for the target resource. Processing an enclosed representation is POST."
+      - id: ws-http-methods-sit
+        kind: situational
+        format: mcq
+        prompt: "In a capture, the client 10.20.0.44 sends a request to intranet.example.com carrying a block of data: the fields a user typed into an HTML form. The server is expected to process that data. Which method is this?"
+        choices: [POST, GET, HEAD, OPTIONS]
+        answer: 0
+        explanation: "POST requests that the target resource process the enclosed representation, for example the fields entered into an HTML form. GET only retrieves."
+        source: "rfc9110#9.3.3 POST"
+      - id: ws-http-methods-app
+        kind: application
+        format: match
+        prompt: Match each filter field to what it shows in a capture.
+        tiles:
+          - The request method, such as GET or POST
+          - The status code of the server's reply
+          - The Host header value of the request
+          - The Cookie header value
+          - The Server header value
+        targets:
+          - label: "`http.request.method`"
+            answer: 0
+          - label: "`http.response.code`"
+            answer: 1
+          - label: "`http.host`"
+            answer: 2
+          - label: "`http.cookie`"
+            answer: 3
+        explanation: "The http reference lists these fields as Request Method, Status Code, Host and Cookie. The Server header is `http.server`, not among the targets."
+        source: "wireshark-display-filters#http / Display Filter Reference: Hypertext Transfer Protocol"
+
+  - id: ws-http-status
+    title: HTTP status codes (2xx and 4xx)
+    source: "rfc9110#15.5 Client Error 4xx"
+    variants:
+      - id: ws-http-status-def
+        kind: definition
+        format: mcq
+        prompt: What does the 4xx (Client Error) class of HTTP status code indicate?
+        choices:
+          - That the client seems to have erred
+          - That the request was successfully received, understood, and accepted
+          - That the server failed to fulfil an apparently valid request
+          - That further action is needed to complete the request
+        answer: 0
+        explanation: "RFC 9110 15.5: the 4xx class indicates that the client seems to have erred. The 2xx class indicates success."
+      - id: ws-http-status-sit
+        kind: situational
+        format: mcq
+        prompt: "In a capture, 10.20.0.44 requests /admin from intranet.example.com without any Authorization header. The server's reply status line is shown as 401. What does that status mean?"
+        choices:
+          - The request lacks valid authentication credentials for the target resource
+          - The request has succeeded
+          - The server cannot process because of a server fault
+          - The resource was moved to another URI
+        answer: 0
+        explanation: "401 (Unauthorized) indicates that the request has not been applied because it lacks valid authentication credentials. 200 (OK) means the request succeeded."
+      - id: ws-http-status-app
+        kind: application
+        format: dropdown
+        prompt: Complete the sentence about HTTP status classes.
+        template: "The {{0}} class indicates that the client seems to have erred, while the {{1}} class indicates the request was successfully received, understood, and accepted."
+        templateStyle: text
+        blanks:
+          - options: [4xx, 3xx, 2xx, 5xx]
+            answer: 0
+          - options: [2xx, 4xx, 1xx, 3xx]
+            answer: 0
+        explanation: "RFC 9110 defines 4xx as Client Error and 2xx as Successful, where 200 (OK) means the request has succeeded."
+        source: "rfc9110#15.3 Successful 2xx"
+
+  - id: ws-follow-stream
+    title: Follow TCP Stream
+    source: "wireshark-user-guide#Following streams / 7.2. Following Protocol Streams"
+    variants:
+      - id: ws-follow-stream-def
+        kind: definition
+        format: mcq
+        prompt: What does Wireshark's Follow TCP Stream do?
+        choices:
+          - It applies a display filter selecting all packets in the current stream and shows the stream data laid out in a dialog
+          - It applies a capture filter limiting the packets still to be captured
+          - It rotates the capture through a fixed number of files
+          - It removes the selected stream from the capture file
+        answer: 0
+        explanation: "Following a protocol stream applies a display filter which selects all the packets in the current stream and shows the stream's data. It does not change the capture file."
+      - id: ws-follow-stream-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst has a capture with 40 connections open at the same time. She selects one packet of the suspicious connection from 10.20.0.44 to 10.20.0.80 and wants to read the whole conversation as the application layer saw it, in order, client and server data both. What does she use?"
+        choices: [Follow TCP Stream, A capture filter, The ringbuffer, A filter on `ip.ttl`]
+        answer: 0
+        explanation: "Analyze, then Follow, shows the stream content in the same sequence as it appeared on the network. A capture filter acts before capture, not on a saved file."
+      - id: ws-follow-stream-ident
+        kind: identification
+        format: typed
+        prompt: "In the Follow TCP Stream dialog, traffic from the client to the server is colored ____ (and server to client is blue)."
+        answers: [red]
+        explanation: "The guide says traffic from the client to the server is colored red, and from the server to the client blue."
+
+  - id: ws-follow-formats
+    title: Follow stream display formats
+    source: "wireshark-user-guide#Following streams / 7.2. Following Protocol Streams"
+    variants:
+      - id: ws-follow-formats-def
+        kind: definition
+        format: mcq
+        prompt: Which Follow Stream format is described as best for ASCII based protocols, such as HTTP?
+        choices: [ASCII, HEX Dump, Raw, C Arrays]
+        answer: 0
+        explanation: "The guide says ASCII is obviously best for ASCII based protocols, e.g., HTTP. HEX Dump is for binary protocols."
+      - id: ws-follow-formats-sit
+        kind: situational
+        format: mcq
+        prompt: "A followed TCP stream between 10.20.0.44 and 10.20.0.99 shows mostly dots in the ASCII view because the application protocol is binary. Which format lets the analyst see all the data?"
+        choices: [HEX Dump, UTF-8, EBCDIC, ASCII]
+        answer: 0
+        explanation: "HEX Dump shows all the data and is best used with binary protocols. ASCII replaces non-printable characters with dots."
+      - id: ws-follow-formats-app
+        kind: application
+        format: match
+        prompt: Match each Follow Stream format to its description.
+        tiles:
+          - Best for ASCII based protocols, e.g. HTTP
+          - Shows all the data; best used with binary protocols
+          - Loads the unaltered stream data into a different program
+          - Lets you import the stream data into your own C program
+          - Like ASCII, but decodes the data as UTF-16
+        targets:
+          - label: ASCII
+            answer: 0
+          - label: HEX Dump
+            answer: 1
+          - label: Raw
+            answer: 2
+          - label: C Arrays
+            answer: 3
+        explanation: "These are the guide's descriptions. The UTF-16 tile belongs to a format that is not a target."
+
+  - id: ws-cleartext-creds
+    title: Credentials visible in a stream
+    source: "wireshark-user-guide#Following streams / 7.2. Following Protocol Streams"
+    variants:
+      - id: ws-cleartext-creds-def
+        kind: definition
+        format: mcq
+        prompt: According to the Wireshark guide, what is one reason an analyst might follow a protocol stream?
+        choices:
+          - Looking for passwords in a Telnet stream
+          - Counting how many capture files a ringbuffer holds
+          - Converting a capture filter into a display filter
+          - Choosing which network interface to capture from
+        answer: 0
+        explanation: "The guide gives \"looking for passwords in a Telnet stream\" as a use of following streams. The other choices are unrelated features."
+      - id: ws-cleartext-creds-sit
+        kind: situational
+        format: mcq
+        prompt: "A defender captured traffic on port 23 between 10.0.0.5 and 10.0.0.9 and wants to check whether a login password crossed the wire as readable text. Which action reads the conversation directly?"
+        choices:
+          - Follow TCP Stream in the ASCII view
+          - Display filter `tcp.flags.syn`
+          - Display filter `ip.ttl`
+          - Capture filter `less|greater <length>`
+        answer: 0
+        explanation: "Following the TCP stream lays out the data as the application layer saw it; ASCII is best for ASCII based protocols. Flag and TTL filters show headers, not content."
+      - id: ws-cleartext-creds-app
+        kind: application
+        format: multi
+        prompt: "To capture only telnet traffic and then read it, which two actions fit the guide? (Choose two.)"
+        choices:
+          - "Capture filter `tcp port 23`"
+          - Follow TCP Stream on a packet of the connection
+          - Display filter `dns.qry.name`
+          - Display filter `icmp.type`
+          - Capture primitive `ether broadcast`
+        answers: [0, 1]
+        explanation: "The guide's capture filter examples use `tcp port 23` for telnet, and Follow TCP Stream shows the stream content. `dns.qry.name` and `icmp.type` belong to other protocols."
+        source: "wireshark-user-guide#Capture filters / 4.10. Filtering while capturing"

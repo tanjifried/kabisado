@@ -1,0 +1,196 @@
+id: tron-cup-2027
+title: TRON CUP 2027 Cyber Defense Prep
+description: Written study pack for the TRON CUP 2027 Cyber Defense Exercise qualifiers (blue-team framing). Built only from written sources such as RFCs, NIST publications, vendor and tool documentation, and text tutorials. No video sources.
+accent: "#0b7285"
+sources:
+  - id: linux-man-pages
+    kind: doc
+    title: Linux man pages (ls, grep, find, chmod, ps, ss, ip, systemctl, journalctl, sudo, ssh)
+  - id: man-cat
+    kind: doc
+    title: "Linux man page: cat"
+    url: https://man7.org/linux/man-pages/man1/cat.1.html
+  - id: bash-builtins
+    kind: doc
+    title: "GNU Bash manual: Bourne shell builtins (cd)"
+    url: https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html
+  - id: osi-model
+    kind: doc
+    title: "Wikipedia: OSI model (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/OSI_model
+  - id: tcpip-model
+    kind: doc
+    title: "Wikipedia: Internet protocol suite (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Internet_protocol_suite
+  - id: rfc791
+    kind: doc
+    title: RFC 791 Internet Protocol
+    url: https://www.rfc-editor.org/rfc/rfc791.txt
+  - id: rfc768
+    kind: doc
+    title: RFC 768 User Datagram Protocol
+    url: https://www.rfc-editor.org/rfc/rfc768.txt
+  - id: rfc793
+    kind: doc
+    title: RFC 793 Transmission Control Protocol
+    url: https://www.rfc-editor.org/rfc/rfc793.txt
+  - id: rfc826
+    kind: doc
+    title: RFC 826 Ethernet Address Resolution Protocol
+    url: https://www.rfc-editor.org/rfc/rfc826.txt
+  - id: rfc1035
+    kind: doc
+    title: RFC 1035 Domain Names - Implementation and Specification
+    url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  - id: rfc2131
+    kind: doc
+    title: RFC 2131 Dynamic Host Configuration Protocol
+    url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  - id: rfc4632
+    kind: doc
+    title: RFC 4632 Classless Inter-Domain Routing (CIDR)
+    url: https://www.rfc-editor.org/rfc/rfc4632.txt
+  - id: rfc1918
+    kind: doc
+    title: RFC 1918 Address Allocation for Private Internets
+    url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  - id: rfc9110
+    kind: doc
+    title: RFC 9110 HTTP Semantics
+    url: https://www.rfc-editor.org/rfc/rfc9110.txt
+  - id: nist-sp800-41r1
+    kind: doc
+    title: NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy
+    url: https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-41r1.pdf
+  - id: rfc4987
+    kind: doc
+    title: RFC 4987 TCP SYN Flooding Attacks and Common Mitigations
+    url: https://www.rfc-editor.org/rfc/rfc4987.txt
+  - id: wiki-dos
+    kind: doc
+    title: "Wikipedia: Denial-of-service attack (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Denial-of-service_attack
+  - id: wiki-mitm
+    kind: doc
+    title: "Wikipedia: Man-in-the-middle attack (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Man-in-the-middle_attack
+  - id: wiki-arp-spoofing
+    kind: doc
+    title: "Wikipedia: ARP spoofing (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/ARP_spoofing
+  - id: wiki-dns-spoofing
+    kind: doc
+    title: "Wikipedia: DNS spoofing (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/DNS_spoofing
+  - id: wireshark-user-guide
+    kind: doc
+    title: Wireshark User's Guide (capturing, capture filters, display filters, following streams)
+  - id: wireshark-display-filters
+    kind: doc
+    title: Wireshark Display Filter Reference (http, dns, tcp, ip, udp, arp, icmp)
+  - id: nist-sp800-92
+    kind: doc
+    title: NIST SP 800-92 Guide to Computer Security Log Management
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf
+  - id: nist-sp800-94
+    kind: doc
+    title: NIST SP 800-94 Guide to Intrusion Detection and Prevention Systems (IDPS)
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf
+  - id: securityonion-docs
+    kind: doc
+    title: Security Onion 2.4 documentation (alerts, hunt, logs, Zeek, Suricata, PCAP)
+  - id: wiki-siem
+    kind: doc
+    title: "Wikipedia: Security information and event management (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Security_information_and_event_management
+  - id: wiki-ids
+    kind: doc
+    title: "Wikipedia: Intrusion detection system (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Intrusion_detection_system
+  - id: wiki-ioc
+    kind: doc
+    title: "Wikipedia: Indicator of compromise (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Indicator_of_compromise
+  - id: nist-sp800-61r3
+    kind: doc
+    title: NIST SP 800-61 Rev. 3 Incident Response Recommendations and Considerations
+    url: https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-61r3.pdf
+  - id: nist-csf-2
+    kind: doc
+    title: NIST Cybersecurity Framework 2.0
+    url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+  - id: rfc3912
+    kind: doc
+    title: RFC 3912 WHOIS Protocol Specification
+    url: https://www.rfc-editor.org/rfc/rfc3912.txt
+  - id: rfc5936
+    kind: doc
+    title: RFC 5936 DNS Zone Transfer Protocol (AXFR)
+    url: https://www.rfc-editor.org/rfc/rfc5936.txt
+  - id: exiftool-docs
+    kind: doc
+    title: ExifTool documentation (metadata)
+    url: https://www.exiftool.org/exiftool_pod.html
+  - id: nist-sp800-86
+    kind: doc
+    title: NIST SP 800-86 Guide to Integrating Forensic Techniques into Incident Response
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf
+  - id: man-file
+    kind: doc
+    title: "Linux man page: file"
+    url: https://man7.org/linux/man-pages/man1/file.1.html
+  - id: man-strings
+    kind: doc
+    title: "Linux man page: strings"
+    url: https://man7.org/linux/man-pages/man1/strings.1.html
+  - id: autopsy-docs
+    kind: doc
+    title: Autopsy user documentation (CC BY-SA, per the site footer)
+  - id: volatility-docs
+    kind: doc
+    title: Volatility 3 documentation (memory forensics concepts)
+  - id: wiki-file-signatures
+    kind: doc
+    title: "Wikipedia: List of file signatures (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/List_of_file_signatures
+  - id: cyberchef-wiki
+    kind: doc
+    title: CyberChef wiki (Getting started, Flow control, Magic, character encoding)
+  - id: rfc4648
+    kind: doc
+    title: RFC 4648 The Base16, Base32, and Base64 Data Encodings
+    url: https://www.rfc-editor.org/rfc/rfc4648.txt
+  - id: wiki-hash-functions
+    kind: doc
+    title: "Wikipedia: Cryptographic hash function (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Cryptographic_hash_function
+  - id: wiki-cryptography-basics
+    kind: doc
+    title: "Wikipedia: Caesar cipher and Cryptography (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Cryptography
+  - id: wiki-steganography
+    kind: doc
+    title: "Wikipedia: Steganography (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Steganography
+  - id: portswigger-sqli
+    kind: doc
+    title: "PortSwigger Web Security Academy: SQL injection"
+    url: https://portswigger.net/web-security/sql-injection
+  - id: portswigger-xss
+    kind: doc
+    title: "PortSwigger Web Security Academy: Cross-site scripting"
+    url: https://portswigger.net/web-security/cross-site-scripting
+  - id: overthewire-bandit
+    kind: doc
+    title: OverTheWire Bandit wargame (level pages)
+    url: https://overthewire.org/wargames/bandit/
+lessons:
+  - linux-fundamentals
+  - networking-fundamentals
+  - network-attacks-defense
+  - wireshark-packet-analysis
+  - security-monitoring
+  - incident-response
+  - osint-domain-investigation
+  - digital-forensics-basics
+  - ctf-basics

@@ -1,0 +1,1048 @@
+concepts:
+  - id: for-file-signature
+    title: File signature (magic number)
+    source: wiki-file-signatures#Overview
+    variants:
+      - id: for-file-signature-def
+        kind: definition
+        format: mcq
+        prompt: What is a **file signature**?
+        choices:
+          - Data used to identify or verify the content of a file
+          - The extension at the end of a file name that denotes its type
+          - Data that provides information about a file's contents
+          - A sequence of printable characters found inside a file
+        answer: 0
+        explanation: A file signature is data used to identify or verify the content of a file. Metadata is the distinct idea of data describing a file's contents.
+      - id: for-file-signature-sit
+        kind: situational
+        format: mcq
+        prompt: At Orion Freight, an analyst finds a file named `q3-report.docx`. She ignores its name and instead reads the bytes `25 50 44 46 2D` that sit at the very start of the file to decide what it really is. What is she relying on?
+        choices:
+          - File signature
+          - File extension
+          - File metadata
+          - Printable strings
+        answer: 0
+        explanation: Bytes usually inserted at the beginning of a file that identify its content are a file signature. The extension is the part she is deliberately ignoring.
+      - id: for-file-signature-ident
+        kind: identification
+        format: typed
+        prompt: "Data used to identify or verify the content of a file, usually inserted at the beginning of the file, is also known as a magic ____."
+        answers: [number, numbers, bytes, byte, magic number, magic numbers, magic bytes, magic byte]
+        explanation: The source says such signatures are also known as magic numbers or magic bytes.
+
+  - id: for-signature-values
+    title: Common file signatures
+    source: wiki-file-signatures#Overview
+    variants:
+      - id: for-signature-values-def
+        kind: definition
+        format: mcq
+        prompt: In the file signature list, which hex bytes at offset 0 identify a **PNG** image?
+        choices:
+          - 89 50 4E 47 0D 0A 1A 0A
+          - 25 50 44 46 2D
+          - 7F 45 4C 46
+          - 50 4B 03 04
+        answer: 0
+        explanation: "`89 50 4E 47 0D 0A 1A 0A` is the PNG signature. `25 50 44 46 2D` is PDF, `7F 45 4C 46` is ELF and `50 4B 03 04` is zip."
+      - id: for-signature-values-sit
+        kind: situational
+        format: mcq
+        prompt: A file recovered from a server at Tessera Health has an unhelpful name. Its first four bytes are `7F 45 4C 46`, which read as text are a delete character followed by the letters E, L and F. What kind of file is it?
+        choices:
+          - Executable and Linkable Format
+          - Portable Document Format
+          - Portable Network Graphics
+          - Zip archive format
+        answer: 0
+        explanation: "`7F 45 4C 46` is the Executable and Linkable Format signature. The PDF signature reads `%PDF-` as text."
+      - id: for-signature-values-app
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the signature table so each hex signature is matched to its file type.
+        template: |-
+          Hex signature              Type
+          {{0}}              PDF document
+          {{1}}   PNG image
+          {{2}}                    ELF executable
+        blanks:
+          - options: ["25 50 44 46 2D", "89 50 4E 47 0D 0A 1A 0A", "7F 45 4C 46", "4D 5A"]
+            answer: 0
+          - options: ["25 50 44 46 2D", "89 50 4E 47 0D 0A 1A 0A", "7F 45 4C 46", "50 4B 03 04"]
+            answer: 1
+          - options: ["25 50 44 46 2D", "89 50 4E 47 0D 0A 1A 0A", "7F 45 4C 46", "4D 5A"]
+            answer: 2
+        explanation: "PDF is `25 50 44 46 2D` (`%PDF-`), PNG is `89 50 4E 47 0D 0A 1A 0A` and ELF is `7F 45 4C 46`. `4D 5A` (`MZ`) is the exe/dll signature."
+
+  - id: for-ext-vs-header
+    title: File headers versus file extensions
+    source: nist-sp800-86#47
+    variants:
+      - id: for-ext-vs-header-def
+        kind: definition
+        format: mcq
+        prompt: According to NIST SP 800-86, how should analysts identify file content types?
+        choices:
+          - Rely on file headers, not file extensions
+          - Rely on file extensions, not file headers
+          - Rely on file creation times, not file headers
+          - Rely on file names recorded in metadata, not file headers
+        answer: 0
+        explanation: "Analysts should rely on file headers, not file extensions, because users can assign any extension to any file. Headers can be altered too, but that is much less common."
+        source: nist-sp800-86#47
+      - id: for-ext-vs-header-sit
+        kind: situational
+        format: mcq
+        prompt: A user at Cobalt Ridge Bank renamed a plain text file to `mysong.mp3` before leaving the company. The analyst needs a basis for deciding what the file really contains that the user could not change by simply renaming it. What should she examine?
+        choices:
+          - The file header
+          - The file extension
+          - The file creation time
+          - The file size
+        answer: 0
+        explanation: The file header contains a file signature that identifies the data type, while users can assign any extension to any file. The extension is what the user changed.
+        source: nist-sp800-86#43
+      - id: for-ext-vs-header-app
+        kind: application
+        format: multi
+        prompt: Which two statements about file extensions and headers are correct? (Choose two.)
+        choices:
+          - Users can assign any file extension to any type of file.
+          - A file header contains a file signature that identifies the type of data in the file.
+          - In the guide's example, the header `FF D8` indicates a PNG file.
+          - Altering file headers to conceal the file type is more common than altering file extensions.
+        answers: [0, 1]
+        explanation: "`FF D8` indicates a JPEG file, and altering headers is much less common than altering extensions."
+        source: nist-sp800-86#43
+
+  - id: for-file-cmd
+    title: The file command
+    source: man-file#DESCRIPTION top
+    variants:
+      - id: for-file-cmd-def
+        kind: definition
+        format: mcq
+        prompt: What does the `file` command do?
+        choices:
+          - Tests each argument in an attempt to classify it
+          - Prints the sequences of printable characters in files
+          - Recovers bash command history from memory
+          - Lists running processes with their PIDs and PPIDs
+        answer: 0
+        explanation: "`file` tests each argument in an attempt to classify it. `strings` prints printable character sequences instead."
+      - id: for-file-cmd-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst at Helix Logistics has an unknown evidence item `payload.dat`. She wants a one-line classification such as `ELF 32-bit LSB executable` produced by filesystem, magic and language tests, not a dump of the text inside the item. Which command should she run?
+        choices:
+          - file
+          - strings
+          - linux.bash
+          - linux.pslist
+        answer: 0
+        explanation: "`file` classifies its arguments using filesystem, magic and language tests. `strings` would instead print readable character sequences."
+      - id: for-file-cmd-app
+        kind: application
+        format: order
+        prompt: Put the three sets of tests that `file` performs in the order it performs them.
+        items:
+          - Filesystem tests
+          - Magic tests
+          - Language tests
+        explanation: "The tests are performed in this order: filesystem tests, magic tests, language tests. The language tests are less reliable, so they are performed last."
+
+  - id: for-file-opts
+    title: file command options
+    source: man-file#OPTIONS top
+    variants:
+      - id: for-file-opts-def
+        kind: definition
+        format: mcq
+        prompt: Which `file` option outputs mime type strings rather than the more traditional human readable ones?
+        choices:
+          - -i (--mime)
+          - -b (--brief)
+          - -z (--uncompress)
+          - -s (--special-files)
+        answer: 0
+        explanation: "`-i` (`--mime`) prints strings like `text/plain; charset=us-ascii`. `-b` only drops the filename from each output line."
+      - id: for-file-opts-sit
+        kind: situational
+        format: mcq
+        prompt: At Quill Systems, an analyst points `file` at `/dev/sdb1`, a raw disk partition (a block special file), to learn the filesystem type of the data in it. By default `file` only reads ordinary files. Which option makes it read this one?
+        choices:
+          - -s
+          - -b
+          - -z
+          - -i
+        answer: 0
+        explanation: "`-s` makes `file` read block or character special files, which is useful for raw disk partitions. `-z` looks inside compressed files instead."
+      - id: for-file-opts-app
+        kind: application
+        format: match
+        prompt: Match each `file` option to what it does.
+        tiles: ["-b", "-i", "-z", "-s", "-v"]
+        targets:
+          - label: Do not prepend filenames to output lines
+            answer: 0
+          - label: Output mime type strings
+            answer: 1
+          - label: Try to look inside compressed files
+            answer: 2
+          - label: Also read block or character special files
+            answer: 3
+        explanation: "`-b` is brief mode, `-i` is mime output, `-z` uncompresses and `-s` reads special files. `-v` only prints the version."
+
+  - id: for-strings-cmd
+    title: The strings command
+    source: man-strings#NAME top
+    variants:
+      - id: for-strings-cmd-def
+        kind: definition
+        format: mcq
+        prompt: What does the `strings` command do?
+        choices:
+          - Prints the sequences of printable characters in files
+          - Tests each argument in an attempt to classify it
+          - Reads messages from the kernel log buffer
+          - Lists all memory-mapped ELF files
+        answer: 0
+        explanation: "`strings` prints the sequences of printable characters in files. `file` classifies a file instead of showing its contents."
+      - id: for-strings-cmd-sit
+        kind: situational
+        format: mcq
+        prompt: Analysts at Ardent Biotech have a suspicious non-text binary. They do not need its type; they want to see any readable character sequences embedded in it, such as URLs or error messages. Which command is mainly useful for this?
+        choices:
+          - strings
+          - file
+          - linux.bash
+          - linux.lsmod
+        answer: 0
+        explanation: "`strings` is mainly useful for determining the contents of non-text files. `file` would only classify it."
+      - id: for-strings-cmd-ident
+        kind: identification
+        format: typed
+        prompt: "Name the command that prints the sequences of printable characters, at least 4 characters long by default, in each file given."
+        answers: [strings, "`strings`", the strings command, strings command]
+        explanation: "GNU `strings` prints printable character sequences of at least 4 characters followed by an unprintable character."
+
+  - id: for-strings-opts
+    title: strings options
+    source: man-strings#OPTIONS top
+    variants:
+      - id: for-strings-opts-def
+        kind: definition
+        format: mcq
+        prompt: Which `strings` option prints sequences of displayable characters that are at least min-len characters long (default 4)?
+        choices:
+          - -n min-len
+          - -t radix
+          - -e encoding
+          - -f
+        answer: 0
+        explanation: "`-n min-len` sets the minimum length. `-t radix` instead prints each string's offset within the file."
+      - id: for-strings-opts-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst at Meridian Ledger runs `strings` on a disk dump and finds a useful string. She wants every string to be printed together with its offset in the file, shown in hexadecimal, so she can locate it later. Which option does that?
+        choices:
+          - -t x
+          - -n 8
+          - -e l
+          - -f
+        answer: 0
+        explanation: "`-t radix` prints the offset before each string, and `x` selects hexadecimal. `-e l` selects 16-bit little-endian characters instead."
+      - id: for-strings-opts-app
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the command so it prints strings of at least 8 characters, shows each offset in hexadecimal and looks for 16-bit littleendian characters.
+        template: |-
+          strings {{0}} 8 {{1}} x {{2}} l payload.bin
+        blanks:
+          - options: ["-n", "-t", "-e"]
+            answer: 0
+          - options: ["-t", "-n", "-e"]
+            answer: 0
+          - options: ["-e", "-t", "-f"]
+            answer: 0
+        explanation: "`-n` sets the minimum length, `-t x` prints hexadecimal offsets and `-e l` selects 16-bit littleendian characters."
+
+  - id: for-autopsy-case
+    title: Autopsy case
+    source: autopsy-docs#Cases / Table of Contents
+    variants:
+      - id: for-autopsy-case-def
+        kind: definition
+        format: mcq
+        prompt: In Autopsy, what is a **case**?
+        choices:
+          - What you must create before analyzing data; it can contain one or more data sources
+          - The thing you want to analyze, such as a disk image or some logical files
+          - A module that analyzes the data in a data source and parses file contents
+          - An item with a timestamp, a type and a description
+        answer: 0
+        explanation: You need to create a case before you can analyze data in Autopsy, and it can contain one or more data sources. The thing you analyze is the data source.
+      - id: for-autopsy-case-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst at Pinecrest Logistics has disk images from two workstations ready but Autopsy offers no way to analyze them. She must first create a named workspace that gets its own directory holding configuration files, a database and reports. What is that workspace?
+        choices:
+          - Case
+          - Data source
+          - Ingest module
+          - Timeline event
+        answer: 0
+        explanation: Each case has its own directory with configuration files, a database and reports, and the main configuration file has an `.aut` extension. A data source is what you add to it.
+      - id: for-autopsy-case-ident
+        kind: identification
+        format: typed
+        prompt: "The main Autopsy case configuration file has this extension (include the dot)."
+        answers: [".aut", "aut"]
+        explanation: The main Autopsy case configuration file has an `.aut` extension, and it is what Open Case browses to in single-user mode.
+
+  - id: for-autopsy-datasource
+    title: Autopsy data source
+    source: autopsy-docs#Data Sources / Table of Contents
+    variants:
+      - id: for-autopsy-datasource-def
+        kind: definition
+        format: mcq
+        prompt: In Autopsy, what is a **data source**?
+        choices:
+          - The thing you want to analyze, such as a disk image, logical files or a local disk
+          - What you must create before analyzing data, containing one or more sources
+          - A module that analyzes the data and performs hash calculation and keyword searching
+          - Internal signatures used to identify files without relying on extensions
+        answer: 0
+        explanation: A data source is the thing you want to analyze. The case is the container you must create first.
+      - id: for-autopsy-datasource-sit
+        kind: situational
+        format: mcq
+        prompt: Dana at Brightwave Media adds a byte-for-byte copy of a laptop drive (an `.E01` file) to her Autopsy case, then moves that file to a different server. Autopsy can no longer read the files. Which item has to stay accessible for the whole analysis, because the case only holds a reference to it instead of a copy?
+        choices:
+          - Data source
+          - Ingest module
+          - Timeline
+          - File type identification
+        answer: 0
+        explanation: The data source must remain accessible because the case contains a reference to it and does not copy it into the case folder.
+      - id: for-autopsy-datasource-app
+        kind: application
+        format: match
+        prompt: Match each Autopsy data source type to its description.
+        tiles: [Disk Image or VM File, Local Disk, Logical Files, Unallocated Space Image Files, XRY Text Export]
+        targets:
+          - label: A file (or set of files) that is a byte-for-byte copy of a hard drive or media card, or a virtual machine image
+            answer: 0
+          - label: Local storage device (local drive, USB-attached drive, etc.)
+            answer: 1
+          - label: Local files or folders
+            answer: 2
+          - label: Any type of file that does not contain a file system but you want to run through ingest
+            answer: 3
+        explanation: These are the descriptions Autopsy gives for each type. XRY Text Export is for results from exporting text files from XRY.
+
+  - id: for-autopsy-ingest
+    title: Autopsy ingest modules
+    source: autopsy-docs#Ingest Modules / Table of Contents
+    variants:
+      - id: for-autopsy-ingest-def
+        kind: definition
+        format: mcq
+        prompt: What are Autopsy **ingest modules**?
+        choices:
+          - Modules that analyze the data in a data source and parse the contents of files
+          - The things you want to analyze, such as disk images and logical files
+          - Containers that hold one or more data sources, with their own directory
+          - Charts that show how many events occurred in each time period
+        answer: 0
+        explanation: Ingest modules analyze the data in a data source and parse file contents, for example hash lookup and keyword searching.
+      - id: for-autopsy-ingest-sit
+        kind: situational
+        format: mcq
+        prompt: Right after adding a disk image, an analyst at Redwood Credit is asked which hash calculation and lookup, keyword searching and web artifact extraction to enable. Those analyses then run in the background and post results as they find them. What does she configure?
+        choices:
+          - Ingest modules
+          - Timeline
+          - Case
+          - Data source
+        answer: 0
+        explanation: Hash calculation and lookup, keyword searching and web artifact extraction are the documented examples of ingest modules, which run in the background and give real-time results.
+      - id: for-autopsy-ingest-app
+        kind: application
+        format: multi
+        prompt: Which two statements about Autopsy ingest modules are correct? (Choose two.)
+        choices:
+          - Ingest modules run in the background and provide real-time results.
+          - Official Autopsy modules send their results to the blackboard.
+          - Ingest can only be started immediately after adding a data source.
+          - A running ingest task cannot be cancelled by the user.
+        answers: [0, 1]
+        explanation: Ingest can also be started by right-clicking a data source and choosing Run Ingest Modules, and ingest tasks can be cancelled.
+
+  - id: for-autopsy-timeline
+    title: Autopsy timeline
+    source: autopsy-docs#Timeline / Visualization Types
+    variants:
+      - id: for-autopsy-timeline-def
+        kind: definition
+        format: mcq
+        prompt: In Autopsy's Timeline, which describes an **event**?
+        choices:
+          - It has a timestamp, a type and a description
+          - It is a byte-for-byte copy of a hard drive or media card
+          - It is a module that parses the contents of files
+          - It is data used to identify the content of a file
+        answer: 0
+        explanation: The timeline tool is organized around events, and an event has a timestamp, a type and a description.
+        source: autopsy-docs#Timeline / Events
+      - id: for-autopsy-timeline-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst at Harbor Mutual wants to learn how much activity occurred in each time period so she can tell when a workstation was last used. She does not yet need to see specific events. Which Timeline view fits?
+        choices:
+          - Counts View
+          - Details View
+          - List View
+          - Text Filter
+        answer: 0
+        explanation: The Counts View is a stacked bar chart showing how much activity occurred in a time frame, but not specific events. The Details View is used afterwards for specific events.
+      - id: for-autopsy-timeline-app
+        kind: application
+        format: match
+        prompt: Match each Timeline visualization to its description.
+        tiles: [Counts View, Details View, List View, Histogram]
+        targets:
+          - label: A stacked bar chart of how much activity occurred in a given time frame
+            answer: 0
+          - label: Individual or groups of related events along the x-axis
+            answer: 1
+          - label: All events in the order they occurred
+            answer: 2
+        explanation: Timeline has three visualization types. The histogram is not one of them; it sits behind the time range slider.
+
+  - id: for-autopsy-filetype
+    title: Autopsy File Type ID module
+    source: autopsy-docs#File Types / Overview
+    variants:
+      - id: for-autopsy-filetype-def
+        kind: definition
+        format: mcq
+        prompt: What does the Autopsy **File Type ID** module do?
+        choices:
+          - Identifies files based on their internal signatures and does not rely on file extensions
+          - Analyzes data by hash calculation and lookup against known files and hash sets
+          - Shows events grouped by their description along a time axis with zooming
+          - Translates a virtual address into a physical address using a map for each process
+        answer: 0
+        explanation: The File Type ID module identifies files based on their internal signatures and does not rely on file extensions.
+      - id: for-autopsy-filetype-sit
+        kind: situational
+        format: mcq
+        prompt: At Vantor Labs a file named `holiday.jpg` is actually a zip archive. The Extension Mismatch Detector and Keyword Search modules decide whether to analyze files using results from another module that ignores extensions. Which module supplies those results?
+        choices:
+          - File Type ID module
+          - Hash Lookup module
+          - Recent Activity module
+          - Email Parser module
+        answer: 0
+        explanation: Other modules, including the Extension Mismatch Detector and Keyword Search, depend on the File Type ID results.
+      - id: for-autopsy-filetype-ident
+        kind: identification
+        format: typed
+        prompt: "In Autopsy, File Type ID results appear in the views area of the tree under Views, File Types, By ____ ____ (two words)."
+        answers: [MIME Type, MIME type, mime type]
+        explanation: Results are under Views, File Types, By MIME Type.
+        source: autopsy-docs#File Types / Seeing Results
+
+  - id: for-metadata
+    title: File metadata
+    source: nist-sp800-86#46
+    variants:
+      - id: for-metadata-def
+        kind: definition
+        format: mcq
+        prompt: For filesystems, what is **metadata**?
+        choices:
+          - Data that provides information about a file's contents
+          - Data used to identify or verify the content of a file
+          - Sequences of printable characters found in a file
+          - The extension that denotes the nature of a file's contents
+        answer: 0
+        explanation: "Metadata is data about data; for filesystems it is data that provides information about a file's contents. A file signature is different: it identifies the content."
+        source: nist-sp800-86#41
+      - id: for-metadata-sit
+        kind: situational
+        format: mcq
+        prompt: A JPEG photo is found on a laptop at Summit Ridge Clinic. The analyst wants the make and model of the camera that took it and its aperture and flash settings. Which kind of information should she extract?
+        choices:
+          - File metadata
+          - File signature
+          - Printable strings
+          - File extension
+        answer: 0
+        explanation: Metadata for digital camera graphics might include the camera make and model and F-stop, flash and aperture settings. A signature only identifies the format.
+      - id: for-metadata-app
+        kind: application
+        format: multi
+        prompt: Which two statements about file metadata are correct? (Choose two.)
+        choices:
+          - Word processing file metadata could specify the author and when and by whom edits were last performed.
+          - Special utilities can extract metadata from files.
+          - Bitmap-format graphics include metadata in the same way JPEG-format graphics might.
+          - Metadata on a graphic file can never give the creator's identity.
+        answers: [0, 1]
+        explanation: Only certain graphics files include metadata (JPEG might, bitmap cannot), and a graphic's metadata might give the creator's identity.
+
+  - id: for-mac-times
+    title: MAC times
+    source: nist-sp800-86#41
+    variants:
+      - id: for-mac-times-def
+        kind: definition
+        format: mcq
+        prompt: What is a file's **modification time**?
+        choices:
+          - The last time a file was changed in any way
+          - The last time any access was performed on a file
+          - Generally the time and date the file was created
+        answer: 0
+        explanation: Modification time is the last time a file was changed in any way. Access time is the last time it was viewed, opened or printed.
+      - id: for-mac-times-sit
+        kind: situational
+        format: mcq
+        prompt: A document was copied onto the examination workstation at Kestrel Insurance. One of its timestamps now shows the moment of the copy, while another still shows when its contents were last changed on the source machine. Which time remained intact through the copy?
+        choices:
+          - Modification time
+          - Access time
+          - Creation time
+        answer: 0
+        explanation: When a file is copied to a system, the creation time becomes the time it was copied while the modification time remains intact.
+      - id: for-mac-times-ident
+        kind: identification
+        format: typed
+        prompt: "The most commonly used file timestamps (modification, access and creation) are abbreviated ____ times."
+        answers: [MAC, MAC times, mac]
+        explanation: The most commonly used timestamps are the modification, access and creation (MAC) times.
+
+  - id: for-mem-image
+    title: Memory images and the Volatility command
+    source: volatility-docs#Linux Tutorial / Acquiring memory
+    variants:
+      - id: for-mem-image-def
+        kind: definition
+        format: mcq
+        prompt: Which tool does the Volatility 3 Linux tutorial give as an example for acquiring memory on Linux systems, since Volatility 3 does not provide the ability to acquire memory?
+        choices:
+          - AVML - Acquire Volatile Memory for Linux
+          - The banners plugin, which reads kernel version banners
+          - The frameworkinfo plugin, which lists the supported layers
+          - The Autopsy Logical Imager, which collects logical files
+        answer: 0
+        explanation: The tutorial names AVML as an example. The banners plugin only identifies the kernel version and distribution from a dump already acquired.
+      - id: for-mem-image-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst at Northgate Energy must capture the RAM of a live Linux server into a memory image before she can analyze it with Volatility 3. Volatility 3 itself cannot do the capture. Which tool fits?
+        choices:
+          - AVML
+          - banners
+          - linux.pslist
+          - linux.malfind
+        answer: 0
+        explanation: AVML acquires memory on Linux. The others are Volatility plugins that analyze an image that already exists.
+      - id: for-mem-image-app
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: Complete the Volatility 3 command that lists the running processes in the memory image `memory.vmem`.
+        template: |-
+          python3 vol.py {{0}} memory.vmem {{1}}
+        blanks:
+          - options: ["-f", "-i", "-p", "-t"]
+            answer: 0
+          - options: ["linux.pslist", "linux.lsmod", "linux.bash", "linux.kmsg"]
+            answer: 0
+        explanation: The syntax is `python3 vol.py -f <path to memory image> <plugin_name>`. `linux.pslist` lists running processes, while `linux.lsmod` lists kernel modules.
+        source: volatility-docs#Linux Tutorial / Using plugins
+
+  - id: for-mem-layer
+    title: Memory layer
+    source: volatility-docs#Basics / Memory layers
+    variants:
+      - id: for-mem-layer-def
+        kind: definition
+        format: mcq
+        prompt: In Volatility, what is a **memory layer**?
+        choices:
+          - A body of data that can be accessed by requesting data at a specific address
+          - A container for all the layers and tables necessary to conduct memory analysis
+          - All the information you can know about an object's structure without any data
+          - Often an address and a template that can refer to either independently
+        answer: 0
+        explanation: A memory layer is a body of data accessed by requesting data at a specific address. The container for layers and tables is the Context.
+      - id: for-mem-layer-sit
+        kind: situational
+        format: mcq
+        prompt: Analysts at Orbital Freight notice two processes in a memory image that both use the virtual address 1, yet each sees different data. Which part of Volatility's model explains this, given that a virtual address is looked up in a map and in general each process has its own map to physical memory?
+        choices:
+          - Memory layer
+          - Template
+          - Symbol table
+          - Plugin
+        answer: 0
+        explanation: Layers rely on maps from virtual to physical addresses, with generally a different map for each process. A template describes structure, not addressing.
+      - id: for-mem-layer-app
+        kind: application
+        format: multi
+        prompt: Which two statements about memory layers are correct? (Choose two.)
+        choices:
+          - In a paged model, the available memory is cut into fixed-sized pages.
+          - The automagic often locates the kernel's memory map and creates a kernel virtual layer.
+          - In general there is a single map shared by every process.
+          - Two processes can never have virtual addresses mapped to the same physical address.
+        answers: [0, 1]
+        explanation: There is generally a different map for each process, and two processes could theoretically share memory by mapping to the same physical address.
+
+  - id: for-mem-template-object
+    title: Templates and Objects
+    source: volatility-docs#Basics / Templates and Objects
+    variants:
+      - id: for-mem-template-object-def
+        kind: definition
+        format: mcq
+        prompt: In Volatility 3, what is a **Template**?
+        choices:
+          - It contains all the information you can know about an object's structure without being populated by any data
+          - It is constructed from a Template on a memory layer at a specific offset and its data is read once
+          - It is a body of data that can be accessed by requesting data at a specific address in a map
+          - It is a lookup table of symbols that is often produced alongside the compilation of a program
+        answer: 0
+        explanation: A Template contains all you can know about the structure without any data. The second choice describes an Object.
+      - id: for-mem-template-object-sit
+        kind: situational
+        format: mcq
+        prompt: Before reading anything from the memory image, an analyst at Delta Vale wants to know how large a process structure is and how far into it a particular member lives. Which Volatility 3 concept supplies that, without telling what resides in the member?
+        choices:
+          - Template
+          - Object
+          - Memory layer
+          - Symbol
+        answer: 0
+        explanation: A Template can tell you the size of a structure and its members, how far into the structure a member lives, but not what resides in a member. An Object is built on a layer and holds the data.
+      - id: for-mem-template-object-app
+        kind: application
+        format: match
+        prompt: Match each Volatility 3 term to its description.
+        tiles: [Template, Object, Symbol, Context]
+        targets:
+          - label: Knows the structure of an object and its members, but not what resides in them
+            answer: 0
+          - label: Constructed by using a Template on a memory layer at a particular offset, with its data read once
+            answer: 1
+          - label: Often an address and a template, referred to as module!symbol
+            answer: 2
+        explanation: A Template gives structure, an Object is built from it at an offset on a layer, and a Symbol is often an address and a template. Context is the container for layers and tables.
+
+  - id: for-mem-symbol
+    title: Symbols and symbol tables
+    source: volatility-docs#Basics / Symbol Tables
+    variants:
+      - id: for-mem-symbol-def
+        kind: definition
+        format: mcq
+        prompt: In Volatility 3, what is a **Symbol**?
+        choices:
+          - Often an address and a template, which can be used to refer to either independently
+          - A body of data that can be accessed by requesting data at a specific address
+          - A setup task that establishes the context before a plugin runs
+          - A specific result format returned by every plugin
+        answer: 0
+        explanation: A Symbol is often an address and a template. The result format returned by plugins is a TreeGrid.
+      - id: for-mem-symbol-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst at Kite Aerospace has used the banners output to learn the kernel version of a Linux memory image. She now generates a JSON file of symbols for that kernel and drops it under `volatility3/symbols` so it is detected automatically. What did she create?
+        choices:
+          - Symbol table
+          - Memory layer
+          - Template
+          - Plugin
+        answer: 0
+        explanation: Volatility 3 reads symbols through symbol tables from its own JSON formatted files, and detects them automatically in the symbols directory.
+        source: volatility-docs#Linux Tutorial / Procedure to create symbol tables for Linux
+      - id: for-mem-symbol-ident
+        kind: identification
+        format: typed
+        prompt: "Volatility 3 uses the de facto naming convention module!____ to refer to symbols."
+        answers: [symbol, "`symbol`"]
+        explanation: The convention is module!symbol.
+
+  - id: for-mem-plugin
+    title: Volatility plugins and TreeGrid
+    source: volatility-docs#Basics / Plugins
+    variants:
+      - id: for-mem-plugin-def
+        kind: definition
+        format: mcq
+        prompt: In Volatility 3, what does a **plugin** do?
+        choices:
+          - Requests data from the user interface and uses it to carry out a specific form of analysis on the Context
+          - Establishes the context in a way favorable to analysis before any plugin or other component runs
+          - Informs the calling program of the options that a library element requires or optionally supports
+          - Defines the structure and location of templates within a compiled program as a lookup entry
+        answer: 0
+        explanation: A plugin requests data from the user interface and carries out a specific form of analysis on the Context. Automagic does the setup before a plugin runs.
+      - id: for-mem-plugin-sit
+        kind: situational
+        format: mcq
+        prompt: Developers at Lumen Analytics build two front ends for Volatility 3, a command-line tool that prints a table and a web interface that emits JSON. They are happy that every plugin hands results back in one common format. What is that format?
+        choices:
+          - TreeGrid
+          - Template
+          - Automagic
+          - Symbol table
+        answer: 0
+        explanation: The library always responds from every plugin with a TreeGrid, and the user interface decides how to display it.
+        source: volatility-docs#Basics / Output Renderers
+      - id: for-mem-plugin-ident
+        kind: identification
+        format: typed
+        prompt: "After a plugin has run, it returns its results in a specific format that lets consumers handle the data without knowing what it is. What is this format called?"
+        answers: [TreeGrid, tree grid]
+        explanation: Plugins return results as a TreeGrid.
+
+  - id: for-mem-automagic
+    title: Automagic
+    source: volatility-docs#Basics / Automagic
+    variants:
+      - id: for-mem-automagic-def
+        kind: definition
+        format: mcq
+        prompt: What is **automagic** in Volatility 3?
+        choices:
+          - Setup tasks that establish the context in a way favorable to a plugin before it runs
+          - A request for data from the user interface to carry out one form of analysis
+          - The interface between the calling program and the Volatility 3 library
+          - A lookup table of symbols produced as debugging information
+        answer: 0
+        explanation: Automagic refers to setup tasks that establish the context before a plugin runs. The configuration tree is the interface between the calling program and the library.
+      - id: for-mem-automagic-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst at Zenith Rail points Volatility 3 at a raw memory image without choosing a translation layer or symbol table, and the plugin still receives an appropriate Intel translation layer and an accurate symbol table. Which mechanism did that for her?
+        choices:
+          - Automagic
+          - Plugin
+          - Template
+          - Configuration tree
+        answer: 0
+        explanation: Automagic takes a raw memory image and automatically provides an appropriate Intel translation layer and symbol table. The configuration tree only passes options between caller and library.
+      - id: for-mem-automagic-ident
+        kind: identification
+        format: typed
+        prompt: "These setup tasks automatically provide a plugin with an appropriate Intel translation layer and an accurate symbol table from a raw memory image. Volatility calls them ____."
+        answers: [automagic, Automagic]
+        explanation: The tasks are called Automagic.
+
+  - id: for-linux-plugins
+    title: Volatility Linux plugins
+    source: volatility-docs#Linux Tutorial / Listing plugins
+    variants:
+      - id: for-linux-plugins-def
+        kind: definition
+        format: mcq
+        prompt: What does the `linux.bash` plugin do?
+        choices:
+          - Recovers bash command history from memory
+          - Lists running processes with their PIDs and PPIDs
+          - Displays loaded kernel modules
+          - Reads messages from the kernel log buffer
+        answer: 0
+        explanation: "`linux.bash` recovers bash command history from memory. `linux.pslist` lists running processes."
+      - id: for-linux-plugins-sit
+        kind: situational
+        format: mcq
+        prompt: In a memory image from Cinder Foods, an analyst wants the commands a user typed at a shell prompt before the capture, such as `chmod +x meterpreter` and `sudo ./meterpreter`. Which plugin recovers them?
+        choices:
+          - linux.bash
+          - linux.pslist
+          - linux.lsmod
+          - linux.kmsg
+        answer: 0
+        explanation: "`linux.bash` recovers command history. `linux.kmsg` reads kernel log messages instead."
+      - id: for-linux-plugins-app
+        kind: application
+        format: match
+        prompt: Match each Volatility 3 Linux plugin to its purpose.
+        tiles: [linux.pslist, linux.lsmod, linux.kmsg, linux.elfs, linux.malfind]
+        targets:
+          - label: Lists running processes with their PIDs and PPIDs
+            answer: 0
+          - label: Displays loaded kernel modules
+            answer: 1
+          - label: Reads messages from the kernel log buffer
+            answer: 2
+          - label: Lists all memory-mapped ELF files
+            answer: 3
+        explanation: These are the purposes the tutorial gives. `linux.malfind` scans for suspicious executable regions instead.
+
+  - id: for-malfind
+    title: linux.malfind
+    source: volatility-docs#Linux Tutorial / linux.malfind
+    variants:
+      - id: for-malfind-def
+        kind: definition
+        format: mcq
+        prompt: What does the `linux.malfind` plugin do?
+        choices:
+          - Scans process memory for suspicious executable regions that may indicate code injection
+          - Scans process memory using YARA signatures to find files and strings of interest
+          - Checks for suspicious credential structures belonging to running processes
+          - Presents the process hierarchy as a tree, showing parent-child relationships
+        answer: 0
+        explanation: "`linux.malfind` scans process memory for suspicious executable regions. `linux.vmayarascan` scans process memory with YARA signatures."
+      - id: for-malfind-sit
+        kind: situational
+        format: mcq
+        prompt: Early in an investigation at Aurora Rail, an analyst wants to flag processes that hold anonymous memory regions, not backed by a file, marked read-write-execute, which could be injected shellcode inside a system service. Which plugin should she run?
+        choices:
+          - linux.malfind
+          - linux.check_creds
+          - linux.vmayarascan
+          - linux.pstree
+        answer: 0
+        explanation: "`linux.malfind` flags anonymous mappings with rwx protection. `linux.pstree` only shows parent-child relationships."
+      - id: for-malfind-app
+        kind: application
+        format: multi
+        prompt: Which two statements about `linux.malfind` output are correct? (Choose two.)
+        choices:
+          - An anonymous mapping with rwx protection is memory often used for injected code.
+          - Repetitive add instructions or nop can be artifacts of shellcode, packer stubs or JIT-compiled code.
+          - A read-write-execute protection is common for legitimate memory regions.
+          - The tutorial says to use this plugin only at the end of an investigation.
+        answers: [0, 1]
+        explanation: The rwx protection is uncommon for legitimate memory regions, and the tutorial says to use the plugin early to flag processes for deeper inspection.
+
+  - id: for-forensic-process
+    title: The forensic process
+    source: nist-sp800-86#16
+    variants:
+      - id: for-forensic-process-def
+        kind: definition
+        format: mcq
+        prompt: Which lists the phases of the forensic process in NIST SP 800-86, in order?
+        choices:
+          - Collection, examination, analysis, reporting
+          - Collection, analysis, examination, reporting
+          - Examination, collection, analysis, reporting
+          - Collection, examination, reporting, analysis
+        answer: 0
+        explanation: The forensic process comprises collection, examination, analysis and reporting. Analysis studies the results of the examination, so it cannot come before it.
+      - id: for-forensic-process-sit
+        kind: situational
+        format: mcq
+        prompt: The team at Granite Mutual has just finished forensically processing the collected data, extracting the data of particular interest. By the four-phase process in NIST SP 800-86, which phase comes next?
+        choices:
+          - Analysis
+          - Collection
+          - Examination
+          - Reporting
+        answer: 0
+        explanation: Analysis follows examination and uses its results to derive useful information. Reporting is the final phase.
+      - id: for-forensic-process-app
+        kind: application
+        format: order
+        prompt: Put the phases of the forensic process in order.
+        items:
+          - Collection
+          - Examination
+          - Analysis
+          - Reporting
+        explanation: The phases are collection, examination, analysis and reporting; the process transforms media into evidence.
+
+  - id: for-collection
+    title: Collection phase
+    source: nist-sp800-86#16
+    variants:
+      - id: for-collection-def
+        kind: definition
+        format: mcq
+        prompt: In NIST SP 800-86, what is the **collection** phase?
+        choices:
+          - Identify, label, record and acquire data from the possible sources, while preserving the integrity of the data
+          - Process large amounts of collected data with automated and manual methods to extract data of particular interest
+          - Analyze the results of the examination using legally justifiable methods to derive useful information
+          - Report the results of the analysis and recommend improvements to policies and procedures
+        answer: 0
+        explanation: Collection is the first phase and acquires data while preserving its integrity. Examination processes what was collected.
+      - id: for-collection-sit
+        kind: situational
+        format: mcq
+        prompt: At Tidewater Bank, a compromised server holds current network connections that will vanish on reboot, and an executive's phone is close to losing battery power. Because dynamic data is likely to be lost, which phase is typically performed in a timely manner?
+        choices:
+          - Collection
+          - Examination
+          - Analysis
+          - Reporting
+        answer: 0
+        explanation: Collection is typically performed in a timely manner because of the likelihood of losing dynamic data such as network connections and data on battery-powered devices.
+      - id: for-collection-app
+        kind: application
+        format: order
+        prompt: Put the three steps of the data acquisition process in order.
+        items:
+          - Develop a plan to acquire the data
+          - Acquire the data
+          - Verify the integrity of the acquired data
+        explanation: Acquisition uses a three-step process, and verifying integrity usually means comparing message digests of the original and copied data.
+        source: nist-sp800-86#27
+
+  - id: for-examination
+    title: Examination phase
+    source: nist-sp800-86#16
+    variants:
+      - id: for-examination-def
+        kind: definition
+        format: mcq
+        prompt: In NIST SP 800-86, what do **examinations** involve?
+        choices:
+          - Forensically processing large amounts of collected data using automated and manual methods to extract data of interest
+          - Identifying, labeling, recording and acquiring data from the possible sources of relevant data, preserving integrity
+          - Analyzing the results using legally justifiable methods to derive useful information for the original questions
+          - Describing the actions used, explaining how tools and procedures were selected and what else must be done
+        answer: 0
+        explanation: Examinations process collected data with automated and manual methods to extract data of interest. Collecting the data is the earlier phase.
+      - id: for-examination-sit
+        kind: situational
+        format: mcq
+        prompt: Yesterday's firewall log at Maple Health holds millions of records but only five relate to the event. The analyst uses text and pattern searches and a tool that determines each file's type to exclude files of no interest. Which phase is this?
+        choices:
+          - Examination
+          - Collection
+          - Analysis
+          - Reporting
+        answer: 0
+        explanation: Reducing the data to be sifted using searches and file type tools belongs to examination. Analysis then studies the extracted data for conclusions.
+        source: nist-sp800-86#30
+      - id: for-examination-ident
+        kind: identification
+        format: typed
+        prompt: "In the second phase of the forensic process, forensic tools and techniques appropriate to the types of data collected are executed to identify and extract relevant information while protecting its integrity. Name this phase."
+        answers: [examination, the examination phase, examination phase]
+        explanation: In the second phase, examination, forensic tools and techniques are used to extract relevant information from the collected data.
+        source: nist-sp800-86#25
+
+  - id: for-analysis
+    title: Analysis phase
+    source: nist-sp800-86#16
+    variants:
+      - id: for-analysis-def
+        kind: definition
+        format: mcq
+        prompt: In NIST SP 800-86, what is the **analysis** phase?
+        choices:
+          - Analyzing the results of the examination, using legally justifiable methods, to derive useful information that addresses the original questions
+          - Forensically processing large amounts of collected data with automated and manual methods to assess and extract data of particular interest
+          - Identifying, labeling, recording and acquiring data from the possible sources of relevant data, preserving integrity
+          - Reporting the results of the analysis, including what other actions need to be performed and what to improve
+        answer: 0
+        explanation: Analysis derives useful information from the examination results to answer the original questions. Examination only extracts the data.
+      - id: for-analysis-sit
+        kind: situational
+        format: mcq
+        prompt: At Crestline Energy, an analyst finds that a network IDS log links an event to a host, the host's audit logs link it to a user account, and the host IDS log shows what that user did. She correlates these to determine how the people, places and events relate. Which phase is this?
+        choices:
+          - Analysis
+          - Collection
+          - Examination
+          - Reporting
+        answer: 0
+        explanation: Analysis identifies people, places, items and events and correlates data among multiple sources to reach a conclusion. Reporting presents the result.
+        source: nist-sp800-86#30
+      - id: for-analysis-ident
+        kind: identification
+        format: typed
+        prompt: "This phase includes identifying people, places, items and events, and determining how these elements are related so that a conclusion can be reached. Name the phase."
+        answers: [analysis, the analysis phase, analysis phase]
+        explanation: The analysis phase studies the extracted data to draw conclusions.
+        source: nist-sp800-86#30
+
+  - id: for-reporting
+    title: Reporting phase
+    source: nist-sp800-86#16
+    variants:
+      - id: for-reporting-def
+        kind: definition
+        format: mcq
+        prompt: In NIST SP 800-86, what is the **reporting** phase?
+        choices:
+          - Reporting the results of the analysis, possibly with recommendations for improvement to policies and procedures
+          - Analyzing the results of the examination using legally justifiable methods to derive useful information
+          - Processing collected data with automated and manual methods to assess and extract data of interest
+          - Acquiring data from possible sources while following procedures that preserve its integrity
+        answer: 0
+        explanation: Reporting is the final phase and may include determining what other actions are needed and recommending improvements. Analysis comes before it.
+      - id: for-reporting-sit
+        kind: situational
+        format: mcq
+        prompt: After an intrusion at Fenwick Law, law enforcement wants a highly detailed account with copies of all evidentiary data, while senior management only wants a high-level overview of how the attack occurred and how to prevent a repeat. Which phase must tailor its output to these audiences?
+        choices:
+          - Reporting
+          - Collection
+          - Examination
+          - Analysis
+        answer: 0
+        explanation: Audience consideration is one of the factors that affect reporting. Analysis produces the findings that are then presented.
+        source: nist-sp800-86#31
+      - id: for-reporting-ident
+        kind: identification
+        format: typed
+        prompt: "The final phase is the process of preparing and presenting the information resulting from the analysis phase. Name this phase."
+        answers: [reporting, the reporting phase, reporting phase]
+        explanation: Reporting is the final phase of the forensic process.
+        source: nist-sp800-86#30
+
+  - id: for-chain-of-custody
+    title: Chain of custody
+    source: nist-sp800-86#28
+    variants:
+      - id: for-chain-of-custody-def
+        kind: definition
+        format: mcq
+        prompt: Why should a clearly defined chain of custody be followed when evidence may be needed for legal or internal disciplinary proceedings?
+        choices:
+          - To avoid allegations of mishandling or tampering of evidence
+          - To reduce the amount of data that has to be sifted through
+          - To determine how identified elements are related so a conclusion can be reached
+          - To recommend improvements to policies, guidelines and procedures
+        answer: 0
+        explanation: A chain of custody is followed to avoid allegations of mishandling or tampering of evidence. Reducing data is the goal of examination.
+      - id: for-chain-of-custody-sit
+        kind: situational
+        format: mcq
+        prompt: A drive seized at Redfield Insurance will be used in court. Legal counsel asks for a log of every person who had physical custody of it, what each person did to it and at what time, and where it was stored when not in use. Which practice produces that record?
+        choices:
+          - Chain of custody
+          - Integrity verification
+          - Working copy
+          - Reporting
+        answer: 0
+        explanation: A chain of custody keeps a log of everyone with physical custody and their actions and times. Integrity verification compares message digests of original and copy.
+      - id: for-chain-of-custody-app
+        kind: application
+        format: dropdown
+        templateStyle: text
+        prompt: Complete the sentence about handling evidence.
+        template: "The analyst makes a copy and performs examination and analysis using only the {{0}} evidence, and verifies integrity by computing the {{1}} of the original and copied data and comparing them."
+        blanks:
+          - options: [copied, original, photographed]
+            answer: 0
+          - options: [message digest, MAC times, file signature]
+            answer: 0
+        explanation: Integrity verification typically computes the message digest of original and copied data and compares them. A file signature identifies file type, not integrity.
