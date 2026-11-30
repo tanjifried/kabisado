@@ -1,6 +1,6 @@
 ---
 title: Digital Forensics Basics
-summary: "Level: Advanced. File signatures (magic numbers) and identifying a file type from them, the file and strings commands, Autopsy cases, data sources, ingest modules, timeline and file type identification, file metadata, memory forensics with Volatility 3, and the NIST SP 800-86 forensic process."
+summary: "Level: Advanced. File signatures (magic numbers) and identifying a file type from them, the file and strings commands, Autopsy cases, data sources, ingest modules, timeline and file type identification, file metadata, memory forensics with Volatility 3, the NIST SP 800-86 forensic process, and investigation practice: spotting extension mismatches from hex dumps and `file` output, reading `strings` and ExifTool output, verifying images with digests, order of volatility, suspicious processes in Volatility output, and choosing between Autopsy ingest modules and the Timeline."
 ---
 
 ## File signatures (magic numbers)
@@ -198,3 +198,63 @@ Reporting is the process of preparing and presenting the information resulting f
 ### Working copies
 
 During data collection the analyst should make multiple copies of the relevant files or filesystems, typically a master copy and a working copy, so the working copy can be used without affecting the originals. [[src:nist-sp800-86#37]]
+
+## Investigation practice
+
+Each item below is the fact an investigation question relies on. Read the artifact first, then match it to the fact.
+
+### Hex dumps and `file` output that contradict a name
+
+In a hex dump such as `xxd`, the first bytes at offset 0 are the signature and the right-hand column shows them as text. `4D 5A` (`MZ`) at the start of `invoice.pdf` is the Windows executable family signature, while a PDF starts with `25 50 44 46 2D` (`%PDF-`); `7F 45 4C 46` is ELF; JPEG files start with `FF D8 FF`. [[src:wiki-file-signatures#Overview]]
+
+The zip signature `50 4B 03 04` (`PK`) covers formats based on zip, including docx, xlsx, jar, apk and epub, so `PK` at the start of an `.xlsx` or `.docx` is expected, but `PK` at the start of a `.pdf` is a mismatch. [[src:wiki-file-signatures#Overview]]
+
+Rely on file headers, not file extensions, to identify content types. [[src:nist-sp800-86#47]]
+
+`file` ignores the name and applies filesystem, magic and language tests. The printed type usually contains **text**, **executable** or **data**. An `executable` result on a document name is a mismatch. `data` means the file could not be identified (anything else, usually binary or non-printable), which is not a statement that it is harmless. A filesystem test reports an empty file as `empty`. [[src:man-file#DESCRIPTION top]] [[src:man-file#EXAMPLES top]]
+
+### Reading `strings` output
+
+`strings` prints printable character sequences (default minimum 4) and is mainly useful for determining the contents of non-text files. It only shows what is stored in the file; it does not run the program. A URL, an IP address or a shell command inside a binary is a lead to record and check. [[src:man-strings#DESCRIPTION top]]
+
+`-t x` prints each string's offset in hexadecimal. `-e l` (16-bit littleendian) and `-e b` find wide character strings such as UTF-16, which the default single-byte search misses, so a `grep` for a URL can return nothing even though one is present. [[src:man-strings#OPTIONS top]]
+
+### ExifTool on a recovered photo
+
+`-G` prints the group name for each tag and `-s` prints tag names. A tag can be requested with its group, such as `-EXIF:CreateDate`, and `-GPS:All` (a group name plus `All`) extracts all tags of the GPS group. [[src:exiftool-docs#Input-output text formatting]] [[src:exiftool-docs#Tag operations]]
+
+GPS tags include GPSLatitude, GPSLongitude and GPSDateTime. Options such as `-geotag` and `-tagsFromFile` write or copy tags, so they are not used on an evidence file. [[src:exiftool-docs#Special features]] [[src:exiftool-docs#Other]]
+
+Metadata for digital camera graphics might include the camera make and model and the F-stop, flash and aperture settings. Only certain graphics files include metadata: JPEG-format graphics might, bitmap-format graphics cannot, so a bitmap with no Make, Model or GPS tags is expected, not proof that metadata was stripped. [[src:nist-sp800-86#46]]
+
+### Hashing evidence before and after acquisition
+
+After a backup or imaging, verify that the copied data is an exact duplicate of the original. A message digest is a hash that uniquely identifies data, and changing a single bit in the data causes a completely different digest, so any difference between two digests means the data differs. The two most commonly used algorithms are MD5 and SHA-1. [[src:nist-sp800-86#40]]
+
+For a bit stream image: compute and record the digest of the original media before the image is made; after imaging, compute the digest of the copy and compare it with the original digest; compute the digest of the original again to verify that the imaging process did not alter the original media; document all results. [[src:nist-sp800-86#40]]
+
+The digests should be stored on read-only or write-once media or printed, and then secured. [[src:nist-sp800-86#41]]
+
+### Order of volatility
+
+The plan for acquiring data prioritizes sources by likely value, volatility and the amount of effort required. In many cases, acquiring volatile data should be given priority over non-volatile data, but non-volatile data may also be somewhat dynamic, for example log files that are overwritten as new events occur. [[src:nist-sp800-86#27]]
+
+Powering off a system or even disconnecting it from a network can eliminate the opportunity to collect volatile data. [[src:nist-sp800-86#53]]
+
+Because volatile data changes over time, order matters. Analysts should first collect network connections and login sessions, because connections can time out and the list of users varies. The recommended order, first to last, is: network connections, login sessions, contents of memory, running processes, open files, network configuration, operating system time. [[src:nist-sp800-86#56]]
+
+### Suspicious processes in Volatility output
+
+`linux.pslist` lists active processes with PID, PPID, COMM and user and group identifiers; follow PPID values to walk up to a process's ancestors. [[src:volatility-docs#Linux Tutorial / linux.pslist]]
+
+`linux.pstree` shows parent-child relationships and helps identify orphaned child processes, injected children under legitimate parents, and long chains of shell execution. Unexpected parent-child relationships are the thing to inspect. [[src:volatility-docs#Linux Tutorial / linux.pstree]]
+
+In `linux.malfind` output, the key indicators are an anonymous mapping (not backed by a file) with `rwx` protection, which is often used for injected code and is uncommon for legitimate regions, and repetitive `add` instructions or `nop` in the disassembly. Consider the process context: a system service that should not have dynamic executable memory may be compromised. [[src:volatility-docs#Linux Tutorial / linux.malfind]]
+
+### Autopsy: ingest modules versus the Timeline
+
+Ingest modules analyze the data in a data source (hash calculation and lookup, keyword searching, web artifact extraction) and run in the background after you add a data source. The File Type ID module identifies files by signature, and the Extension Mismatch Detector depends on its results. [[src:autopsy-docs#Ingest Modules / Table of Contents]] [[src:autopsy-docs#File Types / Overview]]
+
+The Timeline answers when-questions, such as when major web activity occurred or when external devices were plugged in. Open it in the Counts View to see how much activity occurred in a time frame (it does not show specific events), then use the Details View for that period to see which specific events happened or what occurred before or after a given event. [[src:autopsy-docs#Timeline / Table of Contents]] [[src:autopsy-docs#Timeline / Visualization Types]]
+
+A case must be created before a data source is added, and the ingest configuration dialog appears immediately after you add one. [[src:autopsy-docs#Cases / Table of Contents]] [[src:autopsy-docs#Ingest Modules / Table of Contents]]

@@ -68,7 +68,7 @@ concepts:
       - id: ws-capture-primitives-def
         kind: definition
         format: mcq
-        prompt: Which capture filter primitive filters on Ethernet host addresses?
+        prompt: A defender needs a capture filter that matches a device by its MAC address on the wire instead of its IP address. Which primitive does that?
         choices:
           - "`ether [src|dst] host <ehost>`"
           - "`[src|dst] host <host>`"
@@ -197,7 +197,7 @@ concepts:
       - id: ws-filter-basis-ident
         kind: identification
         format: typed
-        prompt: "In display filters, protocol and field names are usually in ____ (upper or lower case?)."
+        prompt: "A colleague types `HTTP.Request.Method` into the display filter toolbar and it is rejected. Protocol and field names in display filters are usually written in ____ case (upper or lower?)."
         answers: [lowercase, lower case, lower-case, lowercase letters]
         explanation: "The guide notes that protocol and field names are usually in lowercase."
 
@@ -372,7 +372,7 @@ concepts:
       - id: ws-filter-others-ident
         kind: identification
         format: typed
-        prompt: "The protocol filter for the User Datagram Protocol is ____."
+        prompt: "A defender wants the packet list to show only User Datagram Protocol traffic. What does she type in the display filter toolbar?"
         answers: [udp, "`udp`"]
         explanation: "The reference page for User Datagram Protocol begins with the protocol field name `udp`."
         source: "wireshark-display-filters#udp / Display Filter Reference: User Datagram Protocol"
@@ -499,7 +499,7 @@ concepts:
           - A 16 bit identifier copied into the reply
           - "A one bit field: query (0) or response (1)"
           - A 4 bit code set as part of responses
-          - Number of entries in the question section
+          - Set when a UDP message was truncated
           - Number of resource records in the answer section
         targets:
           - label: ID
@@ -508,9 +508,9 @@ concepts:
             answer: 1
           - label: RCODE
             answer: 2
-          - label: QDCOUNT
+          - label: TC
             answer: 3
-        explanation: "These follow RFC 1035 section 4.1.1. The tile about the answer section describes ANCOUNT, which is not among the targets."
+        explanation: "These follow RFC 1035 section 4.1.1. TC is TrunCation: the message was truncated to the allowed length. The tile about the answer section describes ANCOUNT, which is not among the targets."
 
   - id: ws-dns-question
     title: DNS question section (QNAME, QTYPE, QCLASS)
@@ -537,9 +537,10 @@ concepts:
       - id: ws-dns-question-ident
         kind: identification
         format: typed
-        prompt: "In the DNS question section, a two octet code that specifies the class of the query, for example IN for the Internet, is called ____."
-        answers: [QCLASS, "query class", "q class"]
-        explanation: "RFC 1035 defines QCLASS as the two octet class code, for example IN for the Internet."
+        prompt: "A firewall log shows traffic from the host 10.2.0.52 and you want its host name. Following RFC 1035, give the QNAME to query (the reversed address under the special Internet domain)."
+        answers: ["52.0.2.10.in-addr.arpa", "52.0.2.10.IN-ADDR.ARPA", "52.0.2.10.in-addr.arpa."]
+        explanation: "Host addresses are represented by domain names with all four labels specified, reversed: data for 10.2.0.52 is at 52.0.2.10.IN-ADDR.ARPA. The un-reversed order would not match the zone structure."
+        source: "rfc1035#3.5 IN-ADDR.ARPA domain"
 
   - id: ws-dns-rcode
     title: DNS response codes (RCODE)
@@ -687,8 +688,8 @@ concepts:
       - id: ws-http-status-app
         kind: application
         format: dropdown
-        prompt: Complete the sentence about HTTP status classes.
-        template: "The {{0}} class indicates that the client seems to have erred, while the {{1}} class indicates the request was successfully received, understood, and accepted."
+        prompt: "You sort the replies in a capture by `http.response.code`. Complete the triage note on which status classes mean what."
+        template: "Replies in the {{0}} class mean the client seems to have erred; replies in the {{1}} class mean the request was successfully received, understood, and accepted."
         templateStyle: text
         blanks:
           - options: [4xx, 3xx, 2xx, 5xx]
@@ -723,7 +724,7 @@ concepts:
       - id: ws-follow-stream-ident
         kind: identification
         format: typed
-        prompt: "In the Follow TCP Stream dialog, traffic from the client to the server is colored ____ (and server to client is blue)."
+        prompt: "Reading a followed stream, you must tell what the suspect client sent from what the server answered. Traffic from the client to the server is colored ____ (server to client is blue)."
         answers: [red]
         explanation: "The guide says traffic from the client to the server is colored red, and from the server to the client blue."
 
@@ -748,23 +749,20 @@ concepts:
       - id: ws-follow-formats-app
         kind: application
         format: match
-        prompt: Match each Follow Stream format to its description.
+        prompt: Match each analyst task to the Follow Stream format that fits it.
         tiles:
-          - Best for ASCII based protocols, e.g. HTTP
-          - Shows all the data; best used with binary protocols
-          - Loads the unaltered stream data into a different program
-          - Lets you import the stream data into your own C program
-          - Like ASCII, but decodes the data as UTF-16
+          - ASCII
+          - HEX Dump
+          - Raw
+          - C Arrays
         targets:
-          - label: ASCII
+          - label: Reading an HTTP conversation as text
             answer: 0
-          - label: HEX Dump
+          - label: Inspecting every byte of a binary protocol
             answer: 1
-          - label: Raw
+          - label: Handing the unaltered stream data to another program
             answer: 2
-          - label: C Arrays
-            answer: 3
-        explanation: "These are the guide's descriptions. The UTF-16 tile belongs to a format that is not a target."
+        explanation: "The guide says ASCII is best for ASCII based protocols such as HTTP, HEX Dump shows all the data and suits binary protocols, and Raw loads the unaltered stream data into a different program. C Arrays is a real format but fits none of these tasks."
 
   - id: ws-cleartext-creds
     title: Credentials visible in a stream
@@ -805,3 +803,439 @@ concepts:
         answers: [0, 1]
         explanation: "The guide's capture filter examples use `tcp port 23` for telnet, and Follow TCP Stream shows the stream content. `dns.qry.name` and `icmp.type` belong to other protocols."
         source: "wireshark-user-guide#Capture filters / 4.10. Filtering while capturing"
+
+  - id: ws-inv-handshake-result
+    title: "Investigation: complete versus failed handshake"
+    source: "rfc793#3.4 Establishing a connection"
+    variants:
+      - id: ws-inv-handshake-result-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst filters a capture for the workstation 10.20.0.44 and sees only these two packets for its attempt to reach 192.0.2.80. What happened to the connection?"
+        code:
+          lang: text
+          text: |-
+            No.  Time      Source        Destination   Protocol  Info
+            41   3.210441  10.20.0.44    192.0.2.80    TCP       51644 > 443 [SYN] Seq=0
+            42   3.241907  192.0.2.80    10.20.0.44    TCP       443 > 51644 [RST, ACK] Seq=1 Ack=1
+        choices:
+          - The server rejected the SYN with a reset, so no connection was established
+          - The three-way handshake completed and the server then closed the connection
+          - The server accepted the SYN and is waiting for the client's ACK
+          - The client reset the connection after receiving a SYN,ACK
+        answer: 0
+        explanation: "A reset is sent in response to a segment for a non-existent connection, and SYNs addressed to a non-existent connection are rejected this way. There is no SYN,ACK and no final ACK, so the handshake never completed."
+      - id: ws-inv-handshake-result-app
+        kind: application
+        format: multi
+        prompt: "A capture holds two connection attempts from 10.20.0.44. Which two statements are true? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            No.  Source       Destination   Protocol  Info
+            60   10.20.0.44   192.0.2.81    TCP       51700 > 443 [SYN] Seq=0
+            61   192.0.2.81   10.20.0.44    TCP       443 > 51700 [SYN, ACK] Seq=0 Ack=1
+            62   10.20.0.44   192.0.2.81    TCP       51700 > 443 [ACK] Seq=1 Ack=1
+            63   10.20.0.44   192.0.2.82    TCP       51701 > 8443 [SYN] Seq=0
+            64   192.0.2.82   10.20.0.44    TCP       8443 > 51701 [RST, ACK] Seq=1 Ack=1
+        choices:
+          - The attempt to 192.0.2.81 port 443 completed the three-way handshake
+          - The attempt to 192.0.2.82 port 8443 was rejected with a reset
+          - Both attempts reached the ESTABLISHED state
+          - Packet 61 is the client's reply to packet 64
+        answers: [0, 1]
+        explanation: "Packets 60 to 62 are SYN, SYN+ACK, ACK, the complete handshake. Packet 63 gets a RST instead of a SYN,ACK, so that attempt failed. Only the first connection was established."
+      - id: ws-inv-handshake-result-app-2
+        kind: application
+        format: mcq
+        prompt: "A careless analyst reads any reset as \"the server refused the connection\". In this capture, who sent the reset, and what does it show?"
+        code:
+          lang: text
+          text: |-
+            No.  Source       Destination   Protocol  Info
+            90   10.20.0.44   192.0.2.80    TCP       51800 > 443 [SYN] Seq=1000
+            91   192.0.2.80   10.20.0.44    TCP       443 > 51800 [SYN, ACK] Seq=300 Ack=5000
+            92   10.20.0.44   192.0.2.80    TCP       51800 > 443 [RST] Seq=5000
+        choices:
+          - The client reset because the SYN,ACK acknowledged a number it never sent (it should have been 1001)
+          - The server reset because the port was closed
+          - The client reset after the handshake had completed normally
+          - The server sent the reset in reply to the client's SYN
+        answer: 0
+        explanation: "The SYN carried sequence 1000, so a correct reply acknowledges 1001. The ACK of 5000 is incorrect, so the client returns a RST, as in the RFC's old-duplicate-SYN example. The reset comes from the client, not the server."
+
+  - id: ws-inv-port-sweep
+    title: "Investigation: one source probing many ports"
+    source: "rfc793#3.4 Establishing a connection"
+    variants:
+      - id: ws-inv-port-sweep-sit
+        kind: situational
+        format: mcq
+        prompt: "One external host sends a burst of SYNs to different ports on 10.20.0.5 within a few milliseconds. What does this capture tell you?"
+        code:
+          lang: text
+          text: |-
+            No.  Time      Source          Destination     Protocol  Info
+            101  12.0001   198.51.100.23   10.20.0.5       TCP       40112 > 21 [SYN]
+            102  12.0003   10.20.0.5       198.51.100.23   TCP       21 > 40112 [RST, ACK]
+            103  12.0004   198.51.100.23   10.20.0.5       TCP       40112 > 22 [SYN]
+            104  12.0006   10.20.0.5       198.51.100.23   TCP       22 > 40112 [SYN, ACK]
+            105  12.0007   198.51.100.23   10.20.0.5       TCP       40112 > 23 [SYN]
+            106  12.0009   10.20.0.5       198.51.100.23   TCP       23 > 40112 [RST, ACK]
+            107  12.0010   198.51.100.23   10.20.0.5       TCP       40112 > 445 [SYN]
+            108  12.0012   10.20.0.5       198.51.100.23   TCP       445 > 40112 [SYN, ACK]
+        choices:
+          - 198.51.100.23 is testing which ports on 10.20.0.5 accept connections; ports 22 and 445 do
+          - 198.51.100.23 completed four connections and is now logged in on ports 21 to 445
+          - 10.20.0.5 is attacking 198.51.100.23, because it sends all the replies
+          - Ports 21 and 23 accepted the SYNs and ports 22 and 445 were refused
+        answer: 0
+        explanation: "SYNs to a non-existent connection are rejected with a reset, while a listening port answers SYN,ACK. One source trying four ports in 10 ms and getting two resets and two SYN,ACKs is mapping open ports, not using them. The reset ports are the refused ones."
+      - id: ws-inv-port-sweep-app
+        kind: application
+        format: multi
+        prompt: "Which two packets in the capture above show that a service on 10.20.0.5 is listening and accepted the probe? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            No.   Source          Destination     Info
+            102   10.20.0.5       198.51.100.23   21 > 40112 [RST, ACK]
+            104   10.20.0.5       198.51.100.23   22 > 40112 [SYN, ACK]
+            106   10.20.0.5       198.51.100.23   23 > 40112 [RST, ACK]
+            108   10.20.0.5       198.51.100.23   445 > 40112 [SYN, ACK]
+            107   198.51.100.23   10.20.0.5       40112 > 445 [SYN]
+        choices:
+          - Packet 104
+          - Packet 108
+          - Packet 102
+          - Packet 107
+        answers: [0, 1]
+        explanation: "A SYN,ACK is the second step of the handshake, sent by a TCP that accepts the connection. Packets 102 and 106 are resets, and packet 107 is the prober's own SYN."
+      - id: ws-inv-port-sweep-app-2
+        kind: application
+        format: mcq
+        prompt: "A careless analyst flags any host that sends many SYNs as a scanner. Does this capture show a probe of many ports?"
+        code:
+          lang: text
+          text: |-
+            No.  Source        Destination   Info
+            201  10.20.0.44    192.0.2.80    51900 > 443 [SYN]
+            202  192.0.2.80    10.20.0.44    443 > 51900 [SYN, ACK]
+            203  10.20.0.44    192.0.2.80    51900 > 443 [ACK]
+            204  10.20.0.44    192.0.2.80    51901 > 443 [SYN]
+            205  192.0.2.80    10.20.0.44    443 > 51901 [SYN, ACK]
+            206  10.20.0.44    192.0.2.80    51901 > 443 [ACK]
+        choices:
+          - No. Every SYN goes to the same port, 443, and each handshake completes, so these are ordinary connections to one service
+          - Yes. Each new source port is a different port being probed on 192.0.2.80
+          - Yes. Two SYNs from one host always means a scan
+          - No. A SYN,ACK reply proves the client is being attacked
+        answer: 0
+        explanation: "The destination port never changes and every attempt completes SYN, SYN+ACK, ACK. The source port changes because each connection gets its own. A probe shows many different destination ports, many of them answered with a reset."
+
+  - id: ws-inv-dns-tunnel
+    title: "Investigation: DNS used as a covert channel"
+    source: "mitre-exfiltration#T1071.004 DNS / Detection Strategy"
+    variants:
+      - id: ws-inv-dns-tunnel-sit
+        kind: situational
+        format: mcq
+        prompt: "The workstation 10.20.0.31 sends only these lookups, all to the internal resolver and all for names under one domain. What does this pattern indicate?"
+        code:
+          lang: text
+          text: |-
+            No.  Time    Source       Destination  Protocol  Info
+            212  0.000   10.20.0.31   10.20.0.2    DNS       query 0x41c2 TXT nbswy3dpeb3w64tmmqqho33snrsc4zbamzzg65tfoixgg33n.d.example.net
+            230  5.003   10.20.0.31   10.20.0.2    DNS       query 0x7be0 TXT o5uxg2dbnzrwqzjakrxxizlsmvzxgzjamnqxezlsebwgk3tf.d.example.net
+            251  10.001  10.20.0.31   10.20.0.2    DNS       query 0x0d93 TXT mjqxg5dsmfzwg2lbnyqgi33hmuqhg2dvnzsgk3tumvzgsy3f.d.example.net
+            273  14.998  10.20.0.31   10.20.0.2    DNS       query 0xa3f1 TXT ob2gk43fmqqhi2dpebuw45bamnzg65dpebzgsy3imvqxizlt.d.example.net
+        choices:
+          - "DNS tunneling: encoded data in long, frequent subdomain queries, a command and control or exfiltration channel"
+          - A browser resolving a content delivery network, which uses long hostnames
+          - A misconfigured host repeatedly asking for a name that does not exist
+          - A DNS zone transfer between two name servers
+        answer: 0
+        explanation: "ATT&CK describes DNS tunneling as clients issuing queries with high volume, long subdomain lengths and encoded payload patterns. A browser does not ask one domain for four unreadable 48-character labels every five seconds. Name errors would show RCODE 3 and no encoded labels."
+      - id: ws-inv-dns-tunnel-app
+        kind: application
+        format: multi
+        prompt: "Which two features of the capture above are the indicators of DNS tunneling? (Choose two.)"
+        choices:
+          - Long subdomain labels that look encoded instead of readable names
+          - A steady, high-frequency stream of queries from one client to one domain
+          - The queries go to the internal resolver 10.20.0.2
+          - Each query has its own Transaction ID
+        answers: [0, 1]
+        explanation: "Detection guidance for DNS tunneling names long subdomain lengths, encoded payload patterns and high-volume or frequent queries. Using the internal resolver and unique transaction IDs are normal for any DNS client."
+        source: "mitre-exfiltration#T1071.004 DNS / Detection Strategy"
+      - id: ws-inv-dns-tunnel-app-2
+        kind: application
+        format: dropdown
+        prompt: "Complete the display filter that lists DNS packets whose query name is longer than 40 characters, so the long subdomains stand out."
+        template: |-
+          {{0}} > 40
+        templateStyle: code
+        blanks:
+          - options: [dns.qry.name.len, dns.qry.name, dns.id, dns.flags.rcode]
+            answer: 0
+        explanation: "The dns reference lists `dns.qry.name.len` as Name Length. `dns.qry.name` is the name itself, `dns.id` the Transaction ID and `dns.flags.rcode` the Reply code."
+        source: "wireshark-display-filters#dns / Display Filter Reference: Domain Name System"
+
+  - id: ws-inv-post-exfil
+    title: "Investigation: large outbound HTTP POST"
+    source: "mitre-exfiltration#T1048 Exfiltration Over Alternative Protocol / Detection Strategy"
+    variants:
+      - id: ws-inv-post-exfil-sit
+        kind: situational
+        format: mcq
+        prompt: "10.20.0.44 is a file server that never uploads to the internet. Tonight it sends this. 203.0.113.99 is on no approved-vendor list. What does it indicate?"
+        code:
+          lang: text
+          text: |-
+            No.  Time    Source        Destination    Protocol  Len   Info
+            330  41.021  10.20.0.44    203.0.113.99   TCP       0     52210 > 80 [SYN]
+            331  41.052  203.0.113.99  10.20.0.44     TCP       0     80 > 52210 [SYN, ACK]
+            332  41.052  10.20.0.44    203.0.113.99   TCP       0     52210 > 80 [ACK]
+            333  41.055  10.20.0.44    203.0.113.99   HTTP      1448  POST /api/sync HTTP/1.1  (application/octet-stream)
+            334  41.056  10.20.0.44    203.0.113.99   TCP       1448  [TCP segment of a reassembled PDU]
+            335  41.056  10.20.0.44    203.0.113.99   TCP       1448  [TCP segment of a reassembled PDU]
+            ...  (about 2,100 more segments of 1448 bytes)
+        choices:
+          - "Data exfiltration: a bulk upload by HTTP POST to a rare external destination"
+          - A user submitting a web form to the intranet
+          - A port probe, because the first packet is a SYN
+          - A DNS lookup failing for 203.0.113.99
+        answer: 0
+        explanation: "Detection guidance for exfiltration looks for unusually high outbound volume, HTTP POST bursts and rare external destinations. POST is also used for form fields, but not megabytes of octet-stream from a server to an unknown host."
+      - id: ws-inv-post-exfil-app
+        kind: application
+        format: dropdown
+        prompt: "The POST above had the header `Host: cdn-sync.example.net`. Complete the display filter that lists every HTTP request using the POST method to that host."
+        template: |-
+          {{0}} == "POST" && {{1}} == "cdn-sync.example.net"
+        templateStyle: code
+        blanks:
+          - options: [http.request.method, http.response.code, http.user_agent, http.cookie]
+            answer: 0
+          - options: [http.host, http.request.method, http.authorization, http.response]
+            answer: 0
+        explanation: "The http reference lists `http.request.method` as the Request Method and `http.host` as the Host header value. `http.response.code` is the Status Code of replies."
+        source: "wireshark-display-filters#http / Display Filter Reference: Hypertext Transfer Protocol"
+      - id: ws-inv-post-exfil-app-2
+        kind: application
+        format: mcq
+        prompt: "The server replied `HTTP/1.1 200 OK` to the final POST. What is the best next defensive step?"
+        choices:
+          - Follow the TCP stream of that connection to read what was sent
+          - Close the case, because a 200 response means the upload was normal
+          - Add a capture filter for `tcp port 80` so the upload is not captured again
+          - Filter on `dns.flags.rcode` to look for name errors
+        answer: 0
+        explanation: "200 (OK) only means the request has succeeded, which here means the upload went through. Following the stream shows what left the network. Hiding the traffic with a capture filter would remove evidence."
+        source: "wireshark-user-guide#Following streams / 7.2. Following Protocol Streams"
+
+  - id: ws-inv-exfil-channel
+    title: "Investigation: exfiltration over C2 or another protocol"
+    source: "mitre-exfiltration#T1041 Exfiltration Over C2 Channel / Overview"
+    variants:
+      - id: ws-inv-exfil-channel-sit
+        kind: situational
+        format: mcq
+        prompt: "10.20.0.44 is known to beacon to the command and control server 198.51.100.20 over HTTP. The capture later shows the same pattern with much larger bodies. Which technique is this?"
+        code:
+          lang: text
+          text: |-
+            No.  Time    Source        Destination     Protocol  Len    Info
+            10   0.00    10.20.0.44    198.51.100.20   HTTP      212    POST /beacon HTTP/1.1
+            11   0.12    198.51.100.20 10.20.0.44      HTTP      96     HTTP/1.1 200 OK
+            34   60.01   10.20.0.44    198.51.100.20   HTTP      212    POST /beacon HTTP/1.1
+            35   60.13   198.51.100.20 10.20.0.44      HTTP      96     HTTP/1.1 200 OK
+            58   120.02  10.20.0.44    198.51.100.20   HTTP      1448   POST /beacon HTTP/1.1  (application/octet-stream)
+            59   120.02  10.20.0.44    198.51.100.20   TCP       1448   [TCP segment of a reassembled PDU]
+        choices:
+          - Exfiltration Over C2 Channel
+          - Exfiltration Over Alternative Protocol
+          - Exfiltration Over Physical Medium
+          - Exfiltration Over Web Service
+        answer: 0
+        explanation: "Stolen data is encoded into the normal communications channel using the same protocol as command and control communications: same server, same HTTP POST. Alternative Protocol would mean a different protocol than the C2 channel."
+      - id: ws-inv-exfil-channel-app
+        kind: application
+        format: mcq
+        prompt: "Here the C2 channel is HTTPS to 198.51.100.20, but the large transfer goes to a different server over FTP. Which technique does the capture show?"
+        code:
+          lang: text
+          text: |-
+            No.  Time    Source        Destination     Protocol  Info
+            15   2.00    10.20.0.44    198.51.100.20   TLS       Application Data
+            16   2.10    198.51.100.20 10.20.0.44      TLS       Application Data
+            402  98.31   10.20.0.44    203.0.113.7     FTP       Request: STOR archive.zip
+            403  98.32   10.20.0.44    203.0.113.7     FTP-DATA  FTP Data: 1448 bytes
+            404  98.32   10.20.0.44    203.0.113.7     FTP-DATA  FTP Data: 1448 bytes
+        choices:
+          - Exfiltration Over Alternative Protocol
+          - Exfiltration Over C2 Channel
+          - Exfiltration Over Other Network Medium
+          - Exfiltration Over Physical Medium
+        answer: 0
+        explanation: "Data was exfiltrated over a different protocol than the existing command and control channel, and to an alternate network location. Alternate protocols include FTP. Over C2 Channel would reuse HTTPS to 198.51.100.20."
+        source: "mitre-exfiltration#T1048 Exfiltration Over Alternative Protocol / Overview"
+      - id: ws-inv-exfil-channel-app-2
+        kind: application
+        format: match
+        prompt: "Match each observation to the exfiltration technique it describes."
+        tiles:
+          - Exfiltration Over C2 Channel
+          - Exfiltration Over Alternative Protocol
+          - Data Transfer Size Limits
+          - Exfiltration Over Physical Medium
+          - Exfiltration Over Web Service
+        targets:
+          - label: "Stolen data rides inside the same HTTP beacon traffic to the C2 server"
+            answer: 0
+          - label: "C2 stays on HTTPS while the data leaves by FTP to another server"
+            answer: 1
+          - label: "Data leaves in fixed-size chunks to stay under transfer alerts"
+            answer: 2
+          - label: "Data is copied to a USB drive on an air-gapped host"
+            answer: 3
+        explanation: "These follow the ATT&CK technique descriptions. Exfiltration Over Web Service means using an existing legitimate external web service instead of the primary C2 channel, which none of the observations describe."
+        source: "mitre-exfiltration#TA0010 Exfiltration / Techniques"
+
+  - id: ws-inv-syn-filter
+    title: "Investigation: filter for connection attempts"
+    source: "wireshark-display-filters#tcp / Display Filter Reference: Transmission Control Protocol"
+    variants:
+      - id: ws-inv-syn-filter-sit
+        kind: situational
+        format: mcq
+        prompt: "From this capture an analyst wants a list of only the packets that start a connection attempt, so she can count which hosts and ports were tried. Which display filter does that?"
+        code:
+          lang: text
+          text: |-
+            No.  Source          Destination   Info
+            101  198.51.100.23   10.20.0.5     40112 > 21 [SYN]
+            102  10.20.0.5       198.51.100.23 21 > 40112 [RST, ACK]
+            103  198.51.100.23   10.20.0.5     40112 > 22 [SYN]
+            104  10.20.0.5       198.51.100.23 22 > 40112 [SYN, ACK]
+            105  198.51.100.23   10.20.0.5     40112 > 22 [ACK]
+        choices:
+          - "`tcp.flags.syn == 1 && tcp.flags.ack == 0`"
+          - "`tcp.flags.syn == 1`"
+          - "`tcp.flags.reset == 1`"
+          - "`tcp.flags.ack == 1`"
+        answer: 0
+        explanation: "A segment with only the SYN flag starts a handshake; the reply has both SYN and ACK. Filtering on SYN alone would also show the SYN,ACK replies (packet 104), and ACK alone would match nearly everything after the first packet."
+        source: "rfc793#3.4 Establishing a connection"
+      - id: ws-inv-syn-filter-app
+        kind: application
+        format: dropdown
+        prompt: "Complete the display filter that shows only the SYN,ACK replies, the second step of the handshake, which tells you which ports answered."
+        template: |-
+          {{0}} == 1 && {{1}} == 1
+        templateStyle: code
+        blanks:
+          - options: [tcp.flags.syn, tcp.flags.reset, tcp.flags.fin, tcp.len]
+            answer: 0
+          - options: [tcp.flags.ack, tcp.flags.reset, tcp.flags.fin, tcp.stream]
+            answer: 0
+        explanation: "The tcp reference lists `tcp.flags.syn` and `tcp.flags.ack` as Boolean fields. The second handshake segment has both set."
+      - id: ws-inv-syn-filter-ident
+        kind: identification
+        format: typed
+        prompt: "An analyst applies `tcp.flags.syn == 1` and the list shows twice as many packets as she expected, because the SYN,ACK replies match too. Name the other Boolean TCP flag field she must compare to 0 to leave only the first SYNs."
+        answers: [tcp.flags.ack, "`tcp.flags.ack`"]
+        explanation: "The SYN,ACK reply has both flags set; requiring `tcp.flags.ack` to be 0 removes it. `tcp.flags.reset` is the reset flag."
+
+  - id: ws-inv-filter-choice
+    title: "Investigation: choosing capture or display filter"
+    source: "wireshark-user-guide#Capture filters / 4.10. Filtering while capturing"
+    variants:
+      - id: ws-inv-filter-choice-sit
+        kind: situational
+        format: mcq
+        prompt: "Yesterday a sensor recorded with the capture filter `tcp port 80` to catch a suspected upload. This morning the lead suspects DNS tunneling from the same host. Can the analyst see the DNS packets in yesterday's file?"
+        choices:
+          - No. The capture filter limited the capture to port 80, so DNS packets were never saved
+          - Yes. She only has to clear the display filter
+          - Yes. She can type `dns` in the toolbar, because all packets remain in the file
+          - Yes. She can switch Follow TCP Stream to the Raw format
+        answer: 0
+        explanation: "A capture filter limits the packet capture to packets that match it; the rest are not recorded. Display filters only change what is shown from packets already in the file, so clearing or changing them cannot restore packets that were never captured."
+      - id: ws-inv-filter-choice-app
+        kind: application
+        format: multi
+        prompt: "The capture file is complete. Which two tasks use a display filter rather than a capture filter? (Choose two.)"
+        choices:
+          - Showing only the `dns` packets in a saved file
+          - Listing everything with `ip.addr` equal to the suspect host, while keeping all other packets in the file
+          - Keeping only `tcp port 23 and host 10.0.0.5` while recording on a small disk
+          - Entering a libpcap expression in the Filter field of the Capture Options dialog
+        answers: [0, 1]
+        explanation: "Display filters work on a saved capture and leave all packets in the file. Limiting what is recorded and typing libpcap syntax in Capture Options are capture filters."
+        source: "wireshark-user-guide#Display filters / 6.3. Filtering Packets While Viewing"
+      - id: ws-inv-filter-choice-ident
+        kind: identification
+        format: typed
+        prompt: "An analyst pastes two expressions into the wrong boxes. Expression A is `host 10.20.0.44 and tcp port 80`. Expression B is `ip.addr == 10.20.0.44 && http`. Which kind of filter is expression A (a ____ filter)?"
+        answers: [capture, capture filter, a capture filter]
+        explanation: "Expression A uses libpcap primitives such as `host` and `tcp port`, like the guide's capture filter examples. Expression B uses dotted display filter field names such as `ip.addr`."
+
+  - id: ws-inv-follow-stream-read
+    title: "Investigation: reading a followed stream"
+    source: "rfc9110#11.6.2 Authorization"
+    variants:
+      - id: ws-inv-follow-stream-read-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst follows TCP stream 14 in ASCII between 10.20.0.44 and the intranet server 10.20.0.80. Client data is red and server data blue. What does it show?"
+        code:
+          lang: text
+          text: |-
+            GET /admin/export HTTP/1.1
+            Host: intranet.example.com
+
+            HTTP/1.1 401 Unauthorized
+            WWW-Authenticate: Basic realm="intranet"
+
+            GET /admin/export HTTP/1.1
+            Host: intranet.example.com
+            Authorization: Basic ZXhwb3J0c3ZjOkNoYW5nZTIwMjc=
+
+            HTTP/1.1 200 OK
+            Content-Type: text/csv
+        choices:
+          - The client answered the 401 challenge with credentials, and they crossed the network readable in the stream
+          - The server rejected the client, so no credentials were exposed
+          - The client received a session cookie, so the credentials stayed on the server
+          - The first request was a POST that uploaded the export to the server
+        answer: 0
+        explanation: "The Authorization header field carries the client's credentials, usually after a 401 (Unauthorized) response, and sending them over an unprotected connection exposes them to anyone capturing. The final 200 (OK) shows the retry succeeded."
+        source: "rfc9110#11.4 Credentials"
+      - id: ws-inv-follow-stream-read-ident
+        kind: identification
+        format: typed
+        prompt: "In the stream above, the credentials were in an HTTP header field. Name the display filter field that finds every packet carrying such a header."
+        answers: [http.authorization, "`http.authorization`"]
+        explanation: "The http reference lists `http.authorization`. `http.cookie` is the Cookie header value and `http.host` the Host."
+        source: "wireshark-display-filters#http / Display Filter Reference: Hypertext Transfer Protocol"
+      - id: ws-inv-follow-stream-read-app
+        kind: application
+        format: mcq
+        prompt: "A careless analyst sees a 401 and reports a credential leak. After following stream 22, what is actually shown?"
+        code:
+          lang: text
+          text: |-
+            GET /admin/export HTTP/1.1
+            Host: intranet.example.com
+
+            HTTP/1.1 401 Unauthorized
+            WWW-Authenticate: Basic realm="intranet"
+        choices:
+          - The request omitted credentials, so the server answered 401; no credentials appear in this stream
+          - The client sent a wrong password that is visible in the stream
+          - The server sent its own credentials to the client
+          - The request succeeded and the export was delivered
+        answer: 0
+        explanation: "An origin server sends 401 (Unauthorized) with a challenge when a request for a protected resource omits credentials. There is no Authorization header in the client data, so nothing was exposed in this stream."
+        source: "rfc9110#11.4 Credentials"

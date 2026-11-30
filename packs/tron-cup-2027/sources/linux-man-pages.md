@@ -12,7 +12,7 @@
 - Source: https://man7.org/linux/man-pages/man8/sudo.8.html
 - Source: https://man7.org/linux/man-pages/man1/ssh.1.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated
+- Licence or terms: Per-page man-pages licences: coreutils pages GPL-3.0-or-later, iproute2 GPL-2.0, systemd LGPL-2.1-or-later, sudo ISC, OpenSSH BSD; see each page COLOPHON
 
 
 ## ls / Overview

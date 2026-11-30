@@ -25,18 +25,14 @@ concepts:
         source: "rfc4648#4 Base 64 Encoding"
       - id: ctf-base64-app
         kind: application
-        format: dropdown
-        prompt: Complete the description of how Base64 groups its input.
-        template: "Base64 concatenates {{0}} 8-bit input groups to form a {{1}}-bit group. These bits are treated as {{2}} concatenated 6-bit groups, each translated into a single character."
-        templateStyle: text
-        blanks:
-          - options: ["3", "4", "5"]
-            answer: 0
-          - options: ["24", "32", "40"]
-            answer: 0
-          - options: ["4", "6", "8"]
-            answer: 0
-        explanation: Three 8-bit groups make a 24-bit group, which is four 6-bit groups and so four output characters. Five 8-bit groups and 40 bits is Base32.
+        format: typed
+        prompt: "A proxy log shows a Base64 value of exactly 20 characters with no \"=\" padding at the end. How many bytes of data did it encode?"
+        code:
+          lang: text
+          text: |-
+            GET /api/report?blob=ZGlzYWJsZSB0aGUgSURT HTTP/1.1
+        answers: ["15"]
+        explanation: Three 8-bit input groups (24 bits) become four 6-bit groups, so every 4 characters carry 3 bytes, and no "=" means the final group was a full 24 bits. 20 characters is 5 groups, or 15 bytes.
         source: "rfc4648#4 Base 64 Encoding"
 
   - id: ctf-base32
@@ -66,23 +62,23 @@ concepts:
       - id: ctf-base32-app
         kind: application
         format: match
-        prompt: "Match the size of the final input group to the final encoded output in Base32."
+        prompt: "These Base32 strings were carried in DNS names and each is complete. Match each padded ending to how many bits the final input group held."
         tiles:
-          - two characters plus six "=" padding characters
-          - four characters plus four "=" padding characters
-          - five characters plus three "=" padding characters
-          - seven characters plus one "=" padding character
-          - three characters plus one "=" padding character
+          - "8 bits (1 byte)"
+          - "16 bits (2 bytes)"
+          - "24 bits (3 bytes)"
+          - "32 bits (4 bytes)"
+          - "40 bits (5 bytes)"
         targets:
-          - label: Final input group of exactly 8 bits
+          - label: "`ME======`"
             answer: 0
-          - label: Final input group of exactly 16 bits
+          - label: "`MFRA====`"
             answer: 1
-          - label: Final input group of exactly 24 bits
+          - label: "`MFRGG===`"
             answer: 2
-          - label: Final input group of exactly 32 bits
+          - label: "`MFRGGZA=`"
             answer: 3
-        explanation: The RFC lists these four padded cases for Base32. Three characters plus one "=" is a Base64 case (a 16-bit final group).
+        explanation: Six "=" means the final group was 8 bits, four "=" is 16 bits, three is 24 bits and one is 32 bits. A full 40-bit group needs no "=" at all, so it is the distractor.
         source: "rfc4648#6 Base 32 Encoding"
 
   - id: ctf-base16-hex
@@ -308,25 +304,16 @@ concepts:
         source: "cyberchef-wiki#magic / Speculative execution"
       - id: ctf-cyberchef-magic-app
         kind: application
-        format: match
-        prompt: "Magic judges how valid each speculative branch looks. Match each check to its description."
-        tiles:
-          - Magic byte detection
-          - UTF-8 detection
-          - Entropy measurement
-          - Byte frequency analysis
-          - Depth argument
-        targets:
-          - label: A magic number included in a file format allows trivial detection of the file type
-            answer: 0
-          - label: Data with a well-defined structure that can be easily tested for
-            answer: 1
-          - label: High values suggest the branch output unstructured, random garbage
-            answer: 2
-          - label: Output is compared with English-language truth data using Pearson's chi-squared test
-            answer: 3
-        explanation: These are the four validity checks the wiki lists. The Depth argument controls the maximum recursion, not validity.
-        source: "cyberchef-wiki#magic / Speculative execution"
+        format: order
+        prompt: "An analyst pastes an unknown blob into CyberChef and lets Magic find the decoding. Put the steps in order."
+        items:
+          - Paste the unknown blob into CyberChef
+          - Wait for the magic icon to appear in the Output pane
+          - Hover over the icon to see which operations are most likely to help and a snippet of their output
+          - Click the icon to append those operations to the recipe
+          - Read the decoded output
+        explanation: CyberChef runs Magic in a background thread whenever the Output changes. If it finds helpful operations it shows the magic icon, hovering previews them, and clicking appends them to the recipe.
+        source: "cyberchef-wiki#magic / Automated background magic"
 
   - id: ctf-cyberchef-fork
     title: CyberChef Fork
@@ -354,16 +341,15 @@ concepts:
         source: "cyberchef-wiki#flow-control / Explanation"
       - id: ctf-cyberchef-fork-app
         kind: application
-        format: dropdown
-        prompt: Complete the wiki's walkthrough of how Fork handles the Base64 example.
-        template: "Fork splits the input on {{0}} (the split delimiter), runs From Base64 on each part separately, and joins the output on {{1}} (the merge delimiter)."
-        templateStyle: text
-        blanks:
-          - options: [a newline, a space, a comma]
-            answer: 0
-          - options: [a newline, a space, a comma]
-            answer: 1
-        explanation: The wiki's walkthrough splits on '\n' and joins the decoded output on ' '.
+        format: typed
+        prompt: "A recipe is Fork (split delimiter is a newline, merge delimiter is a space) followed by From Base64. The input has two lines. What does the output show?"
+        code:
+          lang: text
+          text: |-
+            cGluZw==
+            MTAuMC4wLjU=
+        answers: ["ping 10.0.0.5"]
+        explanation: Fork splits on the newline and runs From Base64 on each line separately, giving ping and 10.0.0.5. The branches are then joined on the merge delimiter, a space, as in the wiki's walkthrough.
         source: "cyberchef-wiki#flow-control / Explanation"
 
   - id: ctf-cyberchef-merge
@@ -457,20 +443,20 @@ concepts:
       - id: ctf-cyberchef-jumps-app
         kind: application
         format: match
-        prompt: "Match each CyberChef flow control operation to its description."
+        prompt: "Match each recipe-building need to the CyberChef flow control operation that provides it."
         tiles: [Label, Jump, Conditional Jump, Return, Comment, Fork]
         targets:
-          - label: Provides a location for jumps to redirect execution to
+          - label: Mark the spot in the recipe that a loop should return to
             answer: 0
-          - label: Jumps forwards or backwards to the specified Label
+          - label: Go back to a marked spot every time, whatever the data looks like
             answer: 1
-          - label: Jumps to a Label depending on whether the data matches a regular expression
+          - label: Repeat a step until the output stops matching a regular expression
             answer: 2
-          - label: Ends execution of operations at this point in the recipe
+          - label: Stop the recipe at this point so later operations never run
             answer: 3
-          - label: Has no computational effect and helps readers understand the logic
+          - label: Leave a note explaining the logic for the next analyst, with no effect on the output
             answer: 4
-        explanation: These five descriptions come from the wiki. Fork splits input into branches and is not one of them.
+        explanation: Label is only a target, Jump is unconditional, Conditional Jump tests a regex, Return ends execution and Comment has no computational effect. Fork splits the input into branches and is the distractor.
         source: "cyberchef-wiki#flow-control / Description"
 
   - id: ctf-encryption-decryption
@@ -601,21 +587,21 @@ concepts:
       - id: ctf-caesar-app
         kind: application
         format: dropdown
-        prompt: "Complete the modular arithmetic for a Caesar cipher with shift n, with letters numbered A = 0 to Z = 25."
+        prompt: "A note was encrypted with a Caesar shift (key) of 3, with letters numbered A = 0 to Z = 25. Complete the decryption of the ciphertext letter `B` (x = 1)."
         template: |-
-          En(x) = (x {{0}} n) mod {{1}}
-          Dn(x) = (x {{2}} n) mod {{3}}
+          Dn(x) = (x {{0}} n) mod {{1}}
+          Dn(1) = (1 - 3) mod 26 = {{2}}, which is the letter {{3}}
         templateStyle: code
         blanks:
           - options: ["+", "-", "*"]
+            answer: 1
+          - options: ["25", "26", "27"]
+            answer: 1
+          - options: ["24", "-2", "4"]
             answer: 0
-          - options: ["25", "26", "27"]
-            answer: 1
-          - options: ["+", "-", "*"]
-            answer: 1
-          - options: ["25", "26", "27"]
-            answer: 1
-        explanation: Encryption adds the shift and decryption subtracts it, both modulo 26 for the Latin alphabet.
+          - options: ["Y", "Z", "E"]
+            answer: 0
+        explanation: Decryption subtracts the shift, modulo 26. (1 - 3) mod 26 wraps around to 24, which is Y. Encrypting Y with a shift of 3 gives B.
         source: "wiki-cryptography-basics#caesar / Example"
 
   - id: ctf-caesar-breaking
@@ -794,14 +780,14 @@ concepts:
       - id: ctf-stego-lsb-def
         kind: definition
         format: mcq
-        prompt: "The wiki shows an image of a tree that steganographically hides a second image. Where in the tree image's data was the hidden image placed?"
+        prompt: "An analyst keeps only the two least significant bits of each colour component of a suspect website image and normalises the result. A second, hidden picture appears. Where had the hidden picture been placed in the carrier?"
         choices:
           - In the two least significant bits of each colour component
           - In ignored sections of the file
           - In the spacing and font choice of a text document
           - In the spectrogram of an audio file
         answer: 0
-        explanation: The tree image hides a second image in its least significant bits. The other choices are other digital techniques the wiki lists.
+        explanation: The wiki's tree image hides a second image this way, so keeping just those low bits reveals it. The other choices are other digital techniques the wiki lists.
         source: "wiki-steganography#Digital messages"
       - id: ctf-stego-lsb-sit
         kind: situational
@@ -858,14 +844,19 @@ concepts:
       - id: ctf-sqli-detect-def
         kind: definition
         format: mcq
-        prompt: Which is one of the manual tests PortSwigger lists for detecting **SQL injection**?
+        prompt: "A tester sends the two requests below to a shop. The first returns a database error, the second a normal page. Which manual SQL injection detection test produced the first request?"
+        code:
+          lang: text
+          text: |-
+            GET /products?category=Gifts'  HTTP/1.1   -> 500
+            GET /products?category=Gifts   HTTP/1.1   -> 200
         choices:
-          - Submit the single quote character and look for errors or other anomalies
-          - Submit a short unique alphanumeric string and find where it is returned in HTTP responses
-          - Use the browser's developer tools to search the DOM for the input
-          - Review the JavaScript for non-HTML-based sinks
+          - Submitting the single quote character and looking for errors or other anomalies
+          - Submitting Boolean conditions and looking for differences in the responses
+          - Submitting payloads that trigger a time delay
+          - Submitting OAST payloads that trigger an out-of-band network interaction
         answer: 0
-        explanation: The single quote test is the first SQLi test listed. The other choices are manual testing steps for XSS.
+        explanation: A lone single quote that produces an error or anomaly is the first test PortSwigger lists. Boolean conditions would add something like OR 1=1, and the time delay and OAST tests look for delays and network interactions instead.
         source: "portswigger-sqli#How to detect SQL injection vulnerabilities"
       - id: ctf-sqli-detect-sit
         kind: situational
@@ -910,16 +901,19 @@ concepts:
       - id: ctf-sqli-union-app
         kind: application
         format: dropdown
-        prompt: Complete the two requirements for a UNION query to work.
-        template: "The individual queries must return the {{0}} number of columns, and the data types in each column must be {{1}} between the individual queries."
-        templateStyle: text
+        prompt: "The shop's original query returns two columns, so the tester is working out a UNION payload. Complete it."
+        template: |-
+          Original: SELECT name, description FROM products WHERE category = 'Gifts'
+          Injected: ' UNION SELECT {{0}}--
+          NULL is used because the data types in each column must be {{1}} between the original and injected queries.
+        templateStyle: code
         blanks:
-          - options: [same, different, increasing]
+          - options: ["NULL,NULL", "NULL", "NULL,NULL,NULL"]
             answer: 0
-          - options: [compatible, hashed, identical strings]
+          - options: ["compatible", "hashed", "salted"]
             answer: 0
-        explanation: PortSwigger states both requirements, the same number of columns and compatible data types.
-        source: "portswigger-sqli#union-attacks / Overview"
+        explanation: The injected SELECT must return the same number of columns as the original, so two columns need two NULLs; one or three raise an error. NULL is convertible to every common data type, which keeps the column types compatible.
+        source: "portswigger-sqli#union-attacks / Determining the number of columns required"
 
   - id: ctf-sqli-blind
     title: Blind SQL injection
@@ -1218,61 +1212,38 @@ concepts:
       - id: ctf-enum-goal-def
         kind: definition
         format: mcq
-        prompt: "Which wording is the Level Goal on the Bandit page for bandit1?"
+        prompt: "A trainee opens a wargame level page and reads this goal before touching the target: \"The password for the next level is stored in a file called readme located in the home directory.\" What does reading the goal first tell them?"
         choices:
-          - The password for the next level is stored in a file called readme located in the home directory
-          - The password for the next level is stored in the only human-readable file in the inhere directory
-          - The password for the next level is stored in the file data.txt, where letters have been rotated by 13 positions
+          - Where the target data lives
+          - Which commands are forbidden on the level
+          - What the next level's password is
+          - How to bypass the login
         answer: 0
-        explanation: The bandit1 goal names a file called readme in the home directory. The other two choices are the goals for later levels.
+        explanation: The Level Goal says where the next password is stored, here a file called readme in the home directory. It does not give the password or any shortcut around the login.
         source: "overthewire-bandit#bandit1 / Level Goal"
       - id: ctf-enum-goal-sit
         kind: situational
         format: mcq
-        prompt: "A player is looking for the level page whose goal says the target data is in the only human-readable file in a directory called inhere. Which page is it?"
-        choices: [bandit5 Level Goal, bandit1 Level Goal, bandit12 Level Goal, index Note for beginners]
+        prompt: "A level goal says the target is \"the only human-readable file in the inhere directory\", and the directory holds ten files. Which property of a file should the trainee use to pick it out?"
+        choices:
+          - Its content is human-readable text
+          - It is the largest file
+          - It was modified most recently
+          - It is owned by root
         answer: 0
-        explanation: The bandit5 Level Goal describes the only human-readable file in the inhere directory.
+        explanation: The bandit5 goal singles the file out by being human-readable. Size, modification time and owner are not mentioned, so a careless guess on any of them can pick the wrong file.
         source: "overthewire-bandit#bandit5 / Level Goal"
       - id: ctf-enum-goal-ident
         kind: identification
         format: typed
-        prompt: "Each Bandit level page has a section stating where the next password is stored. What is that section titled?"
-        answers: [Level Goal, the Level Goal]
-        explanation: The pages use the heading "Level Goal" for this statement.
+        prompt: "The bandit1 Level Goal says to use the password found to log in with SSH. Which port does it name? Fill in the blank."
+        code:
+          lang: text
+          text: |-
+            ssh bandit1@bandit.labs.overthewire.org -p ____
+        answers: ["2220"]
+        explanation: The goal says to use SSH on port 2220 whenever you find a password for a level. Reading the goal gives connection details as well as the location of the data.
         source: "overthewire-bandit#bandit1 / Level Goal"
-
-  - id: ctf-enum-commands
-    title: Commands listed for each level
-    source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
-    variants:
-      - id: ctf-enum-commands-def
-        kind: definition
-        format: mcq
-        prompt: Which set of commands does the Bandit page for bandit1 list under "Commands you may need to solve this level"?
-        choices:
-          - ls, cd, cat, file, du, find
-          - grep, sort, uniq, strings, base64, tr, tar, gzip, bzip2, xxd
-          - ls, cd, cat, grep, sort, xxd
-        answer: 0
-        explanation: The bandit1 page lists ls, cd, cat, file, du and find. The second choice is the bandit12 list.
-        source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
-      - id: ctf-enum-commands-sit
-        kind: situational
-        format: mcq
-        prompt: "On the level page whose goal says letters have been rotated by 13 positions, which of these commands is listed under \"Commands you may need to solve this level\"?"
-        choices: [tr, du, cd, find]
-        answer: 0
-        explanation: The bandit12 list includes tr. The commands du, cd and find appear on the earlier level lists but not on the bandit12 list.
-        source: "overthewire-bandit#bandit12 / Commands you may need to solve this level"
-      - id: ctf-enum-commands-app
-        kind: application
-        format: multi
-        prompt: "Which three of these commands are listed under \"Commands you may need to solve this level\" on the bandit12 page? (Choose three.)"
-        choices: [tr, base64, xxd, du, cd, find]
-        answers: [0, 1, 2]
-        explanation: "The bandit12 page lists grep, sort, uniq, strings, base64, tr, tar, gzip, bzip2 and xxd. The commands du, cd and find appear on the bandit1 and bandit5 pages instead."
-        source: "overthewire-bandit#bandit12 / Commands you may need to solve this level"
 
   - id: ctf-enum-docs
     title: Using man and help
@@ -1339,7 +1310,420 @@ concepts:
       - id: ctf-enum-notes-ident
         kind: identification
         format: typed
-        prompt: "TIP: Create a file for ____ and passwords on your local machine. What goes in the blank?"
-        answers: [notes, notes and passwords]
-        explanation: The tip recommends a file for notes and passwords, since detailed notes help when returning to later problems.
+        prompt: "A trainee recorded only the level passwords. When one changed, they could not remember how they had solved the earlier levels. Besides passwords, what does the tip say to keep in a file on your local machine?"
+        answers: [notes]
+        explanation: The tip recommends a file for notes and passwords, since detailed notes on how you solved each challenge help when you return to later problems.
         source: "overthewire-bandit#bandit1 / Commands you may need to solve this level"
+
+  - id: ctf-inv-b64-cmd
+    title: "Investigation: Base64 hiding a command in a web log"
+    source: "rfc4648#4 Base 64 Encoding"
+    variants:
+      - id: ctf-inv-b64-cmd-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst reviews a web server log and wants to know what the `c` parameter in the last two requests holds. Which conclusion is correct?"
+        code:
+          lang: text
+          text: |-
+            198.51.100.23 - - [29/Nov/2026:14:02:09 +0000] "GET /uploads/avatar.php HTTP/1.1" 200 143
+            198.51.100.23 - - [29/Nov/2026:14:02:15 +0000] "GET /uploads/avatar.php?c=aWQ7IHVuYW1lIC1h HTTP/1.1" 200 96
+            198.51.100.23 - - [29/Nov/2026:14:02:31 +0000] "GET /uploads/avatar.php?c=bHMgLWxhIC90bXA= HTTP/1.1" 200 410
+        choices:
+          - "Base64 text: it uses upper- and lowercase letters and decodes without any key"
+          - "Encrypted text: it cannot be read without the key"
+          - "Hash digests: the original values cannot be recovered"
+          - "Base32 text: it is case insensitive and needs a Base32 decoder"
+        answer: 0
+        explanation: Mixed upper- and lowercase letters, digits and a trailing "=" point to Base64, which is an encoding with no key. Base32 text would be uppercase letters and digits only, and encryption or hashing would not decode this easily.
+        source: "rfc4648#4 Base 64 Encoding"
+      - id: ctf-inv-b64-cmd-app
+        kind: application
+        format: typed
+        prompt: "Decode the `c` value from the second request in the log. What command string did the requester send?"
+        code:
+          lang: text
+          text: |-
+            c=aWQ7IHVuYW1lIC1h
+        answers: ["id; uname -a", "id;uname -a"]
+        explanation: "Decoding the Base64 gives `id; uname -a`, two reconnaissance commands. The value has no padding because the input was a whole number of 24-bit groups (12 bytes)."
+        source: "rfc4648#4 Base 64 Encoding"
+      - id: ctf-inv-b64-cmd-app-2
+        kind: application
+        format: multi
+        prompt: "A proxy log carries four `t=` values. Which two are valid Base64 text? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            1  t=ZXhmaWw=
+            2  t=ME======
+            3  t=c3ZjX2JhY2t1cA==
+            4  t=bm1hcCAx#C4wLjAuNQ==
+        choices: [Line 1, Line 2, Line 3, Line 4]
+        answers: [0, 2]
+        explanation: Base64 ends with no "=", one "=" or two "=" padding characters, and uses only the characters in its alphabet. Line 2 ends with six "=", which is a Base32 padding case, and line 4 contains "#", which is outside the Base64 alphabet.
+        source: "rfc4648#4 Base 64 Encoding"
+
+  - id: ctf-inv-encoding-lines
+    title: "Investigation: telling Base64, Base32 and hex apart"
+    source: "rfc4648#6 Base 32 Encoding"
+    variants:
+      - id: ctf-inv-encoding-lines-sit
+        kind: situational
+        format: mcq
+        prompt: "A DNS log shows one internal host sending many queries to a domain it has never used before. The first label of each query looks like this. Which encoding do the labels most likely use?"
+        code:
+          lang: text
+          text: |-
+            10:21:07 10.20.5.14 query: OBQXG43XMQYTEMZU.c.example.net A
+            10:21:08 10.20.5.14 query: ON3GGX3CMFRWW5LQ.c.example.net A
+            10:21:09 10.20.5.14 query: MNQXIIBPMV2GGL3QMFZXG53E.c.example.net A
+            10:21:12 10.20.5.31 query: www.example.org A
+        choices: [Base32, Base64, Base16 (hex), Caesar cipher]
+        answer: 0
+        explanation: The labels use only uppercase letters and the digits 2 to 7, which is the Base32 alphabet, and their lengths are multiples of 8 so no "=" is needed. Base64 would normally include lowercase letters, and hex would use only 0 to 9 and A to F.
+        source: "rfc4648#6 Base 32 Encoding"
+      - id: ctf-inv-encoding-lines-app
+        kind: application
+        format: match
+        prompt: "A script found on a compromised host stores the same five-character word three ways. Match each token to its encoding."
+        code:
+          lang: text
+          text: |-
+            token_a = 666F6F6261
+            token_b = MZXW6YTB
+            token_c = Zm9vYmE=
+        tiles: [Base16 (hex), Base32, Base64, ROT13]
+        targets:
+          - label: token_a
+            answer: 0
+          - label: token_b
+            answer: 1
+          - label: token_c
+            answer: 2
+        explanation: token_a is two hex characters per byte, token_b is uppercase letters and digits with 8 characters for 5 bytes, and token_c is Base64 with one "=" of padding. All three are the RFC's test vectors for the same input. ROT13 is a Caesar shift, not an encoding of this kind.
+        source: "rfc4648#10 Test Vectors"
+      - id: ctf-inv-encoding-lines-app-2
+        kind: application
+        format: typed
+        prompt: "An IDS alert includes the payload as hex. Decode it to text."
+        code:
+          lang: text
+          text: |-
+            [IDS] alert tcp 10.0.0.9 -> 10.0.0.20:22 payload_hex=6e6d61702031302e302e302e35
+        answers: ["nmap 10.0.0.5"]
+        explanation: Each octet is two hex characters, so the 26 characters are 13 bytes. They decode to the ASCII text `nmap 10.0.0.5`.
+        source: "rfc4648#8 Base 16 Encoding"
+
+  - id: ctf-inv-hash-verify
+    title: "Investigation: reading a download hash check"
+    source: "wiki-hash-functions#Verifying the integrity of messages and files"
+    variants:
+      - id: ctf-inv-hash-verify-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst checks an installer from a mirror against the vendor's published digest. What should they conclude from this output?"
+        code:
+          lang: text
+          text: |-
+            $ verify-download tool-setup-2.3.msi
+            published digest : 160 bits (posted on the vendor's HTTPS site)
+            computed digest  : 160 bits
+            digests match    : NO
+        choices:
+          - The file differs from the one the vendor hashed, so treat it as modified and do not install it
+          - The digests use different algorithms, so the comparison proves nothing
+          - Only a small part of the file changed, so the digests should still be nearly identical
+          - The mismatch comes from salting, so the file is safe to install
+        answer: 0
+        explanation: Comparing digests calculated before and after transmission shows whether the file changed. Both are 160 bits, so the algorithm is the same, and a small change in the input drastically changes the digest rather than slightly.
+        source: "wiki-hash-functions#Verifying the integrity of messages and files"
+      - id: ctf-inv-hash-verify-app
+        kind: application
+        format: multi
+        prompt: "An indicator feed lists digests by length only. Which two entries could be SHA-2 family digests? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            entry-1  16 bytes
+            entry-2  20 bytes
+            entry-3  28 bytes
+            entry-4  64 bytes
+        choices: [entry-1, entry-2, entry-3, entry-4]
+        answers: [2, 3]
+        explanation: The SHA-2 sizes are SHA-224 at 28 bytes, SHA-256 at 32, SHA-384 at 48 and SHA-512 at 64. 16 bytes is MD5 and 20 bytes is SHA-1.
+        source: "wiki-hash-functions#SHA-2"
+      - id: ctf-inv-hash-verify-app-2
+        kind: application
+        format: mcq
+        prompt: "The digests below match. Does that show agent.zip is unmodified?"
+        code:
+          lang: text
+          text: |-
+            Download : http://files.example.org/agent.zip
+            Digest   : 160 bits, listed on the same http:// page
+            Computed : 160 bits, matches the listed digest
+        choices:
+          - Not proven, because the digest was not posted on a trusted site authenticated by HTTPS, so there is no chain of trust
+          - Yes, because matching digests always prove integrity wherever the digest was published
+          - Yes, because a 160-bit digest can never be collided
+          - No, because a digest must be salted before it can be compared
+        answer: 0
+        explanation: Published digests build a chain of trust only when they sit on a trusted site, usually the originating site, authenticated by HTTPS. Here the digest sits on the same unauthenticated page as the file, so it could have been changed together with it.
+        source: "wiki-hash-functions#Verifying the integrity of messages and files"
+
+  - id: ctf-inv-caesar-note
+    title: "Investigation: decoding a shifted note"
+    source: "wiki-cryptography-basics#caesar / Example"
+    variants:
+      - id: ctf-inv-caesar-note-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst finds this one-liner in a shell history on a compromised host. Which transformation does it apply to note.txt?"
+        code:
+          lang: text
+          text: |-
+            tr 'A-Za-z' 'N-ZA-Mn-za-m' < note.txt
+        choices:
+          - ROT13, a Caesar shift of thirteen
+          - A Caesar shift of three
+          - Base64 decoding
+          - Hashing the file contents
+        answer: 0
+        explanation: Each letter A to Z is mapped 13 places along the alphabet (A becomes N, B becomes O), and a Caesar shift of thirteen is ROT13. A shift of three would map A to D.
+        source: "wiki-cryptography-basics#caesar / Overview"
+      - id: ctf-inv-caesar-note-app
+        kind: application
+        format: typed
+        prompt: "A note on a compromised host was encrypted with a Caesar shift (key) of 5. Decrypt it."
+        code:
+          lang: text
+          text: |-
+            cipher: Caesar, key = 5
+            RTAJ KNQJX FKYJW RNISNLMY
+        answers: ["MOVE FILES AFTER MIDNIGHT"]
+        explanation: Decryption is Dn(x) = (x - n) mod 26, so each letter moves back 5 places. R becomes M, T becomes O and so on, giving MOVE FILES AFTER MIDNIGHT.
+        source: "wiki-cryptography-basics#caesar / Example"
+      - id: ctf-inv-caesar-note-app-2
+        kind: application
+        format: typed
+        prompt: "The key is unknown, so an analyst brute forces the ciphertext `yjclqcqnbnaenawxf` with every shift. Part of the output is below. Which shift (the key) is correct?"
+        code:
+          lang: text
+          text: |-
+            shift  7: rcvejvjgugtxgtpqy
+            shift  8: qbudiuiftfswfsopx
+            shift  9: patchtheservernow
+            shift 10: ozsbgsgdrdqudqmnv
+            shift 11: nyrafrfcqcptcplmu
+        answers: ["9"]
+        explanation: There are only 25 possible shifts in English, so an attacker can try them all, and the correct one is the result that makes sense in the plaintext language. Shift 9 gives patchtheservernow, and the shift parameter is the key.
+        source: "wiki-cryptography-basics#caesar / Breaking the cipher"
+
+  - id: ctf-inv-sqli-log
+    title: "Investigation: SQL injection in a web server log"
+    source: "portswigger-sqli#Retrieving hidden data"
+    variants:
+      - id: ctf-inv-sqli-log-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst reviews a shop's access log. What do these three requests from one client indicate?"
+        code:
+          lang: text
+          text: |-
+            203.0.113.50 - - [29/Nov/2026:14:02:11 +0000] "GET /products?category=Gifts HTTP/1.1" 200 4812
+            203.0.113.50 - - [29/Nov/2026:14:02:19 +0000] "GET /products?category=Gifts' HTTP/1.1" 500 612
+            203.0.113.50 - - [29/Nov/2026:14:02:27 +0000] "GET /products?category=Gifts'+OR+1=1-- HTTP/1.1" 200 61204
+        choices:
+          - "SQL injection: a lone quote tests for errors, then OR 1=1-- makes the query return every product"
+          - "Reflected XSS: script from the URL is being echoed in the response"
+          - "Blind SQL injection: the responses never change in size"
+          - "Brute-force guessing of category names"
+        answer: 0
+        explanation: "The injected OR 1=1-- makes the WHERE condition always true and comments out the rest of the query, which is why the response jumps from 4812 to 61204 bytes. The responses do change, so this is not blind, and nothing here is script."
+        source: "portswigger-sqli#Retrieving hidden data"
+      - id: ctf-inv-sqli-log-app
+        kind: application
+        format: multi
+        prompt: "Which two requests are probing for how many columns the original query returns, as preparation for a UNION attack? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            1  GET /products?category=Gifts&released=1
+            2  GET /products?category=Gifts'+ORDER+BY+3--
+            3  GET /search?q=european+union+flag
+            4  GET /products?category=Gifts'+OR+1=1--
+            5  GET /products?category=Gifts'+UNION+SELECT+NULL,NULL,NULL--
+        choices: [Line 1, Line 2, Line 3, Line 4, Line 5]
+        answers: [1, 4]
+        explanation: ORDER BY with an index and UNION SELECT with a series of NULLs are the two methods for finding the column count. Line 4 is SQL injection but returns all rows rather than probing columns, and line 3 only contains the word union in a search.
+        source: "portswigger-sqli#union-attacks / Determining the number of columns required"
+      - id: ctf-inv-sqli-log-app-2
+        kind: application
+        format: mcq
+        prompt: "The developers pull up the code behind the logged requests. Which change addresses the root cause?"
+        code:
+          lang: java
+          text: |-
+            String query = "SELECT * FROM products WHERE category = '" + input + "'";
+        choices:
+          - Replace the concatenation with a parameterized query whose query string is a hard-coded constant
+          - Encode the category value as HTML when it is output in responses
+          - Add a Content Security Policy header to the product page
+          - Delete the single quote character from the logs
+        answer: 0
+        explanation: The query is built by string concatenation of untrusted input, which parameterized queries (prepared statements) prevent in most cases. Output encoding and Content Security Policy are XSS measures, and editing the logs changes nothing about the code.
+        source: "portswigger-sqli#How to prevent SQL injection"
+
+  - id: ctf-inv-xss-log
+    title: "Investigation: cross-site scripting in logs and responses"
+    source: "portswigger-xss#Stored cross-site scripting"
+    variants:
+      - id: ctf-inv-xss-log-sit
+        kind: situational
+        format: mcq
+        prompt: "At board.example, a reply was posted and later opened by two employees. Based on this log, which type of XSS is this?"
+        code:
+          lang: text
+          text: |-
+            09:01:12 198.51.100.23 POST /board/thread/88/reply  msg=<script>alert(1)</script>   201
+            09:14:40 10.1.4.21     GET  /board/thread/88   200   body: <p><script>alert(1)</script></p>
+            09:15:03 10.1.4.35     GET  /board/thread/88   200   body: <p><script>alert(1)</script></p>
+        choices: [Stored XSS, Reflected XSS, DOM-based XSS, Second-order SQL injection]
+        answer: 0
+        explanation: The script was submitted once and the application includes it in later responses to other users, who only requested the plain thread URL, so it is stored XSS. Reflected XSS would need each victim to send the script in their own request.
+        source: "portswigger-xss#Stored cross-site scripting"
+      - id: ctf-inv-xss-log-app
+        kind: application
+        format: multi
+        prompt: "Which two requests contain a proof-of-concept XSS payload? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            1  GET  /status?message=All+is+well.
+            2  GET  /status?message=%3Cscript%3Ealert(1)%3C%2Fscript%3E
+            3  GET  /search?q=javascript+tutorial
+            4  POST /comment  body=<img src=1 onerror=alert(1)>
+            5  GET  /products?category=Gifts'+OR+1=1--
+        choices: [Line 1, Line 2, Line 3, Line 4, Line 5]
+        answers: [1, 3]
+        explanation: PortSwigger notes the alert() function is the usual proof of concept, and lines 2 and 4 both try to run it as script. Line 5 is SQL injection, and lines 1 and 3 are ordinary text that only mentions a message or the word javascript.
+        source: "portswigger-xss#XSS proof of concept"
+      - id: ctf-inv-xss-log-app-2
+        kind: application
+        format: mcq
+        prompt: "The board stored the reply above and returned it unchanged in later pages. Which measure applies at the point where the board writes user-supplied data into its HTTP responses?"
+        code:
+          lang: text
+          text: |-
+            <p><script>alert(1)</script></p>
+        choices:
+          - Encode the data on output so it is not interpreted as active content
+          - Use parameterized queries instead of string concatenation
+          - Filter input on arrival as the only measure
+          - Rely on Content Security Policy as the first line of defense
+        answer: 0
+        explanation: PortSwigger lists encoding data on output, at the point user-controllable data is output in HTTP responses, so it is not interpreted as active content. Content Security Policy is the last line of defense, and parameterized queries address SQL injection.
+        source: "portswigger-xss#How to prevent XSS attacks"
+
+  - id: ctf-inv-stego-triage
+    title: "Investigation: triaging images for hidden data"
+    source: "wiki-steganography#Countermeasures and detection"
+    variants:
+      - id: ctf-inv-stego-triage-sit
+        kind: situational
+        format: mcq
+        prompt: "A defender keeps known clean copies of the images on the company website and compares them with what is served today. Which file should be treated as the steganography suspect?"
+        code:
+          lang: text
+          text: |-
+            file        clean_bytes  served_bytes  bytes_differing  last_modified
+            logo.png    48211        48211         0                2026-11-28
+            banner.jpg  91330        91330         1204             2026-09-02
+            team.jpg    77450        77450         0                2026-11-27
+        choices:
+          - banner.jpg, because it differs from its known clean copy
+          - logo.png, because it was modified most recently
+          - team.jpg, because it is a JPEG like the suspect
+          - None, because the file sizes are unchanged
+        answer: 0
+        explanation: Comparing files to known originals is the simplest detection method, and the differences, if the carrier is the same, comprise the payload. Only banner.jpg differs, and an unchanged size does not mean unchanged bytes.
+        source: "wiki-steganography#Countermeasures and detection"
+      - id: ctf-inv-stego-triage-app
+        kind: application
+        format: multi
+        prompt: "No clean copy of team-photo.png exists. A bit-plane check of the uncompressed image produces the report below. Which two statements are supported? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            image: team-photo.png (uncompressed)
+            bit plane 0 (least significant)    : uniform noise, no visible structure
+            bit plane 1 (next-to-least)        : faint outlines of the photo remain
+        choices:
+          - The least significant bits look too perfectly random compared with the next-to-least bits, which can indicate hidden data
+          - Comparing the least significant bits with the next-to-least significant bits is a way to detect this on an uncompressed image
+          - The next-to-least bit plane holds the payload and should be deleted
+          - Random-looking low bits prove the photo is clean, since camera sensors add noise
+          - The image must be encrypted, because stego files always are
+        answers: [0, 1]
+        explanation: An area of perfect randomization stands out when the least significant bits are compared with the next-to-least significant bits of an uncompressed image. The report does not show that the other plane holds the payload, and sensor noise is not perfectly random, so it does not clear the image.
+        source: "wiki-steganography#Countermeasures and detection"
+      - id: ctf-inv-stego-triage-ident
+        kind: identification
+        format: typed
+        prompt: "Detecting steganography is challenging and not an adequate defence on its own. The only way to defeat the threat is to transform the data so that any hidden message is destroyed, a process called ____ ____ ____. What is it called?"
+        answers: [Content Threat Removal]
+        explanation: The page describes transforming data to destroy hidden messages as Content Threat Removal, because detection alone is not reliable. Steganalysis is the detection step.
+        source: "wiki-steganography#Countermeasures and detection"
+
+  - id: ctf-inv-enum-triage
+    title: "Investigation: triaging unknown files before opening them"
+    source: "overthewire-bandit#bandit5 / Level Goal"
+    variants:
+      - id: ctf-inv-enum-triage-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst has a folder of unknown files and must find the only human-readable one, as in the bandit5 goal. Which file should they print with cat first?"
+        code:
+          lang: text
+          text: |-
+            analyst@ws:~/triage$ file ./*
+            ./a1.dat: data
+            ./b2.dat: data
+            ./helper: ELF 64-bit LSB executable, x86-64
+            ./notes: ASCII text
+            ./c3.dat: data
+        choices: ["./notes", "./helper", "./a1.dat", "./c3.dat"]
+        answer: 0
+        explanation: The type printed usually contains the word text for a file with only printing characters that is probably safe to read on an ASCII terminal. data means binary or non-printable content, and executable is compiled program code.
+        source: "man-file#DESCRIPTION top"
+      - id: ctf-inv-enum-triage-app
+        kind: application
+        format: match
+        prompt: "Match each word in `file` output to what it tells the analyst."
+        tiles:
+          - Only printing characters, probably safe to read on an ASCII terminal
+          - Compiled program code that a kernel can run
+          - Anything else, usually binary or non-printable
+          - Encrypted with an unknown key
+        targets:
+          - label: text
+            answer: 0
+          - label: executable
+            answer: 1
+          - label: data
+            answer: 2
+        explanation: These are the three keywords the file manual page describes. data does not mean encrypted, only that the content is not recognised as text or an executable.
+        source: "man-file#DESCRIPTION top"
+      - id: ctf-inv-enum-triage-ident
+        kind: identification
+        format: typed
+        prompt: "A trainee ran cat on a binary file and the terminal is now full of garbage. The bandit5 page says that if your terminal is messed up you should try which command?"
+        code:
+          lang: text
+          text: |-
+            analyst@ws:~/triage$ cat a1.dat
+            ??x?|?@?_??(?^??8??Q?
+        answers: [reset, the reset command]
+        explanation: The bandit5 goal includes the tip to use the "reset" command if your terminal is messed up. Running file first would have shown data and avoided printing it.
+        source: "overthewire-bandit#bandit5 / Level Goal"

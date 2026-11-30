@@ -5,7 +5,7 @@
 - Source: https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDisplayFilterSection.html
 - Source: https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated
+- Licence or terms: GNU General Public License, version 2 (stated in the Wireshark User’s Guide)
 
 
 ## Capturing packets / Overview

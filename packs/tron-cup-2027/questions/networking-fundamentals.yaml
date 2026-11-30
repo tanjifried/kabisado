@@ -330,12 +330,13 @@ concepts:
       - id: net-ipv4-address-app
         kind: application
         format: typed
-        prompt: An IPv4 address is made of four octets. How many bits is that in total?
+        prompt: You are sizing a database column that stores each IPv4 address from a firewall log as a raw integer. How many bits must the column hold?
         answers:
           - "32"
           - 32 bits
           - thirty-two
-        explanation: "IPv4 addresses are four octets, or 32 bits."
+        explanation: "IPv4 addresses are four octets, or 32 bits. A 48-bit field would be an Ethernet address and 128 bits an IPv6 address."
+        source: "rfc791#2.3 Function Description"
 
   - id: net-ipv4-classes
     title: IPv4 address classes A, B and C
@@ -366,23 +367,21 @@ concepts:
       - id: net-ipv4-classes-app
         kind: application
         format: match
-        prompt: Match each class to its high order bits.
+        prompt: An old inventory sheet lists legacy classful networks. Match each class to the number of end systems or host addresses RFC 4632 gives for it.
         tiles:
-          - "0"
-          - "10"
-          - "110"
-          - "111"
-          - "01"
+          - "254 end systems"
+          - "65534 host addresses"
+          - "16777216 end systems (minus reserved values)"
+          - "1024 end systems"
         targets:
-          - label: Class A
+          - label: Class C
             answer: 0
           - label: Class B
             answer: 1
-          - label: Class C
+          - label: Class A
             answer: 2
-          - label: Escape to extended addressing mode
-            answer: 3
-        explanation: "Class A starts with 0, B with 10, C with 110, and 111 is the escape to extended addressing mode. No class starts with 01. RFC 4632 writes Class A as '00', which disagrees with RFC 791."
+        explanation: "Class C holds 254 end systems (256 minus the all-zeros and all-ones patterns), Class B up to 65534 host addresses and Class A 16777216 end systems minus reserved values. No class holds 1024."
+        source: "rfc4632#2 History and Problem Description"
 
   - id: net-ipv4-header
     title: IPv4 TTL and Protocol fields
@@ -559,10 +558,15 @@ concepts:
       - id: net-default-route-ident
         kind: identification
         format: typed
-        prompt: "The prefix 0.0.0.0/0 is labelled the ____ ____ in RFC 4632."
+        prompt: "A router's table contains the entry below. RFC 4632 labels the prefix 0.0.0.0/0 with which two-word name?"
+        code:
+          lang: text
+          text: |-
+            0.0.0.0/0      via 10.0.0.1   dev eth0
+            192.0.2.0/24   via 10.0.0.9   dev eth1
         answers:
           - default route
-        explanation: "0.0.0.0/0 is the default route, covering the whole 32-bit address space."
+        explanation: "0.0.0.0/0 is the default route, covering the whole 32-bit address space. A /32 would be a host route."
 
   # ---------------------------------------------------------------- Private ranges
   - id: net-private-ranges
@@ -594,20 +598,20 @@ concepts:
       - id: net-private-ranges-app
         kind: application
         format: match
-        prompt: Match each private range to its RFC 1918 name.
+        prompt: A firewall log lists internal-looking addresses. Match each address to the RFC 1918 block it falls in.
         tiles:
-          - 10.0.0.0 - 10.255.255.255
-          - 172.16.0.0 - 172.31.255.255
-          - 192.168.0.0 - 192.168.255.255
-          - 172.0.0.0 - 172.15.255.255
+          - 10.200.4.4
+          - 172.20.1.9
+          - 192.168.77.8
+          - 172.32.0.5
         targets:
-          - label: 24-bit block
+          - label: 10.0.0.0 - 10.255.255.255 (10/8)
             answer: 0
-          - label: 20-bit block
+          - label: 172.16.0.0 - 172.31.255.255 (172.16/12)
             answer: 1
-          - label: 16-bit block
+          - label: 192.168.0.0 - 192.168.255.255 (192.168/16)
             answer: 2
-        explanation: "RFC 1918 calls 10/8 the 24-bit block, 172.16/12 the 20-bit block and 192.168/16 the 16-bit block. 172.0.0.0 - 172.15.255.255 is outside all three blocks."
+        explanation: "172.20.1.9 sits inside 172.16/12. 172.32.0.5 is just outside the private blocks, so it is a public address and does not match any target."
 
   - id: net-private-behaviour
     title: How private addresses behave
@@ -728,14 +732,14 @@ concepts:
       - id: net-udp-header-def
         kind: definition
         format: mcq
-        prompt: The UDP Length field is the length in octets of the datagram including the header and data. What is its minimum value?
+        prompt: A capture decoder shows a UDP header with Length = 8 (octets, counting the header and data). How much data does that datagram carry?
         choices:
-          - "4"
-          - "8"
-          - "16"
-          - "20"
-        answer: 1
-        explanation: "The UDP header has four 16-bit fields (source port, destination port, length, checksum), so the minimum length is eight."
+          - "0 octets"
+          - "4 octets"
+          - "8 octets"
+          - "16 octets"
+        answer: 0
+        explanation: "Length counts the header and data, and the header has four 16-bit fields, so the minimum value of eight means a header with no data."
       - id: net-udp-header-sit
         kind: situational
         format: mcq
@@ -750,11 +754,11 @@ concepts:
       - id: net-udp-header-ident
         kind: identification
         format: typed
-        prompt: "UDP is IP protocol number ____."
+        prompt: "A flow log stores the IP protocol of one entry as 17. Which transport protocol is it? Give its name."
         answers:
-          - "17"
-          - seventeen
-        explanation: "UDP is protocol 17 (21 octal) when used in the Internet Protocol."
+          - UDP
+          - User Datagram Protocol
+        explanation: "UDP is protocol 17 (21 octal) when used in the Internet Protocol. TCP is a different protocol number."
         source: "rfc768#28 Aug 1980"
 
   # ---------------------------------------------------------------- Handshake and flags
@@ -924,14 +928,19 @@ concepts:
       - id: net-well-known-ports-def
         kind: definition
         format: mcq
-        prompt: Which service uses server port 23, as given in the TCP/IP model source?
+        prompt: A connection table shows a server accepting sessions on port 23. Which service is that, as given in the TCP/IP model source?
+        code:
+          lang: text
+          text: |-
+            Proto  State   Local Address     Foreign Address
+            tcp    ESTAB   10.1.4.22:23      10.1.4.77:50412
         choices:
           - HTTP
           - DNS
           - Telnet
           - HTTPS
         answer: 2
-        explanation: "The source gives HTTP on server port 80 and Telnet on server port 23."
+        explanation: "The source gives HTTP on server port 80 and Telnet on server port 23. The 50412 side is the client's ephemeral port."
       - id: net-well-known-ports-sit
         kind: situational
         format: mcq
@@ -1119,12 +1128,16 @@ concepts:
       - id: net-dns-cname-ident
         kind: identification
         format: typed
-        prompt: "The record type (TYPE 5) whose owner name is an alias, with data giving the primary name for that owner, is ____."
+        prompt: "In this DNS answer, which record type makes www.example.net an alias for web01.example.net?"
+        code:
+          lang: text
+          text: |-
+            www.example.net.    300  IN  ____  web01.example.net.
         answers:
           - CNAME
           - canonical name
-        explanation: "CNAME is the canonical name for an alias."
-        source: "rfc1035#3.2.2 TYPE values"
+        explanation: "A CNAME holds the canonical or primary name for its owner; the owner name is an alias. An A record would hold an address instead."
+        source: "rfc1035#3.3.1 CNAME RDATA format"
 
   - id: net-dns-mx
     title: MX record
@@ -1155,12 +1168,12 @@ concepts:
       - id: net-dns-mx-ident
         kind: identification
         format: typed
-        prompt: "The record type (TYPE 15) that holds a 16 bit PREFERENCE and an EXCHANGE host for the owner name is ____."
+        prompt: "You want to see which hosts accept mail for example.org and in what order senders should try them. Which DNS record type do you query?"
         answers:
           - MX
           - mail exchange
-        explanation: "MX is mail exchange, with a PREFERENCE and an EXCHANGE host."
-        source: "rfc1035#3.2.2 TYPE values"
+        explanation: "An MX record holds a 16 bit PREFERENCE and an EXCHANGE host willing to act as a mail exchange for the owner name."
+        source: "rfc1035#3.3.9 MX RDATA format"
 
   - id: net-dns-ptr
     title: PTR records and IN-ADDR.ARPA
@@ -1191,12 +1204,12 @@ concepts:
       - id: net-dns-ptr-ident
         kind: identification
         format: typed
-        prompt: "The record type (TYPE 12) whose data is a domain name pointing to some other location in the domain name space, as used under IN-ADDR.ARPA, is ____."
+        prompt: "A firewall log gives you the address 203.0.113.7 and you want its host name. Which record type do you query under IN-ADDR.ARPA?"
         answers:
           - PTR
           - pointer
-        explanation: "PTR records point to some other location in the domain name space, as in IN-ADDR.ARPA."
-        source: "rfc1035#3.2.2 TYPE values"
+        explanation: "PTR records hold a domain name pointing to some other location in the domain name space, as used under IN-ADDR.ARPA for address to name mapping."
+        source: "rfc1035#3.3.12 PTR RDATA format"
 
   - id: net-dns-query
     title: DNS query and message sections
@@ -1228,15 +1241,15 @@ concepts:
         source: "rfc1035#4.1.2 Question section format"
       - id: net-dns-query-app
         kind: application
-        format: order
-        prompt: Put the sections of a DNS message in order.
-        items:
-          - Header
+        format: mcq
+        prompt: A DNS response carries two NS records that point toward an authoritative name server for example.org but do not themselves answer the question. Which message section holds them?
+        choices:
           - Question
           - Answer
           - Authority
           - Additional
-        explanation: "A DNS message has a Header, Question, Answer, Authority and Additional section. The header is always present."
+        answer: 2
+        explanation: "The authority section contains RRs that point toward an authoritative name server. The answer section holds RRs that answer the question and the additional section holds related RRs that are not strictly answers."
 
   - id: net-dns-flags
     title: DNS header flags
@@ -1308,12 +1321,16 @@ concepts:
       - id: net-dns-rcode-ident
         kind: identification
         format: typed
-        prompt: "The DNS response code 3, meaning the domain name in the query does not exist, is called ____ Error."
+        prompt: "A resolver log shows a response with RCODE 3 for a domain from an alert. RFC 1035 names this response code '____ Error'. Which word fills the blank?"
+        code:
+          lang: text
+          text: |-
+            10:42:11 query A update-check.example.net -> rcode=3
         answers:
           - Name
           - Name Error
           - NXDOMAIN
-        explanation: "RCODE 3 is Name Error, meaningful only for responses from an authoritative name server."
+        explanation: "RCODE 3 is Name Error: the domain name referenced in the query does not exist. It is meaningful only for responses from an authoritative name server."
 
   - id: net-dns-transport
     title: DNS transport and port 53
@@ -1687,14 +1704,19 @@ concepts:
       - id: net-http-status-classes-sit
         kind: situational
         format: mcq
-        prompt: A client receives the unrecognized status code 471. How must it treat the response?
+        prompt: A web server's access log shows the lines below for one client. Which reading is right?
+        code:
+          lang: text
+          text: |-
+            198.51.100.20 - - "GET /report.pdf HTTP/1.1" 503
+            198.51.100.20 - - "GET /report.pdf HTTP/1.1" 503
         choices:
-          - As 400 (Bad Request)
-          - As 500 (Internal Server Error)
-          - As 200 (OK)
-          - As an invalid code to be discarded
+          - 5xx, the server failed to fulfill an apparently valid request
+          - 4xx, the request contains bad syntax or cannot be fulfilled
+          - 3xx, further action needs to be taken to complete the request
+          - 2xx, the request was successfully received, understood, and accepted
         answer: 0
-        explanation: "A client must treat an unrecognized status code as the x00 code of its class, from the first digit. 471 is in the 4xx class, so it is treated as 400."
+        explanation: "The first digit gives the class, and 5xx is Server Error: the request looked valid and the server failed. 4xx would put the fault on the client."
       - id: net-http-status-classes-app
         kind: application
         format: match
@@ -1910,7 +1932,7 @@ concepts:
         explanation: "If the pair is not in the table, a request is broadcast, and the host whose protocol address matches answers with a reply."
 
   - id: net-arp-fields
-    title: ARP packet fields and opcodes
+    title: ARP opcodes and table updates
     source: "rfc826#243 Vassar Street"
     variants:
       - id: net-arp-fields-def
@@ -1927,27 +1949,32 @@ concepts:
       - id: net-arp-fields-sit
         kind: situational
         format: mcq
-        prompt: An analyst reads an ARP packet on classic 10Mbit Ethernet and records the hardware type and hardware address length fields, ar$hrd and ar$hln. Which pair is expected?
+        prompt: A host's ARP table maps its gateway 192.168.1.1 to the first MAC address below. The reply below then arrives. Following the RFC 826 receive algorithm, what happens to the table entry?
+        code:
+          lang: text
+          text: |-
+            table:     192.168.1.1  at  02:00:5e:10:00:01
+            received:  ARP reply, sender 192.168.1.1 at 02:00:5e:99:99:99
         choices:
-          - 6 and 1
-          - 1 and 6
-          - 2 and 4
-          - 1 and 4
-        answer: 1
-        explanation: "For the 10Mbit Ethernet the pair takes the value 1 for hardware type and 6 for the length in bytes of the 48-bit address."
+          - The new hardware address supersedes the old one
+          - The reply is ignored because an entry already exists
+          - Both hardware addresses are kept for 192.168.1.1
+          - The host broadcasts a DHCPDECLINE
+        answer: 0
+        explanation: "The sender's address is merged into the table before the opcode is looked at, and if an entry already exists the new hardware address supersedes the old one. That is why a forged reply can redirect traffic."
       - id: net-arp-fields-app
         kind: application
         format: dropdown
-        prompt: Complete the sentence about ARP packet fields.
-        template: "An ARP opcode of {{0}} is a request and {{1}} is a reply; on 10Mbit Ethernet the hardware address length ar$hln is {{2}} bytes."
+        prompt: Complete the sentence describing an ARP exchange you see in a capture.
+        template: "An ARP request is {{0}} to all stations on the cable and leaves the target hardware address {{1}}; the reply carries opcode {{2}} and goes back to the requester."
         blanks:
-          - options: ["1", "2", "3"]
+          - options: [broadcast, unicast, relayed]
+            answer: 0
+          - options: ["unset, because that is what is being determined", "set to the gateway's address", "set to the broadcast address"]
             answer: 0
           - options: ["1", "2", "3"]
             answer: 1
-          - options: ["4", "6", "8"]
-            answer: 1
-        explanation: "REQUEST is 1 and REPLY is 2, and a 48-bit Ethernet address is 6 bytes long."
+        explanation: "REQUEST (1) is broadcast and the target hardware address is not set because that is what is being determined. The reply uses opcode REPLY (2)."
 
   # ---------------------------------------------------------------- Routing
   - id: net-name-address-route
@@ -1979,10 +2006,11 @@ concepts:
       - id: net-name-address-route-ident
         kind: identification
         format: typed
-        prompt: "RFC 791: 'A ____ indicates what we seek. An address indicates where it is. A route indicates how to get there.'"
+        prompt: "A SIEM column holds the value 203.0.113.7. In the RFC 791 distinction between a name, an address and a route, what is that value?"
         answers:
-          - name
-        explanation: "The higher level protocols map names to addresses."
+          - address
+          - an address
+        explanation: "An address indicates where it is. A name (such as example.org) indicates what we seek and a route indicates how to get there."
 
   - id: net-routing
     title: Routing and gateways
@@ -2051,12 +2079,19 @@ concepts:
       - id: net-longest-match-ident
         kind: identification
         format: typed
-        prompt: "RFC 4632 states that forwarding in the Internet is done on a ____-match basis."
+        prompt: "A packet for 192.0.2.70 reaches the router below. Type the prefix length (for example /16) of the route that forwards it."
+        code:
+          lang: text
+          text: |-
+            192.0.2.0/24    via 10.0.0.1
+            192.0.2.64/26   via 10.0.0.2
+            0.0.0.0/0       via 10.0.0.254
         answers:
-          - longest
-          - longest-match
-          - longest match
-        explanation: "Forwarding in the Internet is done on a longest-match basis, so the most specific matching prefix wins."
+          - "/26"
+          - "26"
+          - 192.0.2.64/26
+        explanation: "Forwarding is done on a longest-match basis. 192.0.2.70 falls in 192.0.2.64/26 (addresses .64 to .127), which is more specific than the /24 and the default route."
+        source: "rfc4632#5.1 Rules for Route Advertisement"
 
   # ---------------------------------------------------------------- Firewalls
   - id: net-fw-packet-filter
@@ -2204,3 +2239,427 @@ concepts:
           - "A UDP packet must still match an entry in the state table to pass"
         answers: [0, 2]
         explanation: "The firewall cannot tell when a UDP session has ended, so entries are removed after a preconfigured timeout."
+
+  # ---------------------------------------------------------------- Investigation practice
+  - id: net-inv-subnet-calc
+    title: Subnet worked problems
+    source: "rfc4632#3.1 Basic Concept and Prefix Notation"
+    variants:
+      - id: net-inv-subnet-calc-sit
+        kind: situational
+        format: mcq
+        prompt: An analyst reads two interface configurations on one office segment. Which statement is correct?
+        code:
+          lang: text
+          text: |-
+            host-a   inet 10.20.30.100/25
+            host-b   inet 10.20.30.140/25
+        choices:
+          - Both addresses are in the same /25 block, 10.20.30.0/25
+          - host-a is in 10.20.30.0/25 and host-b is in 10.20.30.128/25, so they are in different blocks
+          - They share a block because both start with 10.20.30
+          - They share a block because both are in the 10.0.0.0/8 private range
+        answer: 1
+        explanation: "A /25 block holds 128 addresses, so the blocks are .0-.127 and .128-.255. Matching the first three octets only matters for a /24, and both being private does not put them in one block."
+      - id: net-inv-subnet-calc-app
+        kind: application
+        format: typed
+        prompt: "An alert lists the source 172.16.9.200/27. Type the network address of its block (the first address, with all host bits zero)."
+        answers:
+          - 172.16.9.192
+          - 172.16.9.192/27
+        explanation: "A /27 holds 32 addresses, so its blocks start at multiples of 32 in the last octet. 200 falls in the block starting at 192 (192 to 223)."
+      - id: net-inv-subnet-calc-app-2
+        kind: application
+        format: typed
+        prompt: "Scope for a vulnerability scan is 198.51.100.0/27, a block of 32 addresses. A Class C holds 254 end systems, 256 bit combinations minus the reserved all-zeros and all-ones patterns. By the same reasoning, how many end systems can be numbered in this /27?"
+        answers:
+          - "30"
+          - 30 end systems
+          - thirty
+        explanation: "Subtract the reserved all-zeros and all-ones patterns from the 32 addresses in the block, which leaves 30."
+        source: "rfc4632#2 History and Problem Description"
+
+  - id: net-inv-service-from-port
+    title: Naming the service in a connection table
+    source: "tcpip-model#Application layer"
+    variants:
+      - id: net-inv-service-from-port-sit
+        kind: situational
+        format: mcq
+        prompt: A host's connection table shows the entry below. Which service is the workstation talking to?
+        code:
+          lang: text
+          text: |-
+            Proto  State   Local Address     Foreign Address
+            tcp    ESTAB   10.1.4.22:51544   203.0.113.9:23
+        choices:
+          - HTTP
+          - HTTPS
+          - DNS
+          - Telnet
+        answer: 3
+        explanation: "Common services have well-known server ports, and the source gives Telnet on port 23 and HTTP on port 80. 51544 is the client's ephemeral port, not the service."
+      - id: net-inv-service-from-port-app
+        kind: application
+        format: match
+        prompt: A mail relay's connection table lists these remote ports. Match each flow to the service the NIST source describes.
+        code:
+          lang: text
+          text: |-
+            tcp   10.1.4.30:44101   203.0.113.25:25
+            tcp   10.1.4.31:44102   203.0.113.25:587
+            tcp   10.1.4.40:44103   203.0.113.80:8080
+            udp   10.1.4.50:44104   198.51.100.53:53
+        tiles:
+          - SMTP, sending mail
+          - Mail submission
+          - An additional port used by a web site
+          - A DNS lookup
+          - Telnet
+        targets:
+          - label: "port 25"
+            answer: 0
+          - label: "port 587"
+            answer: 1
+          - label: "port 8080"
+            answer: 2
+          - label: "UDP port 53"
+            answer: 3
+        explanation: "SMTP uses TCP port 25 for sending mail and TCP port 587 for mail submission, web sites often add TCP port 8080, and DNS lookups can use UDP port 53. Telnet is port 23 and is not in the table."
+        source: "nist-sp800-41r1#31"
+      - id: net-inv-service-from-port-app-2
+        kind: application
+        format: mcq
+        prompt: In this flow record, what is port 51544?
+        code:
+          lang: text
+          text: |-
+            tcp  10.1.4.22:51544 -> 203.0.113.9:80  ESTABLISHED
+        choices:
+          - An ephemeral port the client uses only for the duration of the transaction
+          - The well-known port of the service being contacted
+          - The port the web server listens on for HTTPS
+          - A port reserved by IANA for Telnet
+        answer: 0
+        explanation: "Clients usually use ephemeral ports assigned only for the duration of the transaction, while the service sits on a well-known server port, here 80 for HTTP."
+
+  - id: net-inv-rfc1918-log
+    title: Internal versus public addresses in a firewall log
+    source: "rfc1918#3 Private Address Space"
+    variants:
+      - id: net-inv-rfc1918-log-sit
+        kind: situational
+        format: mcq
+        prompt: Read the firewall log. Which statement about the third line is correct?
+        code:
+          lang: text
+          text: |-
+            12:01:07 ALLOW tcp 10.8.3.14:49822 -> 192.0.2.80:443
+            12:01:09 ALLOW tcp 192.168.20.5:51200 -> 203.0.113.44:80
+            12:01:12 DENY  tcp 198.51.100.77:40001 -> 10.8.3.14:443
+        choices:
+          - An outside host, 198.51.100.77, tried to open a connection to the private host 10.8.3.14 and was denied
+          - The internal host 198.51.100.77 tried to reach an outside web server and was denied
+          - Two private hosts on the same internal segment were blocked from each other
+          - A public web server answered 10.8.3.14 and the reply was denied
+        answer: 0
+        explanation: "10.8.3.14 is inside 10.0.0.0/8, a private block, while 198.51.100.77 is not in any private block. The DENY line therefore shows an outside source aimed at an internal host."
+      - id: net-inv-rfc1918-log-app
+        kind: application
+        format: multi
+        prompt: "These source addresses appear in a log of one organization's internal traffic. Which two are private (RFC 1918) addresses? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            ALLOW tcp 172.20.40.2:50100   -> 203.0.113.44:80
+            ALLOW tcp 172.32.40.2:50101   -> 203.0.113.44:80
+            ALLOW tcp 192.168.200.9:50102 -> 203.0.113.44:80
+            ALLOW tcp 192.169.200.9:50103 -> 203.0.113.44:80
+        choices:
+          - 172.20.40.2
+          - 172.32.40.2
+          - 192.168.200.9
+          - 192.169.200.9
+        answers: [0, 2]
+        explanation: "172.16.0.0 - 172.31.255.255 and 192.168.0.0/16 are private. 172.32.x.x and 192.169.x.x are just outside the private blocks."
+      - id: net-inv-rfc1918-log-sit-2
+        kind: situational
+        format: mcq
+        prompt: The border router's WAN interface logs the packet below arriving from the internet. How should an analyst read it?
+        code:
+          lang: text
+          text: |-
+            12:20:41 IN eth-wan ALLOW tcp 10.8.3.200:40222 -> 192.0.2.80:443
+        choices:
+          - It is expected, because 10.8.3.200 is an internal user and therefore trusted
+          - It should not be there. Packets with a private source address should not be forwarded across an inter-enterprise link, so the filter missed it
+          - It proves the sender registered the address with IANA
+          - It is a public address, because the log shows the WAN interface
+        answer: 1
+        explanation: "Packets with private source or destination addresses should not be forwarded across inter-enterprise links. A private source on the WAN side is a filtering gap or a spoofed address."
+
+  - id: net-inv-dhcp-capture
+    title: Reading a DHCP capture
+    source: "rfc2131#3.1 Client-server interaction - allocating a network address"
+    variants:
+      - id: net-inv-dhcp-capture-sit
+        kind: situational
+        format: mcq
+        prompt: A laptop was carried from the first floor to a different office subnet and rebooted. What does the DHCPNAK in this capture tell you?
+        code:
+          lang: text
+          text: |-
+            09:14:02 0.0.0.0   -> 255.255.255.255  DHCPREQUEST  requested 10.0.5.20
+            09:14:02 10.0.9.1  -> 255.255.255.255  DHCPNAK
+            09:14:03 0.0.0.0   -> 255.255.255.255  DHCPDISCOVER
+            09:14:03 10.0.9.1  -> 255.255.255.255  DHCPOFFER    yiaddr 10.0.9.44
+        choices:
+          - The client's notion of its address is incorrect (here, it moved subnet), so it restarts configuration
+          - The offered address is already in use on the LAN
+          - A rogue server has taken over the lease
+          - The client is relinquishing its address
+        answer: 0
+        explanation: "DHCPNAK goes from server to client when the client's notion of its network address is incorrect (for example it moved subnet) or its lease expired, and the client then restarts the configuration process. DHCPDECLINE would signal an address already in use."
+      - id: net-inv-dhcp-capture-app
+        kind: application
+        format: order
+        prompt: A capture shows this client's whole exchange. Put the events in the order they happened.
+        items:
+          - The client broadcasts DHCPDISCOVER
+          - A server answers with DHCPOFFER carrying yiaddr 10.0.0.50
+          - The client broadcasts DHCPREQUEST naming that server
+          - The server commits the binding and sends DHCPACK
+          - The client's ARP check finds 10.0.0.50 already in use
+          - The client sends DHCPDECLINE and restarts configuration
+        explanation: "The four-message allocation comes first. After the DHCPACK the client does a final check such as ARP; if the address is already in use it MUST send DHCPDECLINE and restart."
+      - id: net-inv-dhcp-capture-app-2
+        kind: application
+        format: multi
+        prompt: "The authorized DHCP server is 10.0.0.1. Which two lines in this capture match risks the RFC lists for unauthorized DHCP servers? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            1  0.0.0.0    -> 255.255.255.255  DHCPDISCOVER
+            2  10.0.0.1   -> 255.255.255.255  DHCPOFFER  yiaddr 10.0.0.50  dns 10.0.0.2
+            3  10.0.0.99  -> 255.255.255.255  DHCPOFFER  yiaddr 10.0.0.51  dns 198.51.100.53
+            4  0.0.0.0    -> 255.255.255.255  DHCPREQUEST server-id 10.0.0.99
+        choices:
+          - "Line 1, the client broadcasting a DHCPDISCOVER"
+          - "Line 2, the authorized server offering an address"
+          - "Line 3, an unknown host offering an address and an outside nameserver"
+          - "Line 4, the client choosing the unknown host's offer"
+        answers: [2, 3]
+        explanation: "Unauthorized DHCP servers can send incorrect addresses or incorrect domain nameserver addresses, and a client that picks their offer is configured by them. Lines 1 and 2 are the normal start of an allocation."
+        source: "rfc2131#7 Security Considerations"
+
+  - id: net-inv-dns-trace
+    title: Following a DNS resolution
+    source: "rfc1035#3.5 IN-ADDR.ARPA domain"
+    variants:
+      - id: net-inv-dns-trace-sit
+        kind: situational
+        format: mcq
+        prompt: A resolver log is being reviewed after an alert. What does the response to the first query tell you?
+        code:
+          lang: text
+          text: |-
+            10:42:11 query A  update-check.example.net -> rcode=3
+            10:42:12 query A  www.example.org          -> rcode=0  203.0.113.80
+        choices:
+          - The domain name referenced in the query does not exist
+          - The name server failed because of a problem with the server
+          - The name server refused to answer for policy reasons
+          - The name server could not interpret the query
+        answer: 0
+        explanation: "RCODE 3 is Name Error, meaning the queried domain name does not exist. RCODE 2 is Server failure, 5 is Refused and 1 is Format error."
+        source: "rfc1035#4.1.1 Header section format"
+      - id: net-inv-dns-trace-app
+        kind: application
+        format: typed
+        prompt: "You want the host name behind the destination in this log line. Type the domain name you query (octets reversed under IN-ADDR.ARPA)."
+        code:
+          lang: text
+          text: |-
+            14:03:55 ALLOW tcp 10.8.3.14:49822 -> 203.0.113.7:80
+        answers:
+          - 7.113.0.203.IN-ADDR.ARPA
+          - 7.113.0.203.in-addr.arpa.
+        explanation: "Address 10.2.0.52 is located at 52.0.2.10.IN-ADDR.ARPA, so the octets are reversed. For 203.0.113.7 that gives 7.113.0.203.IN-ADDR.ARPA."
+      - id: net-inv-dns-trace-app-2
+        kind: application
+        format: mcq
+        prompt: You must block the web server that serves www.example.net at the firewall. Which value from this answer goes into the rule?
+        code:
+          lang: text
+          text: |-
+            www.example.net.     300  IN  CNAME  web01.example.net.
+            web01.example.net.   300  IN  A      203.0.113.7
+        choices:
+          - 203.0.113.7, the address in the A record
+          - web01.example.net, the canonical name from the CNAME
+          - www.example.net, the alias that was queried
+          - 300, the TTL
+        answer: 0
+        explanation: "The CNAME only maps the alias to the canonical name; the A record holds the 32 bit Internet address of that host. The TTL is how long the record may be cached."
+        source: "rfc1035#3.4.1 A RDATA format"
+
+  - id: net-inv-route-choice
+    title: Longest-prefix route choice
+    source: "rfc4632#5.1 Rules for Route Advertisement"
+    variants:
+      - id: net-inv-route-choice-sit
+        kind: situational
+        format: mcq
+        prompt: A router holds the table below. A packet arrives for 198.51.100.200. Which next hop forwards it?
+        code:
+          lang: text
+          text: |-
+            198.51.100.0/24    via 10.0.0.1
+            198.51.100.128/25  via 10.0.0.2
+            0.0.0.0/0          via 10.0.0.254
+        choices:
+          - 10.0.0.1
+          - 10.0.0.2
+          - 10.0.0.254
+          - It is load-shared across all three
+        answer: 1
+        explanation: "198.51.100.200 matches the /24, the /25 (.128 to .255) and the default route. Forwarding uses the longest match, so the /25 wins."
+      - id: net-inv-route-choice-app
+        kind: application
+        format: typed
+        prompt: "Using the same table, type the next hop for a packet addressed to 198.51.100.90."
+        code:
+          lang: text
+          text: |-
+            198.51.100.0/24    via 10.0.0.1
+            198.51.100.128/25  via 10.0.0.2
+            0.0.0.0/0          via 10.0.0.254
+        answers:
+          - 10.0.0.1
+        explanation: "198.51.100.90 is outside the /25 (which starts at .128), so the longest matching prefix is the /24, via 10.0.0.1."
+      - id: net-inv-route-choice-app-2
+        kind: application
+        format: mcq
+        prompt: "This router generated an aggregate route to a null destination and holds two more-specific routes. What happens to a packet for 203.0.113.200?"
+        code:
+          lang: text
+          text: |-
+            203.0.113.0/24    discard (null)
+            203.0.113.0/26    via 10.0.0.5
+            203.0.113.64/26   via 10.0.0.6
+        choices:
+          - It is discarded, because it matches only the aggregate route
+          - It is forwarded via 10.0.0.5
+          - It is forwarded via 10.0.0.6
+          - It is sent to the default route
+        answer: 0
+        explanation: "A router that generates an aggregate must discard packets that match the aggregate but not any of the more-specific routes. .200 lies outside both /26 blocks, so it hits only the aggregate and is dropped."
+
+  - id: net-inv-transport-log
+    title: TCP and UDP from a log line
+    source: "rfc793#3.4 Establishing a connection"
+    variants:
+      - id: net-inv-transport-log-sit
+        kind: situational
+        format: mcq
+        prompt: "A capture shows the two packets below (S is SYN, R. is RST with ACK). What happened?"
+        code:
+          lang: text
+          text: |-
+            10:15:01 10.8.3.14.50222 > 203.0.113.9.80:  Flags [S],  seq 100
+            10:15:01 203.0.113.9.80  > 10.8.3.14.50222: Flags [R.], seq 0, ack 101
+        choices:
+          - The server accepted the connection and the handshake completed
+          - The server answered the SYN with a SYN,ACK
+          - Nothing existed to accept the SYN, so the server rejected it with a reset
+          - The client closed an established connection with a FIN
+        answer: 2
+        explanation: "If the connection does not exist (CLOSED), a reset is sent in response to any incoming segment except another reset; SYNs addressed to a non-existent connection are rejected this way. The ack of 101 acknowledges the SYN at sequence 100."
+      - id: net-inv-transport-log-app
+        kind: application
+        format: typed
+        prompt: "A capture shows only the server's reply below. What sequence number did the client's SYN carry?"
+        code:
+          lang: text
+          text: |-
+            203.0.113.9.443 > 10.8.3.14.50301: Flags [S.], seq 7000, ack 4001
+        answers:
+          - "4000"
+        explanation: "The acknowledgment number is the next sequence number expected. A SYN occupies one sequence number, so an ack of 4001 acknowledges a SYN with sequence 4000."
+        source: "rfc793#3.1 Header Format"
+      - id: net-inv-transport-log-sit-2
+        kind: situational
+        format: mcq
+        prompt: An analyst finds the two UDP entries below and cannot find any SYN or SYN,ACK before them in the capture. What is the right reading?
+        code:
+          lang: text
+          text: |-
+            udp  10.8.3.14:40122    -> 198.51.100.53:53   len 62
+            udp  198.51.100.53:53   -> 10.8.3.14:40122    len 118
+        choices:
+          - The capture dropped the handshake, so the flow is suspect
+          - UDP is connectionless, so no handshake is expected; this is a simple DNS query and response
+          - The flow is TCP, because it uses a well-known port
+          - A reset must have closed the flow
+        answer: 1
+        explanation: "UDP is connectionless and suits simple query/response such as DNS lookups, so there is no connection establishment to look for. The explicit three-way handshake belongs to TCP."
+        source: "tcpip-model#Transport layer"
+
+  - id: net-inv-firewall-rules
+    title: Reading a firewall rule set
+    source: "nist-sp800-41r1#28"
+    variants:
+      - id: net-inv-firewall-rules-sit
+        kind: situational
+        format: mcq
+        prompt: This rule set protects a web server. A Telnet packet from 203.0.113.50 to 192.0.2.10 port 23 arrives. What happens?
+        code:
+          lang: text
+          text: |-
+            1  permit tcp  any         -> 192.0.2.10  dport 80
+            2  permit tcp  any         -> 192.0.2.10  dport 443
+            3  permit udp  10.0.0.0/8  -> any         dport 53
+        choices:
+          - It is permitted, because rules 1 and 2 already allow traffic to 192.0.2.10
+          - It is blocked, because no rule expressly permits it and traffic not expressly permitted should be blocked
+          - It is permitted, because it comes from outside the network
+          - It is permitted, because rule 3 uses a private range
+        answer: 1
+        explanation: "Rules 1 and 2 permit only ports 80 and 443. Firewalls should block all traffic not expressly permitted by the policy, known as deny by default."
+      - id: net-inv-firewall-rules-app
+        kind: application
+        format: multi
+        prompt: "This firewall checks rules in order until one matches, and blocks anything no rule permits. Which two packets pass? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            1  deny    tcp  203.0.113.0/24  -> any         dport 80
+            2  permit  tcp  any             -> 192.0.2.10  dport 80
+            3  permit  udp  10.0.0.0/8      -> any         dport 53
+        choices:
+          - "tcp 198.51.100.7 -> 192.0.2.10 port 80"
+          - "tcp 203.0.113.50 -> 192.0.2.10 port 80"
+          - "udp 10.8.3.14 -> 198.51.100.53 port 53"
+          - "tcp 10.8.3.14 -> 198.51.100.53 port 23"
+        answers: [0, 2]
+        explanation: "The second packet matches rule 1 first and is denied even though rule 2 would permit it. The fourth matches no permit rule, so it is blocked."
+        source: "nist-sp800-41r1#8"
+      - id: net-inv-firewall-rules-sit-2
+        kind: situational
+        format: mcq
+        prompt: A stateful firewall holds the state table below. A packet from 203.0.113.9 port 80 to 10.8.3.99 port 49901 arrives with the ACK flag set, as if part of an established connection. What does the firewall do?
+        code:
+          lang: text
+          text: |-
+            src          sport  dst          dport  state
+            10.8.3.14    49822  203.0.113.9  80     Established
+            10.8.3.15    49830  203.0.113.9  80     Initiated
+        choices:
+          - It drops the packet, because no entry for that connection exists in the state table
+          - It permits the packet, because the header claims an established connection
+          - It permits the packet, because source port 80 is a well-known port
+          - It permits the packet, because 203.0.113.9 appears in other entries
+        answer: 0
+        explanation: "A stateful firewall verifies that a packet claiming to be part of an established connection is listed as such in the state table. A stateless filter would not keep this table."
+        source: "nist-sp800-41r1#14"

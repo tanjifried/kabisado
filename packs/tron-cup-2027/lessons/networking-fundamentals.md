@@ -1,6 +1,6 @@
 ---
 title: Networking Fundamentals
-summary: "Level: Beginner. OSI and TCP/IP layer models, IPv4 addressing and classes, CIDR and subnet prefixes, private address ranges, TCP versus UDP, the TCP three-way handshake and flags, ports, DNS, DHCP, HTTP and HTTPS, ARP, routing, and firewalls (packet filter and stateful)."
+summary: "Level: Beginner. OSI and TCP/IP layer models, IPv4 addressing and classes, CIDR and subnet prefixes, private address ranges, TCP versus UDP, the TCP three-way handshake and flags, ports, DNS, DHCP, HTTP and HTTPS, ARP, routing, and firewalls (packet filter and stateful), plus investigation practice: subnet worked problems, naming services from ports, private versus public addresses in logs, DHCP and DNS captures, longest-prefix route choice, TCP and UDP log lines, and reading a firewall rule set."
 ---
 
 ## The OSI model
@@ -406,3 +406,65 @@ Filtering inbound traffic is **ingress filtering**; filtering outgoing traffic i
 If a firewall uses stateful inspection, it first verifies that a packet claiming to be part of an established connection is listed as such in the state table. When internal and external hosts complete the three-way TCP handshake, the state changes to "established" and matching traffic is allowed. [[src:nist-sp800-41r1#14]]
 
 For connectionless UDP, most stateful firewalls track only source and destination IP addresses and ports; a DNS response is allowed only if the firewall has previously seen a corresponding DNS query. The entry is removed after a preconfigured timeout. [[src:nist-sp800-41r1#14]]
+
+## Investigation practice
+
+These are the facts the log-reading questions rely on.
+
+### Subnet worked problems
+
+A prefix such as 198.51.100.0/27 has a block of addresses given by the table in the CIDR section: /25 is 128 addresses, /26 is 64, /27 is 32, /28 is 16. In the table, `x` is the value shifted into the most significant bits of the octet, with the least significant bits zero, so a block begins where its host bits are all zero. [[src:rfc4632#3.1 Basic Concept and Prefix Notation]]
+
+Worked method: take the block size, find the multiple of it at or below the address, and that is the network address. 172.16.9.200/27 has blocks of 32, 200 lies in the block starting at 192, so the network address is 172.16.9.192. Two addresses share a subnet only if they fall in the same block: with /25 blocks of 128, 10.20.30.100 is in 10.20.30.0/25 and 10.20.30.140 is in 10.20.30.128/25. [[src:rfc4632#3.1 Basic Concept and Prefix Notation]]
+
+A block's first address (all host bits zero) and last address (all host bits one) are reserved. RFC 4632 shows this for a Class C: 254 end systems, 256 bit combinations minus the reserved all-zeros and all-ones patterns. A /27 with 32 addresses therefore numbers 30 end systems. [[src:rfc4632#2 History and Problem Description]]
+
+### Naming the service from a port
+
+In a connection table the server side has the well-known port and the client side has an ephemeral port assigned only for the duration of the transaction. HTTP is server port 80 and Telnet is 23. [[src:tcpip-model#Application layer]]
+
+NIST adds: SMTP uses TCP port 25 for sending mail and TCP port 587 for mail submission, most web servers use TCP port 80 but web sites often also use TCP port 8080, and DNS lookups can occur on UDP port 53 or TCP port 53. Application clients typically use any of a wide range of ports. [[src:nist-sp800-41r1#31]]
+
+### Private versus public addresses in a log
+
+The private blocks are 10.0.0.0/8, 172.16.0.0 - 172.31.255.255 and 192.168.0.0/16. Addresses just outside them, such as 172.32.x.x and 192.169.x.x, are not private. Anything else is a public address. [[src:rfc1918#3 Private Address Space]]
+
+Packets with private source or destination addresses should not be forwarded across inter-enterprise links, so a private source address arriving on the WAN interface means the border filter missed it or the address is spoofed. [[src:rfc1918#3 Private Address Space]]
+
+### Reading a DHCP capture
+
+A DHCPNAK from the server means the client's notion of its address is incorrect (for example it moved subnet) or its lease expired. On a DHCPNAK the client restarts the configuration process. A DHCPREQUEST can also confirm a previously allocated address after a reboot. [[src:rfc2131#3.1 Client-server interaction - allocating a network address]]
+
+After the DHCPACK the client should perform a final check such as ARP on the allocated address. If it finds the address already in use it must send DHCPDECLINE and restart configuration. [[src:rfc2131#3.1 Client-server interaction - allocating a network address]]
+
+An unauthorized DHCP server can send incorrect or duplicate IP addresses, incorrect routing information or incorrect domain nameserver addresses. In a capture, an offer from a host that is not the authorized server, carrying an unexpected nameserver, matches that risk. [[src:rfc2131#7 Security Considerations]]
+
+### Following a DNS resolution
+
+A response with RCODE 3 (Name Error) means the domain name in the query does not exist; RCODE 2 is Server failure, 5 is Refused and 1 is Format error. [[src:rfc1035#4.1.1 Header section format]]
+
+To get the name behind an address, query the PTR record under IN-ADDR.ARPA with the octets reversed: 203.0.113.7 becomes 7.113.0.203.IN-ADDR.ARPA. [[src:rfc1035#3.5 IN-ADDR.ARPA domain]]
+
+When an answer holds a CNAME followed by an A record, the CNAME maps the alias to the canonical name and the A record holds the 32 bit Internet address, which is the value to use in an address-based firewall rule. [[src:rfc1035#3.4.1 A RDATA format]] [[src:rfc1035#3.3.1 CNAME RDATA format]]
+
+### Choosing a route
+
+Forwarding uses the longest matching prefix. With 198.51.100.0/24, 198.51.100.128/25 and 0.0.0.0/0, a packet for .200 uses the /25 and a packet for .90 uses the /24, and only traffic matching nothing else uses the default route. [[src:rfc4632#5.1 Rules for Route Advertisement]]
+
+A router that generates an aggregate route must discard packets that match the aggregate but not any of the more-specific routes; the next hop of the aggregate is the null destination. [[src:rfc4632#5.1 Rules for Route Advertisement]]
+
+### TCP and UDP in log lines
+
+If the connection does not exist (CLOSED), a reset is sent in response to any incoming segment except another reset; SYNs addressed to a non-existent connection are rejected this way. A SYN with sequence 100 answered by a reset with ack 101 is therefore a refused connection, not an accepted one. [[src:rfc793#3.4 Establishing a connection]]
+
+A SYN occupies one sequence number, so a SYN,ACK acknowledging 4001 is acknowledging a SYN that carried 4000. [[src:rfc793#3.1 Header Format]]
+
+UDP is connectionless and suits simple query/response such as DNS lookups, so a UDP flow has no handshake to look for. [[src:tcpip-model#Transport layer]] The UDP Length field counts the header and data, so a value of eight means no data; UDP is IP protocol 17. [[src:rfc768#Front matter]]
+
+### Reading a firewall rule set
+
+Generally, all inbound and outbound traffic not expressly permitted by the firewall policy should be blocked; this is deny by default. [[src:nist-sp800-41r1#28]]
+
+Some firewalls check traffic against rules sequentially until a match is found, so an earlier deny can override a later permit that would also match. [[src:nist-sp800-41r1#8]]
+
+A stateful firewall verifies that a packet claiming to be part of an established connection is listed in its state table; a packet with no entry is blocked. [[src:nist-sp800-41r1#14]]

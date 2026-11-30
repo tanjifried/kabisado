@@ -2,7 +2,7 @@
 
 - Source: https://man7.org/linux/man-pages/man1/file.1.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated
+- Licence or terms: file(1) documentation, BSD-style licence of the file package
 
 
 ## Overview

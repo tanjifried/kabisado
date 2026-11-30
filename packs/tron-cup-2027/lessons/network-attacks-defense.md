@@ -1,6 +1,6 @@
 ---
 title: Network Attacks and Defense
-summary: "Level: Intermediate. Denial of service (DoS) and distributed DoS, reflected attacks and DoS defences; TCP SYN flooding and its mitigations; ARP spoofing; DNS spoofing (cache poisoning); man-in-the-middle (MITM) attacks; the signs of each attack and the defences the sources name."
+summary: "Level: Intermediate. Denial of service (DoS) and distributed DoS, reflected attacks and DoS defences; TCP SYN flooding and its mitigations; ARP spoofing; DNS spoofing (cache poisoning); man-in-the-middle (MITM) attacks; the signs of each attack and the defences the sources name; investigation practice: reading ARP caches, socket lists, flow logs, firewall logs, DNS replies and certificates to tell similar attacks apart and choose the defence."
 ---
 
 ## Denial of service (DoS)
@@ -152,3 +152,48 @@ MITM attacks can be prevented or detected by two means: **authentication** and *
 
 - A public key infrastructure such as TLS uses certificates issued and verified by a trusted certificate authority (CA). **Mutual authentication**, where server and client validate each other, covers both ends; if an identity is not verified the session ends. The default for most connections is to authenticate only the server, so MITM attacks can still occur. Verbal or recorded attestments (as in ZRTP) also ward off MITM but need a human in the loop. Certificate Transparency requires TLS certificates to be logged in publicly auditable records to detect fraudulent ones, and DNSSEC authenticates DNS records. [[src:wiki-mitm#Authentication]]
 - Tamper detection includes latency examination and, in theory, quantum cryptography (via the no-cloning theorem). [[src:wiki-mitm#Tamper detection]]
+
+## Investigation practice
+
+Read the artifact first, then match it to an attack, then pick the defence that fits that attack.
+
+### ARP cache: spoofed gateway or legitimate change
+
+- A spoofer wants its MAC tied to another host's IP, such as the default gateway, so traffic for that IP goes to it. In an ARP cache this shows as the gateway IP mapped to a MAC that is not the gateway's, often the same MAC that another IP also holds. Several IP addresses on one MAC may indicate an ARP spoof. [[src:wiki-arp-spoofing#Overview]] [[src:wiki-arp-spoofing#Detection and prevention software]]
+- It works because the RFC 826 algorithm merges the sender's address pair into the table before the opcode is looked at, and a new hardware address for an already-known sender IP supersedes the old one. Nothing authenticates the sender. [[src:rfc826#Front matter]]
+- Do not call every change an attack. The same technique is used legitimately: a backup server can issue a gratuitous ARP request to take over for a defective server, and a developer can point two hosts at a monitoring host's MAC to watch their traffic. Corroborate with other evidence, such as a cluster failover log. [[src:wiki-arp-spoofing#Legitimate usage]]
+- Defences for critical entries such as the gateway: static, read-only ARP entries, or software or switch features that cross-check ARP responses and block uncertified ones. A passive monitor can email you when an ARP entry changes. [[src:wiki-arp-spoofing#Static ARP entries]] [[src:wiki-arp-spoofing#Detection and prevention software]]
+
+### Socket list: SYN flood
+
+- In a socket listing, a SYN flood appears as a backlog full of half-open connections, shown as the SYN-RECV state (SYN-RECEIVED in the RFC) for one listening port, from addresses that never send the final ACK. [[src:rfc4987#2.2 Theory of Operation]]
+- It is aimed at a listening application, not the host or network, and prevents only new incoming connections to that port: established connections and outgoing requests keep working. [[src:rfc4987#2.2 Theory of Operation]]
+- If the spoofed addresses belong to normal connected hosts, those hosts send a TCP reset that frees the entry, so a strong attacker picks unresponsive addresses. [[src:rfc4987#2.2 Theory of Operation]]
+- During an attack, SYN cookies keep no state for SYN-RECEIVED connections, at the cost of incompatibility with some TCP options and no handling of data on the SYN. A bigger backlog does not scale, a shorter SYN-RECEIVED timer can block legitimate clients, and recycling the oldest entry fails at high packet rates. [[src:rfc4987#3.6 SYN Cookies]] [[src:rfc4987#3.2 Increasing Backlog]] [[src:rfc4987#3.3 Reducing SYN-RECEIVED Timer]] [[src:rfc4987#3.4 Recycling the Oldest Half-Open TCB]]
+
+### One source or many
+
+- One attacking host is a DoS; many systems attacking at once is a DDoS. One DDoS example peaked at around 20,000 requests per second from around 900 CCTV cameras. [[src:wiki-dos#Distributed DoS attack]]
+- A SYN flood can show a wide range of source addresses, which looks distributed, but source addresses can be trivially spoofed, so the attack may come from a limited set of sources or a single host. Count of source addresses alone does not prove a botnet. [[src:wiki-dos#Distributed DoS attack]]
+- For a simple attack from one source, a firewall can deny traffic from that originating IP. If the attack is on port 80, you cannot drop all traffic on that port without blocking legitimate users. [[src:wiki-dos#Firewalls]]
+
+### Reflection and backscatter
+
+- In a reflected attack the victim receives replies it never asked for, because forged requests carried the victim's source address. In an SSDP reflection attack the replies come from UDP port 1900, and the key mitigation is to block incoming UDP traffic on port 1900. [[src:wiki-dos#Reflected attack]] [[src:wiki-dos#SSDP reflection attack]] [[src:wiki-dos#Blocking vulnerable ports]]
+- Backscatter looks similar but points the other way: it is the replies a victim sends to spoofed packets. With random spoofed sources, backscatter lands on random destinations, and network telescopes use it as indirect evidence of an attack on that victim. [[src:wiki-dos#Backscatter]]
+
+### Invalid source addresses at the perimeter
+
+- Traffic with an invalid source address for incoming traffic should be blocked at the network perimeter; it is often caused by malware, spoofing, denial of service attacks or misconfigured equipment. The most common type is an RFC 1918 private address (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16); link-local addresses (169.254.0.0 to 169.254.255.255) should be blocked too. [[src:nist-sp800-41r1#Page 29]]
+- Outbound, organisations should only permit source addresses they actually use: this egress filtering keeps spoofed traffic from leaking onto other networks. [[src:nist-sp800-41r1#Page 13]]
+
+### DNS replies
+
+- A poisoning attempt carries records about a domain the query never mentioned. In the second variant, a reply to a query for a name in the attacker's domain has an authority record giving target.example an NS of ns.attacker.example plus an additional A record for it; a vulnerable server caches the unrelated NS information and lets the attacker resolve queries for the entire target.example domain. Ignoring records not directly relevant to the query prevents many such attacks. [[src:wiki-dns-spoofing#Redirect the NS record to another target domain]] [[src:wiki-dns-spoofing#Prevention and mitigation]]
+- A resolver matches a response to its request by the ID field in the header, then verifies that the question section corresponds to the information it wants. A response whose ID matches no outstanding request is not a match. [[src:rfc1035#7.3 Processing responses]]
+- Do not treat an unexpected source address as proof by itself: some name servers send responses from a different address than the one that received the query. [[src:rfc1035#7.3 Processing responses]]
+
+### Certificates and MITM
+
+- In captured traffic from a suspected MITM, check the server's IP address, DNS name and X.509 certificate: whether the certificate is self signed, signed by a trusted CA, revoked or changed recently, and whether other clients elsewhere on the Internet received the same certificate. A self-signed, newly issued certificate that differs from what other clients see is a MITM sign; a recent change on a CA-signed certificate that every client sees is more consistent with renewal. [[src:wiki-mitm#Forensic analysis]]
+- Authentication (certificates from a trusted CA, mutual authentication) gives some certainty about the source; tamper detection only shows evidence of alteration. [[src:wiki-mitm#Defense and detection]] [[src:wiki-mitm#Authentication]]

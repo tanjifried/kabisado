@@ -99,17 +99,16 @@ concepts:
         explanation: WHOIS-based services should only be used for information that is non-sensitive and intended to be accessible to everyone. A closed connection is only an end-of-response signal, and multi-line responses are allowed.
       - id: osint-whois-security-app
         kind: application
-        format: dropdown
-        prompt: Complete the statement from RFC 3912.
-        template: "WHOIS lacks mechanisms for {{0}}, integrity, and {{1}}. Accordingly, WHOIS-based services should only be used for {{2}} information intended to be accessible to everyone."
-        blanks:
-          - options: [access control, caching, routing]
-            answer: 0
-          - options: [confidentiality, compression, scalability]
-            answer: 0
-          - options: [non-sensitive, sensitive, internal]
-            answer: 0
-        explanation: The RFC names access control, integrity, and confidentiality as missing, and limits use to non-sensitive information.
+        format: multi
+        prompt: "A team wants to publish an internal asset list through a WHOIS service. Which three properties of the WHOIS protocol make that unsafe? (Choose three.)"
+        choices:
+          - It lacks any access control mechanism
+          - It lacks any integrity mechanism
+          - It lacks any confidentiality mechanism
+          - It closes the TCP connection after every response
+          - It cannot return more than one line of text
+        answers: [0, 1, 2]
+        explanation: RFC 3912 says WHOIS lacks mechanisms for access control, integrity, and confidentiality, so it should only carry non-sensitive information intended for everyone. Closing the connection only signals the end of a response, and multi-line responses are allowed.
 
   # ------------------------------------------------- DNS resource records
   - id: osint-dns-rr-format
@@ -141,23 +140,27 @@ concepts:
       - id: osint-dns-rr-format-app
         kind: application
         format: match
-        prompt: Match each resource record field to its description.
+        prompt: "Read this answer line, then match each field to the value it holds."
+        code:
+          lang: text
+          text: |-
+            pay-verify.example.com.  300  IN  A  203.0.113.7
         tiles:
-          - a domain name to which this resource record pertains
-          - two octets containing one of the RR type codes
-          - the time interval (in seconds) that the record may be cached before it should be discarded
-          - a variable length string of octets that describes the resource
-          - an unsigned 16 bit integer that specifies the length in octets of the RDATA field
+          - pay-verify.example.com.
+          - "300"
+          - A
+          - 203.0.113.7
+          - IN
         targets:
           - label: NAME
             answer: 0
-          - label: TYPE
+          - label: TTL (seconds the record may be cached)
             answer: 1
-          - label: TTL
+          - label: TYPE
             answer: 2
           - label: RDATA
             answer: 3
-        explanation: The fifth tile describes RDLENGTH, which is not one of the targets and is the distractor.
+        explanation: NAME is the owner name, TTL is the caching interval in seconds, TYPE says how to read the data, and RDATA is the address. IN is the CLASS field, which is not one of the targets and is the distractor.
 
   - id: osint-dns-a
     title: A record
@@ -189,9 +192,9 @@ concepts:
       - id: osint-dns-a-ident
         kind: identification
         format: typed
-        prompt: "The resource record type, TYPE value 1, described as \"a host address\". What is its mnemonic?"
+        prompt: "A phishing URL contains the hostname pay-verify.example.com. You need the 32 bit Internet address it points to so you can block it at the firewall. Which resource record type do you query?"
         answers: [A, A record, A RR]
-        explanation: TYPE value 1 is A.
+        explanation: An A record holds "a host address". NS would only name the servers that are authoritative for the domain.
 
   - id: osint-dns-ns
     title: NS record
@@ -223,9 +226,9 @@ concepts:
       - id: osint-dns-ns-ident
         kind: identification
         format: typed
-        prompt: "The resource record type, TYPE value 2, described as \"an authoritative name server\". What is its mnemonic?"
+        prompt: "Before testing whether corp-update.example.com allows zone transfers, you need the hosts that should be authoritative for it. Which resource record type names them?"
         answers: [NS, NS record, NS RR]
-        explanation: TYPE value 2 is NS.
+        explanation: An NS record names "an authoritative name server". MX would name only mail hosts.
 
   - id: osint-dns-mx
     title: MX record
@@ -257,9 +260,9 @@ concepts:
       - id: osint-dns-mx-ident
         kind: identification
         format: typed
-        prompt: "The resource record type, TYPE value 15, described as \"mail exchange\". What is its mnemonic?"
+        prompt: "You want to know which hosts accept mail for pay-verify.example.com, with the lowest PREFERENCE value preferred. Which resource record type lists them?"
         answers: [MX, MX record, MX RR]
-        explanation: TYPE value 15 is MX.
+        explanation: MX is "mail exchange", with a PREFERENCE and an EXCHANGE host. NS names authoritative servers, not mail hosts.
 
   - id: osint-dns-cname
     title: CNAME record
@@ -291,9 +294,9 @@ concepts:
       - id: osint-dns-cname-ident
         kind: identification
         format: typed
-        prompt: "The resource record type, TYPE value 5, described as \"the canonical name for an alias\". What is its mnemonic?"
+        prompt: "A proxy log shows www.shop.example.com. A lookup shows it is only an alternative name whose data is another domain name, web1.example.net. Which resource record type did the lookup return?"
         answers: [CNAME, CNAME record, CNAME RR]
-        explanation: TYPE value 5 is CNAME.
+        explanation: A CNAME gives "the canonical name for an alias"; the owner name is the alias. A PTR also holds a name but is used in special domains such as IN-ADDR.ARPA.
 
   - id: osint-dns-txt
     title: TXT record
@@ -325,9 +328,9 @@ concepts:
       - id: osint-dns-txt-ident
         kind: identification
         format: typed
-        prompt: "The resource record type, TYPE value 16, described as \"text strings\". What is its mnemonic?"
+        prompt: "A domain publishes one or more strings of descriptive text that an analyst can read for clues, with no address or hostname in the data. Which resource record type holds them?"
         answers: [TXT, TXT record, TXT RR]
-        explanation: TYPE value 16 is TXT.
+        explanation: TXT RRs are used to hold descriptive text, and the meaning of the text depends on the domain where it is found.
 
   - id: osint-dns-ptr
     title: PTR record
@@ -359,9 +362,9 @@ concepts:
       - id: osint-dns-ptr-ident
         kind: identification
         format: typed
-        prompt: "The resource record type, TYPE value 12, described as \"a domain name pointer\". What is its mnemonic?"
+        prompt: "You have 203.0.113.7 from a firewall log and want its hostname. Which resource record type do you query in the reverse domain?"
         answers: [PTR, PTR record, PTR RR]
-        explanation: TYPE value 12 is PTR.
+        explanation: A PTR record is "a domain name pointer", used in special domains such as IN-ADDR.ARPA. An A record maps the other way, from name to address.
 
   - id: osint-dns-soa
     title: SOA record
@@ -393,9 +396,9 @@ concepts:
       - id: osint-dns-soa-ident
         kind: identification
         format: typed
-        prompt: "The resource record type, TYPE value 6, described as \"marks the start of a zone of authority\". What is its mnemonic?"
+        prompt: "You want the zone's primary name server (MNAME), the mailbox of the person responsible (RNAME) and the zone's SERIAL version number. Which resource record type carries them?"
         answers: [SOA, SOA record, SOA RR, start of authority]
-        explanation: TYPE value 6 is SOA.
+        explanation: The SOA record marks the start of a zone of authority and its RDATA carries MNAME, RNAME, SERIAL and the timers.
 
   - id: osint-dns-qtype
     title: QTYPE values
@@ -426,23 +429,20 @@ concepts:
       - id: osint-dns-qtype-app
         kind: application
         format: match
-        prompt: Match each QTYPE to the request it makes.
+        prompt: "Match each investigation goal to the QTYPE that serves it."
         tiles:
-          - A request for a transfer of an entire zone
-          - A request for mailbox-related records (MB, MG or MR)
-          - A request for all records
-          - A request for mail agent RRs (Obsolete - see MX)
-          - A host address
+          - A complete copy of the zone, to audit your own server
+          - Every record held for one name, in one ordinary question
+          - Only the IPv4 address of one host
+          - Mail agent records (obsolete, see MX)
         targets:
-          - label: AXFR (252)
+          - label: AXFR
             answer: 0
-          - label: MAILB (253)
+          - label: "* (all records)"
             answer: 1
-          - label: "* (255)"
+          - label: A
             answer: 2
-          - label: MAILA (254)
-            answer: 3
-        explanation: The last tile, "a host address", is the meaning of the A TYPE, not a QTYPE request, so it is the distractor.
+        explanation: AXFR is "a request for a transfer of an entire zone" and * is "a request for all records". All TYPEs are valid QTYPEs, so A asks for host addresses. The last tile describes MAILA, which is obsolete and is the distractor.
 
   # ------------------------------------------------------- Zone transfer
   - id: osint-axfr
@@ -476,9 +476,9 @@ concepts:
         kind: identification
         format: typed
         source: "rfc5936#2.1.2 Question Section"
-        prompt: "The QTYPE with value 252, described as \"the pseudo-RR type for zone transfer\". What is it?"
-        answers: [AXFR, AXFR (252), Authoritative Transfer, "252"]
-        explanation: QTYPE AXFR (= 252) is the pseudo-RR type for zone transfer.
+        prompt: "You want a complete copy of a zone from your own name server so you can audit every record in it. Which QTYPE does the query use?"
+        answers: [AXFR, zone transfer]
+        explanation: The QTYPE AXFR is the pseudo-RR type for zone transfer. An A or NS lookup returns only records of one type.
 
   - id: osint-axfr-tcp
     title: AXFR transport
@@ -509,9 +509,9 @@ concepts:
       - id: osint-axfr-tcp-ident
         kind: identification
         format: typed
-        prompt: "AXFR sessions are restricted to this reliable transport protocol, because accuracy is essential. Name it."
+        prompt: "In a capture you see a DNS query with QTYPE AXFR from 203.0.113.50 to your name server. Which transport protocol carries it?"
         answers: [TCP, Transmission Control Protocol]
-        explanation: RFC 5936 states that AXFR sessions are currently restricted to TCP.
+        explanation: RFC 5936 states that AXFR sessions are currently restricted to TCP, because accuracy is essential.
 
   - id: osint-axfr-response
     title: AXFR response
@@ -541,13 +541,18 @@ concepts:
         explanation: Clients MUST accept any ordering and grouping of the non-SOA RRs, and MUST ignore any duplicate RRs received.
       - id: osint-axfr-response-app
         kind: application
-        format: order
-        prompt: Put the parts of an AXFR response that transfers a zone's contents in order.
-        items:
-          - The first message begins with the SOA resource record of the zone
-          - Intermediate messages carry the other resource records, without the SOA
-          - The last message concludes with the same SOA resource record
-        explanation: The first message MUST begin with the zone's SOA, intermediate messages MUST NOT contain it, and the last message MUST conclude with the same SOA.
+        format: typed
+        prompt: "This capture of an AXFR transfer of example.com is abbreviated. Which record type both opens and closes a complete transfer?"
+        code:
+          lang: text
+          text: |-
+            example.com.        3600 IN SOA  ns1.example.com. hostmaster.example.com. 2026112901 7200 900 1209600 300
+            example.com.        3600 IN NS   ns1.example.com.
+            www.example.com.    300  IN A    192.0.2.10
+            mail.example.com.   300  IN A    192.0.2.25
+            example.com.        3600 IN SOA  ns1.example.com. hostmaster.example.com. 2026112901 7200 900 1209600 300
+        answers: [SOA, SOA record, SOA RR]
+        explanation: The first message MUST begin with the zone's SOA record and the last message MUST conclude with the same SOA record. Intermediate messages MUST NOT contain it.
 
   - id: osint-axfr-refused
     title: Refused zone transfers
@@ -568,21 +573,28 @@ concepts:
         kind: situational
         format: mcq
         source: "rfc1035#4.1.1 Header section format"
-        prompt: "Ravi sends an AXFR query for corp.example from an outside address, and the server replies with a single message whose RCODE is 5. What does that mean?"
+        prompt: "Ravi runs this from an outside address against his own name server. How should he read the result?"
+        code:
+          lang: text
+          text: |-
+            $ dig @ns1.corp.example.com corp.example.com AXFR
+            ;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 31842
+            ;; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 0
+            ; Transfer failed.
         choices:
-          - The name server refuses to perform the operation for policy reasons
+          - The name server refuses to perform the operation for policy reasons, so the restriction is working
           - The domain name referenced in the query does not exist
           - The name server was unable to interpret the query
           - The name server does not support the requested kind of query
         answer: 0
-        explanation: "RCODE 5 is Refused: the name server refuses the operation for policy reasons, for example a zone transfer for a particular requester. Name Error (3) means the name does not exist, and Format error (1) means the query could not be interpreted."
+        explanation: "RCODE 5 is Refused: the name server refuses the operation for policy reasons, for example a zone transfer for a particular requester. Name Error means the name does not exist, and Format error means the query could not be interpreted."
       - id: osint-axfr-refused-ident
         kind: identification
         format: typed
         source: "rfc1035#4.1.1 Header section format"
-        prompt: "The DNS response code 5, which means the name server refuses to perform the specified operation for policy reasons (for example a zone transfer). What is its name?"
-        answers: [Refused, RCODE 5, REFUSED]
-        explanation: RCODE 5 is Refused.
+        prompt: "Your own name server is correctly restricted. An outside host requests a zone transfer, and the dig header shows `status: ____`. Which response code name completes it?"
+        answers: [Refused, REFUSED, RCODE 5]
+        explanation: RCODE 5 is Refused, the response when the server declines a zone transfer for policy reasons.
 
   # ----------------------------------------------------- File metadata
   - id: osint-exif-metadata
@@ -614,9 +626,9 @@ concepts:
       - id: osint-exif-metadata-ident
         kind: identification
         format: typed
-        prompt: "The command-line application whose NAME line reads \"Read and write meta information in files\". What is it called?"
-        answers: [exiftool, ExifTool, Image::ExifTool]
-        explanation: The documentation page is for the exiftool application.
+        prompt: "A photo is posted online. The camera details, capture time and GPS position stored inside the file itself, which exiftool reads and writes, are called what?"
+        answers: [meta information, metadata, meta-information, meta data]
+        explanation: exiftool reads and writes meta information in files, in formats such as EXIF, GPS, IPTC and XMP.
 
   - id: osint-exif-read-all
     title: Reading all metadata
@@ -678,20 +690,20 @@ concepts:
       - id: osint-exif-geotag-sit
         kind: situational
         format: mcq
-        prompt: "A field team returns with a GPX track log and a folder of photos that have no position. Lena needs to write GPS position tags into the images from the track log. Which ExifTool option does that?"
+        prompt: "Mina is checking whether leak.jpg discloses where it was taken. Which pair of tags carries the position?"
         choices:
-          - "-geotag"
-          - "-diff"
-          - "-tagsFromFile"
-          - "-restore_original"
+          - GPSLatitude and GPSLongitude
+          - ImageSize and ExposureTime
+          - Artist and Comment
+          - CreateDate and Software
         answer: 0
-        explanation: "-geotag takes a GPS track log and writes GPS tags such as GPSLatitude and GPSLongitude. -diff only compares files."
+        explanation: GPS position is stored in tags such as GPSLatitude and GPSLongitude (and GPSAltitude). ImageSize and ExposureTime describe the picture, and CreateDate gives a time, not a place.
       - id: osint-exif-geotag-ident
         kind: identification
         format: typed
-        prompt: "The ExifTool option that geotags images from the specified GPS track log file. Give the option."
-        answers: ["-geotag", geotag, "-geotag TRKFILE"]
-        explanation: The Special features section describes -geotag TRKFILE.
+        prompt: "A leaked photo carries GPSLatitude and GPSLongitude. Another GPS tag, written alongside them, holds the height of the position. What is the tag name?"
+        answers: [GPSAltitude]
+        explanation: Geotagging writes tags such as GPSLatitude, GPSLongitude and GPSAltitude, where the destination format supports them.
 
   - id: osint-exif-diff
     title: Comparing metadata with -diff
@@ -722,9 +734,9 @@ concepts:
       - id: osint-exif-diff-ident
         kind: identification
         format: typed
-        prompt: "The ExifTool option, followed by a second file name, that compares metadata in FILE with FILE2. Give the option."
-        answers: ["-diff", diff, "-diff FILE2"]
-        explanation: The Special features section describes -diff FILE2.
+        prompt: "Complete the command that compares all same-named files in two directories, ignoring the System tags: `exiftool DIR1 ____ DIR2/%f.%e --system:all`"
+        answers: ["-diff", diff]
+        explanation: -diff compares metadata in a file with a second file, and --TAG or --GROUP:all excludes tags from the comparison.
 
   - id: osint-exif-delete
     title: Deleting metadata
@@ -785,22 +797,27 @@ concepts:
       - id: osint-exif-original-sit
         kind: situational
         format: mcq
-        source: "exiftool-docs#Utilities"
-        prompt: "Lena scrubbed the metadata from a folder of photos and has verified the results. The folder still holds files such as site.jpg_original, which still contain the old metadata. Which option deletes those copies?"
+        source: "exiftool-docs#Overview"
+        prompt: "Lena scrubbed site.jpg with ExifTool and then lists the folder. What is site.jpg_original?"
+        code:
+          lang: text
+          text: |-
+            $ ls site/
+            site.jpg  site.jpg_original
         choices:
-          - "-delete_original"
-          - "-restore_original"
-          - "-all="
-          - "-diff"
+          - The pre-edit copy that ExifTool preserves by default, which still holds the old metadata
+          - A thumbnail that ExifTool extracted from the photo
+          - A log listing the tags that were deleted
+          - A copy of the GPS track log used for geotagging
         answer: 0
-        explanation: "-delete_original deletes the _original copies, and prompts for confirmation unless a trailing ! is used. -restore_original would put the old, unscrubbed files back."
+        explanation: By default the original files are preserved with _original appended to their names, so they still carry the metadata that was meant to be removed.
       - id: osint-exif-original-ident
         kind: identification
         format: typed
         source: "exiftool-docs#Utilities"
-        prompt: "The ExifTool utility option that deletes the _original copies of all files specified on the command line (it prompts for confirmation unless a trailing ! is used). Give the option."
+        prompt: "Lena has verified her scrubbed photos. Complete the command that deletes the leftover _original copies: `exiftool ____ site.jpg`"
         answers: ["-delete_original", delete_original, "-delete_original!"]
-        explanation: The Utilities section describes -delete_original[!].
+        explanation: -delete_original deletes the _original copies, and prompts for confirmation unless a trailing ! is used.
 
   # ------------------------------------------------------ Indicators
   - id: osint-ioc
@@ -836,3 +853,415 @@ concepts:
         prompt: "A technical artifact or observable event that suggests a cyberattack is imminent or in progress, or that a compromise may already have occurred, abbreviated IoC. What is the full term?"
         answers: [indicator of compromise, an indicator of compromise, IoC, IOC, indicators of compromise]
         explanation: The Wikipedia overview defines the indicator of compromise in these terms.
+
+  # ------------------------------------------------ Investigation practice
+  - id: osint-inv-whois-read
+    title: Reading a WHOIS response
+    source: "rfc3912#5 Security Considerations"
+    variants:
+      - id: osint-inv-whois-read-sit
+        kind: situational
+        format: mcq
+        prompt: "Priya's manager wants the incident report to say \"owner: R. Smith, identity confirmed\" based only on this WHOIS response. What does the protocol itself support?"
+        code:
+          lang: text
+          text: |-
+            $ whois pay-verify.example.com
+            Domain Name: PAY-VERIFY.EXAMPLE.COM
+            Registrar: Example Registrar, Inc.
+            Creation Date: 2026-11-24
+            Registrant Name: R. Smith
+            Name Server: NS1.EXAMPLE.NET
+        choices:
+          - Record it as information the service returned and corroborate it, because WHOIS has no integrity or access-control mechanism
+          - Treat it as verified, because the server signs each response
+          - Treat it as verified, because the server closed the TCP connection when the output was finished
+          - Discard it, because a WHOIS response may only contain one line of text
+        answer: 0
+        explanation: WHOIS lacks mechanisms for access control, integrity, and confidentiality, so the fields are data to corroborate, not proof. The closed connection only marks the end of the response, and multi-line responses are normal.
+      - id: osint-inv-whois-read-app
+        kind: application
+        format: typed
+        source: "rfc3912#2 Protocol Specification"
+        prompt: "Mina's egress firewall allows only TCP ports 53, 80 and 443. Running `whois pay-verify.example.com` hangs with no reply. Which TCP port must she allow for the WHOIS server?"
+        answers: ["43", port 43, tcp 43, TCP/43]
+        explanation: A WHOIS server listens on TCP port 43 for requests from WHOIS clients.
+      - id: osint-inv-whois-read-sit-2
+        kind: situational
+        format: mcq
+        source: "rfc3912#4 Internationalisation"
+        prompt: "Dana sees question marks where accented letters should be in the registrant fields below. A teammate calls it proof the response was altered in transit. Which reading fits the protocol?"
+        code:
+          lang: text
+          text: |-
+            Registrant Organization: M?ller GmbH
+            Registrant City: Z?rich
+            Registrant Country: CH
+        choices:
+          - WHOIS has no mechanism for indicating the character set in use, so the text may simply be decoded in the wrong encoding
+          - It is proof that an attacker modified the response in transit
+          - The server closed the connection early and cut the characters off
+          - The registrant deliberately typed question marks to hide their identity
+        answer: 0
+        explanation: The WHOIS protocol has no mechanism for indicating the character set, which hurts interoperability. Garbled characters are therefore not evidence of tampering, although WHOIS does lack integrity protection.
+
+  - id: osint-inv-dns-enum
+    title: Reading a dig-style DNS answer
+    source: "rfc1035#3.2.2 TYPE values"
+    variants:
+      - id: osint-inv-dns-enum-sit
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.9 MX RDATA format"
+        prompt: "Priya needs the address to add to the firewall block list and the mail host that senders will try first. Which pair does this answer give?"
+        code:
+          lang: text
+          text: |-
+            $ dig pay-verify.example.com ANY +noall +answer
+            pay-verify.example.com.  300  IN  A    203.0.113.7
+            pay-verify.example.com.  300  IN  MX   20 mx2.example.net.
+            pay-verify.example.com.  300  IN  MX   10 mx1.example.net.
+            pay-verify.example.com.  300  IN  NS   ns1.example.net.
+            pay-verify.example.com.  300  IN  TXT  "ref=inv-4471"
+        choices:
+          - 203.0.113.7 from the A record, and mx1.example.net from the MX record with PREFERENCE 10
+          - 203.0.113.7 from the A record, and mx2.example.net from the MX record with PREFERENCE 20
+          - ns1.example.net from the NS record, and mx1.example.net from the MX record with PREFERENCE 10
+          - 203.0.113.7 from the A record, and ns1.example.net from the NS record
+        answer: 0
+        explanation: The A record holds the host address, and in MX records lower PREFERENCE values are preferred. NS names an authoritative server, not a mail host.
+      - id: osint-inv-dns-enum-app
+        kind: application
+        format: dropdown
+        templateStyle: code
+        source: "rfc1035#3.2.3 QTYPE values"
+        prompt: "Complete the queries so each one returns the records Priya wants for pay-verify.example.com."
+        template: |-
+          dig pay-verify.example.com {{0}}   # servers authoritative for the domain
+          dig pay-verify.example.com {{1}}   # hosts that accept its mail
+          dig pay-verify.example.com {{2}}   # start of the zone of authority
+        blanks:
+          - options: [NS, A, PTR]
+            answer: 0
+          - options: [MX, TXT, CNAME]
+            answer: 0
+          - options: [SOA, AXFR, NS]
+            answer: 0
+        explanation: All TYPEs are valid QTYPEs. NS is "an authoritative name server", MX is "mail exchange", and SOA "marks the start of a zone of authority". AXFR would request a transfer of the entire zone instead.
+      - id: osint-inv-dns-enum-sit-2
+        kind: situational
+        format: mcq
+        source: "rfc1035#3.3.1 CNAME RDATA format"
+        prompt: "Lena finds www.shop.example.com in a proxy log and looks it up. Which conclusion is right?"
+        code:
+          lang: text
+          text: |-
+            $ dig www.shop.example.com +noall +answer
+            www.shop.example.com.  300  IN  CNAME  web1.example.net.
+            web1.example.net.      300  IN  A      198.51.100.20
+        choices:
+          - www.shop.example.com is an alias, its canonical name is web1.example.net, and that host has the address 198.51.100.20
+          - web1.example.net is an alias of www.shop.example.com, which has the address 198.51.100.20
+          - 198.51.100.20 is the mail exchange for www.shop.example.com
+          - www.shop.example.com is an authoritative name server for example.net
+        answer: 0
+        explanation: A CNAME specifies the canonical or primary name for the owner, and the owner name is the alias. The address sits on the canonical name, so a block rule on the alias alone would miss it.
+
+  - id: osint-inv-dnsbl-name
+    title: Building a DNSBL query name
+    source: "wiki-ip-reputation#DNSBL / DNSBL queries"
+    variants:
+      - id: osint-inv-dnsbl-name-app
+        kind: application
+        format: typed
+        source: "rfc5782#2.1 IP Address DNSxL"
+        prompt: "A mail server receives a connection from 203.0.113.7 and checks it against the DNSBL zone bl.example.org. Type the exact DNS name it looks up."
+        answers: [7.113.0.203.bl.example.org, 7.113.0.203.bl.example.org.]
+        explanation: The entry's name is created by reversing the order of the octets of the IP address and appending the domain name of the DNSxL, so 203.0.113.7 becomes 7.113.0.203.bl.example.org.
+      - id: osint-inv-dnsbl-name-sit
+        kind: situational
+        format: mcq
+        prompt: "Dana's script must check the sender 198.51.100.42 against the DNSBL dnsbl.example.net. Which name does it query as an A record?"
+        choices:
+          - 42.100.51.198.dnsbl.example.net
+          - 198.51.100.42.dnsbl.example.net
+          - 42.100.51.198.in-addr.arpa
+          - dnsbl.example.net.42.100.51.198
+        answer: 0
+        explanation: A DNSBL lookup reverses the octets and appends the DNSBL's domain name. The in-addr.arpa name is the reverse DNS name used for PTR lookups, and an unreversed name would not match any entry.
+      - id: osint-inv-dnsbl-name-app-2
+        kind: application
+        format: match
+        prompt: "Match each lookup for the address 203.0.113.7 to the name it queries."
+        tiles:
+          - 7.113.0.203.bl.example.org
+          - 7.113.0.203.in-addr.arpa
+          - 7.113.0.203.bl2.example.net
+          - 203.0.113.7.in-addr.arpa
+        targets:
+          - label: DNSBL check (A record) against bl.example.org
+            answer: 0
+          - label: Reverse DNS lookup (PTR record)
+            answer: 1
+          - label: DNSBL check (A record) against bl2.example.net
+            answer: 2
+        explanation: "A DNSBL lookup uses the A record type and a forward domain; reverse DNS uses PTR and the special domain in-addr.arpa. Both reverse the octets. The last tile keeps the octets in normal order, which neither lookup uses."
+        source: "wiki-ip-reputation#DNSBL / DNSBL queries"
+
+  - id: osint-inv-dnsbl-result
+    title: Reading a DNSBL answer
+    source: "rfc5782#2.1 IP Address DNSxL"
+    variants:
+      - id: osint-inv-dnsbl-result-sit
+        kind: situational
+        format: mcq
+        source: "wiki-ip-reputation#DNSBL / DNSBL queries"
+        prompt: "Priya checks 203.0.113.7 and a colleague says \"the sender is 127.0.0.2, a loopback address, so this is internal mail\". What does the answer mean?"
+        code:
+          lang: text
+          text: |-
+            $ dig 7.113.0.203.bl.example.org A +noall +comments +answer
+            ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 5120
+            7.113.0.203.bl.example.org.  300  IN  A  127.0.0.2
+        choices:
+          - 203.0.113.7 is listed in bl.example.org; the A value is a listing code, not the sender's address
+          - The sender's real address is 127.0.0.2
+          - 203.0.113.7 is not listed, because the query returned NOERROR
+          - The mail server's local resolver is misconfigured and answering with its own address
+        answer: 0
+        explanation: An address back means the client is listed, and 127.0.0.2 indicates a generic listing. The contents of the A record MUST NOT be used as an IP address.
+      - id: osint-inv-dnsbl-result-app
+        kind: application
+        format: multi
+        source: "wiki-ip-reputation#DNSBL / DNSBL queries"
+        prompt: "Which two conclusions does this output support? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            7.113.0.203.bl.example.org   A    -> 127.0.0.2
+            9.113.0.203.bl.example.org   A    -> status: NXDOMAIN
+        choices:
+          - 203.0.113.7 is listed in bl.example.org
+          - 203.0.113.9 is not listed in bl.example.org
+          - 203.0.113.9 is clean on every blocklist
+          - 203.0.113.7 is a loopback address
+          - The listing only counts if a TXT record exists
+        answers: [0, 1]
+        explanation: An address answer means the client is listed and NXDOMAIN means it is not, in that one DNSBL; it says nothing about other lists. The TXT lookup is optional and does not decide the listing.
+      - id: osint-inv-dnsbl-result-sit-2
+        kind: situational
+        format: mcq
+        source: "rfc5782#2.1 IP Address DNSxL"
+        prompt: "A mail server rejected a connection from 203.0.113.7. Where did the text after the last semicolon most likely come from?"
+        code:
+          lang: text
+          text: |-
+            Nov 30 09:14:02 mx1 smtpd[2201]: reject: RCPT from unknown[203.0.113.7]: 554 5.7.1 Client host [203.0.113.7] blocked using bl.example.org; Open relay, see http://bl.example.org/?203.0.113.7
+        choices:
+          - The TXT record for 7.113.0.203.bl.example.org
+          - The A record 127.0.0.2 for that name
+          - The PTR record for 203.0.113.7
+          - The SOA record of the sender's domain
+        answer: 0
+        explanation: The TXT record describes the reason an address is listed and is often used as the text of an SMTP error response. The A record only signals the listing.
+
+  - id: osint-inv-rdns
+    title: Reverse DNS names and what they prove
+    source: "wiki-ip-reputation#Reverse DNS / IPv4 reverse resolution"
+    variants:
+      - id: osint-inv-rdns-app
+        kind: application
+        format: typed
+        source: "rfc1035#3.5 IN-ADDR.ARPA domain"
+        prompt: "A firewall log shows outbound traffic to 203.0.113.7. Type the exact domain name you query for its PTR record."
+        answers: [7.113.0.203.in-addr.arpa, 7.113.0.203.in-addr.arpa.]
+        explanation: An IPv4 address is represented with its octets in reverse order followed by the in-addr.arpa suffix, like 10.2.0.52 at 52.0.2.10.IN-ADDR.ARPA.
+      - id: osint-inv-rdns-sit
+        kind: situational
+        format: mcq
+        source: "wiki-ip-reputation#Reverse DNS / IPv4 reverse resolution"
+        prompt: "A connection from 203.0.113.7 claims to be the mail server mail.example.com. Its reverse name says so, but what does the forward lookup show?"
+        code:
+          lang: text
+          text: |-
+            7.113.0.203.in-addr.arpa.  300  IN  PTR  mail.example.com.
+            mail.example.com.          300  IN  A    198.51.100.9
+        choices:
+          - The name is not forward-confirmed, because its A record points to 198.51.100.9 and not back to 203.0.113.7
+          - The name is forward-confirmed, so the host is who it claims to be
+          - The PTR record proves that 203.0.113.7 belongs to example.com
+          - The A record shows the host has multiple addresses, so both are valid
+        answer: 0
+        explanation: A name is forward-confirmed when the A record for it points back to the original address. Here it does not, so the reverse name cannot be relied on to identify the host.
+      - id: osint-inv-rdns-sit-2
+        kind: situational
+        format: mcq
+        source: "wiki-ip-reputation#Reverse DNS / Uses"
+        prompt: "Mail claiming to come from the accounting department arrives from 203.0.113.7. Its reverse name is below. What does the name suggest?"
+        code:
+          lang: text
+          text: |-
+            7.113.0.203.in-addr.arpa.  3600  IN  PTR  203-0-113-7-dynamic-ip.example.com.
+        choices:
+          - A dial-up or dynamically assigned address, unlikely to be used by a legitimate mail server
+          - A dedicated mail server, because it has a PTR record at all
+          - A forward-confirmed host, because the name contains the address
+          - A DNSBL listing, because the name contains the word dynamic
+        answer: 0
+        explanation: Owners of dynamic addresses typically assign them generic rDNS names such as "1-2-3-4-dynamic-ip.example.com", and some anti-spam filters assume mail from such addresses is likely spam. Merely having a PTR record proves nothing.
+
+  - id: osint-inv-axfr-exposure
+    title: What an open zone transfer exposes
+    source: "rfc5936#5 Authorization"
+    variants:
+      - id: osint-inv-axfr-exposure-sit
+        kind: situational
+        format: mcq
+        source: "rfc5936#2.2 AXFR Response"
+        prompt: "Mina ran this from an untrusted outside host, 203.0.113.50, against her company's name server. What is the finding?"
+        code:
+          lang: text
+          text: |-
+            $ dig @ns1.example.com example.com AXFR +noall +answer
+            example.com.        3600 IN SOA  ns1.example.com. hostmaster.example.com. 2026112901 7200 900 1209600 300
+            example.com.        3600 IN NS   ns1.example.com.
+            vpn.example.com.    300  IN A    192.0.2.20
+            dev-db.example.com. 300  IN A    10.20.5.14
+            ci.example.com.     300  IN A    10.20.5.30
+            example.com.        3600 IN SOA  ns1.example.com. hostmaster.example.com. 2026112901 7200 900 1209600 300
+        choices:
+          - The server hands the whole zone, internal names included, to any client; AXFR should be restricted to specific clients
+          - Normal behaviour, since AXFR is how every resolver looks up a single name
+          - The transfer is corrupt, because the SOA record appears twice
+          - The server is refusing the transfer for policy reasons
+        answer: 0
+        explanation: A transfer returns the bulk version of the zone. The SOA at both ends is the expected framing of a complete transfer, not corruption. A restricted server would have refused this requester.
+      - id: osint-inv-axfr-exposure-app
+        kind: application
+        format: multi
+        prompt: "Which two measures does RFC 5936 say an implementation should provide or is recommended to implement to limit who can transfer a zone? (Choose two.)"
+        choices:
+          - Restrict AXFR sessions to specific clients, such as IP addresses and ranges
+          - Access controls based on TSIG or SIG(0) transaction signatures
+          - Default the policy for AXFR requests to open to all
+          - Serve AXFR only over UDP so it cannot be abused
+          - Remove the SOA record from the zone
+        answers: [0, 1]
+        explanation: An implementation SHOULD provide means to restrict AXFR sessions to specific clients, and a general-purpose implementation is RECOMMENDED to implement access controls based on TSIG and/or SIG(0). It SHOULD NOT default to open to all, and AXFR is restricted to TCP.
+      - id: osint-inv-axfr-exposure-sit-2
+        kind: situational
+        format: mcq
+        prompt: "Ravi's manager says everything in the zone is public DNS anyway, so open transfers are harmless. Which reason does RFC 5936 give for restricting AXFR?"
+        choices:
+          - To keep the bulk version of the zone concealed, or to prevent the servers from handling the load of serving AXFR
+          - Because AXFR is carried over UDP and can be spoofed
+          - Because the SOA record must never leave the zone
+          - Because every client rejects transfers that are not signed
+        answer: 0
+        explanation: The RFC lists a desire to keep the bulk version of the zone concealed, and avoiding the load of serving AXFR, as reasons for restriction, while noting that these reasons have been argued to be questionable.
+
+  - id: osint-inv-exif-read
+    title: Reading ExifTool output
+    source: "exiftool-docs#Overview"
+    variants:
+      - id: osint-inv-exif-read-sit
+        kind: situational
+        format: mcq
+        prompt: "An employee posted site-visit.jpg publicly. Which conclusion does this output justify?"
+        code:
+          lang: text
+          text: |-
+            $ exiftool -s -G -Artist -Software -CreateDate -GPSLatitude -GPSLongitude site-visit.jpg
+            [EXIF]      Artist        : J. Doe
+            [EXIF]      Software      : PhotoEdit 4.2
+            [EXIF]      CreateDate    : 2026:11:20 14:03:51
+            [Composite] GPSLatitude   : 45 deg 30' 0.00" N
+            [Composite] GPSLongitude  : 122 deg 40' 0.00" W
+        choices:
+          - The file itself carries a position and a capture time, so anyone who downloads it can read them
+          - The forum added the position when the photo was uploaded
+          - The position exists only on the employee's phone, not in the file
+          - The Software tag proves the position was edited to hide the real location
+        answer: 0
+        explanation: Metadata is read from the source file and printed to the console, so whatever is embedded travels with the file. Nothing in the output shows where the tags were written or that they were altered.
+      - id: osint-inv-exif-read-app
+        kind: application
+        format: multi
+        source: "exiftool-docs#Special features"
+        prompt: "In the output above, which two tags disclose where the photo was taken? (Choose two.)"
+        choices:
+          - GPSLatitude
+          - GPSLongitude
+          - Artist
+          - Software
+          - CreateDate
+        answers: [0, 1]
+        explanation: GPS position is stored in tags such as GPSLatitude and GPSLongitude. CreateDate says when, and Artist and Software say who and with what, not where.
+      - id: osint-inv-exif-read-sit-2
+        kind: situational
+        format: mcq
+        source: "exiftool-docs#Tag operations"
+        prompt: "Dana expected location data in gate.jpg, but only CreateDate printed. Which conclusion is justified?"
+        code:
+          lang: text
+          text: |-
+            $ exiftool -s -G -GPSLatitude -GPSLongitude -CreateDate gate.jpg
+            [EXIF]  CreateDate : 2026:11:18 09:41:10
+        choices:
+          - The file currently has no GPS tags; they may never have existed or may have been deleted, so the output does not say where the photo was taken
+          - The photo was taken indoors
+          - ExifTool failed to read the file
+          - The photo was never geotagged by anyone
+        answer: 0
+        explanation: Tags can be deleted (for example with -All=), so absence of GPS tags only describes the file as it is now. It does not prove the photo never had a position.
+
+  - id: osint-inv-exif-scrub
+    title: Scrubbing metadata before publishing
+    source: "exiftool-docs#Overview"
+    variants:
+      - id: osint-inv-exif-scrub-sit
+        kind: situational
+        format: mcq
+        prompt: "Lena scrubs two site photos and then copies the whole folder to a public share. What is the problem?"
+        code:
+          lang: text
+          text: |-
+            $ exiftool -all= site1.jpg site2.jpg
+                2 image files updated
+            $ ls
+            site1.jpg  site1.jpg_original  site2.jpg  site2.jpg_original
+        choices:
+          - The _original files are preserved copies of the unscrubbed images, so the old metadata, GPS included, is published too
+          - The -all= option removes only the thumbnail, so the scrubbed files are unchanged
+          - The _original files are empty placeholders and are harmless
+          - The scrubbed files cannot be opened until -restore_original is run
+        answer: 0
+        explanation: By default the original files are preserved with _original appended to their names, so verify the new files and handle the originals before sharing the folder.
+      - id: osint-inv-exif-scrub-app
+        kind: application
+        format: order
+        source: "exiftool-docs#Utilities"
+        prompt: "Put the steps for publishing scrubbed photos safely in order."
+        items:
+          - Run `exiftool -all=` on the photos
+          - Re-read the metadata of the new files to verify they are clean
+          - Delete the _original copies with `-delete_original`
+          - Publish only the scrubbed files
+        explanation: ExifTool keeps _original copies by default and says to verify that the new files are OK before erasing the originals. -delete_original removes the copies, after which only scrubbed files remain to publish.
+      - id: osint-inv-exif-scrub-sit-2
+        kind: situational
+        format: mcq
+        source: "exiftool-docs#Tag operations"
+        prompt: "Mina scrubbed the author data from board-report.pdf this way and plans to publish it. What does the ExifTool documentation warn?"
+        code:
+          lang: text
+          text: |-
+            $ exiftool -all= board-report.pdf
+                1 image files updated
+        choices:
+          - Changes to PDF files are reversible because the original information is never actually deleted, so ExifTool alone cannot securely edit PDF metadata
+          - The -all= option cannot be used on PDF files at all
+          - PDF scrubbing only takes effect after -delete_original is run
+          - Only the XMP group is removed from PDF files
+        answer: 0
+        explanation: ExifTool alone may not be used to securely edit metadata in PDF files, because the original information is never actually deleted from the file.

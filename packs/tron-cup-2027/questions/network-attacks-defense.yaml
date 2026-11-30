@@ -61,14 +61,21 @@ concepts:
         explanation: Multiple systems flooding one target is a DDoS. An attack from a single host would be a plain DoS, and blocking its one source would work.
       - id: atk-ddos-app
         kind: application
-        format: order
-        prompt: Order the layers of a **Stacheldraht**-style DDoS, from the attacker to the victim.
-        items:
-          - The attacker uses a client program
-          - The client connects to handlers, which are compromised systems
-          - The handlers issue commands to the zombie agents
-          - The zombie agents carry out the attack on the victim
-        explanation: "The attacker uses a client program to connect to handlers, which issue commands to the zombie agents, which in turn facilitate the DDoS attack."
+        format: match
+        prompt: During a DDoS investigation you map the hosts you find to the roles in a Stacheldraht-style attack. Match each finding to its role.
+        tiles:
+          - Handler
+          - Zombie agent
+          - Botnet
+          - Reflector
+        targets:
+          - label: "`203.0.113.9` is a compromised system that takes commands from the attacker's client program and issues them to the agents"
+            answer: 0
+          - label: One of about 900 infected CCTV cameras that sends flood traffic at the victim
+            answer: 1
+          - label: The whole collection of compromised systems under the attacker's control
+            answer: 2
+        explanation: "The attacker uses a client program to connect to handlers, which issue commands to the zombie agents, which carry out the attack; collections of compromised systems are botnets. A reflector is a different mechanism, where innocent hosts answer forged requests."
         source: wiki-dos#Distributed DoS attack
 
   - id: atk-dos-signs
@@ -78,14 +85,14 @@ concepts:
       - id: atk-dos-signs-def
         kind: definition
         format: mcq
-        prompt: Which list gives the symptoms of a DoS attack identified by US-CERT?
+        prompt: A helpdesk lead wants a checklist of the symptoms that point to a denial-of-service attack. Which list fits?
         choices:
           - Unusually slow network performance, unavailability of a particular website, or inability to access any website
           - Several IP addresses associated with one MAC address, or an ARP entry that changes
           - A DNS server returning an incorrect IP address, or a server certificate that changed recently
           - A full backlog of half-open connections with all established connections broken
         answer: 0
-        explanation: These three symptoms are the US-CERT list. The other choices mix in signs of ARP spoofing, DNS spoofing or MITM, or misstate the SYN flood.
+        explanation: Slow performance, an unavailable site and no access to any site are the symptoms US-CERT lists for DoS. The other choices mix in signs of ARP spoofing, DNS spoofing or MITM, or misstate the SYN flood.
       - id: atk-dos-signs-sit
         kind: situational
         format: mcq
@@ -100,7 +107,7 @@ concepts:
       - id: atk-dos-signs-app
         kind: application
         format: multi
-        prompt: Which three are DoS symptoms identified by US-CERT? (Choose three.)
+        prompt: Three of these helpdesk reports point to a denial-of-service attack rather than another attack. Which three? (Choose three.)
         choices:
           - Unusually slow network performance when opening files or accessing websites
           - Unavailability of a particular website
@@ -256,14 +263,15 @@ concepts:
       - id: atk-syn-signs-app
         kind: application
         format: multi
-        prompt: Which two statements about a SYN flood are given in RFC 4987? (Choose two.)
+        prompt: "`web01` is under a SYN flood aimed at port 443. Which two observations would you expect on it? (Choose two.)"
         choices:
-          - The attack exhausts the backlog of half-open connections associated with a port number
-          - Using one source address for all spoofed SYNs makes the segments somewhat easier to identify and filter
-          - Previously established connections to the victim port are dropped
-          - The attack is directed at the whole network rather than at a listening application
+          - The backlog for port 443 is full of half-open connections that never complete
+          - New incoming connections to port 443 are refused or time out
+          - Outgoing connection requests from `web01` start failing
+          - Established sessions to port 443 are cut off
         answers: [0, 1]
-        explanation: The attack targets a listening application's backlog, and a single source address makes it easier to identify. It blocks only new incoming connections and does not hit the whole network.
+        explanation: The attack exhausts the backlog of half-open connections for one port, so only new incoming connections to that port are blocked. It does not impact outgoing requests or previously established connections.
+
   - id: atk-syn-filtering
     title: Filtering against spoofed SYNs
     source: rfc4987#3.1 Filtering
@@ -360,7 +368,7 @@ concepts:
       - id: atk-syn-cookies-app
         kind: application
         format: multi
-        prompt: Which two are drawbacks of SYN cookies named in RFC 4987? (Choose two.)
+        prompt: You enable SYN cookies on a busy server during a flood. Which two problems might you run into? (Choose two.)
         choices:
           - Commonly implemented schemes are incompatible with some TCP options
           - Application data piggybacked on the SYN segment is not handled
@@ -400,7 +408,7 @@ concepts:
       - id: atk-syn-weak-app
         kind: application
         format: match
-        prompt: Match each SYN flood defence to the weakness RFC 4987 gives for it.
+        prompt: Each admin proposes a fix for a SYN flood. Match the proposal to the problem you should expect with it.
         tiles:
           - Increasing the backlog
           - Reducing the SYN-RECEIVED timer
@@ -478,15 +486,17 @@ concepts:
         explanation: Hosts cache any ARP reply regardless of whether they requested it, and unexpired entries are overwritten. The last choice states the opposite.
       - id: atk-arp-weakness-app
         kind: application
-        format: multi
-        prompt: Which two statements about ARP are given in the source? (Choose two.)
+        format: mcq
+        prompt: "Host `10.0.0.15` already has `10.0.0.1` mapped to the gateway's MAC `3c:52:82:aa:10:01`. A packet now arrives claiming to be from `10.0.0.1` with sender MAC `de:ad:be:ef:00:77`; it is addressed to some other host. What does the RFC 826 algorithm do with the existing entry?"
         choices:
-          - ARP is a stateless protocol
-          - An unexpired cache entry can be overwritten by a new ARP reply
-          - Hosts cache an ARP reply only if they requested it
-          - ARP lets a host authenticate the peer that sent a packet
-        answers: [0, 1]
-        explanation: ARP is stateless and new replies overwrite even unexpired entries. Hosts cache any reply, even unrequested ones, and ARP has no authentication method.
+          - It updates the entry, because the new hardware address for an already-known sender IP supersedes the old one
+          - It keeps the old entry, because the packet was not addressed to this host
+          - It keeps the old entry until the sender's identity is authenticated
+          - It deletes the entry and sends a request to verify it
+        answer: 0
+        explanation: In the algorithm, if the protocol and sender address pair is already in the table, its hardware address is updated with the new information, before the target address or opcode is examined. That is the behaviour an ARP spoofer relies on.
+        source: rfc826#Front matter
+
   - id: atk-arp-signs
     title: Signs of ARP spoofing
     source: wiki-arp-spoofing#Detection and prevention software
@@ -516,7 +526,7 @@ concepts:
       - id: atk-arp-signs-app
         kind: application
         format: multi
-        prompt: Which two are named as ways to notice ARP spoofing? (Choose two.)
+        prompt: You are asked how to spot ARP spoofing on a LAN without blocking anything. Which two checks fit? (Choose two.)
         choices:
           - Several IP addresses associated with a single MAC address
           - A notification sent when an ARP entry changes
@@ -624,16 +634,19 @@ concepts:
       - id: atk-dns-variants-app
         kind: application
         format: dropdown
-        prompt: Complete the description of the two variants.
-        template: "In the first variant the authority section names {{0}} as the NS of attacker.example; in the second it names {{1}} as the NS of target.example."
-        templateStyle: text
+        prompt: "An attacker at `203.0.113.66` forges a reply to a query for `subdomain.attacker.example` to redirect the name server of the attacker's domain to the target domain's name server `ns.target.example` (the first variant). Complete the forged reply."
+        template: |-
+          ;; ANSWER      (none)
+          ;; AUTHORITY   attacker.example. 3600 IN NS {{0}}
+          ;; ADDITIONAL  ns.target.example. IN A {{1}}
+        templateStyle: code
         blanks:
-          - options: [ns.target.example, ns.attacker.example, w.x.y.z]
+          - options: [ns.target.example, ns.attacker.example, subdomain.attacker.example]
             answer: 0
-          - options: [ns.target.example, ns.attacker.example, w.x.y.z]
+          - options: [203.0.113.66, 198.51.100.53, 192.0.2.1]
             answer: 1
-        explanation: In the first variant attacker.example is given NS ns.target.example, and in the second target.example is given NS ns.attacker.example. The address w.x.y.z is the attacker's IP, not a name server name.
-        source: wiki-dns-spoofing#Redirect the NS record to another target domain
+        explanation: The authority section assigns the attacker's domain an NS of the target's name server, and the additional A record gives that name server the attacker's own address, so a vulnerable server caches it. The second variant instead gives target.example an NS of ns.attacker.example.
+        source: wiki-dns-spoofing#Redirect the target domain's name server
 
   - id: atk-dnssec
     title: DNSSEC
@@ -697,7 +710,7 @@ concepts:
       - id: atk-dns-mitigations-app
         kind: application
         format: multi
-        prompt: Which two are named as ways to counter DNS race and cache poisoning attacks? (Choose two.)
+        prompt: Your resolver fell to a DNS race attack. Which two changes would best reduce the chance of it happening again? (Choose two.)
         choices:
           - Source port randomization using cryptographically secure random numbers
           - DNSSEC digital signatures
@@ -808,16 +821,16 @@ concepts:
       - id: atk-mitm-signs-app
         kind: application
         format: multi
-        prompt: Which three items does the source list as evidence to analyze when investigating a suspected MITM attack? (Choose three.)
+        prompt: A user clicked through a certificate warning for `portal.example.com` on hotel Wi-Fi. You have the packet capture. Which three checks on the captured certificate would support a MITM conclusion? (Choose three.)
         choices:
-          - Whether the server's certificate has been changed recently
-          - Whether the server's certificate is self signed
+          - Whether the certificate is self signed
+          - Whether the certificate has been changed recently
           - Whether other clients elsewhere on the Internet received the same certificate
           - Whether several IP addresses map to one MAC address
           - Whether the half-open backlog is full
           - Whether the network is unusually slow
         answers: [0, 1, 2]
-        explanation: These certificate checks are in the forensic list. The others are signs of ARP spoofing, SYN flooding and DoS.
+        explanation: Self-signed, recently changed, and differing from what other clients received are certificate checks in network forensics for a suspected MITM. The others are signs of ARP spoofing, SYN flooding and DoS.
         source: wiki-mitm#Forensic analysis
 
   - id: atk-mitm-defences
@@ -850,11 +863,475 @@ concepts:
       - id: atk-mitm-defences-app
         kind: application
         format: multi
-        prompt: Which two measures does the source list under tamper detection? (Choose two.)
+        prompt: You want assurance that a message really came from a legitimate source, rather than just evidence that it may have been altered. Which two measures provide that? (Choose two.)
         choices:
-          - Latency examination of transaction times
-          - Quantum cryptography, in theory, using the no-cloning theorem
           - Certificates issued and verified by a trusted certificate authority
           - Mutual authentication of server and client
+          - Latency examination of transaction times
+          - Quantum cryptography, in theory, using the no-cloning theorem
         answers: [0, 1]
-        explanation: Latency examination and quantum cryptography are listed under tamper detection. Certificates and mutual authentication are under authentication.
+        explanation: Authentication gives some certainty that a message came from a legitimate source. Latency examination and quantum cryptography are tamper detection, which only shows evidence that integrity may have been broken.
+        source: wiki-mitm#Defense and detection
+
+  # ---------------- Investigation practice ----------------
+  - id: atk-inv-arp-gateway
+    title: Reading an ARP cache for a spoofed gateway
+    source: wiki-arp-spoofing#Detection and prevention software
+    variants:
+      - id: atk-inv-arp-gateway-sit
+        kind: situational
+        format: mcq
+        prompt: "You check the ARP cache of workstation `10.0.0.15` twice, at 09:00 and at 09:41. The laptop at `10.0.0.77` is a guest device. What does the change indicate?"
+        code:
+          lang: text
+          text: |-
+            # 09:00 baseline            (arp -n on 10.0.0.15)
+            10.0.0.1    ether  3c:52:82:aa:10:01   C  eth0
+            10.0.0.77   ether  de:ad:be:ef:00:77   C  eth0
+            # 09:41 after unsolicited ARP replies
+            10.0.0.1    ether  de:ad:be:ef:00:77   C  eth0
+            10.0.0.77   ether  de:ad:be:ef:00:77   C  eth0
+        choices:
+          - ARP spoofing, with the guest laptop claiming the gateway's IP address
+          - A routine cache refresh, because the gateway renewed its entry
+          - DNS spoofing against the office resolver
+          - A SYN flood against the gateway
+        answer: 0
+        explanation: The gateway IP now maps to a MAC that also belongs to `10.0.0.77`, so several IP addresses share one MAC and traffic for the gateway goes to the attacker. A plain renewal would not give the gateway another host's MAC.
+      - id: atk-inv-arp-gateway-app
+        kind: application
+        format: multi
+        prompt: "The gateway `10.0.0.1` is known to use MAC `3c:52:82:aa:10:01`. Which two entries in this neighbour table are indicators of ARP spoofing? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            $ ip neigh show dev eth0
+            10.0.0.1   lladdr de:ad:be:ef:00:77 REACHABLE
+            10.0.0.15  lladdr 3c:52:82:aa:10:15 STALE
+            10.0.0.20  lladdr 3c:52:82:aa:10:20 REACHABLE
+            10.0.0.45  lladdr de:ad:be:ef:00:77 REACHABLE
+            10.0.0.46  lladdr 3c:52:82:aa:10:46 DELAYED
+        choices:
+          - The `10.0.0.1` entry
+          - The `10.0.0.15` entry (STALE)
+          - The `10.0.0.20` entry
+          - The `10.0.0.45` entry
+          - The `10.0.0.46` entry (DELAYED)
+        answers: [0, 3]
+        explanation: The gateway shows a MAC that is not its own, and the same MAC is also claimed by `10.0.0.45`, so several IP addresses share one MAC. STALE and DELAYED are ordinary cache states, not signs of an attack.
+      - id: atk-inv-arp-gateway-app-2
+        kind: application
+        format: mcq
+        prompt: "An ARP-watch tool emails you that the ARP entry for `10.0.20.5` changed. The database cluster's own log says the primary failed at the same moment. Which assessment is best?"
+        code:
+          lang: text
+          text: |-
+            ARP watch 02:14:07  10.0.20.5 changed
+              old: 3c:52:82:aa:20:05   new: 3c:52:82:bb:20:05
+            cluster  02:14:06  db-primary heartbeat lost
+            cluster  02:14:07  db-standby took over address 10.0.20.5
+        choices:
+          - A legitimate takeover, where the backup server issued a gratuitous ARP to replace the failed server
+          - ARP spoofing, so the new MAC should be blocked at the switch immediately
+          - DNS spoofing, because a service address changed
+          - A SYN flood against the database address
+        answer: 0
+        explanation: The same techniques as ARP spoofing are used legitimately, as when a backup server issues a gratuitous ARP to take over for a defective server. Here the cluster log explains the change; a MAC change alone is not proof of an attack.
+        source: wiki-arp-spoofing#Legitimate usage
+
+  - id: atk-inv-syn-sockets
+    title: Reading a socket list for a SYN flood
+    source: rfc4987#2.2 Theory of Operation
+    variants:
+      - id: atk-inv-syn-sockets-sit
+        kind: situational
+        format: mcq
+        prompt: "Visitors report that new HTTPS connections to `web01` hang. You run these commands on the server. What attack is under way?"
+        code:
+          lang: text
+          text: |-
+            $ ss -tan | awk 'NR>1 {n[$1]++} END {for (s in n) print n[s], s}'
+            1024 SYN-RECV
+            12 ESTAB
+            3 LISTEN
+            $ ss -tn state syn-recv '( sport = :443 )' | head -4
+            Recv-Q Send-Q  Local Address:Port   Peer Address:Port
+            0      0       198.51.100.30:443    203.0.113.14:51022
+            0      0       198.51.100.30:443    192.0.2.201:40113
+            0      0       198.51.100.30:443    203.0.113.77:9921
+        choices:
+          - SYN flooding
+          - A reflected attack
+          - ARP spoofing
+          - Man-in-the-middle
+        answer: 0
+        explanation: A backlog full of 1024 half-open (SYN-RECV, the SYN-RECEIVED state) entries that never complete is the SYN flood pattern. A reflected attack would show unsolicited replies arriving, not half-open connections.
+      - id: atk-inv-syn-sockets-app
+        kind: application
+        format: multi
+        prompt: "On `web01` the half-open table for port 443 is full. Which two things would you also expect to see? (Choose two.)"
+        choices:
+          - New incoming connections to port 443 time out
+          - The 12 ESTAB sessions that were already open keep working
+          - Outgoing requests from `web01` to other servers fail
+          - The ESTAB sessions to port 443 are reset
+        answers: [0, 1]
+        explanation: The attack only prevents the establishment of new incoming connections to the victim port. It does not affect outgoing connection requests or previously established connections.
+      - id: atk-inv-syn-sockets-app-2
+        kind: application
+        format: mcq
+        prompt: "During the flood on `web01` you must keep the server answering real visitors without holding memory for each bogus SYN. Which action fits, and what do you accept?"
+        choices:
+          - Enable SYN cookies, accepting that some TCP options and data piggybacked on the SYN are not handled
+          - Raise the backlog to 100,000 entries, accepting higher memory use
+          - Cut the SYN-RECEIVED timer to one second, accepting nothing else
+          - Recycle the oldest half-open entry, accepting nothing else
+        answer: 0
+        explanation: SYN cookies allocate no state for SYN-RECEIVED connections, at the cost of incompatibility with some TCP options. Large backlogs do not scale, a short timer can stop legitimate connections and the attacker just sends more often, and recycling fails at high packet rates.
+        source: rfc4987#3.6 SYN Cookies
+
+  - id: atk-inv-syn-sources
+    title: Telling DoS, DDoS and spoofed floods apart
+    source: wiki-dos#Distributed DoS attack
+    variants:
+      - id: atk-inv-syn-sources-sit
+        kind: situational
+        format: mcq
+        prompt: "A junior analyst reads this summary of the SYN flood on `web01` and writes \"botnet of 1,000 hosts, DDoS confirmed\". Which statement is the accurate assessment?"
+        code:
+          lang: text
+          text: |-
+            half-open entries on :443            1024
+            distinct source addresses            1011
+            sources that sent a final ACK           0
+        choices:
+          - Many source addresses do not prove many attackers, because they can be trivially spoofed and the flood could come from one host
+          - It is a DDoS, because more than one unique IP address is involved
+          - It is a plain DoS, because only one server was targeted
+          - It is a reflected attack, because the sources never answer
+        answer: 0
+        explanation: SYN floods may appear with a wide range of source IP addresses, giving the appearance of a distributed DoS, but because source addresses can be trivially spoofed the attack could come from a limited set of sources or even a single host.
+      - id: atk-inv-syn-sources-app
+        kind: application
+        format: match
+        prompt: Match each observation from the monitoring dashboard to the best classification.
+        tiles:
+          - DoS from a single host
+          - Distributed DoS
+          - SYN flood with spoofed sources
+          - ARP spoofing
+        targets:
+          - label: 40,000 completed requests per minute, every one from `203.0.113.77`
+            answer: 0
+          - label: About 20,000 requests per second from around 900 infected CCTV cameras on many networks
+            answer: 1
+          - label: Half-open connections from a wide range of source addresses, though the real origin could be one host
+            answer: 2
+        explanation: One attacking host is a DoS, many systems attacking simultaneously is a DDoS, and a SYN flood with forged sources can look distributed while coming from few. ARP spoofing is a LAN attack and does not fit any of these.
+      - id: atk-inv-syn-sources-app-2
+        kind: application
+        format: mcq
+        prompt: "The web server `198.51.100.80` is flooded and slow. The status page shows one overwhelming source. Which response fits?"
+        code:
+          lang: text
+          text: |-
+            port 80, last 5 minutes
+            203.0.113.77      41870 requests
+            198.51.100.12        14
+            192.0.2.44            9
+            192.0.2.130          11
+        choices:
+          - Add a firewall rule that denies incoming traffic from `203.0.113.77`
+          - Drop all incoming traffic on port 80
+          - Block incoming UDP traffic on port 1900
+          - Enable SYN cookies on the server
+        answer: 0
+        explanation: In a simple attack a firewall can deny traffic from the attackers by originating IP address. Dropping all of port 80 would block legitimate traffic too, and UDP 1900 and SYN cookies address other attacks.
+        source: wiki-dos#Firewalls
+
+  - id: atk-inv-reflection-ssdp
+    title: Reflected flood and backscatter in traffic logs
+    source: wiki-dos#SSDP reflection attack
+    variants:
+      - id: atk-inv-reflection-ssdp-sit
+        kind: situational
+        format: mcq
+        prompt: "The link to `198.51.100.9` is saturated. Flow records show this. What kind of attack is it?"
+        code:
+          lang: text
+          text: |-
+            12:03:11 in udp 192.0.2.17.1900    > 198.51.100.9.44211 len 1412
+            12:03:11 in udp 192.0.2.88.1900    > 198.51.100.9.44211 len 1398
+            12:03:12 in udp 203.0.113.140.1900 > 198.51.100.9.44211 len 1405
+            12:03:12 in udp 192.0.2.201.1900   > 198.51.100.9.44211 len 1401
+            requests sent by 198.51.100.9 to port 1900: 0
+        choices:
+          - A reflected attack, using devices that answer on UDP port 1900
+          - A botnet sending the flood directly from its own addresses
+          - A SYN flood against the victim
+          - ARP spoofing on the victim's LAN
+        answer: 0
+        explanation: The victim never sent requests, yet many devices reply from UDP port 1900. That is an SSDP reflection attack, where forged requests make the replies flood the target. A direct botnet flood would not come from port 1900 replies.
+        source: wiki-dos#Reflected attack
+      - id: atk-inv-reflection-ssdp-app
+        kind: application
+        format: dropdown
+        prompt: Complete the firewall rule that applies the key mitigation for the attack in the flow records.
+        template: |-
+          deny inbound {{0}} source-port {{1}} to 198.51.100.0/24
+        templateStyle: code
+        blanks:
+          - options: [udp, tcp, icmp]
+            answer: 0
+          - options: ["1900", "443", "53"]
+            answer: 1
+        explanation: For an SSDP reflection attack the key mitigation is to block incoming UDP traffic on port 1900. Blocking port 443 or 53 would not stop these replies.
+        source: wiki-dos#Blocking vulnerable ports
+      - id: atk-inv-reflection-ssdp-app-2
+        kind: application
+        format: mcq
+        prompt: "You watch an unused `192.0.2.0/24` range that no one in your network should use. Nobody there sent a SYN to `198.51.100.30`, yet it keeps replying to random addresses in the range. What does this show?"
+        code:
+          lang: text
+          text: |-
+            14:20:01 198.51.100.30.443 > 192.0.2.17.51022  Flags [S.]
+            14:20:01 198.51.100.30.443 > 192.0.2.201.40113 Flags [S.]
+            14:20:02 198.51.100.30.443 > 192.0.2.96.9921   Flags [S.]
+        choices:
+          - Backscatter, so `198.51.100.30` is probably the victim of an attack using spoofed source addresses
+          - Your range is being used as a reflector against `198.51.100.30`
+          - ARP spoofing, because the replies go to the wrong hosts
+          - Your own network is attacking `198.51.100.30`
+        answer: 0
+        explanation: A victim answers spoofed packets as it normally would, and with random spoofed sources those responses land on random destinations, which network telescopes use as indirect evidence of an attack. In a reflected attack the replies flood the victim instead.
+        source: wiki-dos#Backscatter
+
+  - id: atk-inv-invalid-source
+    title: Invalid source addresses at the perimeter
+    source: nist-sp800-41r1#Page 29
+    variants:
+      - id: atk-inv-invalid-source-sit
+        kind: situational
+        format: mcq
+        prompt: "Your perimeter firewall logs these packets arriving on the Internet-facing interface. What do they indicate and what should you do?"
+        code:
+          lang: text
+          text: |-
+            IN eth0(WAN) src=10.4.4.4  dst=203.0.113.10 tcp/443 SYN
+            IN eth0(WAN) src=10.9.1.2  dst=203.0.113.10 tcp/443 SYN
+            IN eth0(WAN) src=10.77.0.3 dst=203.0.113.10 tcp/443 SYN
+        choices:
+          - Invalid external source addresses, often caused by malware, spoofing, DoS or misconfigured equipment; block them at the perimeter
+          - Staff connecting from the office; allow them
+          - ARP spoofing on the LAN; add static ARP entries
+          - DNS cache poisoning; enable DNSSEC
+        answer: 0
+        explanation: Traffic with an invalid source address for incoming traffic, most commonly an RFC 1918 private address, should be blocked at the network perimeter. Real staff on the LAN would never arrive from the Internet side with private sources.
+      - id: atk-inv-invalid-source-app
+        kind: application
+        format: multi
+        prompt: "Which three of these inbound sources should the perimeter firewall drop as invalid? (Choose three.)"
+        code:
+          lang: text
+          text: |-
+            IN eth0(WAN) src=10.4.4.4      dst=203.0.113.10 tcp/443 SYN
+            IN eth0(WAN) src=172.20.1.9    dst=203.0.113.10 tcp/443 SYN
+            IN eth0(WAN) src=198.51.100.88 dst=203.0.113.10 tcp/443 SYN
+            IN eth0(WAN) src=169.254.12.3  dst=203.0.113.10 tcp/443 SYN
+            IN eth0(WAN) src=192.0.2.55    dst=203.0.113.10 tcp/443 SYN
+        choices:
+          - "`10.4.4.4`"
+          - "`172.20.1.9`"
+          - "`198.51.100.88`"
+          - "`169.254.12.3`"
+          - "`192.0.2.55`"
+        answers: [0, 1, 3]
+        explanation: "`10.0.0.0/8` and `172.16.0.0/12` are RFC 1918 private ranges, and link-local `169.254.0.0/16` should be blocked too. The other two are ordinary external addresses."
+      - id: atk-inv-invalid-source-app-2
+        kind: application
+        format: typed
+        prompt: "Your organisation owns only `203.0.113.0/24`. The border firewall logs these packets leaving your network, which suggests an inside host is sending forged traffic. Blocking outbound traffic whose source address your organisation does not use is called ____ filtering. (One word.)"
+        code:
+          lang: text
+          text: |-
+            14:07:01 OUT eth0(WAN) src=203.0.113.40   dst=192.0.2.80 udp/53
+            14:07:01 OUT eth0(WAN) src=198.51.100.200 dst=192.0.2.80 udp/53
+            14:07:01 OUT eth0(WAN) src=192.0.2.14     dst=192.0.2.80 udp/53
+        answers: [egress, egress filtering]
+        explanation: Organisations should only permit outbound traffic that uses the source IP addresses in use by the organisation, which helps block spoofed traffic from leaking onto other networks. Inbound filtering is ingress filtering.
+        source: nist-sp800-41r1#Page 13
+
+  - id: atk-inv-dns-extra
+    title: Spotting an unrelated record in a DNS reply
+    source: wiki-dns-spoofing#Redirect the NS record to another target domain
+    variants:
+      - id: atk-inv-dns-extra-sit
+        kind: situational
+        format: mcq
+        prompt: "The resolver asked for `www.attacker.example`. This is the reply it received. What does it indicate?"
+        code:
+          lang: text
+          text: |-
+            ;; QUESTION
+            www.attacker.example.   IN A
+            ;; ANSWER
+            (none)
+            ;; AUTHORITY
+            target.example.   3600 IN NS ns.attacker.example.
+            ;; ADDITIONAL
+            ns.attacker.example.    IN A 203.0.113.66
+        choices:
+          - A DNS cache poisoning attempt that tries to redirect the name server of an unrelated domain
+          - A normal referral, so the records should be cached
+          - A reflected attack against the resolver
+          - ARP spoofing against the resolver's gateway
+        answer: 0
+        explanation: The authority section gives `target.example`, a domain the query never mentioned, a name server chosen by the attacker. A vulnerable server would cache it. A normal reply would carry only records relevant to the query.
+      - id: atk-inv-dns-extra-app
+        kind: application
+        format: mcq
+        prompt: "Looking at the same reply to the query for `www.attacker.example`, which record is about a domain the query never mentioned, and is therefore the one to refuse to cache?"
+        code:
+          lang: text
+          text: |-
+            ;; ANSWER
+            (none)
+            ;; AUTHORITY
+            target.example.   3600 IN NS ns.attacker.example.
+            ;; ADDITIONAL
+            ns.attacker.example.    IN A 203.0.113.66
+        choices:
+          - "The authority record `target.example. 3600 IN NS ns.attacker.example.`"
+          - "The additional record `ns.attacker.example. IN A 203.0.113.66`"
+          - The empty answer section
+          - None, because every reply may add records
+        answer: 0
+        explanation: Many cache poisoning attacks are prevented by ignoring returned DNS records that are not directly relevant to the query. The NS record for `target.example` is the unrelated authority information a vulnerable server would cache.
+        source: wiki-dns-spoofing#Prevention and mitigation
+      - id: atk-inv-dns-extra-app-2
+        kind: application
+        format: typed
+        prompt: "If a vulnerable resolver caches the unrelated NS record in this reply, the attacker can answer queries for the whole of which domain? (Give the domain name.)"
+        code:
+          lang: text
+          text: |-
+            target.example.        3600 IN NS ns.attacker.example.
+            ns.attacker.example.        IN A  203.0.113.66
+        answers: [target.example, target.example.]
+        explanation: A vulnerable server would cache the unrelated authority information for target.example's NS record, allowing the attacker to resolve queries to the entire target.example domain.
+
+  - id: atk-inv-dns-match
+    title: Matching a DNS response to its query
+    source: rfc1035#7.3 Processing responses
+    variants:
+      - id: atk-inv-dns-match-sit
+        kind: situational
+        format: mcq
+        prompt: "The resolver `10.1.1.53` has one outstanding query, `id=0x4a1f`, sent to `198.51.100.53`. This capture shows what arrived. Which response should it discard as not matching its request?"
+        code:
+          lang: text
+          text: |-
+            10.1.1.53     > 198.51.100.53  Q id=0x4a1f www.example.com IN A
+            198.51.100.53 > 10.1.1.53      R id=0x4a1f www.example.com IN A 203.0.113.80
+            203.0.113.9   > 10.1.1.53      R id=0x7b22 www.example.com IN A 203.0.113.66
+            198.51.100.54 > 10.1.1.53      R id=0x4a1f www.example.com IN A 203.0.113.80
+        choices:
+          - The response from `203.0.113.9` with `id=0x7b22`
+          - The response from `198.51.100.54`, because it is not the server that was asked
+          - The response from `198.51.100.53`
+          - None, because all three answer the same question
+        answer: 0
+        explanation: The recommended strategy is to match responses to requests by the ID field and then verify that the question section corresponds. Only the `0x7b22` response fails the ID match.
+      - id: atk-inv-dns-match-app
+        kind: application
+        format: multi
+        prompt: Which two checks does a resolver use to match an arriving response to one of its outstanding requests? (Choose two.)
+        choices:
+          - The ID field in the DNS header matches the request
+          - The question section corresponds to the information currently desired
+          - The response comes from exactly the same address the query was sent to
+          - The response carries the longest TTL
+        answers: [0, 1]
+        explanation: The recommended strategy is a preliminary match on the ID field, then verifying the question section. The source address cannot be relied on, since some name servers answer from a different address than the one that received the query.
+      - id: atk-inv-dns-match-app-2
+        kind: application
+        format: mcq
+        prompt: "An analyst sees this response, which came from an address other than the server that was queried, and says \"spoofed, drop it\". What is the sound assessment?"
+        code:
+          lang: text
+          text: |-
+            10.1.1.53     > 198.51.100.53  Q id=0x4a1f www.example.com IN A
+            198.51.100.54 > 10.1.1.53      R id=0x4a1f www.example.com IN A 203.0.113.80
+        choices:
+          - A different source address alone is not proof of spoofing, because some name servers respond from another address; check the ID and question
+          - It is confirmed DNS spoofing, because the answering server was not the one queried
+          - It is a reflected attack, because the answer was not requested from that server
+          - It is ARP spoofing, because the source address is wrong
+        answer: 0
+        explanation: A resolver cannot rely on a response coming from the address its query was sent to, a name server bug typically seen on UNIX systems. The ID and question match here, so the odd source address on its own is not evidence.
+
+  - id: atk-inv-mitm-cert
+    title: Comparing certificates to spot a MITM
+    source: wiki-mitm#Forensic analysis
+    variants:
+      - id: atk-inv-mitm-cert-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst on hotel Wi-Fi and a colleague on the office wired network both connect to `portal.example.com` and record the certificate. What does the comparison indicate?"
+        code:
+          lang: text
+          text: |-
+            # hotel Wi-Fi
+            subject=CN=portal.example.com
+            issuer=CN=portal.example.com
+            notBefore=Nov 29 21:14:00 2026 GMT
+            sha256 Fingerprint=AB:12:7F:...:9F
+            # office wired
+            subject=CN=portal.example.com
+            issuer=C=US, O=Example Trust CA, CN=Example TLS CA 2
+            notBefore=Mar  3 08:00:00 2026 GMT
+            sha256 Fingerprint=5C:7E:01:...:20
+        choices:
+          - A man-in-the-middle on the hotel network presenting its own certificate
+          - A routine certificate renewal by the portal's owner
+          - An expired certificate on the server
+          - A denial of service against the portal
+        answer: 0
+        explanation: The hotel copy is self signed, was issued only the night before and differs from what another client elsewhere received. Those are the forensic signs of a MITM. A real renewal would be signed by a trusted CA and seen by everyone.
+      - id: atk-inv-mitm-cert-app
+        kind: application
+        format: multi
+        prompt: "Which two lines in the hotel-network certificate are indicators of a man-in-the-middle? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            subject=CN=portal.example.com
+            issuer=CN=portal.example.com
+            notBefore=Nov 29 21:14:00 2026 GMT
+            notAfter=Nov 29 21:14:00 2027 GMT
+            Verify return code: 18 (self-signed certificate)
+        choices:
+          - "`issuer=CN=portal.example.com`, because the certificate is self signed"
+          - "`notBefore=Nov 29 21:14:00 2026 GMT`, because the certificate was only just created"
+          - "`subject=CN=portal.example.com`, because the name matches the site"
+          - "`notAfter=Nov 29 21:14:00 2027 GMT`, because it lasts a year"
+        answers: [0, 1]
+        explanation: Whether the certificate is self signed and whether it has been changed recently are items to check in a suspected MITM. A matching subject or a one-year lifetime is normal.
+      - id: atk-inv-mitm-cert-app-2
+        kind: application
+        format: mcq
+        prompt: "A browser on the office LAN shows no warning, but the monitoring tool reports that the certificate for `portal.example.com` changed recently. The comparison below is from three clients on different networks. What do you conclude?"
+        code:
+          lang: text
+          text: |-
+            client            issuer                    notBefore    sha256 (first bytes)
+            office wired      Example TLS CA 2          2026-11-28   D4:0A:99
+            home broadband    Example TLS CA 2          2026-11-28   D4:0A:99
+            mobile LTE        Example TLS CA 2          2026-11-28   D4:0A:99
+        choices:
+          - Likely a legitimate renewal, because it is CA signed and other clients elsewhere received the same certificate
+          - A man-in-the-middle, because the certificate changed recently
+          - DNS spoofing, because the certificate is new
+          - ARP spoofing, because several clients saw it
+        answer: 0
+        explanation: A recent change is only one forensic item. The certificate is signed by a trusted CA and clients elsewhere on the Internet received the same one, which argues against an attacker substituting their own.

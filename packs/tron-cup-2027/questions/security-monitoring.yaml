@@ -245,14 +245,23 @@ concepts:
         kind: application
         format: dropdown
         templateStyle: text
-        prompt: "Complete the example alerting rule (Repeat Attack-Login Source)."
-        template: "Alert on {{0}} or more failed logins in {{1}} from a single host."
+        prompt: "A SIEM must give early warning when a host like the one in this excerpt starts guessing passwords. Complete the alerting rule so it would fire on this activity."
+        code:
+          lang: text
+          text: |-
+            Dec  4 02:11:03 srv1 sshd[2201]: Failed password for root from 198.51.100.23 port 40112 ssh2
+            Dec  4 02:11:07 srv1 sshd[2205]: Failed password for root from 198.51.100.23 port 40118 ssh2
+            Dec  4 02:11:12 srv1 sshd[2209]: Failed password for root from 198.51.100.23 port 40124 ssh2
+            Dec  4 02:11:15 srv1 sshd[2213]: Failed password for root from 198.51.100.23 port 40130 ssh2
+        template: "Alert on {{0}} failed logins in {{1}} from a single {{2}}."
         blanks:
-          - options: ["3", "7", "15"]
+          - options: ["3 or more", "1 or more", "100 or more"]
             answer: 0
-          - options: ["1 minute", "10 minutes", "1 hour"]
+          - options: ["1 minute", "1 day", "1 year"]
             answer: 0
-        explanation: "The Repeat Attack-Login Source rule alerts on 3 or more failed logins in 1 minute from a single host. 7 is the IDS alert count and 15 is the firewall deny count in the sibling rules."
+          - options: ["host", "account", "password"]
+            answer: 0
+        explanation: "The Repeat Attack-Login Source rule is an early warning for brute force and password guessing: 3 or more failed logins in 1 minute from a single host. A threshold of 1 would fire on every typo, and a day-long window would miss the burst."
         source: "wiki-siem#Alerting examples"
 
   # ---------------------------------------------------------------- Logs
@@ -483,20 +492,31 @@ concepts:
       - id: mon-syslog-sit
         kind: situational
         format: mcq
-        prompt: "A syslog server at Fabrikam receives the message: Mar 1 07:28:33 server1 su: BAD SU kkent to root on /dev/ttyp2. Its priority is made up of two values, 'authorization' and 4. Which part of the priority is the value 'authorization'?"
-        choices: ["The facility", "The severity", "The timestamp", "The message content"]
+        prompt: "A central syslog server at Fabrikam receives this message from one of many servers. Which part of it tells the analyst which machine produced the event?"
+        code:
+          lang: text
+          text: |-
+            Mar 1 07:28:33 server1 su: BAD SU kkent to root on /dev/ttyp2
+        choices: ["The timestamp and the hostname or IP address of the source", "The facility", "The severity", "The message content"]
         answer: 0
-        explanation: "The message type is called the facility (kernel, mail, authorization, printer, audit). Severity is a separate value from 0 (emergency) to 7 (debug)."
+        explanation: "The second part of a syslog message is the timestamp and the hostname or IP address of the source, here server1. Facility and severity are numeric values in the priority, and the content is free-form text."
         source: "nist-sp800-92#32"
       - id: mon-syslog-app
         kind: application
-        format: order
-        prompt: "Put the three parts of a syslog message in order."
-        items:
-          - "Facility and severity as numerical values"
-          - "Timestamp and the hostname or IP address of the source"
-          - "The actual log message content"
-        explanation: "Each syslog message has three parts in this order. The content has no standard fields and is intended to be human-readable, which makes automated analysis harder."
+        format: dropdown
+        templateStyle: text
+        prompt: "An analyst wants to automate detection of failed su attempts in this line but finds that one part has no standard fields. Complete the sentence."
+        code:
+          lang: text
+          text: |-
+            Mar 1 07:28:33 server1 su: BAD SU kkent to root on /dev/ttyp2
+        template: "'BAD SU kkent to root on /dev/ttyp2' is the {{0}}, which has {{1}} and is intended to be human-readable."
+        blanks:
+          - options: ["message content", "facility and severity", "timestamp and source"]
+            answer: 0
+          - options: ["no standard fields", "a fixed set of numeric fields", "a message digest"]
+            answer: 0
+        explanation: "The content part of a syslog message has no standard fields and is intended to be human-readable, so automated analysis needs custom parsing rules for each message type."
         source: "nist-sp800-92#32"
 
   - id: mon-log-sources
@@ -637,14 +657,14 @@ concepts:
       - id: mon-baseline-app
         kind: application
         format: multi
-        prompt: "Which two statements are true, according to NIST SP 800-92? (Choose two.)"
+        prompt: "Priya's SOC has automated filtering, so each day she gets two reports: entries thought to be most important, and entries not yet fully understood. Which two practices follow NIST SP 800-92? (Choose two.)"
         choices:
-          - "Daily log reviews should include some entries that are not yet fully understood"
-          - "The initial days, weeks, or even months of log analysis are the most challenging and time-consuming"
-          - "Filtering removes entries from the original log data"
-          - "The report of not-yet-understood entries never needs to be reviewed once analysis is automated"
+          - "Review both reports regularly, treating the most-important report as the higher priority"
+          - "Keep reviewing the not-yet-understood report so the logging baseline keeps being expanded and refined"
+          - "Stop reviewing the not-yet-understood report once filtering is automated"
+          - "Delete filtered entries from the original logs to keep them small"
         answers: [0, 1]
-        explanation: "Filtering only restricts which entries are analysed and does not alter the original logs. Both reports should be reviewed regularly so the baseline keeps growing."
+        explanation: "Both reports should be reviewed regularly, the first at higher priority, and skipping the second means the baseline might not be expanded sufficiently. Filtering only restricts which entries are analysed and does not alter the original logs."
         source: "nist-sp800-92#54"
   # ---------------------------------------------------------------- IDS / IPS
   - id: mon-ids
@@ -1173,15 +1193,15 @@ concepts:
       - id: mon-so-pcap-app
         kind: application
         format: multi
-        prompt: "Which two statements describe Suricata PCAP rather than Stenographer PCAP? (Choose two.)"
+        prompt: "An analyst sees a suspicious event in Hunt and wants the packets for that session. Which two statements are true about getting them? (Choose two.)"
         choices:
-          - "Writes standard PCAP files that any standard libpcap tool can open"
-          - "Can optionally compress PCAP using lz4 compression"
-          - "Indexes PCAP, which allows instant retrieval of PCAP sessions from disk"
-          - "Stores the PCAP in a special format"
+          - "The most common way in is to pivot from the event using the PCAP action"
+          - "The full pcap can be downloaded and opened with NetworkMiner, Wireshark, or any other standard libpcap tool"
+          - "The packets can only be viewed inside the PCAP interface and never downloaded"
+          - "PCAP is reachable only from the Detections interface"
         answers: [0, 1]
-        explanation: "Suricata writes standard PCAP and offers lz4 compression. Stenographer indexes PCAP and stores it in a special format."
-        source: "securityonion-docs#Suricata / Differences between Suricata and Stenographer for PCAP"
+        explanation: "The PCAP interface is usually reached by pivoting from an event in Alerts, Dashboards or Hunt, and the full pcap can be downloaded for NetworkMiner, Wireshark or another libpcap tool. It is not limited to one interface or to in-browser viewing."
+        source: "securityonion-docs#PCAP / Overview"
   - id: mon-so-zeek-logs
     title: "Zeek logs"
     source: "securityonion-docs#Zeek / conn.log"
@@ -1253,23 +1273,23 @@ concepts:
       - id: mon-so-alerts-match
         kind: application
         format: match
-        prompt: "Match each Alerts context menu option to what it does."
+        prompt: "You are working a noisy Alerts page. Match each goal to the context menu option that achieves it."
         tiles:
-          - "Adds the selected field:value pair to the existing search with an AND"
-          - "Adds the selected field:value pair to the existing search with an AND NOT"
-          - "Starts a new search for the selected value in any field, removing existing filters"
-          - "Drills down into a group of alerts to show each individual alert"
-          - "Searches Google for the selected value"
+          - "Include"
+          - "Exclude"
+          - "Only"
+          - "Drilldown"
+          - "Google"
         targets:
-          - label: "Include"
-            answer: 0
-          - label: "Exclude"
+          - label: "Hide every alert from the known scanner 10.10.9.9 (add its source.ip with an AND NOT)"
             answer: 1
-          - label: "Only"
+          - label: "Keep the current search but show only results for destination.ip 198.51.100.77"
+            answer: 0
+          - label: "Drop all existing filters and start a new search for this value in any field"
             answer: 2
-          - label: "Drilldown"
+          - label: "Expand a grouped row to see each individual alert"
             answer: 3
-        explanation: "These are the context menu options as described in the Alerts documentation. The Google option is in the Actions sub-menu and has no target here."
+        explanation: "Exclude adds the field:value pair with AND NOT, Include adds it with AND, Only starts a new search in any field and removes existing filters, and Drilldown shows each individual alert in a group. Google is in the Actions sub-menu and has no target here."
         source: "securityonion-docs#Alerts / Context Menu"
 
   - id: mon-so-pipeline
@@ -1279,10 +1299,10 @@ concepts:
       - id: mon-so-pipeline-def
         kind: definition
         format: mcq
-        prompt: "In Security Onion, which component collects the Zeek logs stored in /nsm/zeek/logs?"
-        choices: ["Elastic Agent", "Elasticsearch", "Strelka", "Stenographer"]
+        prompt: "On a sensor, analyst Ravi wants to read raw Zeek logs in /nsm/zeek/logs from the command line and filter their fields. Zeek is configured to output JSON. Which tool does the Security Onion documentation name for parsing them?"
+        choices: ["jq", "Stenographer", "Strelka", "Kibana"]
         answer: 0
-        explanation: "Zeek logs are collected by Elastic Agent, then parsed by and stored in Elasticsearch. Strelka analyzes extracted files and Stenographer writes packet capture."
+        explanation: "Zeek logs are output in JSON format, and if you need to parse them from the command line you can use jq. Kibana is a web viewer, Strelka analyzes extracted files and Stenographer writes packet capture."
       - id: mon-so-pipeline-sit
         kind: situational
         format: mcq
@@ -1326,16 +1346,15 @@ concepts:
         source: "securityonion-docs#Suricata / EXTERNAL_NET"
       - id: mon-so-home-net-app
         kind: application
-        format: dropdown
-        templateStyle: text
-        prompt: "Complete the Security Onion defaults."
-        template: "The default value of HOME_NET is {{0}}. In Suricata, EXTERNAL_NET is set to {{1}} by default."
-        blanks:
-          - options: ["RFC1918 private address space", "the sensor's management network only", "the Internet"]
-            answer: 0
-          - options: ["any", "only addresses outside HOME_NET", "none"]
-            answer: 0
-        explanation: "HOME_NET defaults to RFC1918 private space (10.0.0.0/8, 192.168.0.0/16, 172.16.0.0/12), and EXTERNAL_NET defaults to any so that lateral movement can be detected."
+        format: multi
+        prompt: "A sensor uses the default Security Onion configuration. Which two of these addresses seen in an alert fall inside HOME_NET? (Choose two.)"
+        choices:
+          - "10.20.4.9"
+          - "172.20.1.5"
+          - "172.32.0.8"
+          - "192.0.2.44"
+        answers: [0, 1]
+        explanation: "HOME_NET defaults to RFC1918 private space: 10.0.0.0/8, 192.168.0.0/16 and 172.16.0.0/12. 172.20.1.5 is inside 172.16.0.0/12, but 172.32.0.8 is just outside it and 192.0.2.44 is a documentation (public) address."
 
   # ---------------------------------------------------------------- IOCs
   - id: mon-ioc
@@ -1475,3 +1494,433 @@ concepts:
           - "Shared"
           - "Deployed"
         explanation: "RFC 9424 describes a lifecycle in which indicators are discovered, assessed, shared and deployed."
+
+  # ---------------------------------------------------------------- Investigation practice
+  - id: mon-inv-alert-triage
+    title: "Triage an alert queue: real incident or noise"
+    source: "securityonion-intro#Introduction / Overview"
+    variants:
+      - id: mon-inv-alert-triage-sit
+        kind: situational
+        format: mcq
+        prompt: "The Suricata alert queue at Contoso looks like this. The security team's scheduled vulnerability scanner is 10.10.9.9, and 10.10.0.0/16 is internal. Which alert is the strongest sign of a real incident to escalate?"
+        code:
+          lang: text
+          text: |-
+            08:14:02 [**] ET SCAN Potential SSH Scan [**] {TCP} 203.0.113.50:41122 -> 10.10.1.5:22
+            08:14:02 [**] ET SCAN Potential SSH Scan [**] {TCP} 203.0.113.50:41130 -> 10.10.1.6:22
+            08:20:45 [**] ET SCAN Nmap Scripting Engine User-Agent [**] {TCP} 10.10.9.9:44310 -> 10.10.1.20:80
+            08:31:12 [**] ET CNC Known Command and Control Server Traffic [**] {TCP} 10.10.7.15:50822 -> 198.51.100.77:443
+            08:44:09 [**] ET POLICY Outdated TLS Version Observed [**] {TCP} 10.10.4.8:49211 -> 192.0.2.80:443
+        choices:
+          - "The 08:31 alert: internal host 10.10.7.15 is talking to a known command-and-control server"
+          - "The 08:14 alerts: 203.0.113.50 is scanning SSH on two servers from the Internet"
+          - "The 08:20 alert: an Nmap scan is hitting 10.10.1.20"
+          - "The 08:44 alert: a host is using an outdated TLS version"
+        answer: 0
+        explanation: "An internal host reaching command-and-control infrastructure suggests an adversary is already inside and establishing C2. The Internet SSH scan is an attempt, the Nmap alert is the team's own scheduled scanner (a benign false positive), and the TLS alert is policy noise."
+      - id: mon-inv-alert-triage-app
+        kind: application
+        format: mcq
+        prompt: "The Alerts page is grouped and sorted by Count. Which row should the analyst look at first?"
+        code:
+          lang: text
+          text: |-
+            Count  rule.name                                       source.ip      destination.ip
+            2914   ET SCAN Potential SSH Scan                      203.0.113.50   10.10.1.5
+            401    ET INFO Package Manager Update Check            10.10.4.8      192.0.2.80
+            1      ET POLICY Possible SMB Admin Share Access       10.10.7.15     10.10.1.20
+        choices:
+          - "The Count 1 row: one internal host reaching an admin share on another internal server, which can be lateral movement"
+          - "The Count 2914 row, because the highest count is always the most serious"
+          - "The Count 401 row, because it is the second most frequent"
+        answer: 0
+        explanation: "East/west traffic between internal hosts is monitored to detect lateral movement, and a rare internal-to-internal alert matters more than a high-volume Internet scan or an update check. A big Count shows volume, not severity."
+      - id: mon-inv-alert-triage-app-2
+        kind: application
+        format: typed
+        prompt: "With the default HOME_NET, which IP address in this alert is the defended host that must be checked for compromise? Type the address."
+        code:
+          lang: text
+          text: |-
+            09:02:51 [**] ET CNC Known Command and Control Server Response [**] {TCP} 198.51.100.77:443 -> 10.10.2.31:50822
+        answers: ["10.10.2.31"]
+        explanation: "HOME_NET defaults to RFC1918 private space, so 10.10.2.31 is the monitored and defended host. The source address in this line is the remote server answering it, not the victim."
+        source: "securityonion-docs#Suricata / HOME_NET"
+
+  - id: mon-inv-guess-spray
+    title: "Password guessing versus password spraying"
+    source: "mitre-brute-force#T1110.003 Password Spraying / Overview"
+    variants:
+      - id: mon-inv-guess-spray-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst pulls this excerpt from the auth log of an Internet-facing SSH server. Which technique does it best match?"
+        code:
+          lang: text
+          text: |-
+            Dec  4 02:11:03 srv1 sshd[2201]: Failed password for invalid user admin from 198.51.100.23 port 40112 ssh2
+            Dec  4 02:11:09 srv1 sshd[2205]: Failed password for alice from 198.51.100.23 port 40118 ssh2
+            Dec  4 02:11:15 srv1 sshd[2209]: Failed password for bob from 198.51.100.23 port 40124 ssh2
+            Dec  4 02:11:21 srv1 sshd[2213]: Failed password for carol from 198.51.100.23 port 40130 ssh2
+            Dec  4 02:11:27 srv1 sshd[2217]: Failed password for dave from 198.51.100.23 port 40136 ssh2
+            Dec  4 02:11:33 srv1 sshd[2221]: Failed password for erin from 198.51.100.23 port 40142 ssh2
+            Dec  4 02:11:39 srv1 sshd[2225]: Failed password for svc-backup from 198.51.100.23 port 40148 ssh2
+        choices:
+          - "Password spraying: a password or small list tried against many different accounts"
+          - "Password guessing: many passwords tried against a single account"
+          - "Password cracking: hashes attacked offline"
+          - "Impossible travel: one user logging in from two distant places"
+        answer: 0
+        explanation: "One source tries seven different accounts once each, which is the spraying shape that avoids the lockouts that guessing many passwords against one account would cause. Cracking happens offline, so it would leave no SSH failures."
+      - id: mon-inv-guess-spray-app
+        kind: application
+        format: multi
+        prompt: "Read this excerpt. Which two conclusions are supported? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            Dec  4 03:40:01 srv1 sshd[3301]: Failed password for root from 203.0.113.88 port 52010 ssh2
+            Dec  4 03:40:04 srv1 sshd[3303]: Failed password for root from 203.0.113.88 port 52012 ssh2
+            Dec  4 03:40:07 srv1 sshd[3305]: Failed password for root from 203.0.113.88 port 52016 ssh2
+            Dec  4 03:40:10 srv1 sshd[3307]: Failed password for root from 203.0.113.88 port 52020 ssh2
+            Dec  4 03:40:13 srv1 sshd[3309]: Failed password for root from 203.0.113.88 port 52024 ssh2
+            Dec  4 03:40:16 srv1 sshd[3311]: Accepted password for root from 203.0.113.88 port 52030 ssh2
+        choices:
+          - "Every failure targets one account from one source address, which fits password guessing"
+          - "A success from the same address right after the failures means the guess may have worked, so the root credential should be treated as exposed"
+          - "Many accounts were tried, so this is password spraying"
+          - "Because the last line says Accepted, the earlier failures were typos and can be ignored"
+        answers: [0, 1]
+        explanation: "Repeated failed SSH logins against the same account followed by a possible success from the same remote host is the password guessing detection pattern. The excerpt has one account, so it is not spraying, and a success after a burst of failures is the worst case, not a reason to ignore it."
+        source: "mitre-brute-force#T1110.001 Password Guessing / Detection Strategy"
+      - id: mon-inv-guess-spray-app-2
+        kind: application
+        format: mcq
+        prompt: "A SOC confirms a password spray from 198.51.100.23 against seven accounts on an Internet-facing server. No account was locked out and no login succeeded. Which next step matches the ATT&CK mitigations?"
+        choices:
+          - "Require multi-factor authentication on externally facing services"
+          - "Lock every account after a single failed login"
+          - "Treat it as noise because each account saw only one failure"
+          - "Do nothing until an account is locked out"
+        answer: 0
+        explanation: "ATT&CK recommends multi-factor authentication, especially on externally facing services. A lockout policy is also recommended, but one that is too strict can create a denial of service condition with every account locked out."
+        source: "mitre-brute-force#T1110.003 Password Spraying / Mitigations"
+
+  - id: mon-inv-last-logins
+    title: "Reading login history with last"
+    source: "man-last#DESCRIPTION top"
+    variants:
+      - id: mon-inv-last-logins-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst runs last -i -n 5 on a Linux server. The deploy account should only ever be used from the build server at 10.10.8.20. Which entry needs investigation?"
+        code:
+          lang: text
+          text: |-
+            $ last -i -n 5
+            deploy   pts/1        203.0.113.45   Fri Dec  4 03:12 - 03:19  (00:07)
+            alice    pts/0        10.10.5.14     Thu Dec  3 16:40 - 17:55  (01:15)
+            deploy   pts/1        10.10.8.20     Thu Dec  3 12:01 - 12:03  (00:02)
+            bob      pts/2        10.10.5.22     Thu Dec  3 09:05 - 16:30  (07:25)
+            reboot   system boot  0.0.0.0        Wed Dec  2 02:00   still running
+        choices:
+          - "The deploy login from 203.0.113.45 at 03:12"
+          - "The deploy login from 10.10.8.20 at 12:01"
+          - "The alice login from 10.10.5.14"
+          - "The reboot record, because reboot is a user who logged in"
+        answer: 0
+        explanation: "last reads wtmp, which records logins and logouts, and prints the most recent first. With -i it prints addresses, so the deploy session from an address other than the build server stands out. The reboot line is the special user reboot, which records system restarts."
+      - id: mon-inv-last-logins-app
+        kind: application
+        format: dropdown
+        templateStyle: code
+        prompt: "The current wtmp was rotated yesterday. Complete the command to show 20 records from the archived file /var/log/wtmp.1, printing IP addresses instead of hostnames."
+        template: "last {{0}} 20 {{1}} -f /var/log/wtmp.1"
+        blanks:
+          - options: ["-n", "-x", "-s"]
+            answer: 0
+          - options: ["-i", "-w", "-y"]
+            answer: 0
+        explanation: "-n limits the number of lines, -i prints the IP address instead of the hostname, and -f reads a file other than the system wtmp. -x adds run level and shutdown records, -w widens fields, -y prints the year, and -s prints seconds."
+        source: "man-last#OPTIONS top"
+      - id: mon-inv-last-logins-app-2
+        kind: application
+        format: typed
+        prompt: "A server restarted overnight and you want a record of its reboot times. Type the last command that prints them, using the special user the manual names for this."
+        answers: ["last reboot"]
+        explanation: "The special users reboot and shutdown log in when the system reboots or shuts down, so last reboot produces a record of reboot times."
+
+  - id: mon-inv-ioc-match
+    title: "Matching indicators of compromise against logs"
+    source: "wiki-ioc#Uses"
+    variants:
+      - id: mon-inv-ioc-match-sit
+        kind: situational
+        format: mcq
+        prompt: "A threat report published today lists a malware attachment hash. The SOC at Fabrikam checks it against last month's mail gateway log and finds this line. What does it mean?"
+        code:
+          lang: text
+          text: |-
+            IOC feed (shared 2026-12-03)
+              md5  b1946ac92492d2347c6235b4d2611184
+
+            Mail gateway log, 2026-11-05
+              14:22:10 DELIVERED to=lena@example.com from=billing@example.net
+                       attach=invoice_Q3.pdf md5=b1946ac92492d2347c6235b4d2611184
+        choices:
+          - "A past delivery of known malware: investigate lena's host and whether the file was opened"
+          - "A false positive, because the file name invoice_Q3.pdf looks harmless"
+          - "No action, because the message was delivered a month ago"
+          - "A baseline entry, because mail gateways deliver attachments daily"
+        answer: 0
+        explanation: "Checking newly acquired indicators against historical data, such as the hashes of email attachments, uncovers past compromises. A hash is exact, so the harmless file name does not matter."
+      - id: mon-inv-ioc-match-app
+        kind: application
+        format: multi
+        prompt: "Which two log lines match the indicators in this feed? (Choose two.)"
+        code:
+          lang: text
+          text: |-
+            IOC feed
+              domain  cdn-update.example.net
+              ip      198.51.100.77
+              md5     b1946ac92492d2347c6235b4d2611184
+        choices:
+          - "dns.log   10.10.3.17  query cdn-update.example.net  type A"
+          - "dns.log   10.10.3.18  query cdn-updates.example.net  type A"
+          - "conn.log  10.10.3.19 -> 198.51.100.78:443  established"
+          - "conn.log  10.10.3.20 -> 198.51.100.77:443  established"
+          - "files     10.10.3.21  md5=b1946ac92492d2347c6235b4d2611185"
+        answers: [0, 3]
+        explanation: "Indicators match exactly: the domain query and the connection to the listed IP are hits. The other lines differ by one character in the domain, the IP address and the hash, so they are not matches."
+      - id: mon-inv-ioc-match-app-2
+        kind: application
+        format: mcq
+        prompt: "A conn.log line matches one IP indicator, which the feed notes belongs to a shared cloud hosting provider. What is the best next step?"
+        code:
+          lang: text
+          text: |-
+            IOC feed
+              ip  198.51.100.77   (cloud hosting provider range)
+
+            conn.log  2026-12-04T10:41:07Z  10.10.3.17 -> 198.51.100.77:443  duration 0.4s  bytes 1.2KB
+        choices:
+          - "Treat it as a weak indicator and look for corroborating evidence, such as DNS or HTTP logs and other indicators from 10.10.3.17"
+          - "Declare a confirmed breach of 10.10.3.17 and wipe the host"
+          - "Ignore it, because any IP indicator is useless"
+          - "Block the whole hosting provider range on the firewall"
+        answer: 0
+        explanation: "An IP address assigned by a cloud-hosting provider is a weaker indicator, and combining several low-specificity indicators raises confidence. The hit still deserves follow-up, so it is neither proof of compromise nor something to ignore."
+        source: "wiki-ioc#Limitations"
+
+  - id: mon-inv-correlate-ip
+    title: "Correlating firewall, web and auth entries"
+    source: "nist-sp800-92#54"
+    variants:
+      - id: mon-inv-correlate-ip-sit
+        kind: situational
+        format: mcq
+        prompt: "Admin logins to web01 normally come only from the VPN range 10.10.0.0/16. The SIEM shows these three entries from three logs. What do they support?"
+        code:
+          lang: text
+          text: |-
+            fw    2026-12-04 14:01:58 UTC  ALLOW tcp 198.51.100.23:50412 -> 203.0.113.10:443
+            web   198.51.100.23 [04/Dec/2026:14:02:09 +0000] "POST /admin/login.php HTTP/1.1" 302 -
+            auth  Dec  4 14:02:30 web01 sshd[4121]: Accepted password for admin from 198.51.100.23 port 50977 ssh2
+        choices:
+          - "One external address reached the admin login and then logged in over SSH within about 30 seconds, so the admin account is likely compromised"
+          - "Three unrelated events, because they come from three different logs"
+          - "A false positive, because the firewall allowed the traffic"
+          - "Normal administration, because the SSH login was accepted"
+        answer: 0
+        explanation: "Correlating entries from several logs on the shared source IP and time gives context that validates each entry and stronger assurance of a successful attack than any one log. The accepted login from outside the VPN range is the worst outcome, not normal activity."
+      - id: mon-inv-correlate-ip-app
+        kind: application
+        format: order
+        prompt: "The three logs use different clocks. The firewall logs UTC, the web server logs its local offset of -0500, and the auth log's host is set to UTC. Order the entries by when they really happened, earliest first."
+        code:
+          lang: text
+          text: |-
+            fw    2026-12-04 14:01:58 UTC   ALLOW 198.51.100.23 -> 203.0.113.10:443
+            web   [04/Dec/2026:09:02:09 -0500]  198.51.100.23 "POST /admin/login.php" 302
+            auth  Dec  4 14:02:30 web01 sshd: Accepted password for admin from 198.51.100.23
+        items:
+          - "Firewall ALLOW at 14:01:58 UTC"
+          - "Web POST /admin/login.php at 09:02:09 -0500 (14:02:09 UTC)"
+          - "sshd Accepted password at 14:02:30 UTC"
+        explanation: "Convert every time to one zone before correlating. The web line reads 09:02 on its face but is 14:02:09 UTC, so the order is firewall, web login, SSH login."
+        source: "nist-sp800-92#30"
+      - id: mon-inv-correlate-ip-app-2
+        kind: application
+        format: typed
+        prompt: "Which source IP address appears in all three logs (firewall, web and auth)? Type the address."
+        code:
+          lang: text
+          text: |-
+            fw    14:01:58 DENY  tcp 192.0.2.77:40001 -> 203.0.113.10:22
+            fw    14:02:01 ALLOW tcp 198.51.100.23:50412 -> 203.0.113.10:443
+            web   14:02:09 198.51.100.23 "POST /admin/login.php" 302
+            web   14:02:15 192.0.2.77 "GET /index.html" 200
+            auth  14:02:30 sshd: Accepted password for admin from 198.51.100.23
+        answers: ["198.51.100.23"]
+        explanation: "Rule-based correlation matches entries on logged values such as timestamps and IP addresses. 192.0.2.77 appears in only two logs and never in the auth log."
+        source: "nist-sp800-92#31"
+
+  - id: mon-inv-so-tools
+    title: "Choosing the Security Onion tool for the task"
+    source: "securityonion-intro#Introduction / Security Onion Console (SOC)"
+    variants:
+      - id: mon-inv-so-tools-sit
+        kind: situational
+        format: mcq
+        prompt: "While reading a PCAP transcript, an analyst finds an encoded value in a POST. Which Security Onion tool should she send it to in order to decode it?"
+        code:
+          lang: text
+          text: |-
+            POST /gate.php HTTP/1.1
+            Host: files.example.net
+            Content-Type: application/x-www-form-urlencoded
+
+            cmd=ZWNobyBoZWxsbw==
+        choices: ["CyberChef", "Detections", "Cases", "Dashboards"]
+        answer: 0
+        explanation: "CyberChef decodes, decompresses and analyzes artifacts, and Alerts, Dashboards, Hunt and PCAP can all send data to it. Detections tunes rules, Cases tracks investigations, and Dashboards gives overviews."
+        source: "securityonion-intro#Introduction / CyberChef"
+      - id: mon-inv-so-tools-app
+        kind: application
+        format: match
+        prompt: "Match each task to the Security Onion Console interface for it."
+        tiles:
+          - "Alerts"
+          - "PCAP"
+          - "Detections"
+          - "Cases"
+          - "Dashboards"
+        targets:
+          - label: "See all of the NIDS alerts from Suricata"
+            answer: 0
+          - label: "Retrieve the full packet capture for one stream"
+            answer: 1
+          - label: "Tune the NIDS rule that keeps firing on benign traffic"
+            answer: 2
+          - label: "Let other analysts collaborate until the investigation is closed"
+            answer: 3
+        explanation: "Alerts lists the Suricata NIDS alerts, PCAP retrieves full packet capture, Detections tunes NIDS, Sigma and YARA rules, and Cases is the case management interface. Dashboards gives an overview of alerts and metadata logs and is not a target here."
+      - id: mon-inv-so-tools-app-2
+        kind: application
+        format: mcq
+        prompt: "This alert looks interesting. Before looking at any packets, you want additional logs about the source and destination addresses. Where do you pivot?"
+        code:
+          lang: text
+          text: |-
+            rule.name:       ET POLICY Suspicious HTTP POST to Rare Host
+            source.ip:       10.10.4.8
+            destination.ip:  203.0.113.60
+        choices: ["Hunt", "PCAP", "Detections", "Cases"]
+        answer: 0
+        explanation: "The workflow pivots to Hunt to expand the search for additional logs relating to the source and destination IP addresses. PCAP then shows the full packet capture for the entire stream, Detections tunes rules and Cases records the investigation."
+        source: "securityonion-intro#Introduction / Workflow"
+
+  - id: mon-inv-so-workflow
+    title: "The Security Onion alert triage workflow"
+    source: "securityonion-intro#Introduction / Workflow"
+    variants:
+      - id: mon-inv-so-workflow-app
+        kind: application
+        format: order
+        prompt: "Put the potential workflow from the Security Onion introduction in order."
+        items:
+          - "Review the unacknowledged alerts on the Alerts page"
+          - "Use Detections to tune rules and raise the signal-to-noise ratio"
+          - "Pivot to Hunt for logs relating to the source and destination IP addresses"
+          - "Pivot to PCAP to review the full packet capture for the stream"
+          - "Send the payload to CyberChef for decoding"
+          - "Escalate alerts and logs to Cases and document the observables"
+          - "Return to Cases, document the entire investigation and close the case"
+        explanation: "The documented workflow starts in Alerts, tunes noise with Detections, widens with Hunt, drills into the stream with PCAP, decodes with CyberChef, escalates to Cases and finally closes the case."
+      - id: mon-inv-so-workflow-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst has reviewed the unacknowledged alerts. One benign rule is burying the real alerts. According to the documented workflow, what is the next step?"
+        code:
+          lang: text
+          text: |-
+            Count  rule.name
+            3812   ET INFO Package Manager Update Check
+            17     ET SCAN Potential SSH Scan
+            1      ET CNC Known Command and Control Server Traffic
+        choices:
+          - "Use Detections to tune the rules and increase the signal-to-noise ratio"
+          - "Escalate all 3812 alerts to Cases"
+          - "Pivot to PCAP for each of the 3812 alerts"
+          - "Send the alerts to CyberChef for decoding"
+        answer: 0
+        explanation: "After reviewing alerts, the workflow uses Detections to tune rules so that real alerts stand out. Escalating, PCAP and CyberChef come later and only for items worth investigating."
+      - id: mon-inv-so-workflow-app-2
+        kind: application
+        format: dropdown
+        templateStyle: text
+        prompt: "You found a suspicious stream while hunting. Complete the next steps in the documented workflow."
+        template: "Pivot to {{0}} to review the full packet capture for the entire stream. If the payload looks encoded, send it to {{1}}. Then {{2}} and document any observables."
+        blanks:
+          - options: ["PCAP", "Detections", "Dashboards"]
+            answer: 0
+          - options: ["CyberChef", "Strelka", "Zeek"]
+            answer: 0
+          - options: ["escalate the alerts and logs to Cases", "acknowledge the alerts and close them", "tune the rule that fired"]
+            answer: 0
+        explanation: "The workflow goes from Hunt to PCAP for the entire stream, then to CyberChef for decoding, then escalates alerts and logs to Cases and documents observables."
+
+  - id: mon-inv-so-platform
+    title: "What Security Onion is and what it can see"
+    source: "securityonion-intro#About / Security Onion"
+    variants:
+      - id: mon-inv-so-platform-def
+        kind: definition
+        format: mcq
+        prompt: "How does the Security Onion documentation describe Security Onion?"
+        choices:
+          - "A free and open platform built by defenders for defenders, including network visibility, host visibility, intrusion detection honeypots, log management, and case management"
+          - "A powerful network analysis framework that is much different from the typical IDS"
+          - "A free and open source, mature, fast and robust network threat detection engine"
+          - "Software that automates the intrusion detection process"
+        answer: 0
+        explanation: "Security Onion is the whole platform. The other choices describe Zeek, Suricata and an IDS, which are parts of it or related terms."
+      - id: mon-inv-so-platform-sit
+        kind: situational
+        format: mcq
+        prompt: "Review the coverage notes for the Contoso branch office. Analysts see that workstation traffic is TLS-encrypted but cannot tell what runs on the machines. Which Security Onion capability fills that blind spot?"
+        code:
+          lang: text
+          text: |-
+            Coverage review, branch office
+              Internet edge   Suricata NIDS alerts, Zeek metadata, full packet capture
+              Workstations    TLS-encrypted web traffic only, no host data
+              Core firewall   cannot run agents
+        choices:
+          - "Endpoint telemetry from the Elastic Agent"
+          - "More Suricata signatures"
+          - "Full packet capture of the workstation segment"
+          - "An intrusion detection honeypot node"
+        answer: 0
+        explanation: "As more traffic becomes encrypted, endpoint telemetry fills the blind spot, and the Elastic Agent provides endpoint data collection. Signatures and packet capture cannot read the encrypted content."
+        source: "securityonion-intro#Introduction / Overview"
+      - id: mon-inv-so-platform-app
+        kind: application
+        format: match
+        prompt: "Match each host visibility need to the Security Onion feature that meets it."
+        tiles:
+          - "Standard Syslog"
+          - "Elastic Agent"
+          - "Elastic Fleet"
+          - "Strelka"
+        targets:
+          - label: "Collect logs from a firewall or router that cannot have an agent installed"
+            answer: 0
+          - label: "Collect endpoint data and run live queries with osquery"
+            answer: 1
+          - label: "Manage the endpoint agents centrally"
+            answer: 2
+        explanation: "For devices that do not support agents, Security Onion can consume standard Syslog. The Elastic Agent provides data collection and live queries via osquery, with central management using Elastic Fleet. Strelka analyzes extracted files, which is not host visibility."
+        source: "securityonion-intro#Introduction / Host Visibility"

@@ -2,7 +2,7 @@
 
 - Source: https://man7.org/linux/man-pages/man1/strings.1.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated
+- Licence or terms: GNU binutils documentation, GNU Free Documentation License 1.3
 
 
 ## Overview

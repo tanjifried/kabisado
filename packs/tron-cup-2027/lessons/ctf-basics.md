@@ -1,6 +1,6 @@
 ---
 title: "CTF Basics: Encoding, Hashing, Crypto, Stego, Web and Enumeration"
-summary: "Level: Advanced. Base64, Base32 and hex encoding; hash functions and how to tell them apart by digest size; CyberChef Magic and flow control; Caesar cipher and basic cryptography terms; steganography; SQL injection and cross-site scripting fundamentals; enumeration habits from OverTheWire Bandit."
+summary: "Level: Advanced. Base64, Base32 and hex encoding; hash functions and how to tell them apart by digest size; CyberChef Magic and flow control; Caesar cipher and basic cryptography terms; steganography; SQL injection and cross-site scripting fundamentals; enumeration habits from OverTheWire Bandit; investigation practice on logs, digests, shifted notes, images and unknown files."
 ---
 
 CTF challenges often wrap a small piece of data in several layers: an encoding, a cipher, a hidden carrier, or a web flaw. This lesson gives you the vocabulary to name each layer and the habits to peel it back. Everything here is framed for the defender, who needs to recognise these techniques in traffic, files and web applications.
@@ -140,10 +140,68 @@ DOM-based XSS arises when client-side JavaScript processes data from an untruste
 
 Bandit is aimed at absolute beginners and teaches the basics needed for other wargames. It is organised in levels; each Level page explains how to start that level from the previous one. [[src:overthewire-bandit#index / Note for beginners]]
 
-**Read the Level Goal first.** The goal says where the target data lives, for example in a file called readme in the home directory, or in the only human-readable file in a directory. [[src:overthewire-bandit#bandit1 / Level Goal]] [[src:overthewire-bandit#bandit5 / Level Goal]]
-
-**Know your tools.** Each level page lists commands you may need. The first levels list ls, cd, cat, file, du and find. [[src:overthewire-bandit#bandit1 / Commands you may need to solve this level]] The ROT13 level lists grep, sort, uniq, strings, base64, tr, tar, gzip, bzip2 and xxd. [[src:overthewire-bandit#bandit12 / Commands you may need to solve this level]]
+**Read the Level Goal first.** The goal says where the target data lives, for example in a file called readme in the home directory, or in the only human-readable file in a directory. It also gives connection details: whenever you find a password for a level, use SSH (on port 2220) to log into that level. [[src:overthewire-bandit#bandit1 / Level Goal]] [[src:overthewire-bandit#bandit5 / Level Goal]]
 
 **Use the manual.** When unsure, first try `man <command>` (for example `man ls`; press q to quit). If there is no man page, the command may be a shell built-in, so use `help <X>`, for example `help cd`. [[src:overthewire-bandit#index / Note for beginners]]
 
 **Keep notes.** Tip: create a file for notes and passwords on your local machine. Level passwords are not saved automatically, and if you do not save them yourself you must start over from bandit0. Notes on how you solved each challenge are recommended. [[src:overthewire-bandit#bandit1 / Commands you may need to solve this level]]
+
+## Investigation practice
+
+These are the facts you need when the competition hands you an artifact instead of a definition.
+
+### Base64, Base32 and hex in the wild
+
+Base64 text uses upper- and lowercase letters, digits, "+" and "/", and ends with no "=", one "=" or two "=" because only those padding cases can arise. Every 3 bytes (24 bits) become 4 characters, so a Base64 value with no padding is a multiple of 4 characters long. A decoder needs no key: encoding only changes the representation. [[src:rfc4648#4 Base 64 Encoding]]
+
+Base32 uses uppercase letters and the digits 2 to 7, 5 bits per character, with eight characters for every 5 bytes. It is designed to be case insensitive. Padding is six "=" after a final 8-bit group, four "=" after 16 bits, three "=" after 24 bits and one "=" after 32 bits, so a value with six "=" cannot be Base64. [[src:rfc4648#6 Base 32 Encoding]]
+
+Hex (base16) uses only 0 to 9 and A to F, two characters per byte, and no padding. Decode pairs of characters into bytes and read them as ASCII text. [[src:rfc4648#8 Base 16 Encoding]]
+
+The RFC's test vectors encode the same input three ways, which shows what each alphabet looks like side by side: for "fooba" they are Base64 `Zm9vYmE=`, Base32 `MZXW6YTB` and hex `666F6F6261`. [[src:rfc4648#10 Test Vectors]]
+
+CyberChef: Fork splits the input on a delimiter (a newline in the wiki's example) and runs every later operation on each branch, such as From Base64 on each line. The output is joined on the merge delimiter, a space in the example, so lines that decode to "ping" and "10.0.0.5" read as `ping 10.0.0.5`. Merge reverts the fork. [[src:cyberchef-wiki#flow-control / Explanation]]
+
+When you do not know the encoding, Magic runs in the background whenever the Output changes. If it finds helpful operations a magic icon appears in the Output pane; hovering shows the likely operations and a snippet of what they produce, and clicking appends them to your recipe. [[src:cyberchef-wiki#magic / Automated background magic]]
+
+### Checking a downloaded file
+
+Comparing digests calculated before and after transmission shows whether a file changed, and a small change in the input drastically changes the digest. A published digest builds a chain of trust only if it is posted on a trusted site, usually the originating site, authenticated by HTTPS. A digest sitting on the same plain http page as the file does not establish that chain. [[src:wiki-hash-functions#Verifying the integrity of messages and files]]
+
+Read digest sizes as MD5 128 bits (16 bytes) and SHA-1 160 bits (20 bytes). The SHA-2 sizes are SHA-224 28 bytes, SHA-256 32 bytes, SHA-384 48 bytes and SHA-512 64 bytes. [[src:wiki-hash-functions#SHA-2]]
+
+### Caesar notes and ROT13
+
+With letters numbered A = 0 to Z = 25, decryption with key n is Dn(x) = (x - n) mod 26, so a ciphertext letter near the start of the alphabet wraps around to the end (with n = 3, B decrypts to Y). The shift is the key. [[src:wiki-cryptography-basics#caesar / Example]]
+
+ROT13 is a Caesar shift of thirteen, so A maps to N and N maps to A. A shell command such as `tr 'A-Za-z' 'N-ZA-Mn-za-m'` that maps each letter 13 places along is applying ROT13. The Bandit ROT13 level lists tr among its commands. [[src:wiki-cryptography-basics#caesar / Overview]] [[src:overthewire-bandit#bandit12 / Commands you may need to solve this level]]
+
+When the key is unknown, try every shift (there are only 25 in English) and keep the candidate plaintext that makes sense in the plaintext language. [[src:wiki-cryptography-basics#caesar / Breaking the cipher]]
+
+### SQL injection in logs
+
+A request such as `category=Gifts'+OR+1=1--` makes the WHERE condition always true, and `--` comments out the rest of the query, so every product is returned. Expect a much larger response than for a normal request. `Gifts'--` similarly removes a trailing condition such as `AND released = 1`. [[src:portswigger-sqli#Retrieving hidden data]]
+
+Before a UNION attack the attacker needs the column count. One method adds `' ORDER BY 1--`, `' ORDER BY 2--`, `' ORDER BY 3--` and so on until an error occurs. The other submits `' UNION SELECT NULL--`, `' UNION SELECT NULL,NULL--` and so on, where the right number of NULLs returns an extra row. NULL is used because it is convertible to every common data type, keeping the column types compatible. [[src:portswigger-sqli#union-attacks / Determining the number of columns required]]
+
+The root-cause defence is a parameterized query (prepared statement) whose query string is a hard-coded constant, not string concatenation of input. Untrusted data in table or column names or the ORDER BY clause needs another approach, such as whitelisting permitted values. [[src:portswigger-sqli#How to prevent SQL injection]]
+
+### Cross-site scripting in logs and responses
+
+Stored XSS arises when the application receives data from an untrusted source and includes it in its later HTTP responses in an unsafe way, for example comments on a blog post or nicknames in a chat room. In a log, one request submits the script and later requests from other users, with plain URLs, return pages containing it. [[src:portswigger-xss#Stored cross-site scripting]]
+
+The alert() function is long-standing practice for a proof of concept because it is short, harmless and hard to miss, so `alert(1)` inside a script tag or an `onerror` attribute in a request is a strong indicator. [[src:portswigger-xss#XSS proof of concept]]
+
+At the point where user-controllable data is output in HTTP responses, encode the output so it is not interpreted as active content. Content Security Policy is the last line of defense, used to reduce the severity of any XSS that still occurs. [[src:portswigger-xss#How to prevent XSS attacks]]
+
+### Triaging images for steganography
+
+The simplest way to find a modified file is to compare it with a known original: keep known clean copies of the images on a site and compare them with the current contents, and if the carrier is the same the differences comprise the payload. [[src:wiki-steganography#Countermeasures and detection]]
+
+With no original, look at the least significant bits of an uncompressed image. A steganography tool can leave an area of perfect randomization that stands out when the least significant bits are compared with the next-to-least significant bits. Detection is challenging and not an adequate defence on its own, so the only way of defeating the threat is to transform data so any hidden message is destroyed, a process called Content Threat Removal. [[src:wiki-steganography#Countermeasures and detection]]
+
+### Triaging unknown files
+
+When a goal asks for the only human-readable file in a directory, identify file types before printing anything. The type `file` prints usually contains the word text (only printing characters, probably safe to read on an ASCII terminal), executable (compiled program code) or data (anything else, usually binary or non-printable). [[src:man-file#DESCRIPTION top]] [[src:overthewire-bandit#bandit5 / Level Goal]]
+
+If a terminal is messed up, for example after printing a binary file, the bandit5 tip is to try the `reset` command. [[src:overthewire-bandit#bandit5 / Level Goal]]

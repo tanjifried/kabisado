@@ -1,6 +1,6 @@
 ---
 title: Incident Response
-summary: "Level: Intermediate. Events versus incidents, the incident response life cycle phases named in NIST SP 800-61 (Preparation, Detection & Analysis, Containment, Eradication & Recovery, Post-Incident Activity), containment, eradication, recovery, lessons learned, incident reports and reporting, and the six NIST CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover) with their Categories."
+summary: "Level: Intermediate. Events versus incidents, the incident response life cycle phases named in NIST SP 800-61 (Preparation, Detection & Analysis, Containment, Eradication & Recovery, Post-Incident Activity), containment, eradication, recovery, lessons learned, incident reports and reporting, and the six NIST CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover) with their Categories, and investigation practice: reading an incident timeline, eradication versus recovery actions, what an incident report contains, evidence preservation and chain of custody, lessons learned actions, and triage of an incident queue."
 ---
 
 ## Events and incidents
@@ -168,3 +168,62 @@ Categories: **Incident Management (RS.MA)**: responses to detected incidents are
 Assets and operations affected by a cybersecurity incident are restored. It supports the timely restoration of normal operations to reduce the effects of incidents and enable appropriate communication during recovery. [[src:nist-csf-2#9]]
 
 Categories: **Incident Recovery Plan Execution (RC.RP)**: restoration activities are performed to ensure operational availability of systems and services affected by incidents. **Incident Recovery Communication (RC.CO)**: restoration activities are coordinated with internal and external parties. [[src:nist-csf-2#27]] [[src:nist-csf-2#28]]
+
+## Investigation practice
+
+These are the facts to use when you are handed a timeline, a ticket queue, a host listing or a draft report and asked what happened and what to do next. Where a source is silent, this section says so.
+
+### Placing an action in the timeline
+
+Containment actions prevent the expansion of an incident: quarantining malware, transferring a compromised endpoint to an isolated remediation network, or halting an infected container. [[src:nist-sp800-61r3#40]]
+
+Redirecting an attacker to a sandbox to gather evidence delays containment and eradication and can be dangerous, because the attacker could escalate unauthorized access or compromise other systems. The team should first discuss it with the legal department. [[src:nist-sp800-61r3#40]]
+
+Before a restored host returns to production, check restoration assets (backups) for indicators of compromise, file corruption and other integrity issues, check restored assets for indicators of compromise, and remediate the root causes of the incident. A host restored from an unchecked backup before the root cause is fixed can be reinfected. [[src:nist-sp800-61r3#42]]
+
+### Eradication or recovery for a concrete action
+
+Eradication follows containment and eliminates persistence mechanisms and entry points: deleting malware, disabling breached user accounts, and identifying and mitigating all exploited vulnerabilities. A service that is enabled to start a hidden binary at boot and calls out to an external address is a persistence mechanism, so deleting it is eradication. [[src:nist-sp800-61r3#41]]
+
+Recovery operations include restoring systems from clean backups, rebuilding systems, replacing compromised files with clean versions, installing patches, changing passwords, and tightening security controls. So disabling a breached account is eradication, while changing passwords is a recovery operation. [[src:nist-sp800-61r3#41]]
+
+Eradication also means identifying all affected hosts and services in the organization so that all flaws and weaknesses can be remediated. Finding the persistence on the first host is not the end of the scoping. [[src:nist-sp800-61r3#41]]
+
+### What an incident report contains
+
+The sources give no single report template. What they do state, piece by piece:
+
+- An after-action report, prepared when recovery ends, documents the incident itself, the response and recovery actions taken, and lessons learned. [[src:nist-sp800-61r3#42]]
+- Analysis establishes the sequence of events that occurred during the incident and which assets and resources were involved in each, and looks for the underlying or systemic root causes. [[src:nist-sp800-61r3#36]]
+- While an incident is open, track a summary, related indicators of compromise, the status and expected time frame for each assigned action, and next steps. [[src:nist-sp800-61r3#35]]
+- SP 800-86 describes reporting as presenting the results of the analysis, which may include describing the actions performed, what other actions are needed, and recommended improvements to policies, guidelines, procedures and tools. [[src:nist-sp800-86#25]]
+
+The report depends on its reader and on what is known. When information is incomplete and an event has two or more plausible explanations, each should be given due consideration, using a methodical approach to prove or disprove each one. [[src:nist-sp800-86#30]]
+
+Law enforcement involvement requires highly detailed reports of all information gathered and may require copies of all evidentiary data. A system administrator might want network traffic and related statistics in great detail. Senior management might want a high-level overview, such as a simplified visual of how the attack occurred and what should be done to prevent similar incidents. Reporting also identifies actionable information, such as a backdoor that could be used for future attacks or a worm scheduled to start spreading at a certain time. [[src:nist-sp800-86#31]]
+
+### Evidence before containment and eradication
+
+Volatile OS data can be collected only from a live system that has not been rebooted or shut down since the event. Powering off the system or even disconnecting it from the network can eliminate the opportunity to collect it, so the analyst should decide as quickly as possible whether it should be preserved. [[src:nist-sp800-86#53]]
+
+When choosing which data sources to acquire first, weigh likely value, volatility, and the amount of effort required. In many cases, acquiring volatile data should be given priority over non-volatile data. [[src:nist-sp800-86#27]]
+
+The containment decision should be based on policy and the risk posed, mitigating risk while maintaining the integrity of potential evidence whenever possible. The organization should also consider how each containment strategy affects its ability to operate, because significant downtime can mean substantial losses and disruption should be minimized. [[src:nist-sp800-86#29]]
+
+### Chain of custody
+
+When evidence may be used in legal or internal disciplinary proceedings, follow a clearly defined chain of custody: keep a log of every person who had physical custody of the evidence, document the actions they performed and at what time, store the evidence in a secure location when it is not being used, make a copy and perform examination and analysis using only the copied evidence, and verify the integrity of the original and the copy. If it is unclear whether evidence needs to be preserved, by default it generally should be preserved. [[src:nist-sp800-86#28]]
+
+When making a bit stream image, compute and record the message digest of the original media before imaging. Afterwards compute the digest of the copy and compare it with the original's, then compute the original's digest again to verify that the imaging process did not alter the original, and document all results. [[src:nist-sp800-86#40]]
+
+### Lessons learned actions
+
+Improvements are identified across all CSF Functions (ID.IM). Those that affect incident response can be made to the incident response program itself (plan, policy, processes, procedures) or to other aspects of risk management, such as identifying TTPs that are not currently blocked by safeguards or flagged by detection technologies. Improvements are often identified through follow-up reports or "lessons learned" meetings as recovery concludes. [[src:nist-sp800-61r3#27]]
+
+After changes to guidelines and procedures are implemented, all team members should be informed and frequently reminded of the proper procedures, and teams typically track changes and the current version of each document. [[src:nist-sp800-86#31]]
+
+### Triage of an incident queue
+
+Incidents should not be handled first-come, first-served. Triage, prioritization, escalation and elevation should be based on a set of risk evaluation factors. [[src:nist-sp800-61r3#34]]
+
+Example factors are asset criticality, functional impact, data impact, stage of observed activity, threat actor characterization, and recoverability. A more detailed review categorizes incidents by type, for example data breach, ransomware, account takeover, or denial of service. [[src:nist-sp800-61r3#35]]

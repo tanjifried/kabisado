@@ -2,7 +2,7 @@
 
 - Source: https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated
+- Licence or terms: GNU Free Documentation License 1.3 (GNU Bash manual)
 
 
 ## Overview

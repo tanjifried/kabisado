@@ -8,7 +8,7 @@
 - Source: https://www.wireshark.org/docs/dfref/a/arp.html
 - Source: https://www.wireshark.org/docs/dfref/i/icmp.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated
+- Licence or terms: GNU General Public License, version 2 (Wireshark documentation)
 
 
 ## http / Overview

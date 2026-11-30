@@ -1,6 +1,6 @@
 ---
 title: Packet Analysis with Wireshark
-summary: "Level: Intermediate. Packet capture and the libpcap filter language, capture filters versus display filters, display filter fields for http, dns, tcp, ip, udp, arp and icmp, reading the TCP three-way handshake, DNS and HTTP in a capture, following a TCP stream, and the suspicious-traffic clues the sources describe."
+summary: "Level: Intermediate. Packet capture and the libpcap filter language, capture filters versus display filters, display filter fields for http, dns, tcp, ip, udp, arp and icmp, reading the TCP three-way handshake, DNS and HTTP in a capture, following a TCP stream, the suspicious-traffic clues the sources describe, and investigation practice: failed handshakes, port probes, DNS tunneling, exfiltration over HTTP, C2 or alternative protocols, filters that isolate traffic, and reading followed streams."
 ---
 
 ## Capturing live network data
@@ -203,6 +203,10 @@ The question section carries the parameters of what is being asked: **QNAME** (a
 
 Resource records in the answer section hold the data. An A record carries a 32 bit Internet address, and hosts with multiple Internet addresses have multiple A records. [[src:rfc1035#3.4.1 A RDATA format]] A CNAME record gives the canonical name for an alias. [[src:rfc1035#3.2.2 TYPE values]]
 
+Reverse lookups: to get a host name from an address, query the special IN-ADDR.ARPA domain, where the four octets are written as labels in reverse order. Data for 10.2.0.52 is at the domain name 52.0.2.10.IN-ADDR.ARPA. [[src:rfc1035#3.5 IN-ADDR.ARPA domain]]
+
+The header's TC bit is set when a message was truncated. [[src:rfc1035#4.1.1 Header section format]]
+
 Transport: messages sent using UDP use server port 53. UDP messages are restricted to 512 bytes; longer messages are truncated and the TC bit is set. [[src:rfc1035#4.2.1 UDP usage]] Messages over TCP also use server port 53, with a two byte length prefix. [[src:rfc1035#4.2.2 TCP usage]]
 
 ## Reading HTTP in a capture
@@ -251,4 +255,52 @@ The sources do not contain a list of suspicious patterns. They do describe sever
 - **Names that do not exist.** A DNS response with RCODE 3 (Name Error) means the queried domain name does not exist; RCODE 5 means the server refused for policy reasons. Filter with `dns.flags.rcode`. [[src:rfc1035#4.1.1 Header section format]]
 - **Retransmissions.** The reference lists `tcp.analysis.retransmission` ("This frame is a (suspected) retransmission") among the TCP analysis flags. [[src:wireshark-display-filters#tcp / Display Filter Reference: Transmission Control Protocol]]
 
-Data exfiltration patterns are not stated in any of these sources, so they are not taught here.
+## Investigation practice
+
+Read these artifacts the way a packet list shows them: No., Time, Source, Destination, Protocol, Info. Each pattern below rests on the cited facts.
+
+### Complete versus failed handshake
+
+A complete handshake is SYN, then SYN+ACK, then ACK. If the connection does not exist (CLOSED), a reset is sent in response to any incoming segment except another reset; in particular, SYNs addressed to a non-existent connection are rejected this way. So a SYN answered by RST means nothing accepted the connection and it never opened. [[src:rfc793#3.4 Establishing a connection]]
+
+Look at who sent the reset. In the RFC's old-duplicate-SYN example, TCP A detects that the ACK field is incorrect and returns a RST. A reset is also sent when a TCP in a non-synchronized state receives a segment that acknowledges something not yet sent. A SYN with sequence 1000 should be acknowledged as 1001; a SYN,ACK acknowledging anything else, followed by a client RST, is the client rejecting the reply, not the server refusing. [[src:rfc793#3.4 Establishing a connection]]
+
+### One source probing many ports
+
+When one source sends SYNs to many different destination ports on one host in a short time, each answer tells it something. A listening port replies SYN+ACK, the second handshake step. A closed port replies RST. The sources do not define the word "scan", but the pattern (many destination ports, a mix of resets and SYN+ACKs) is the reading of which ports accept connections. Many connections from different source ports to the same destination port that all complete are ordinary traffic to one service, not a probe. [[src:rfc793#3.4 Establishing a connection]]
+
+### Filters that isolate connection attempts
+
+`tcp.flags.syn` and `tcp.flags.ack` are Boolean TCP fields. The first handshake segment has only SYN set; the second has SYN and ACK. To list only the first SYNs, require SYN to be 1 and ACK to be 0, for example `tcp.flags.syn == 1 && tcp.flags.ack == 0`. To list the replies, require both to be 1. The comparison operators are written as in these examples; the reference lists the field names. [[src:wireshark-display-filters#tcp / Display Filter Reference: Transmission Control Protocol]] [[src:rfc793#3.4 Establishing a connection]]
+
+### Exfiltration in the sources
+
+Exfiltration is the tactic where "The adversary is trying to steal data." Adversaries often package data to avoid detection, which can include compression and encryption. Techniques include transferring it over their command and control channel or an alternate channel, and may include putting size limits on the transmission. [[src:mitre-exfiltration#TA0010 Exfiltration / Overview]]
+
+- **Exfiltration Over C2 Channel (T1041):** stolen data is encoded into the normal communications channel using the same protocol as command and control communications. [[src:mitre-exfiltration#T1041 Exfiltration Over C2 Channel / Overview]]
+- **Exfiltration Over Alternative Protocol (T1048):** data leaves over a different protocol than that of the existing command and control channel, and may go to an alternate network location. Alternate protocols include FTP, SMTP, HTTP/S, DNS and SMB. [[src:mitre-exfiltration#T1048 Exfiltration Over Alternative Protocol / Overview]]
+- **Data Transfer Size Limits:** data in fixed size chunks, to avoid triggering transfer threshold alerts. **Exfiltration Over Physical Medium:** data copied to a removable drive, for example on an air-gapped network. **Exfiltration Over Web Service:** an existing, legitimate external web service used instead of the primary C2 channel. [[src:mitre-exfiltration#TA0010 Exfiltration / Techniques]]
+
+Telling the two apart in a capture: same protocol and server as the beacons means C2 channel; a different protocol or destination means alternative protocol.
+
+### Large outbound HTTP POST
+
+POST requests that the target resource process the enclosed representation, such as form fields. A POST is not suspicious on its own. What stands out in a capture is volume and destination. Detection guidance names unusual outbound file transfer with uncommonly high volume, "HTTP POST bursts", and outbound communication to rare external destinations or with abnormal byte ratios. [[src:mitre-exfiltration#T1048 Exfiltration Over Alternative Protocol / Detection Strategy]] [[src:mitre-exfiltration#T1041 Exfiltration Over C2 Channel / Detection Strategy]]
+
+To isolate it, filter on the request method and Host header with `http.request.method` and `http.host`, for example `http.request.method == "POST"`. A 200 (OK) reply means the request has succeeded: for an upload, that means the data got through. Then Follow TCP Stream to read what was sent. [[src:wireshark-display-filters#http / Display Filter Reference: Hypertext Transfer Protocol]] [[src:rfc9110#15.3 Successful 2xx]] [[src:wireshark-user-guide#Following streams / 7.2. Following Protocol Streams]]
+
+### DNS as a covert channel
+
+Adversaries may communicate over DNS to avoid detection by blending in with existing traffic; commands, and often the results, are embedded in the DNS traffic. This is often known as DNS tunneling, and the data can be hidden in records such as TXT or A. DNS traffic is common in environments and may be allowed even before network authentication is completed. [[src:mitre-exfiltration#T1071.004 DNS / Overview]]
+
+Detection guidance names clients issuing DNS queries with high volume, long subdomain lengths and encoded payload patterns, and local daemons or scripts generating queries with long or frequent subdomains. In a capture: one internal client, one resolver, one parent domain, and a steady stream of long, unreadable-looking labels. Normal lookups, including those to the internal resolver with their own Transaction IDs, look the same on those two points, so judge the name and the frequency. [[src:mitre-exfiltration#T1071.004 DNS / Detection Strategy]]
+
+Useful fields: `dns.qry.name` (the query name) and `dns.qry.name.len` (Name Length), for example a filter comparing `dns.qry.name.len` to a number to list long names. [[src:wireshark-display-filters#dns / Display Filter Reference: Domain Name System]]
+
+### Capture filter or display filter?
+
+A capture filter limits the packet capture to packets that match; packets it does not match are not recorded. A display filter only changes which packets are displayed, and all packets remain in the capture file. So decide before recording only what you are sure you can lose, and narrow the view afterward with display filters. A capture filter is libpcap syntax (`host 10.20.0.44 and tcp port 80`); a display filter uses dotted protocol and field names (`ip.addr`, `http`). [[src:wireshark-user-guide#Capture filters / 4.10. Filtering while capturing]] [[src:wireshark-user-guide#Display filters / 6.3. Filtering Packets While Viewing]]
+
+### Reading a followed stream
+
+Select a packet of the suspicious connection and use Analyze, then Follow, to read the conversation as the application layer saw it, in order; client data is red and server data blue. In an HTTP stream, a 401 (Unauthorized) response is what a server sends when a request for a protected resource omits credentials or has invalid credentials. If the client then repeats the request with an Authorization header field, that header carries its credentials, and transmitting credentials in header fields has significant security considerations for the confidentiality of the underlying connection. A 401 with no retry means no credentials were sent in that stream. `http.authorization` finds the packets that carry the header. [[src:wireshark-user-guide#Following streams / 7.2. Following Protocol Streams]] [[src:rfc9110#11.4 Credentials]] [[src:rfc9110#11.6.2 Authorization]] [[src:wireshark-display-filters#http / Display Filter Reference: Hypertext Transfer Protocol]]

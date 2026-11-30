@@ -1,6 +1,6 @@
 ---
 title: OSINT and Domain Investigation
-summary: "Level: Intermediate. WHOIS (protocol and query format), DNS enumeration (resource record format, record types, QTYPEs, AXFR zone transfers and when they are refused), file metadata with ExifTool (reading, GPS, deleting, comparing), and indicators of compromise."
+summary: "Level: Intermediate. WHOIS (protocol, query format, reading a response), DNS enumeration (resource record format, record types, QTYPEs, reading dig-style answers, AXFR zone transfers and when they are refused), IP reputation (DNSBL queries, reverse DNS, forward-confirmed names), file metadata with ExifTool (reading, GPS, scrubbing, comparing), and indicators of compromise."
 ---
 
 ## WHOIS
@@ -138,6 +138,70 @@ An **indicator of compromise (IoC)** is a technical artifact or observable event
 
 Common IoCs include virus signatures, suspicious IP addresses, checksums or hashes of malware files, and malicious URLs or domain names associated with botnet command-and-control servers. [[src:wiki-ioc#Types of indicators]]
 
-## Not covered in the current sources
+## Investigation practice
 
-IP reputation is not defined in the sources assigned to this lesson, so it is not taught here.
+These are the facts you need when the competition hands you an artifact instead of a question.
+
+### Reading a WHOIS response
+
+The protocol only defines how the exchange works: a text request to TCP port 43, a text reply, and the server closing the connection. [[src:rfc3912#2 Protocol Specification]] What the fields say (registrar, dates, registrant, name servers) is data that the service returned, not something the protocol vouches for: WHOIS lacks mechanisms for access control, integrity, and confidentiality. Record a WHOIS response as a lead and corroborate it before writing it up as fact. [[src:rfc3912#5 Security Considerations]]
+
+The WHOIS protocol has no mechanism for indicating the character set in use. Garbled or question-mark characters in a reply are therefore a known interoperability problem, not evidence that the reply was altered. [[src:rfc3912#4 Internationalisation]]
+
+If `whois` hangs from a locked-down network, check that TCP port 43 is allowed outbound. [[src:rfc3912#2 Protocol Specification]]
+
+### Reading a dig-style answer
+
+Each line of an answer is a resource record with a NAME, a TTL in seconds, a CLASS (IN is the Internet), a TYPE and RDATA. [[src:rfc1035#4.1.3 Resource record format]] [[src:rfc1035#3.2.4 CLASS values]]
+
+- The **A** record gives the host address, which is what you add to a block list. [[src:rfc1035#3.4.1 A RDATA format]]
+- **MX** records name mail hosts, and lower PREFERENCE values are preferred, so PREFERENCE 10 is tried before 20. [[src:rfc1035#3.3.9 MX RDATA format]]
+- **NS** records name the hosts that should be authoritative for the zone, and **SOA** marks the start of the zone of authority. [[src:rfc1035#3.2.2 TYPE values]]
+- **TXT** holds descriptive text whose meaning depends on the domain where it is found. [[src:rfc1035#3.3.14 TXT RDATA format]]
+- A **CNAME** says the owner name is an alias and gives the canonical name. The address belongs to the canonical name, so follow the alias to the A record. [[src:rfc1035#3.3.1 CNAME RDATA format]]
+- All TYPEs are valid QTYPEs, so asking for `NS`, `MX` or `SOA` is a valid question. The extra QTYPEs are AXFR (a transfer of an entire zone) and `*` (all records). [[src:rfc1035#3.2.3 QTYPE values]]
+
+### What an open zone transfer exposes
+
+An AXFR returns the zone's resource records as a bulk copy, framed by the zone's SOA record at the start and again at the end. [[src:rfc5936#2.2 AXFR Response]] The first message begins with the SOA and the last concludes with the same SOA, so seeing the SOA twice is normal.
+
+A zone administrator can restrict AXFR, for example to keep the bulk version of the zone concealed or to prevent the servers from handling the load of serving AXFR. An implementation SHOULD provide means to restrict AXFR sessions to specific clients, including IP addresses and ranges, and a general-purpose implementation is RECOMMENDED to implement access controls based on TSIG and/or SIG(0). It SHOULD NOT default to "open to all". [[src:rfc5936#5 Authorization]] A restricted server answers an unauthorised requester with RCODE 5, Refused, which is the result a defender wants to see from outside hosts. [[src:rfc1035#4.1.1 Header section format]]
+
+### IP reputation with a DNSBL
+
+A DNS blocklist (DNSBL) lets a mail server check through a DNS query whether a sending host's IP address is blacklisted. A DNSBL is a software mechanism rather than a specific list or policy, and lists use a wide array of criteria for listing addresses. [[src:wiki-ip-reputation#DNSBL / Overview]]
+
+To check a client such as 192.168.42.23 against dnsbl.example.net: [[src:wiki-ip-reputation#DNSBL / DNSBL queries]]
+
+1. Reverse the order of the octets: 23.42.168.192.
+2. Append the DNSBL's domain name: 23.42.168.192.dnsbl.example.net.
+3. Look the name up as an "A" record. An address means the client is listed; "NXDOMAIN" means it is not.
+4. Optionally, if listed, look up the name as a TXT record for the reason.
+
+The same construction is in the RFC: the entry's name is created by reversing the order of the octets and appending the domain name of the DNSxL, so 192.0.2.99 on bad.example.com is 99.2.0.192.bad.example.com. [[src:rfc5782#2.1 IP Address DNSxL]] Applying it, 203.0.113.7 on bl.example.org is 7.113.0.203.bl.example.org.
+
+Reading the answer: most DNSBLs return an address in 127.0.0.0/8, and 127.0.0.2 indicates a generic listing. [[src:wiki-ip-reputation#DNSBL / DNSBL queries]] The A record's contents MUST NOT be used as an IP address. The TXT record describes the reason an address is listed and is often used as the text of an SMTP error response, so a rejection message that quotes a reason usually comes from the TXT record. If an address is not listed, there MUST NOT be any records for it. [[src:rfc5782#2.1 IP Address DNSxL]]
+
+Mail servers can block on a DNSBL listing, or feed the listing into a scoring system alongside other rules. [[src:wiki-ip-reputation#DNSBL / Usage]]
+
+### Reverse DNS
+
+A reverse DNS lookup uses PTR records to find the domain name associated with an IP address. Not all IP addresses have a reverse entry. [[src:wiki-ip-reputation#Reverse DNS / Overview]]
+
+For IPv4, the four octets are written in reverse order followed by `.in-addr.arpa`: looking up 8.8.4.4 means querying the PTR record at 4.4.8.8.in-addr.arpa. If the A record for the resulting name points back to the original address, the name is said to be forward-confirmed. [[src:wiki-ip-reputation#Reverse DNS / IPv4 reverse resolution]] The RFC example is 10.2.0.52 at 52.0.2.10.IN-ADDR.ARPA. [[src:rfc1035#3.5 IN-ADDR.ARPA domain]]
+
+Compared with a DNSBL lookup, reverse DNS uses the PTR record type and the special in-addr.arpa domain, while a DNSBL lookup uses the A record type and a forward domain. [[src:wiki-ip-reputation#DNSBL / DNSBL queries]]
+
+Uses to remember when reading logs: checking whether a reverse name looks dynamic (owners of such addresses typically assign generic names such as "1-2-3-4-dynamic-ip.example.com", and some anti-spam filters assume mail from them is likely spam), and forward-confirmed reverse DNS, which shows a valid relationship between the owner of a domain name and the owner of the server and is strong enough to be used for whitelisting, because spammers and phishers usually cannot achieve forward validation. [[src:wiki-ip-reputation#Reverse DNS / Uses]]
+
+### Reading ExifTool output
+
+ExifTool reads metadata from the source file and prints it to the console, so whatever is embedded in a file travels with it. [[src:exiftool-docs#Overview]] By default descriptions are shown instead of tag names; `-s` shows the tag names, and `-TAG` extracts a named tag such as `-CreateDate`. [[src:exiftool-docs#Tag operations]] The tag names that carry position are GPSLatitude, GPSLongitude and GPSAltitude. [[src:exiftool-docs#Special features]]
+
+A tag that is not printed is not in the file as it is now. Tags can be deleted (`-TAG=`, or `-All=` for all metadata), so absence of GPS tags does not tell you where a photo was taken. [[src:exiftool-docs#Tag operations]]
+
+### Scrubbing before publishing
+
+By default the original files are preserved with `_original` appended to their names. Verify that the new files are OK before erasing the originals, and do not publish the folder while `_original` copies, which still hold the old metadata, are in it. [[src:exiftool-docs#Overview]] `-delete_original` deletes the `_original` copies and prompts for confirmation unless a trailing `!` is used. [[src:exiftool-docs#Utilities]]
+
+For PDF files, ExifTool's changes are reversible because the original information is never actually deleted from the file, so ExifTool alone may not be used to securely edit metadata in PDF files. [[src:exiftool-docs#Tag operations]]

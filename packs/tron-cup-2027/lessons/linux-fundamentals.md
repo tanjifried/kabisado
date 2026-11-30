@@ -1,6 +1,6 @@
 ---
 title: Linux Fundamentals and the Terminal
-summary: "Level: Beginner. The everyday Linux command line for a defender: ls, cd (and pwd), cat, grep, find, chmod, ps, ss, ip, systemctl, journalctl, sudo and SSH, with the options each man page names."
+summary: "Level: Beginner. The everyday Linux command line for a defender: ls, cd (and pwd), cat, grep, find, chmod, ps, ss, ip, systemctl, journalctl, sudo and SSH, with the options each man page names, plus triage of a suspected-compromised host: processes running from /tmp, unexpected listeners, unknown services, repeated SSH failures (guessing and spraying), last, setuid and loose permissions, and sudo -l."
 ---
 
 Every command below is documented in its own manual page. A man page names the command (NAME), shows its usage (SYNOPSIS) and explains it (DESCRIPTION). In a synopsis, square brackets such as `[OPTION]...` mark optional parts, and `...` means the part can repeat. Options that start with one dash are short options; options that start with two dashes are long options.
@@ -53,17 +53,6 @@ If the directory is `-`, it is converted to `$OLDPWD` before the change. When th
 ## cat: concatenate files
 
 `cat` is described as "concatenate files and print on the standard output". Its synopsis is `cat [OPTION]... [FILE]...`. With no FILE, or when FILE is `-`, it reads standard input. [[src:man-cat#NAME]] [[src:man-cat#SYNOPSIS]] [[src:man-cat#DESCRIPTION]]
-
-| Option | Effect |
-|---|---|
-| `-n`, `--number` | number all output lines |
-| `-b`, `--number-nonblank` | number nonempty output lines, overrides `-n` |
-| `-s`, `--squeeze-blank` | suppress repeated empty output lines |
-| `-E`, `--show-ends` | display `$` or `^M$` at end of each line |
-| `-T`, `--show-tabs` | display TAB characters as `^I` |
-| `-A`, `--show-all` | equivalent to `-vET` |
-
-[[src:man-cat#DESCRIPTION]]
 
 Example from the page: `cat f - g` outputs the contents of f, then standard input, then the contents of g. [[src:man-cat#EXAMPLES]]
 
@@ -132,17 +121,7 @@ The page's example `grep -n -- 'f.*\.c$' *g*.h /dev/null` uses `-n` for line num
 
 ### The expression
 
-The part of the command line after the starting points is the expression, "a kind of query specification". It is made of five kinds of item. [[src:linux-man-pages#find / EXPRESSION]]
-
-| Kind | What it does | Example from the page |
-|---|---|---|
-| Tests | return true or false, usually based on a property of the file | `-empty` |
-| Actions | have side effects and return true or false | `-print` |
-| Global options | affect tests and actions anywhere on the command line; always return true | `-depth` |
-| Positional options | affect only tests or actions that follow them; always return true | `-regextype` |
-| Operators | join the other items; where one is missing, `-a` is assumed | `-o` (OR), `-a` (AND) |
-
-[[src:linux-man-pages#find / EXPRESSION]]
+The part of the command line after the starting points is the expression, "a kind of query specification", made of tests, actions and options joined by operators; where an operator is missing, `-a` (AND) is assumed. `-o` is OR. [[src:linux-man-pages#find / EXPRESSION]]
 
 ### Common tests
 
@@ -314,8 +293,6 @@ Object names may be written in full or abbreviated, for example `address` as `ad
 
 [[src:linux-man-pages#ip / EXAMPLES]]
 
-Useful options: `-4` is a shortcut for `-family inet` and `-6` for `-family inet6`; `-br` (`-brief`) prints only basic information in a tabular format; `-s` (`-statistics`) outputs more information; `-j` (`-json`) outputs JSON; `-o` (`-oneline`) outputs each record on a single line. [[src:linux-man-pages#ip / OPTIONS]]
-
 ## systemctl: control systemd services
 
 `systemctl` controls the systemd system and service manager. Its synopsis is `systemctl [OPTIONS...] COMMAND [UNIT...]`. It may be used to introspect and control the state of the "systemd" system and service manager. [[src:linux-man-pages#systemctl / NAME]] [[src:linux-man-pages#systemctl / SYNOPSIS]] [[src:linux-man-pages#systemctl / DESCRIPTION]]
@@ -392,8 +369,6 @@ Examples from the page: `journalctl -k -b -1` shows all kernel logs from the pre
 
 The policy decides what privileges a user has and may require a password. The default password prompt timeout for the sudoers policy is 5 minutes. [[src:linux-man-pages#sudo / DESCRIPTION]]
 
-Credential caching lets a user run `sudo` again for a period without authenticating; by default sudoers caches credentials per terminal for 5 minutes. `sudo -v` updates the cached credentials without running a command; `-k` invalidates the cached credentials for the current session; `-K` removes every cached credential for the user. [[src:linux-man-pages#sudo / DESCRIPTION]]
-
 Changes to the sudoers files should be made using `visudo` so that no syntax errors are introduced. [[src:linux-man-pages#sudo / DESCRIPTION]]
 
 | Option | What it does |
@@ -441,6 +416,52 @@ Public key authentication uses a public/private key pair per user. The server kn
 
 `-L` forwards connections to a given port on the local (client) host to a host and port on the remote side. `-R` forwards connections to a given port on the remote (server) host to the local side. `-D` specifies local "dynamic" application-level port forwarding, where ssh acts as a SOCKS server. [[src:linux-man-pages#ssh / DESCRIPTION]] One use of TCP forwarding is going through firewalls. [[src:linux-man-pages#ssh / TCP FORWARDING]]
 
-### Exit status and escape characters
+## Investigation practice: triaging a suspected-compromised host
 
-`ssh` exits with the exit status of the remote command, or with 255 if an error occurred. [[src:linux-man-pages#ssh / EXIT STATUS]] In a session with a pseudo-terminal, the escape character (default `~`) followed by a dot (`~.`) disconnects. The escape character must follow a newline to be special. [[src:linux-man-pages#ssh / ESCAPE CHARACTERS]]
+The commands above are the tools; this section shows what to look for in their output on a host you suspect is compromised.
+
+### Processes: ps axu and /tmp
+
+`ps axu` lists every process in BSD syntax (`ax`) in user-oriented format (`u`), so each line shows the owning user and the command line. [[src:linux-man-pages#ps / EXAMPLES]] [[src:linux-man-pages#ps / OUTPUT FORMAT CONTROL]]
+
+`/tmp` is commonly world-writable, so any user, including a web-server account, can place files there. A service account such as `www-data` running a binary from a hidden directory under `/tmp`, with CPU time piling up and a remote address in its arguments, is a likely compromise, even if the program name imitates a kernel thread. [[src:linux-man-pages#chmod / RESTRICTED DELETION FLAG OR STICKY BIT]]
+
+A STAT of `Z` is a defunct (zombie) process: it has terminated but its parent has not reaped it. It is no longer executing code, so look at the parent rather than the zombie; `R` means running or runnable. [[src:linux-man-pages#ps / PROCESS STATE CODES]]
+
+### Sockets: ss -tlnp
+
+`ss -tlnp` shows TCP sockets (`-t`), only listening ones (`-l`), with numeric ports (`-n`) and the process using each (`-p`). Compare the list with the services the host should run: an unexpected listener, such as `nc` on port 4444, is the lead to follow by its process. [[src:linux-man-pages#ss / OPTIONS]]
+
+With no option, `ss` shows non-listening sockets that have established connections, so `ss -tnp` lists live TCP connections with their owning processes. Use it when the listener list looks clean but the host may be talking to an attacker. [[src:linux-man-pages#ss / OPTIONS]]
+
+### Services: systemctl status and list-units
+
+`systemctl status` shows runtime state and the latest journal lines for a unit. An unrecognised service that is `active (running)` and enabled is a possible persistence mechanism. `journalctl -u UNIT` reads what the unit logged. [[src:linux-man-pages#systemctl / COMMANDS]] [[src:linux-man-pages#journalctl / FILTERING OPTIONS]]
+
+A typical containment order is: check `status`, read the unit's journal, `stop` the unit, then `disable` it. `disable` removes the enable symlinks and does not stop a running unit, so both steps are needed. [[src:linux-man-pages#systemctl / COMMANDS]]
+
+`systemctl list-units` shows only units that are active, have pending jobs, or have failed. A stopped attacker unit is missing from that default view; `--all` shows more. [[src:linux-man-pages#systemctl / COMMANDS]]
+
+### Authentication: guessing, spraying and last
+
+Brute force means systematically guessing passwords through a repetitive or iterative mechanism. Password guessing (T1110.001) uses a list of common passwords against an account. Typical detection is a series of authentication failures against the same or similar accounts from one or more remote IPs, and repeated failed SSH logins followed by a possible success from the same remote host. [[src:mitre-brute-force#T1110 Brute Force / Overview]] [[src:mitre-brute-force#T1110.001 Password Guessing / Overview]] [[src:mitre-brute-force#T1110.001 Password Guessing / Detection Strategy]]
+
+Password spraying (T1110.003) uses a single password, or a small list of common ones, against many different accounts, to avoid the lockouts that brute forcing a single account would cause. Adversaries may also throttle attempts to stay under detection thresholds. In logs it appears as one source trying many account names with few failures each, so an absence of lockouts does not mean safety. [[src:mitre-brute-force#T1110.003 Password Spraying / Overview]] [[src:mitre-brute-force#T1110.003 Password Spraying / Detection Strategy]]
+
+Mitigations include account lockout policies after a number of failed attempts, multi-factor authentication, and resetting accounts that are part of breached credentials once brute force is detected. [[src:mitre-brute-force#T1110 Brute Force / Mitigations]]
+
+On the host, narrow the SSH log with `journalctl -u ssh --since "2026-11-29 03:00:00"`: `-u` limits the output to a unit and `--since` shows entries on or newer than a date. `grep -c PATTERN FILE` prints how many lines match, which counts attempts from one address. [[src:linux-man-pages#journalctl / FILTERING OPTIONS]] [[src:linux-man-pages#grep / OPTIONS]]
+
+`last` looks through the file wtmp, which records all logins and logouts, and prints records from most recent to least recent. `-i` prints the IP address instead of the hostname, and `-f filename` reads another file instead of the system's wtmp, such as a copy taken from a compromised host. `last reboot` produces a record of reboot times, because the special users `reboot` and `shutdown` log in when the system reboots or shuts down. Compare a login time and source address with the failures in the SSH log to tell whether the attacker got in. [[src:man-last#DESCRIPTION]] [[src:man-last#OPTIONS]]
+
+### Files: setuid, recent changes and permission bits
+
+`find / -type f -perm -4000` lists files with the set-user-ID bit set: `-perm -mode` matches when all of the bits in mode are set, while a bare `-perm 4000` would match only that exact mode. The 4 in the first octal digit is the set-user-ID bit. Standard tools such as `passwd`, `sudo`, `mount` and `su` are setuid by design; a hidden file in `/usr/local/bin` is the outlier. [[src:linux-man-pages#find / EXPRESSION]] [[src:linux-man-pages#chmod / DESCRIPTION]]
+
+`-mmin n` tests how many minutes ago file data was modified, and `-n` means less than n, so `-mmin -60` finds files changed in the last hour. [[src:linux-man-pages#find / EXPRESSION]]
+
+Read an `ls -l` mode as octal by adding read (4), write (2) and execute (1) for owner, group and other: `rwxrwxrwx` is 777, readable, writable and executable by everyone, which is over-permissive for a file in a web upload directory. [[src:linux-man-pages#chmod / DESCRIPTION]]
+
+### Privileges: sudo -l
+
+`sudo -l` lists the privileges of the invoking user on the current host. The policy decides what a user may run and may require a password. Entries such as `(ALL : ALL) NOPASSWD: ALL`, or a passwordless shell, grant full control and should be flagged; a single narrow command such as `systemctl status ssh` is normal and not evidence of compromise by itself. [[src:linux-man-pages#sudo / DESCRIPTION]]

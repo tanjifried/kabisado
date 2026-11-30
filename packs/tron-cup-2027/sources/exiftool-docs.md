@@ -2,7 +2,7 @@
 
 - Source: https://www.exiftool.org/exiftool_pod.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated (check page license line)
+- Licence or terms: Copyright Phil Harvey; free software, redistributable under the same terms as Perl itself
 
 
 ## Overview

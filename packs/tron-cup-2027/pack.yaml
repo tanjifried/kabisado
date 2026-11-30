@@ -184,6 +184,30 @@ sources:
     kind: doc
     title: OverTheWire Bandit wargame (level pages)
     url: https://overthewire.org/wargames/bandit/
+  - id: mitre-exfiltration
+    kind: doc
+    title: "MITRE ATT&CK: Exfiltration (TA0010, T1041, T1048, T1071.004)"
+    url: https://attack.mitre.org/tactics/TA0010/
+  - id: mitre-brute-force
+    kind: doc
+    title: "MITRE ATT&CK: Brute Force (T1110)"
+    url: https://attack.mitre.org/techniques/T1110/
+  - id: man-last
+    kind: doc
+    title: "Linux man page: last, lastb"
+    url: https://man7.org/linux/man-pages/man1/last.1.html
+  - id: securityonion-intro
+    kind: doc
+    title: "Security Onion 2.4 docs: About and Introduction (CC BY 4.0)"
+    url: https://docs.securityonion.net/en/2.4/introduction.html
+  - id: rfc5782
+    kind: doc
+    title: RFC 5782 DNS Blacklists and Whitelists
+    url: https://www.rfc-editor.org/rfc/rfc5782.txt
+  - id: wiki-ip-reputation
+    kind: doc
+    title: "Wikipedia: DNS blocklist and Reverse DNS lookup (CC BY-SA 4.0)"
+    url: https://en.wikipedia.org/wiki/Domain_Name_System_blocklist
 lessons:
   - linux-fundamentals
   - networking-fundamentals

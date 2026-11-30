@@ -2,7 +2,7 @@
 
 - Source: https://man7.org/linux/man-pages/man1/cat.1.html
 - Accessed: 2026-11-30
-- Licence or terms: none stated on the page (GNU/man-pages project, see page)
+- Licence or terms: GNU coreutils documentation, GPL-3.0-or-later
 
 
 ## Overview
