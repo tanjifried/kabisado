@@ -1,0 +1,1890 @@
+concepts:
+  - id: na-nucleic-acid-definition
+    title: Nucleic acids
+    source: nucleic-acids-pdf#2
+    variants:
+      - id: na-nucleic-acid-definition-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes **nucleic acids**?"
+        choices: ["Nitrogenous bases and 5C sugar only", "Large biomolecules that play essential roles in all cells and viruses", "The flow of genetic information from DNA to RNA to protein", "A protein that helps a nascent protein achieve folds"]
+        answer: 1
+        explanation: "Nucleic acids are large biomolecules that play essential roles in all cells and viruses. 'Nitrogenous bases and 5C sugar only' is a nucleoside."
+      - id: na-nucleic-acid-definition-sit
+        kind: situational
+        format: mcq
+        prompt: "A student is asked what the DNA and RNA in a cell are mainly for. Which answer matches the lesson's statement of a major function of nucleic acids?"
+        choices: ["Relieving the pressure at the replication fork", "Carrying amino acids to the ribosome", "Storage and expression of genomic information", "Folding nascent proteins into functional shapes"]
+        answer: 2
+        explanation: "A major function of nucleic acids involves the storage and expression of genomic information. The other choices are jobs of topoisomerase, tRNA and chaperone proteins."
+
+  - id: na-monomer-polymer
+    title: Monomer and polymer of nucleic acids
+    source: nucleic-acids-pdf#2
+    variants:
+      - id: na-monomer-polymer-def
+        kind: definition
+        format: mcq
+        prompt: "What is the monomer of a nucleic acid?"
+        choices: ["Nucleosides", "Nitrogenous bases", "Nucleotides", "Codons"]
+        answer: 2
+        explanation: "The slide gives the monomer as nucleotides. A nucleoside lacks the phosphate, and a codon is a group of 3 bases in mRNA."
+      - id: na-monomer-polymer-app
+        kind: application
+        format: mcq
+        prompt: "A technician finds a single chain made of 20 nucleotides linked one after the other. What is this chain called?"
+        choices: ["A nucleoside unit", "A codon triplet", "A polynucleotide", "A base pair set"]
+        answer: 2
+        explanation: "Nucleic acids are polynucleotides, chains of the monomer nucleotides. A nucleoside is a single base plus sugar."
+
+  - id: na-nucleotide-components
+    title: Components of a nucleotide
+    source: nucleic-acids-pdf#3
+    variants:
+      - id: na-nucleotide-components-def
+        kind: definition
+        format: mcq
+        prompt: "Which three parts make up a **nucleotide** (the 'PNS' labels on the slide)?"
+        choices: ["Nitrogenous base and 5C sugar only", "Anticodon, acceptor stem and D loop", "Promoter, sigma and core", "Phosphate, nitrogenous base and sugar"]
+        answer: 3
+        explanation: "The slide labels Phosphate, Nitrogenous Base and Sugar. The first choice lacks the phosphate (a nucleoside); the others are parts of tRNA and RNA polymerase."
+      - id: na-nucleotide-components-sit
+        kind: situational
+        format: mcq
+        prompt: "A chemist breaks down a single molecule and finds exactly one ribose sugar, one uracil base and one phosphate group. What kind of molecule was it?"
+        choices: ["Nucleoside", "Polynucleotide", "Codon", "Nucleotide"]
+        answer: 3
+        explanation: "A phosphate, a nitrogenous base and a sugar together make one nucleotide. Without the phosphate it would be a nucleoside."
+
+  - id: na-sugar-composition
+    title: Sugar composition
+    source: nucleic-acids-pdf#4
+    variants:
+      - id: na-sugar-composition-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes the sugar of a nucleotide?"
+        choices: ["Always a 5C sugar, a furanose", "Always a 6C sugar, a pyranose", "A 5C sugar found only in RNA", "A 4C sugar that is either ribose or a deoxyribose"]
+        answer: 0
+        explanation: "The sugar composition is always a 5C sugar, a furanose, either a ribose or a deoxyribose. It is not limited to RNA."
+      - id: na-sugar-composition-sit
+        kind: situational
+        format: mcq
+        prompt: "A biochemist isolates the sugar from a nucleotide and finds it has five carbons in a furanose ring. Which two sugars could it be?"
+        choices: ["Pyrimidine or purine bases", "Mono- or diphosphate groups", "Ribose or deoxyribose", "Adenosine or uridine nucleosides"]
+        answer: 2
+        explanation: "The sugar is always a 5C furanose: a ribose or a deoxyribose. Pyrimidine and purine are classes of bases, not sugars."
+
+  - id: na-ribose-vs-deoxyribose
+    title: Ribose versus deoxyribose
+    source: nucleic-acids-pdf#5
+    variants:
+      - id: na-ribose-vs-deoxyribose-def
+        kind: definition
+        format: mcq
+        prompt: "What distinguishes 2-deoxyribose from ribose at the 2' carbon?"
+        choices: ["2-Deoxyribose has OH there and ribose has H", "2-Deoxyribose has an extra phosphate there and ribose has none", "2-Deoxyribose has H there and ribose has OH", "Both have OH there but differ in ring size and carbon count"]
+        answer: 2
+        explanation: "The circled position is H in 2-deoxyribose ('no oxygen') and OH in ribose ('w/ oxygen'). The first choice reverses them."
+      - id: na-ribose-vs-deoxyribose-app
+        kind: application
+        format: mcq
+        prompt: "Two sugar drawings are shown. The circled group at the 2' carbon is H in the first and OH in the second. Which sugar is the first one?"
+        choices: ["Ribose sugar", "2-Deoxyribose", "Uridine (a nucleoside)", "Thymidine (a nucleoside)"]
+        answer: 1
+        explanation: "H at the circled position (no oxygen) marks 2-deoxyribose. Uridine and thymidine are nucleosides, not sugars."
+
+  - id: na-base-classes
+    title: Pyrimidines and purines
+    source: nucleic-acids-pdf#6
+    variants:
+      - id: na-base-classes-def
+        kind: definition
+        format: mcq
+        prompt: "Which list gives the **pyrimidines**?"
+        choices: ["Adenine, Guanine", "Cytosine, Uracil, Thymine", "Adenine, Uracil, Guanine", "Guanine, Thymine, Uracil"]
+        answer: 1
+        explanation: "The pyrimidines are cytosine, uracil and thymine (student note: CUT). Adenine and guanine are the purines (GA)."
+      - id: na-base-classes-sit
+        kind: situational
+        format: mcq
+        prompt: "A student sorts nitrogenous bases into two classes. Adenine goes into the purine group. Which other base belongs in that group?"
+        choices: ["Cytosine", "Thymine", "Uracil", "Guanine"]
+        answer: 3
+        explanation: "The purines are adenine and guanine. Cytosine, uracil and thymine are the pyrimidines."
+
+  - id: na-purine-structure
+    title: Structure of a purine
+    source: nucleic-acids-pdf#7
+    variants:
+      - id: na-purine-structure-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes a **purine**?"
+        choices: ["A six-member heterocyclic aromatic compound with two nitrogen atoms at positions 1 and 3", "A heterocyclic aromatic organic compound consisting of a pyrimidine ring fused to an imidazole ring", "A nitrogenous base and a 5C sugar only", "A 5C sugar with no oxygen at the 2' position"]
+        answer: 1
+        explanation: "A purine is a pyrimidine ring fused to an imidazole ring. The first choice describes a pyrimidine."
+      - id: na-purine-structure-sit
+        kind: situational
+        format: mcq
+        prompt: "A student draws adenine and guanine and notes that each is built from two fused rings: a six-member ring joined to an imidazole ring. Which class of base is she describing?"
+        choices: ["Pyrimidines", "Nucleosides", "Purines", "Nucleotides"]
+        answer: 2
+        explanation: "A pyrimidine ring fused to an imidazole ring is the purine structure. Pyrimidines have a single ring."
+        source: nucleic-acids-pdf#8
+
+  - id: na-pyrimidine-structure
+    title: Structure of a pyrimidine
+    source: nucleic-acids-pdf#7
+    variants:
+      - id: na-pyrimidine-structure-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes a **pyrimidine**?"
+        choices: ["A heterocyclic aromatic organic compound, consisting of a pyrimidine ring fused to an imidazole ring, found in adenine and guanine as two rings", "A heterocyclic aromatic organic compound similar to benzene and pyridine, containing two nitrogen atoms at positions 1 and 3 of the six-member ring", "A nucleotide in which a phosphate is joined to the 5C sugar of a nucleoside by a phosphoester bond", "A polynucleotide chain whose nucleotides are joined to one another by phosphodiester bonds"]
+        answer: 1
+        explanation: "A pyrimidine has two nitrogen atoms at positions 1 and 3 of its six-member ring. The first choice is the purine."
+      - id: na-pyrimidine-structure-sit
+        kind: situational
+        format: mcq
+        prompt: "A base is drawn as a single six-member ring, similar to benzene and pyridine, with nitrogen atoms at positions 1 and 3. Which class is it?"
+        choices: ["Purine", "Pyrimidine", "Nucleoside", "Furanose"]
+        answer: 1
+        explanation: "One six-member ring with nitrogens at positions 1 and 3 is a pyrimidine. A purine would have a second, imidazole ring."
+        source: nucleic-acids-pdf#8
+
+  - id: na-base-structures
+    title: Structures of the five bases
+    source: nucleic-acids-pdf#8
+    variants:
+      - id: na-base-structures-app
+        kind: application
+        format: mcq
+        prompt: "In the base structures on the slide, which one-ring base carries an H3C (methyl) group?"
+        choices: ["Uracil", "Cytosine", "Adenine", "Thymine"]
+        answer: 3
+        explanation: "Thymine carries the methyl group; uracil is the same ring without it, and cytosine carries NH2."
+      - id: na-base-structures-sit
+        kind: situational
+        format: mcq
+        prompt: "A student looks at the drawn bases and picks out one that has a single ring and an NH2 group on that ring (no methyl group). Which base is it?"
+        choices: ["Thymine", "Guanine", "Uracil", "Cytosine"]
+        answer: 3
+        explanation: "Cytosine is the one-ring base with NH2. Thymine has a methyl group, uracil has neither, and guanine has two rings."
+        source: nucleic-acids-pdf#9
+
+  - id: na-nucleoside
+    title: Nucleoside
+    source: nucleic-acids-pdf#10
+    variants:
+      - id: na-nucleoside-def
+        kind: definition
+        format: mcq
+        prompt: "What is a **nucleoside**?"
+        choices: ["Nitrogenous bases and 5C sugar only", "A base, a 5C sugar and a phosphate", "A chain of nucleotides", "A 5C sugar and a phosphate only"]
+        answer: 0
+        explanation: "A nucleoside is a nitrogenous base and a 5C sugar only. Adding the phosphate gives the nucleotide."
+      - id: na-nucleoside-sit
+        kind: situational
+        format: mcq
+        prompt: "A chemist removes the phosphate from a nucleotide. What is left?"
+        choices: ["Nucleotide", "Nucleoside", "Polynucleotide", "Nitrogenous base alone"]
+        answer: 1
+        explanation: "The nucleotide minus its phosphate leaves the base and sugar, a nucleoside."
+        source: nucleic-acids-pdf#16
+
+  - id: na-nucleoside-names
+    title: Names of the nucleosides
+    source: nucleic-acids-pdf#11
+    variants:
+      - id: na-nucleoside-names-def
+        kind: definition
+        format: mcq
+        prompt: "Which nucleoside is made from the base **adenine**?"
+        choices: ["Guanosine", "Cytidine", "Adenosine", "Uridine"]
+        answer: 2
+        explanation: "The table pairs adenine with adenosine; guanine with guanosine, cytosine with cytidine and uracil with uridine."
+      - id: na-nucleoside-names-app
+        kind: application
+        format: mcq
+        prompt: "Reading the nomenclature table, which base and nucleoside pair is correct?"
+        choices: ["Thymine and uridine", "Uracil and uridine", "Guanine and cytidine", "Cytosine and thymidine"]
+        answer: 1
+        explanation: "Uracil gives uridine (thymine gives thymidine, guanine guanosine, cytosine cytidine). The slide spells uracil 'URASIL'; the correct spelling is uracil."
+
+  - id: na-nucleotide-nomenclature
+    title: Naming nucleotides
+    source: nucleic-acids-pdf#11
+    variants:
+      - id: na-nucleotide-nomenclature-def
+        kind: definition
+        format: mcq
+        prompt: "In naming a nucleotide, what do the prefixes mono, di and tri refer to?"
+        choices: ["The number of sugars", "The number of phosphates", "The number of nitrogenous bases", "The number of rings in the base"]
+        answer: 1
+        explanation: "For a nucleotide, the prefixes mono, di and tri are added for the phosphate."
+      - id: na-nucleotide-nomenclature-sit
+        kind: situational
+        format: mcq
+        prompt: "A nucleotide has a deoxyribose sugar and a chain of three phosphates. Which prefixes belong in its name?"
+        choices: ["deoxy for the phosphates and tri for the sugar", "mono for the sugar and di for the phosphates", "deoxy for the sugar and tri for the phosphates", "tri for the sugar and mono for the phosphates"]
+        answer: 2
+        explanation: "Add the prefix 'deoxy' if the sugar is deoxyribose, and mono, di or tri for the phosphate. The other choices swap the roles."
+
+  - id: na-name-nucleoside-uridine
+    title: Naming a nucleoside from its structure
+    source: nucleic-acids-pdf#12
+    variants:
+      - id: na-name-nucleoside-uridine-sit
+        kind: situational
+        format: mcq
+        prompt: "A 'Name the Nucleoside' drawing shows uracil attached to ribose with no phosphate. What is it called?"
+        choices: ["Thymidine", "Uridylate", "Cytidine", "Uridine"]
+        answer: 3
+        explanation: "Uracil plus ribose is uridine. Uridylate would also carry a phosphate."
+        source: nucleic-acids-pdf#13
+      - id: na-name-nucleoside-uridine-app
+        kind: application
+        format: mcq
+        prompt: "Which pair of labels on the structure gives the nucleoside uridine?"
+        choices: ["Uracil and phosphate", "Thymine and ribose", "Uracil and ribose", "Cytosine and ribose"]
+        answer: 2
+        explanation: "The structure is labelled Uracil and Ribose, so the nucleoside is uridine. It has no phosphate, so it is not a nucleotide."
+        source: nucleic-acids-pdf#13
+
+  - id: na-name-nucleotide-uridylate
+    title: Naming a nucleotide from its structure
+    source: nucleic-acids-pdf#14
+    variants:
+      - id: na-name-nucleotide-uridylate-sit
+        kind: situational
+        format: mcq
+        prompt: "A 'Name the Nucleotide' drawing shows uracil, ribose and one phosphate. Which name fits?"
+        choices: ["Uridine", "Uridylate", "Uridine diphosphate", "Thymidylate"]
+        answer: 1
+        explanation: "Uracil, ribose and one phosphate make uridylate (uridine monophosphate). Uridine has no phosphate and uridine diphosphate has two."
+        source: nucleic-acids-pdf#15
+      - id: na-name-nucleotide-uridylate-app
+        kind: application
+        format: mcq
+        prompt: "The slide gives alternative names for uridine monophosphate. Which of these is one of them?"
+        choices: ["Uridine triphosphate", "Uridine", "Uracilic acid", "Uridylic acid"]
+        answer: 3
+        explanation: "The slide lists URIDYL MONOPHOSPHATE, URIDYLIC ACID and URIDYLATE (monophosphate alternatives: -ylic acid and -ylate)."
+        source: nucleic-acids-pdf#15
+
+  - id: na-name-nucleotide-diphosphate
+    title: Naming nucleotides with two phosphates
+    source: nucleic-acids-pdf#18
+    variants:
+      - id: na-name-nucleotide-diphosphate-app
+        kind: application
+        format: mcq
+        prompt: "The structure shows thymine, a sugar with no OH at the 2' carbon, and two phosphates. Which name fits it?"
+        choices: ["Uridine diphosphate", "Deoxythymidine diphosphate", "Thymidine triphosphate", "Deoxyuridine diphosphate"]
+        answer: 1
+        explanation: "Thymine gives thymidine, the missing 2' OH adds 'deoxy', and two phosphates give 'diphosphate' (dTDP). The slide gives no answer; this is read from the structure."
+      - id: na-name-nucleotide-diphosphate-sit
+        kind: situational
+        format: mcq
+        prompt: "A structure shows guanine, a ribose sugar (OH on the 2' carbon) and two phosphates. What is the correct name?"
+        choices: ["Guanosine monophosphate", "Deoxyguanosine diphosphate", "Guanosine triphosphate", "Guanosine diphosphate"]
+        answer: 3
+        explanation: "Guanine gives guanosine, ribose needs no 'deoxy', and two phosphates give 'diphosphate' (GDP). The slide gives no answer; this is read from the structure."
+        source: nucleic-acids-pdf#19
+
+  - id: na-name-nucleotide-triphosphate
+    title: Naming a nucleotide with three phosphates
+    source: nucleic-acids-pdf#20
+    variants:
+      - id: na-name-nucleotide-triphosphate-app
+        kind: application
+        format: mcq
+        prompt: "In the structure, the sugar has OH on the 2' carbon and three phosphates are in a chain. Which parts does the name carry?"
+        choices: ["'deoxy' and 'diphosphate'", "No 'deoxy' prefix and 'triphosphate'", "'deoxy' and 'triphosphate'", "No 'deoxy' and 'monophosphate'"]
+        answer: 1
+        explanation: "A ribose sugar needs no 'deoxy' prefix, and three phosphates give 'triphosphate'. The slide gives no answer; this is read from the structure."
+      - id: na-name-nucleotide-triphosphate-sit
+        kind: situational
+        format: mcq
+        prompt: "A nucleotide is built from adenine, ribose and a chain of three phosphates. What is it called?"
+        choices: ["Adenosine diphosphate", "Adenosine monophosphate", "Deoxyadenosine triphosphate", "Adenosine triphosphate"]
+        answer: 3
+        explanation: "Adenine gives adenosine, ribose needs no 'deoxy', and three phosphates give adenosine triphosphate (ATP). The slide gives no answer; this is read from the structure."
+
+  - id: na-bonds-nucleoside-glycosidic
+    title: Bond forming a nucleoside
+    source: nucleic-acids-pdf#16
+    variants:
+      - id: na-bonds-nucleoside-glycosidic-def
+        kind: definition
+        format: mcq
+        prompt: "Which bond, formed by a condensation reaction, joins the nitrogenous base to the sugar in a nucleoside?"
+        choices: ["Phosphoester bond", "B-glycosidic bond", "Phosphodiester bond", "Hydrogen bond"]
+        answer: 1
+        explanation: "The slide shows condensation forming B-glycosidic bonds (base to sugar). Correction: the B is the beta symbol. A phosphoester bond joins the sugar to the phosphate."
+      - id: na-bonds-nucleoside-glycosidic-sit
+        kind: situational
+        format: mcq
+        prompt: "A base and a ribose are joined by condensation to give uridine, and no phosphate is involved yet. Which bond has formed?"
+        choices: ["Phosphodiester bond", "Phosphoester bond", "Hydrogen bond", "B-glycosidic bond"]
+        answer: 3
+        explanation: "Base to sugar is the B-glycosidic bond. The phosphoester bond needs a phosphate, which is not present in a nucleoside."
+
+  - id: na-bonds-nucleotide-phosphoester
+    title: Bond forming a nucleotide
+    source: nucleic-acids-pdf#17
+    variants:
+      - id: na-bonds-nucleotide-phosphoester-def
+        kind: definition
+        format: mcq
+        prompt: "Which bond, formed by a condensation reaction, joins the sugar to the phosphate in a nucleotide?"
+        choices: ["B-glycosidic bond", "Hydrogen bond", "Phosphoester bond", "Phosphodiester bond"]
+        answer: 2
+        explanation: "The slide shows condensation forming phosphoester bonds (sugar to phosphate). The B-glycosidic bond joins base to sugar, and the phosphodiester bond links one nucleotide to the next."
+      - id: na-bonds-nucleotide-phosphoester-sit
+        kind: situational
+        format: mcq
+        prompt: "Uridine is converted into uridylate. Which bond is newly formed in this step, and which was already there?"
+        choices: ["Phosphoester is new; B-glycosidic was already there", "B-glycosidic is new; phosphoester was already there", "Hydrogen bond is new; B-glycosidic was already there", "Phosphodiester is new; phosphoester was already there"]
+        answer: 0
+        explanation: "The nucleoside already has the B-glycosidic bond (base to sugar); adding the phosphate forms the phosphoester bond (sugar to phosphate)."
+
+  - id: na-rna-dna-strand-figure
+    title: The RNA and DNA strand figure
+    source: nucleic-acids-pdf#22
+    variants:
+      - id: na-rna-dna-strand-figure-def
+        kind: definition
+        format: mcq
+        prompt: "In the figure of the RNA and DNA strand, which term labels the pair of nitrogenous bases held between the two strands?"
+        choices: ["Sugar phosphate backbone", "Base pair", "Nucleoside", "Codon"]
+        answer: 1
+        explanation: "The figure labels the paired nitrogenous bases as a 'Base pair'. The sugar phosphate backbone is the outer rail."
+      - id: na-rna-dna-strand-figure-app
+        kind: application
+        format: mcq
+        prompt: "In the figure, a boxed base is marked 'replaces Thymine in RNA'. Which base is it?"
+        choices: ["Cytosine", "Adenine", "Guanine", "Uracil"]
+        answer: 3
+        explanation: "Uracil replaces thymine in RNA."
+
+  - id: na-dna-vs-rna
+    title: DNA versus RNA
+    source: nucleic-acids-pdf#23
+    variants:
+      - id: na-dna-vs-rna-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes **ribonucleic acid (RNA)**?"
+        choices: ["Double-stranded, deoxyribose, thymine", "Single-stranded, ribose, thymine", "Usually single-stranded, ribose, uracil", "Double-stranded, ribose, uracil"]
+        answer: 2
+        explanation: "RNA is usually single-stranded with a sugar-phosphate backbone, ribose and uracil. DNA is double-stranded with deoxyribose and thymine."
+      - id: na-dna-vs-rna-sit
+        kind: situational
+        format: mcq
+        prompt: "A lab analysis shows a nucleic acid that is double-stranded, has a sugar-phosphate backbone, contains deoxyribose and has thymine as one of its bases. Which is it?"
+        choices: ["Deoxyribonucleic acid (DNA)", "Ribonucleic acid (RNA)", "Heterogeneous nuclear RNA (hnRNA)", "A nucleoside with deoxyribose"]
+        answer: 0
+        explanation: "Double-stranded, deoxyribose and thymine describe DNA. RNA is usually single-stranded with ribose and uracil."
+
+  - id: na-phosphodiester-bond
+    title: Phosphodiester bonds
+    source: nucleic-acids-pdf#24
+    variants:
+      - id: na-phosphodiester-bond-def
+        kind: definition
+        format: mcq
+        prompt: "Which bond makes the primary structure of a nucleic acid by linking one nucleotide to the next?"
+        choices: ["Hydrogen bond", "B-glycosidic bond", "Phosphodiester bond", "Phosphoester bond"]
+        answer: 2
+        explanation: "The primary level of the structure figure is held by phosphodiester bonds. Hydrogen bonds belong to the secondary level."
+      - id: na-phosphodiester-bond-sit
+        kind: situational
+        format: mcq
+        prompt: "An enzyme breaks the bonds between neighbouring nucleotides along a strand, so the strand falls apart into single nucleotides. Which bonds were cut?"
+        choices: ["Phosphodiester bonds", "Hydrogen bonds", "B-glycosidic bonds", "Peptide bonds"]
+        answer: 0
+        explanation: "Nucleotides are linked along the strand by phosphodiester bonds. Hydrogen bonds hold strands or folds together, and B-glycosidic bonds join base to sugar."
+
+  - id: na-hydrogen-bonds-structure
+    title: Hydrogen bonds in the secondary structure
+    source: nucleic-acids-pdf#24
+    variants:
+      - id: na-hydrogen-bonds-structure-def
+        kind: definition
+        format: mcq
+        prompt: "In the secondary structure, how are hydrogen bonds described for RNA and for DNA?"
+        choices: ["RNA: intermolecular; DNA: intramolecular", "RNA: intramolecular; DNA: intermolecular", "Both intramolecular", "Both intermolecular"]
+        answer: 1
+        explanation: "The slide says RNA: intramolecular, DNA: intermolecular (student note: intra - RNA, inter - DNA)."
+      - id: na-hydrogen-bonds-structure-sit
+        kind: situational
+        format: mcq
+        prompt: "Two separate DNA strands are held together by hydrogen bonds between their bases. Which description fits these bonds?"
+        choices: ["Intramolecular hydrogen bonds", "B-glycosidic bonds", "Phosphodiester bonds", "Intermolecular hydrogen bonds"]
+        answer: 3
+        explanation: "For DNA the hydrogen bonds are intermolecular, between two strands. RNA's are intramolecular."
+
+  - id: na-further-interactions
+    title: Further interactions (tertiary structure)
+    source: nucleic-acids-pdf#24
+    variants:
+      - id: na-further-interactions-def
+        kind: definition
+        format: mcq
+        prompt: "Which are listed as the further interactions of nucleic acids (tertiary level)?"
+        choices: ["Histones and proteins", "Phosphodiester bonds", "Base-pair hydrogen bonds", "Supercoiling and plasmids"]
+        answer: 3
+        explanation: "Further interactions: supercoiling, plasmids. Histones and proteins belong to binding to other molecules."
+      - id: na-further-interactions-app
+        kind: application
+        format: mcq
+        prompt: "In the structure-level figure, which of these forms is drawn at the tertiary level?"
+        choices: ["Histone protein", "Phosphodiester bonds", "Helix", "Z-form"]
+        answer: 3
+        explanation: "The tertiary row shows the A-form, B-form and Z-form, along with the stem loop and pseudoknot. A helix is drawn only in the secondary row."
+
+  - id: na-binding-other-molecules
+    title: Binding to other molecules (quaternary structure)
+    source: nucleic-acids-pdf#24
+    variants:
+      - id: na-binding-other-molecules-def
+        kind: definition
+        format: mcq
+        prompt: "Which interaction is listed at the quaternary level of nucleic acid structure?"
+        choices: ["Binding to other molecules, such as histones and proteins", "Further interactions, such as supercoiling and plasmids", "Hydrogen bonds within or between helix strands", "Phosphodiester bonds linking nucleotides in one strand"]
+        answer: 0
+        explanation: "Binding to other molecules, for example histones and proteins, is the quaternary level."
+      - id: na-binding-other-molecules-sit
+        kind: situational
+        format: mcq
+        prompt: "A DNA double helix is shown wrapped around histone proteins. Which kind of interaction does this show?"
+        choices: ["Phosphodiester bonds", "Base-pair hydrogen bonds", "Supercoiling and plasmids", "Binding to other molecules"]
+        answer: 3
+        explanation: "DNA together with a histone protein is the example of binding to other molecules. Supercoiling and plasmids are the further interactions at the tertiary level."
+
+  - id: na-disc-order-mnemonic
+    title: Order of the discoverers
+    source: nucleic-acids-pdf#25
+    variants:
+      - id: na-disc-order-mnemonic-app
+        kind: application
+        format: mcq
+        prompt: "Using the dates on the discovery slides, which is the correct order of these three scientists from earliest to latest?"
+        choices: ["Levene, Miescher, Chargaff", "Chargaff, Levene, Miescher", "Miescher, Chargaff, Levene", "Miescher, Levene, Chargaff"]
+        answer: 3
+        explanation: "Miescher (1869), then Levene (1919), then Chargaff (1950)."
+        source: nucleic-acids-pdf#26
+      - id: na-disc-order-mnemonic-sit
+        kind: situational
+        format: mcq
+        prompt: "A student's note on the discovery slide lists Friedrich Miescher (1869) as 1st. Who is listed as 2nd?"
+        choices: ["Erwin Chargaff", "Phoebus Levene", "Linus Pauling", "Jerry Donohue"]
+        answer: 1
+        explanation: "The note reads '1st: Friedrich Miescher (1869) & nuclein' and '2nd: Phoebus Levene (1919)'."
+
+  - id: na-miescher
+    title: Friedrich Miescher
+    source: nucleic-acids-pdf#26
+    variants:
+      - id: na-miescher-def
+        kind: definition
+        format: mcq
+        prompt: "Who first identified 'nuclein', later named nucleic acid and DNA?"
+        choices: ["Phoebus Levene", "Friedrich Miescher", "Erwin Chargaff", "Linus Pauling"]
+        answer: 1
+        explanation: "Friedrich Miescher (1869) identified 'nuclein'. (The slide's 'Fist' is a typo for 'First'.)"
+      - id: na-miescher-sit
+        kind: situational
+        format: mcq
+        prompt: "A scientist writes: 'It seems probable to me that a whole family of such slightly varying phosphorous-containing substances will appear, as a group of nucleins, equivalent to proteins.' Who is quoted on the slide?"
+        choices: ["Jerry Donohue", "Rosalind Franklin", "Erwin Chargaff", "Friedrich Miescher"]
+        answer: 3
+        explanation: "The quotation sits with Friedrich Miescher (1869), the discoverer of 'nuclein'."
+
+  - id: na-chargaff
+    title: Erwin Chargaff and the base ratios
+    source: nucleic-acids-pdf#26
+    variants:
+      - id: na-chargaff-def
+        kind: definition
+        format: mcq
+        prompt: "Which scientist (1950) is linked to the base ratios %Adenine = %Thymine and %Cytosine = %Guanine?"
+        choices: ["Phoebus Levene", "Friedrich Miescher", "Linus Pauling", "Erwin Chargaff"]
+        answer: 3
+        explanation: "The slide gives these ratios, totalling 100%, under Erwin Chargaff. Correction: the slide also credits him with showing that genes are DNA, which is not his finding; his finding is the base-ratio rule."
+      - id: na-chargaff-sit
+        kind: situational
+        format: mcq
+        prompt: "A double-stranded DNA sample is analysed and found to be 30% adenine. Using Chargaff's ratios, what percentage is thymine?"
+        choices: ["20%", "30%", "40%", "70%"]
+        answer: 1
+        explanation: "%Adenine = %Thymine, so thymine is also 30%. Cytosine and guanine would share the remaining 40% (20% each), with a total of 100%."
+
+  - id: na-levene
+    title: Phoebus Levene
+    source: nucleic-acids-pdf#26
+    variants:
+      - id: na-levene-def
+        kind: definition
+        format: mcq
+        prompt: "Which contribution is credited to Phoebus Levene (1919)?"
+        choices: ["First identified 'nuclein' that was later named as nucleic acid and DNA", "Showed that %Adenine = %Thymine and %Cytosine = %Guanine in DNA", "First to correctly identify the way RNA and DNA are put together (polynucleotide model)", "Assembled possible 3D structures from known bond angles"]
+        answer: 2
+        explanation: "Levene discovered the sugar component of RNA and DNA and gave the polynucleotide model. 'Nuclein' is Miescher's, the base ratios are Chargaff's and the 3D assembly technique is Pauling's."
+      - id: na-levene-sit
+        kind: situational
+        format: mcq
+        prompt: "A 1919 paper on yeast nucleic acid states: 'there is no doubt as to the polynucleotide structure of the yeast nucleic acid.' Which scientist is quoted?"
+        choices: ["Jerry Donohue", "Phoebus Levene", "Friedrich Miescher", "Rosalind Franklin"]
+        answer: 1
+        explanation: "The quotation belongs to Phoebus Levene (1919), who also discovered the sugar component of RNA and DNA. (The slide spells 'polynucletide'.)"
+
+  - id: na-franklin-wilkins
+    title: Rosalind Franklin and Maurice Wilkins
+    source: nucleic-acids-pdf#27
+    variants:
+      - id: na-franklin-wilkins-def
+        kind: definition
+        format: mcq
+        prompt: "Which technique is credited to Rosalind Franklin and Maurice Wilkins?"
+        choices: ["Assembling possible three-dimensional structures from molecular distances and bond angles", "X-ray crystallography", "Identifying 'nuclein' in cells", "Measuring the base ratios of DNA"]
+        answer: 1
+        explanation: "The slide credits them with X-ray crystallography. Correction: it says they used Chargaff's studies, but Chargaff's rule did not supply their X-ray data. (The slide spells 'crytallography'.)"
+      - id: na-franklin-wilkins-sit
+        kind: situational
+        format: mcq
+        prompt: "A lab produces X-ray crystallography images of DNA to learn about its structure. Which pair of scientists on the timeline did this work?"
+        choices: ["James Watson and Francis Crick", "Friedrich Miescher and Phoebus Levene", "Linus Pauling and Jerry Donohue", "Rosalind Franklin and Maurice Wilkins"]
+        answer: 3
+        explanation: "X-ray crystallography is the work of Rosalind Franklin and Maurice Wilkins. Watson and Crick built on the structure afterwards."
+
+  - id: na-donohue
+    title: Jerry Donohue
+    source: nucleic-acids-pdf#27
+    variants:
+      - id: na-donohue-def
+        kind: definition
+        format: mcq
+        prompt: "What did Jerry Donohue do?"
+        choices: ["First identified 'nuclein' in cells", "Helped Watson design the connection of the phosphate, sugar and bases, particularly the base pairing", "Discovered the sugar component of RNA and DNA", "Derived an X-ray crystallography of DNA using the studies of Chargaff"]
+        answer: 1
+        explanation: "Donohue helped Watson design the connection of the phosphate, sugar and nitrogenous bases, particularly the base pairing. (The slide spells 'paticulary'.)"
+      - id: na-donohue-sit
+        kind: situational
+        format: mcq
+        prompt: "Watson was working out how the phosphate, sugar and nitrogenous bases connect, especially the base pairing, and a colleague helped him design it. Who helped?"
+        choices: ["Linus Pauling", "Erwin Chargaff", "Jerry Donohue", "Phoebus Levene"]
+        answer: 2
+        explanation: "Jerry Donohue helped Watson with the base pairing. Pauling's model was the one that was corrected."
+
+  - id: na-pauling
+    title: Linus Pauling
+    source: nucleic-acids-pdf#27
+    variants:
+      - id: na-pauling-def
+        kind: definition
+        format: mcq
+        prompt: "Which technique did Linus Pauling advance?"
+        choices: ["Derived an X-ray crystallography of DNA using the studies of Chargaff", "Assembly of possible three-dimensional structures from known molecular distances and bond angles", "First to correctly identify the way RNA and DNA are put together (polynucleotide model)", "Demonstrated that %Adenine = %Thymine and %Cytosine = %Guanine, totalling 100% of the bases"]
+        answer: 1
+        explanation: "Pauling advanced the assembly of possible three-dimensional structures from known molecular distances and bond angles (student note: 3d model)."
+      - id: na-pauling-sit
+        kind: situational
+        format: mcq
+        prompt: "A scientist built a three-dimensional model of DNA from known bond angles, but it was later corrected by Watson and Crick. Who was this scientist?"
+        choices: ["Friedrich Miescher", "Rosalind Franklin", "Maurice Wilkins", "Linus Pauling"]
+        answer: 3
+        explanation: "The slide says Pauling's work 'was corrected by Watson's and Crick'."
+
+  - id: na-watson-crick
+    title: Watson and Crick
+    source: nucleic-acids-pdf#28
+    variants:
+      - id: na-watson-crick-def
+        kind: definition
+        format: mcq
+        prompt: "Which two scientists are named on the slide 'The Final Discovery' of the structure of DNA?"
+        choices: ["Franklin and Wilkins", "Watson and Crick", "Miescher and Levene", "Pauling and Donohue"]
+        answer: 1
+        explanation: "The slide names James Watson and Francis Crick. Correction: the slide dates this 1951; their double helix was published in 1953."
+      - id: na-watson-crick-sit
+        kind: situational
+        format: mcq
+        prompt: "On the discovery timeline, Pauling's three-dimensional model 'was corrected by' which pair?"
+        choices: ["Watson and Crick", "Franklin and Wilkins", "Miescher and Chargaff", "Levene and Donohue"]
+        answer: 0
+        explanation: "Pauling's model was corrected by Watson and Crick, the final discovery of the DNA structure. Correction: the slide's date of 1951 should be 1953."
+        source: nucleic-acids-pdf#27
+
+  - id: na-base-pairing-figure
+    title: The base pairing figure
+    source: nucleic-acids-pdf#30
+    variants:
+      - id: na-base-pairing-figure-app
+        kind: application
+        format: mcq
+        prompt: "In the figure of the DNA double helix, the base pairs are joined by hydrogen bonds. Which base is paired with T?"
+        choices: ["G", "C", "U", "A"]
+        answer: 3
+        explanation: "The figure pairs A with T and G with C. U replaces T only in RNA."
+      - id: na-base-pairing-figure-sit
+        kind: situational
+        format: mcq
+        prompt: "In the DNA figure, one strand end is labelled 'OH' and the other 'OPO3'. Which end of its strand carries the OH group?"
+        choices: ["The 5' end", "The 3' end", "The origin", "The +1 end"]
+        answer: 1
+        explanation: "The figure labels the end with OH as the 3' end and the end with OPO3 as the 5' end."
+        source: nucleic-acids-pdf#28
+
+  - id: na-dna-double-helix-pairing
+    title: Base pairing in the double helix
+    source: nucleic-acids-pdf#29
+    variants:
+      - id: na-dna-double-helix-pairing-def
+        kind: definition
+        format: mcq
+        prompt: "How are the bases paired in the DNA double helix, in line with Chargaff's rule?"
+        choices: ["A bases are always paired with Gs, and Cs are always paired with Ts", "A bases are always paired with Cs, and Gs are always paired with Ts", "A bases are always paired with Ts, and Cs are always paired with Gs", "A bases are always paired with Us, and Cs are always paired with Gs"]
+        answer: 2
+        explanation: "A bases pair with Ts and Cs with Gs, which accounts for Chargaff's rule. U is found in RNA."
+      - id: na-dna-double-helix-pairing-sit
+        kind: situational
+        format: mcq
+        prompt: "One DNA strand has the bases A-T-G-C-C-A. Which bases pair with it on the other strand, in the same left-to-right order?"
+        choices: ["T-A-C-G-G-T", "U-A-C-G-G-U", "A-T-G-C-C-A", "C-G-T-A-A-C"]
+        answer: 0
+        explanation: "A pairs with T and C pairs with G, giving T-A-C-G-G-T. The U version would be RNA."
+
+  - id: na-dna-right-handed-z
+    title: Handedness of DNA helices
+    source: nucleic-acids-pdf#29
+    variants:
+      - id: na-dna-right-handed-z-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes most DNA double helices?"
+        choices: ["Left-handed", "Right-handed", "Single-stranded", "Parallel"]
+        answer: 1
+        explanation: "Most DNA double helices are right-handed (thumb as the helix axis, fingers as the sugar-phosphate backbone)."
+      - id: na-dna-right-handed-z-sit
+        kind: situational
+        format: mcq
+        prompt: "A researcher finds a DNA double helix that is left-handed. Which type of DNA is it?"
+        choices: ["A-form", "B-form", "Pseudoknot", "Z-DNA"]
+        answer: 3
+        explanation: "Only one type of DNA, called Z-DNA, is left-handed."
+
+  - id: na-dna-antiparallel
+    title: Antiparallel strands
+    source: nucleic-acids-pdf#29
+    variants:
+      - id: na-dna-antiparallel-def
+        kind: definition
+        format: mcq
+        prompt: "What does it mean that the DNA double helix is **anti-parallel**?"
+        choices: ["The 5' end of one strand is paired with the 3' end of its complementary strand", "The 5' end of one strand is paired with the 5' end of its complementary strand", "Both strands are read 3' to 5' only", "The two strands are joined by phosphodiester bonds only"]
+        answer: 0
+        explanation: "The 5' end of one strand pairs with the 3' end of its complement (and vice versa). Nucleotides are linked by phosphate groups binding the 3' end of one sugar to the 5' end of the next."
+      - id: na-dna-antiparallel-app
+        kind: application
+        format: mcq
+        prompt: "One strand is written 5'-ATGC-3'. How is its complementary strand written?"
+        choices: ["5'-TACG-3'", "3'-ATGC-5'", "3'-TACG-5'", "3'-UACG-5'"]
+        answer: 2
+        explanation: "The strands are anti-parallel, so the partner runs 3' to 5' with the paired bases T-A-C-G. A U would be found only in RNA."
+
+  - id: na-dna-exposed-bases
+    title: Exposed edges of the bases
+    source: nucleic-acids-pdf#29
+    variants:
+      - id: na-dna-exposed-bases-def
+        kind: definition
+        format: mcq
+        prompt: "What do the exposed outer edges of the nitrogen-containing bases in the double helix allow?"
+        choices: ["Potential hydrogen bonding that gives molecules, including proteins, easy access to the DNA", "The two strands to run in the same direction rather than in an anti-parallel arrangement", "Phosphodiester bonds to form between the two strands of the helix, joining them covalently", "The whole helix to switch to a left-handed form, as in Z-DNA, whenever a protein binds"]
+        answer: 0
+        explanation: "The exposed edges are available for potential hydrogen bonding, giving easy access to DNA for proteins that play vital roles in replication and expression."
+      - id: na-dna-exposed-bases-sit
+        kind: situational
+        format: mcq
+        prompt: "A protein that works in the replication and expression of DNA needs to reach the bases without the strands being pulled apart. Which feature of the double helix helps it?"
+        choices: ["Both strands are identical in direction and run 5' to 3' together", "The outer edges of the bases are exposed and available for hydrogen bonding", "The sugar-phosphate backbone covers the bases on the outside of the helix", "Thymine is replaced by uracil in the double-stranded form of the DNA"]
+        answer: 1
+        explanation: "The exposed outer edges of the bases give easy access to the DNA for such proteins."
+
+  - id: na-central-dogma
+    title: Central dogma
+    source: nucleic-acids-pdf#31
+    variants:
+      - id: na-central-dogma-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **central dogma**?"
+        choices: ["The process in which the genetic information flows from DNA to RNA, to make a functional product protein", "The process in which one DNA molecule is copied to become two daughter DNA molecules at the fork", "The process in which a nascent protein is folded and sent to its specific target in the cell", "The process in which an hnRNA is spliced, capped and given a poly-A tail to become mRNA"]
+        answer: 0
+        explanation: "The central dogma is the flow of genetic information from DNA to RNA to protein. The other choices are replication, post-translational modification and post-transcriptional modification."
+      - id: na-central-dogma-sit
+        kind: situational
+        format: mcq
+        prompt: "A cell makes a functional protein from a gene. Which order shows how the genetic information flows?"
+        choices: ["Protein, then RNA, then DNA", "RNA, then DNA, then protein", "DNA, then protein, then RNA", "DNA, then RNA, then protein"]
+        answer: 3
+        explanation: "Transcription copies DNA to RNA and translation makes protein from RNA (double-stranded DNA, mRNA copy of one strand, amino acid sequence of a protein)."
+        source: nucleic-acids-pdf#58
+
+  - id: na-rep-initiation-origin-helicase
+    title: Origin and helicase
+    source: nucleic-acids-pdf#33
+    variants:
+      - id: na-rep-initiation-origin-helicase-def
+        kind: definition
+        format: mcq
+        prompt: "Which enzyme acts at the origin in the initiation phase of replication?"
+        choices: ["DNA ligase", "Primase", "Helicase", "RNA polymerase"]
+        answer: 2
+        explanation: "The initiation phase lists the origin and the helicase enzyme (photo-1: helicase at the origin, the start of the coil for replication)."
+      - id: na-rep-initiation-origin-helicase-sit
+        kind: situational
+        format: mcq
+        prompt: "Replication has to start somewhere on a long DNA molecule. The sheet marks one spot as the start of the coil for replication, with helicase acting there. What is this spot called?"
+        choices: ["Promoter region", "Transcription start site", "Origin", "Replication fork"]
+        answer: 2
+        explanation: "The sheet labels the circled spot the origin. The replication fork forms later, at the end of the opened bubble."
+        source: nucleic-notes#photo-1
+
+  - id: na-rep-bubble-fork
+    title: Replication bubble and fork
+    source: nucleic-acids-pdf#33
+    variants:
+      - id: na-rep-bubble-fork-def
+        kind: definition
+        format: mcq
+        prompt: "What forms when the DNA at the origin is opened, drawn as an opened region in the middle of the helix?"
+        choices: ["Replication bubble", "Spliceosome", "Initiation complex", "Okazaki fragment"]
+        answer: 0
+        explanation: "The initiation phase lists the formation of the replication bubble (photo-1: The Replication Bubble)."
+      - id: na-rep-bubble-fork-sit
+        kind: situational
+        format: mcq
+        prompt: "At the end of an opened replication bubble the two strands are still separating, and pressure builds up beyond this junction. What is the junction called?"
+        choices: ["Origin", "Replication fork", "Promoter", "Terminator"]
+        answer: 1
+        explanation: "The emergence of a replication fork is followed by an increase in pressure beyond it (photo-1: Replication fork, Pressure)."
+        source: nucleic-notes#photo-1
+
+  - id: na-rep-topoisomerase
+    title: Topoisomerase / DNA gyrase
+    source: nucleic-notes#photo-1
+    variants:
+      - id: na-rep-topoisomerase-def
+        kind: definition
+        format: mcq
+        prompt: "What does **topoisomerase / DNA gyrase** do during initiation?"
+        choices: ["Relieves pressure from the replication fork", "Prevents the separated strands from reuniting", "Stitches the Okazaki fragments together", "Makes the next DNA strand in a 5'-3' direction"]
+        answer: 0
+        explanation: "Topoisomerase / DNA gyrase relieves pressure from the replication fork. Preventing reunion is the job of single strand binding proteins, and stitching is done by DNA ligase."
+      - id: na-rep-topoisomerase-sit
+        kind: situational
+        format: mcq
+        prompt: "A drug blocks an enzyme, so the pressure beyond the replication fork cannot be released as the DNA unwinds. Which enzyme is blocked?"
+        choices: ["Primase (makes the RNA primer)", "DNA ligase (stitches fragments)", "Topoisomerase / DNA gyrase", "Helicase (opens the strands)"]
+        answer: 2
+        explanation: "Releasing the pressure is the job of topoisomerase / DNA gyrase; helicase opens the strands and primase makes the RNA primer."
+        source: nucleic-acids-pdf#33
+
+  - id: na-rep-ssb
+    title: Single strand binding proteins
+    source: nucleic-acids-pdf#33
+    variants:
+      - id: na-rep-ssb-def
+        kind: definition
+        format: mcq
+        prompt: "What do **single strand binding proteins** do?"
+        choices: ["Relieve pressure from the replication fork", "Prevent the separated strands from reuniting", "Start the RNA primer", "Replace the RNA primer with DNA"]
+        answer: 1
+        explanation: "They prevent the strands from reuniting. (The slide spells 'reunting'.) Relieving pressure is topoisomerase."
+        source: nucleic-notes#photo-1
+      - id: na-rep-ssb-sit
+        kind: situational
+        format: mcq
+        prompt: "After helicase separates the two strands, they start to re-form a double helix. Which proteins are activated to stop this?"
+        choices: ["Single strand binding proteins", "Release factor proteins", "Chaperone proteins", "Sigma factor proteins"]
+        answer: 0
+        explanation: "The activation of a single strand binding protein prevents the strands from reuniting. Release factors, chaperones and Rho act in other processes."
+
+  - id: na-rep-leading-lagging
+    title: Leading and lagging strands
+    source: nucleic-acids-pdf#33
+    variants:
+      - id: na-rep-leading-lagging-def
+        kind: definition
+        format: mcq
+        prompt: "Which pair of terms names the two new strands made at the replication fork?"
+        choices: ["Template and sense strand", "Sense and antisense pair", "Leading and lagging strand", "Sigma and core"]
+        answer: 2
+        explanation: "The initiation phase ends with the leading and the lagging strand. Template/informational strands belong to transcription, and sigma and core to RNA polymerase."
+      - id: na-rep-leading-lagging-app
+        kind: application
+        format: mcq
+        prompt: "In the DNA polymerase figure, the new strand that is made in short Okazaki fragments is labelled as which strand?"
+        choices: ["Leading strand", "Lagging strand", "Original (template) strand", "Informational strand"]
+        answer: 1
+        explanation: "The figure shows the lagging strand being made in Okazaki fragments, while the leading strand is made continuously."
+        source: nucleic-acids-pdf#36
+
+  - id: na-rep-primase-rna-primer
+    title: Primase and the RNA primer
+    source: nucleic-notes#photo-2
+    variants:
+      - id: na-rep-primase-rna-primer-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **RNA primer**?"
+        choices: ["It makes the next DNA strand", "It joins Okazaki fragments", "It starts the filling of a strand", "It begins elongation"]
+        answer: 2
+        explanation: "Photo-2: the RNA primer starts/initiates the filling of a strand. The enzyme that initiates the elongation phase is primase, which activates the RNA primer; DNA polymerase makes the next DNA strand and DNA ligase stitches the Okazaki fragments."
+      - id: na-rep-primase-rna-primer-sit
+        kind: situational
+        format: mcq
+        prompt: "A mutant cell cannot activate the RNA primer that starts the elongation phase on the leading strand. Which enzyme is defective?"
+        choices: ["DNA polymerase", "Primase", "DNA ligase", "Helicase"]
+        answer: 1
+        explanation: "Elongation starts with the activation of primase, which activates the RNA primer. DNA polymerase acts next to the primer afterwards."
+        source: nucleic-acids-pdf#33
+
+  - id: na-rep-dna-polymerase-direction
+    title: DNA polymerase and direction
+    source: nucleic-acids-pdf#33
+    variants:
+      - id: na-rep-dna-polymerase-direction-def
+        kind: definition
+        format: mcq
+        prompt: "In which direction does DNA polymerase always make up a new DNA strand next to the RNA primer?"
+        choices: ["3'-5'", "5'-3'", "5'-5'", "3'-3'"]
+        answer: 1
+        explanation: "DNA polymerase, activated next to the RNA primer, always follows a 5'-3' direction to make up a new DNA strand."
+      - id: na-rep-dna-polymerase-direction-sit
+        kind: situational
+        format: mcq
+        prompt: "After the RNA primer is in place on the leading strand, which enzyme is activated next to it to make the next DNA strand?"
+        choices: ["Primase", "DNA ligase", "Topoisomerase / DNA gyrase", "DNA polymerase"]
+        answer: 3
+        explanation: "DNA polymerase follows the activation of primase and works next to the RNA primer."
+        source: nucleic-notes#photo-2
+
+  - id: na-rep-magnesium
+    title: Magnesium in elongation
+    source: nucleic-acids-pdf#33
+    variants:
+      - id: na-rep-magnesium-def
+        kind: definition
+        format: mcq
+        prompt: "What does magnesium do during the elongation phase of replication?"
+        choices: ["Prevents the strands from reuniting", "Stabilizes the bonds", "Cuts the amino acids from the P-site", "Replaces the RNA primer"]
+        answer: 1
+        explanation: "The slide says magnesium stabilizes the bonds. (The photo writes the charge as +3; magnesium ions carry a 2+ charge, Mg2+.)"
+      - id: na-rep-magnesium-sit
+        kind: situational
+        format: mcq
+        prompt: "A lab removes magnesium from a replication reaction during the elongation phase. Which role described on the slide is lost?"
+        choices: ["Separating the two strands", "Stabilization of the bonds", "Relief of pressure at the fork", "Stitching of Okazaki fragments"]
+        answer: 1
+        explanation: "Magnesium stabilizes the bonds during leading strand synthesis. Strand separation is helicase, pressure relief is topoisomerase and stitching is DNA ligase."
+        source: nucleic-notes#photo-1
+
+  - id: na-rep-lagging-okazaki
+    title: Lagging strand and Okazaki fragments
+    source: nucleic-acids-pdf#34
+    variants:
+      - id: na-rep-lagging-okazaki-def
+        kind: definition
+        format: mcq
+        prompt: "What forms on the lagging strand when the RNA primer starts somewhere in the middle of the strand and DNA polymerase follows 5'-3' after it?"
+        choices: ["Replication forks", "Okazaki fragments", "Spliceosomes", "Initiation complexes"]
+        answer: 1
+        explanation: "The lagging strand starts backwards and forms Okazaki fragments (photo-2: backward filling)."
+      - id: na-rep-lagging-okazaki-sit
+        kind: situational
+        format: mcq
+        prompt: "On one new strand the RNA primer starts somewhere in the middle and DNA polymerase fills backwards, leaving short pieces. Which strand and which product is this?"
+        choices: ["Leading strand; Okazaki fragments", "Lagging strand; hnRNA", "Lagging strand; Okazaki fragments", "Leading strand; codons"]
+        answer: 2
+        explanation: "The lagging strand starts backwards and forms Okazaki fragments; the leading strand is made in one piece."
+        source: nucleic-notes#photo-2
+
+  - id: na-rep-primer-replacement
+    title: Replacing the RNA primer
+    source: nucleic-acids-pdf#35
+    variants:
+      - id: na-rep-primer-replacement-def
+        kind: definition
+        format: mcq
+        prompt: "What happens after the formation of Okazaki fragments?"
+        choices: ["Helicase initiates the replacement of the RNA primer through ribonucleotides and ATP", "DNA polymerase initiates the replacement of the RNA primer through deoxy nucleotides", "Primase connects the Okazaki fragments into a continuous strand at the fork", "Topoisomerase starts a new replication bubble at the origin of replication"]
+        answer: 1
+        explanation: "DNA polymerase replaces the RNA primer through deoxy nucleotides; connecting the fragments is the next step (DNA ligase)."
+      - id: na-rep-primer-replacement-sit
+        kind: situational
+        format: mcq
+        prompt: "Okazaki fragments have formed, but RNA primer pieces are still in the strand. Which enzyme fixes this, and with what building blocks?"
+        choices: ["DNA ligase, with deoxy nucleotides", "DNA polymerase, with deoxy nucleotides", "DNA polymerase, with ribonucleotides", "Primase, with deoxy nucleotides"]
+        answer: 1
+        explanation: "DNA polymerase replaces the RNA primer with deoxy nucleotides. DNA ligase then connects the fragments."
+
+  - id: na-rep-dna-ligase
+    title: DNA ligase
+    source: nucleic-acids-pdf#35
+    variants:
+      - id: na-rep-dna-ligase-def
+        kind: definition
+        format: mcq
+        prompt: "Which enzyme is activated to connect the Okazaki fragments?"
+        choices: ["DNA polymerase", "DNA ligase", "Primase", "Helicase"]
+        answer: 1
+        explanation: "DNA ligase stitches the Okazaki fragments (the slide spells it 'LYGASE' on the photo). Correction: it forms new daughter DNA strands, not daughter cells."
+        source: nucleic-notes#photo-2
+      - id: na-rep-dna-ligase-sit
+        kind: situational
+        format: mcq
+        prompt: "On the lagging strand the RNA primers have been replaced, but short DNA pieces are still separate. Which enzyme joins them?"
+        choices: ["Topoisomerase", "Release factor", "Helicase", "DNA ligase"]
+        answer: 3
+        explanation: "DNA ligase connects the Okazaki fragments in the lagging strand."
+
+  - id: na-rep-outcome
+    title: Outcome of replication
+    source: nucleic-notes#photo-2
+    variants:
+      - id: na-rep-outcome-def
+        kind: definition
+        format: mcq
+        prompt: "What does '1DNA = 2DNA' summarize on the replication sheet?"
+        choices: ["Three bases make one amino acid", "One hnRNA gives one mRNA", "One DNA gives one RNA", "One DNA is replicated into two DNA"]
+        answer: 3
+        explanation: "Replication turns one DNA into two DNA (the 1st and 2nd daughter DNA). Photo-6 gives 3 nucleotides = 1 amino acid, and transcription copies DNA into RNA."
+      - id: na-rep-outcome-app
+        kind: application
+        format: mcq
+        prompt: "A cell has 3 DNA molecules, and each one is replicated once. Using '1DNA = 2DNA', how many DNA molecules are there afterwards?"
+        choices: ["3", "6", "9", "12"]
+        answer: 1
+        explanation: "Each DNA gives 2 DNA, so 3 become 6."
+
+  - id: na-dnapol-functions
+    title: Functions of DNA polymerase
+    source: nucleic-acids-pdf#36
+    variants:
+      - id: na-dnapol-functions-def
+        kind: definition
+        format: mcq
+        prompt: "Which function of DNA polymerase is proofreading as it senses errors?"
+        choices: ["5'-3' polymerase", "5'-3' exonuclease", "3'-5' exonuclease", "3'-5' polymerase"]
+        answer: 2
+        explanation: "The 3'-5' exonuclease does proofreading as it senses errors. The 5'-3' polymerase is elongation and the 5'-3' exonuclease handles primer replacement and mutation repair."
+      - id: na-dnapol-functions-sit
+        kind: situational
+        format: mcq
+        prompt: "During lagging strand synthesis DNA polymerase removes an RNA primer and also repairs a mutation. Which function is it using?"
+        choices: ["5'-3' polymerase (elongation)", "3'-5' exonuclease", "5'-3' exonuclease", "Release factor activity"]
+        answer: 2
+        explanation: "The 5'-3' exonuclease does primer replacement and mutation repair. The 3'-5' exonuclease proofreads as it senses errors."
+
+  - id: na-rep-properties
+    title: Properties of replication
+    source: nucleic-acids-pdf#37
+    variants:
+      - id: na-rep-properties-def
+        kind: definition
+        format: mcq
+        prompt: "Which three properties does the slide give for replication?"
+        choices: ["Uni-directional, continuous, conservative", "Bi-directional, semi-continuous, semi-conservative", "Bi-directional, continuous, conservative", "Uni-directional, semi-continuous, conservative"]
+        answer: 1
+        explanation: "Replication is bi-directional, semi-continuous and semi-conservative."
+      - id: na-rep-properties-app
+        kind: application
+        format: mcq
+        prompt: "The leading strand is made continuously, but the lagging strand is made in Okazaki fragments. Which property of replication is this?"
+        choices: ["Bi-directional", "Semi-conservative", "Rho-dependent", "Semi-continuous"]
+        answer: 3
+        explanation: "One strand made continuously and the other in fragments makes replication semi-continuous. Rho-dependent is a way of ending transcription."
+        source: nucleic-acids-pdf#37
+
+  - id: na-tx-definition
+    title: Transcription
+    source: nucleic-acids-pdf#38
+    variants:
+      - id: na-tx-definition-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes **transcription**?"
+        choices: ["DNA directed, DNA synthesis", "RNA directed, protein synthesis", "DNA directed, RNA synthesis", "Conversion of a primary protein into secondary and tertiary folds"]
+        answer: 2
+        explanation: "Transcription is DNA directed, RNA synthesis. DNA directed, DNA synthesis is replication and RNA directed, protein synthesis is translation."
+      - id: na-tx-definition-sit
+        kind: situational
+        format: mcq
+        prompt: "A cell makes an RNA copy of one gene, using the DNA as the guide. Which process is this?"
+        choices: ["Replication", "Translation", "Reverse transcription", "Transcription"]
+        answer: 3
+        explanation: "Making RNA from a DNA template is transcription (DNA directed, RNA synthesis)."
+        source: nucleic-notes#photo-4
+
+  - id: na-tx-reverse-transcription
+    title: Reverse transcription
+    source: nucleic-acids-pdf#38
+    variants:
+      - id: na-tx-reverse-transcription-def
+        kind: definition
+        format: mcq
+        prompt: "In the central dogma figure, which process is the arrow that runs from RNA back to DNA?"
+        choices: ["Replication of the DNA", "Translation into protein", "Transcription to RNA", "Reverse transcription"]
+        answer: 3
+        explanation: "The figure labels the RNA to DNA arrow as reverse transcription. Correction: it is RNA-directed DNA synthesis, a different process from transcription, although it is listed under the transcription title."
+        source: nucleic-acids-pdf#31
+      - id: na-tx-reverse-transcription-sit
+        kind: situational
+        format: mcq
+        prompt: "A virus copies its RNA into DNA, the opposite direction to the usual DNA to RNA copying. Which process listed on the transcription slide is this?"
+        choices: ["Translation into protein", "Reverse transcription", "Splicing of the exons", "Replication of the DNA"]
+        answer: 1
+        explanation: "Copying RNA into DNA is reverse transcription. Correction: it is a different process from transcription itself."
+
+  - id: na-tx-promoter-regions
+    title: Promoter regions
+    source: nucleic-acids-pdf#39
+    variants:
+      - id: na-tx-promoter-regions-def
+        kind: definition
+        format: mcq
+        prompt: "Which promoter region is the Pribnow box, and in which cells is it applicable?"
+        choices: ["The -10 region, applicable to prokaryotes", "The -35 region, applicable to eukaryotes", "The -20 to -25 region, in prokaryotes", "The -10 region, applicable to eukaryotes"]
+        answer: 0
+        explanation: "The -10 region is the Pribnow box, applicable to prokaryotes. The slide spells it 'Prinbow'. The -20 to -25 region is the TATA box, applicable to eukaryotes."
+      - id: na-tx-promoter-regions-sit
+        kind: situational
+        format: mcq
+        prompt: "A researcher examines a eukaryotic gene and finds a promoter element at -20 to -25 upstream of the start site. What is it called?"
+        choices: ["Pribnow box (-10 region)", "-35 region", "TATA box (Hogness box)", "Shine-Dalgarno sequence"]
+        answer: 2
+        explanation: "The -20 to -25 region is the TATA box or Hogness box, applicable to eukaryotes. The Pribnow box and the -35 region are prokaryotic, and Shine-Dalgarno is a ribosome binding site."
+        source: nucleic-notes#photo-4
+
+  - id: na-tx-start-site
+    title: Transcription start site
+    source: nucleic-acids-pdf#39
+    variants:
+      - id: na-tx-start-site-def
+        kind: definition
+        format: mcq
+        prompt: "Which position is the transcription start site?"
+        choices: ["-35", "-10", "-20", "+1"]
+        answer: 3
+        explanation: "The transcription start site is +1. The -35, -10 and -20 to -25 positions are promoter regions upstream of it."
+      - id: na-tx-start-site-sit
+        kind: situational
+        format: mcq
+        prompt: "A promoter diagram marks a site labelled +1, downstream of the -35 and -10 regions. What starts at +1?"
+        choices: ["Translation starts at the ribosome", "Splicing starts in the nucleus", "Replication starts at the origin", "Transcription starts"]
+        answer: 3
+        explanation: "+1 is the transcription start site, where the initiation phase begins (photo-4)."
+        source: nucleic-notes#photo-4
+
+  - id: na-tx-rna-polymerase
+    title: RNA polymerase
+    source: nucleic-acids-pdf#40
+    variants:
+      - id: na-tx-rna-polymerase-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes **RNA polymerase**?"
+        choices: ["The enzyme that initiates transcription, with sigma and core parts", "The enzyme that makes the next DNA strand, always in a 5'-3' direction", "The enzyme that initiates the elongation phase of replication by activating the RNA primer", "The enzyme that stitches the Okazaki fragments of the lagging strand"]
+        answer: 0
+        explanation: "RNA polymerase initiates transcription and has SIGMA and CORE. The others describe DNA polymerase, primase and DNA ligase."
+        source: nucleic-notes#photo-4
+      - id: na-tx-rna-polymerase-sit
+        kind: situational
+        format: mcq
+        prompt: "In a bacterial extract an enzyme with two parts, SIGMA and CORE, moves up to the +1 region and starts making RNA. Which enzyme is it?"
+        choices: ["DNA polymerase", "RNA polymerase", "Helicase", "Primase"]
+        answer: 1
+        explanation: "RNA polymerase up streams to +1 and starts the transcription process; it has SIGMA and CORE."
+
+  - id: na-tx-template-sense
+    title: Template and informational strands
+    source: nucleic-acids-pdf#40
+    variants:
+      - id: na-tx-template-sense-def
+        kind: definition
+        format: mcq
+        prompt: "Which DNA strand is used as the template to produce the RNA in transcription?"
+        choices: ["Informational/sense strand", "Template/antisense strand", "Leading strand", "Lagging strand"]
+        answer: 1
+        explanation: "The template/antisense strand is used to produce the RNA. Correction: the slide later writes 'Template/sense'; the template is the antisense strand, and the informational/sense strand is the other one."
+        source: nucleic-notes#photo-4
+      - id: na-tx-template-sense-sit
+        kind: situational
+        format: mcq
+        prompt: "After RNA polymerase unzips the DNA, there are two strands. Strand 1 is copied into RNA and strand 2 is not. How are they labelled?"
+        choices: ["Strand 1 is informational/sense; strand 2 is template/antisense", "Both are template/antisense", "Strand 1 is template/antisense; strand 2 is informational/sense", "Strand 1 is the leading strand; strand 2 is the lagging strand"]
+        answer: 2
+        explanation: "The copied strand is the template/antisense; the other is the informational/sense strand."
+
+  - id: na-tx-sigma-detach
+    title: Sigma detaches
+    source: nucleic-acids-pdf#40
+    variants:
+      - id: na-tx-sigma-detach-def
+        kind: definition
+        format: mcq
+        prompt: "What happens to the SIGMA part of RNA polymerase in the initiation phase?"
+        choices: ["It detaches from the core", "It becomes the template strand", "It cuts the introns", "It binds the Shine-Dalgarno sequence"]
+        answer: 0
+        explanation: "The sigma will detach from the core of RNA polymerase."
+      - id: na-tx-sigma-detach-sit
+        kind: situational
+        format: mcq
+        prompt: "RNA polymerase has just started transcription at +1. Which of these detaches from the core enzyme and leaves it to continue?"
+        choices: ["Sigma", "Rho protein", "Template strand", "Primase"]
+        answer: 0
+        explanation: "The SIGMA detaches from the core of RNA polymerase. The Rho protein acts in termination, the template is a DNA strand and primase belongs to replication."
+
+  - id: na-tx-elongation
+    title: Elongation in transcription
+    source: nucleic-acids-pdf#41
+    variants:
+      - id: na-tx-elongation-def
+        kind: definition
+        format: mcq
+        prompt: "In which phase of transcription are nucleotide triphosphates activated and attached to the new hnRNA?"
+        choices: ["Initiation Phase", "Elongation Phase", "Termination Phase", "Post-transcription"]
+        answer: 1
+        explanation: "The Elongation Phase activates nucleotide triphosphate to attach to the new hnRNA. Correction: the new strand is made from its 5' end toward its 3' end, not 'in 5' and 3''."
+      - id: na-tx-elongation-sit
+        kind: situational
+        format: mcq
+        prompt: "During elongation of the new hnRNA, which raw materials supply the nucleotides that are added?"
+        choices: ["Nucleotide triphosphates (NTPs)", "Amino acids carried by tRNA", "Okazaki fragments", "Deoxy nucleotides only"]
+        answer: 0
+        explanation: "Photo-4: elongation makes NTPs (nucleotide triphosphate) to strengthen the phosphodiester bonds. Amino acids are used in translation."
+        source: nucleic-notes#photo-4
+
+  - id: na-tx-rho-dependent
+    title: Rho-dependent termination
+    source: nucleic-acids-pdf#42
+    variants:
+      - id: na-tx-rho-dependent-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes **Rho-dependent** termination?"
+        choices: ["Most frequent; absence of a termination sequence but the inverted repeat present", "Less frequent; utilizes the Rho protein and requires a termination sequence", "Occurs when the A-site of the ribosome encounters a stop codon and attracts release factor", "Forms a hairpin look that initiates the removal of RNA polymerase and its disassembly"]
+        answer: 1
+        explanation: "Rho-dependent termination is less frequent, uses the Rho protein and needs a termination sequence. Correction: the Rho protein removes the RNA polymerase (the slide says 'replaces'). The hairpin belongs to Rho-independent termination."
+      - id: na-tx-rho-dependent-sit
+        kind: situational
+        format: mcq
+        prompt: "A transcript ends at a termination sequence, and a protein then removes RNA polymerase and the complex disassembles. Which kind of termination is this?"
+        choices: ["Rho-independent", "Rho-dependent", "Sigma-dependent", "Release-factor termination"]
+        answer: 1
+        explanation: "Requiring a termination sequence and the Rho protein marks Rho-dependent termination. Rho-independent termination has no termination sequence."
+        source: nucleic-notes#photo-4
+
+  - id: na-tx-rho-independent
+    title: Rho-independent termination
+    source: nucleic-acids-pdf#42
+    variants:
+      - id: na-tx-rho-independent-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes **Rho-independent** termination?"
+        choices: ["Less frequent; requires a termination sequence and uses the Rho protein", "Most frequent; absence of a termination sequence but an inverted repeat that forms a hairpin", "Occurs when the A-site of the ribosome encounters a stop codon and release factor binds", "Happens when sigma detaches from the core of RNA polymerase and transcription begins"]
+        answer: 1
+        explanation: "Rho-independent termination is the most frequent, with an inverted repeat forming a hairpin that initiates the removal of RNA polymerase."
+      - id: na-tx-rho-independent-sit
+        kind: situational
+        format: mcq
+        prompt: "The end of a new RNA folds into a hairpin loop made by an inverted repeat, and the polymerase is removed with no Rho protein involved. Which termination is this?"
+        choices: ["Rho-dependent", "Rho-independent", "Release factor", "Capping"]
+        answer: 1
+        explanation: "A hairpin from an inverted repeat without the Rho protein is Rho-independent termination."
+        source: nucleic-notes#photo-4
+
+  - id: na-tx-phase-order
+    title: Phases of transcription in order
+    source: nucleic-acids-pdf#40
+    variants:
+      - id: na-tx-phase-order-app
+        kind: application
+        format: mcq
+        prompt: "Which is the correct order of the phases of transcription?"
+        choices: ["Elongation, Initiation, Termination", "Termination, Elongation, Initiation", "Initiation, Termination, Elongation", "Initiation, Elongation, Termination"]
+        answer: 3
+        explanation: "Transcription runs Initiation Phase, then Elongation Phase, then Termination Phase (photo-4: 1, 2, 3)."
+        source: nucleic-notes#photo-4
+      - id: na-tx-phase-order-sit
+        kind: situational
+        format: mcq
+        prompt: "RNA polymerase has finished initiation and is adding nucleotide triphosphates to the new strand. Which phase comes after this one?"
+        choices: ["Initiation", "Termination", "Capping", "Splicing"]
+        answer: 1
+        explanation: "After the Elongation Phase comes the Termination Phase."
+        source: nucleic-acids-pdf#41
+
+  - id: na-ptx-where
+    title: Where post-transcription happens
+    source: nucleic-acids-pdf#44
+    variants:
+      - id: na-ptx-where-def
+        kind: definition
+        format: mcq
+        prompt: "In eukaryotes, where is the site of post-transcription, as opposed to the site of translation?"
+        choices: ["Post-transcription in the nucleus; translation in the ribosomes", "Post-transcription in the ribosomes; translation in the nucleus", "Both in the nucleus", "Both in the cytoplasm"]
+        answer: 0
+        explanation: "In eukaryotes the site of translation is the ribosomes and the site of post-transcription is the nucleus."
+      - id: na-ptx-where-sit
+        kind: situational
+        format: mcq
+        prompt: "A bacterial cell has no nucleus. Where do its transcription and related processes take place?"
+        choices: ["Nucleus", "Golgi apparatus", "Endoplasmic reticulum", "Cytoplasm"]
+        answer: 3
+        explanation: "Prokaryotes carry these out in the cytoplasm because of the absence of a nucleus."
+
+  - id: na-ptx-hnrna-to-mrna
+    title: hnRNA to mRNA
+    source: nucleic-acids-pdf#44
+    variants:
+      - id: na-ptx-hnrna-to-mrna-def
+        kind: definition
+        format: mcq
+        prompt: "What must happen to hnRNA before translation can proceed?"
+        choices: ["It must be converted to mRNA", "It must be replicated into DNA", "It must be folded by chaperone proteins", "It must be cut by release factor"]
+        answer: 0
+        explanation: "The hnRNA should be converted to mRNA to proceed to translation. Chaperones fold proteins and release factor ends translation."
+      - id: na-ptx-hnrna-to-mrna-sit
+        kind: situational
+        format: mcq
+        prompt: "hnRNA has just been made in the nucleus of a eukaryotic cell. After processing, it is ready for the ribosome. What is the processed product called?"
+        choices: ["mRNA", "tRNA", "Nascent protein", "Okazaki fragment"]
+        answer: 0
+        explanation: "The processed hnRNA is called mRNA (the cap, the tail and the removal of introns make it so)."
+        source: nucleic-notes#photo-5
+
+  - id: na-ptx-nuclease
+    title: Nuclease
+    source: nucleic-acids-pdf#44
+    variants:
+      - id: na-ptx-nuclease-def
+        kind: definition
+        format: mcq
+        prompt: "Which enzyme in the cytoplasm would attack and destroy the hnRNA?"
+        choices: ["Gyrase", "Ligase", "Nuclease", "Primase"]
+        answer: 2
+        explanation: "The enzyme NUCLEASE in the cytoplasm would attack and destroy the hnRNA, which is why it must be converted to mRNA."
+      - id: na-ptx-nuclease-sit
+        kind: situational
+        format: mcq
+        prompt: "A mutant eukaryotic cell sends unprocessed hnRNA into the cytoplasm. What does the lesson say would happen?"
+        choices: ["Nuclease attacks and destroys the hnRNA", "Release factor cuts its amino acids at the P-site", "Chaperone proteins fold it into its functional shape", "Sigma detaches from it and rejoins the core"]
+        answer: 0
+        explanation: "NUCLEASE in the cytoplasm would attack the hnRNA, which is why it needs to be converted to mRNA first."
+
+  - id: na-ptx-exon-intron
+    title: Exons and introns
+    source: nucleic-acids-pdf#44
+    variants:
+      - id: na-ptx-exon-intron-def
+        kind: definition
+        format: mcq
+        prompt: "Which region of the hnRNA contains the CODING information?"
+        choices: ["Intron", "Exon", "Promoter", "Termination sequence"]
+        answer: 1
+        explanation: "The exon contains the coding information and the intron contains non-coding information. (The slide spells 'extron'; the correct spelling is exon.)"
+      - id: na-ptx-exon-intron-sit
+        kind: situational
+        format: mcq
+        prompt: "A part of the hnRNA bar is marked I and carries NON-CODING information. What is that region called?"
+        choices: ["Exon", "Codon", "Intron", "Tail"]
+        answer: 2
+        explanation: "The non-coding regions are introns (I), the coding ones are exons (E)."
+        source: nucleic-notes#photo-4
+
+  - id: na-ptx-splicing
+    title: Splicing
+    source: nucleic-acids-pdf#44
+    variants:
+      - id: na-ptx-splicing-def
+        kind: definition
+        format: mcq
+        prompt: "What takes away the introns, using snRNA (small nuclear RNA) that forms the spliceosome?"
+        choices: ["Capping", "Polyadenylation", "Splicing", "Transpeptidation"]
+        answer: 2
+        explanation: "SPLICING by snRNA forming the spliceosome takes away the introns."
+      - id: na-ptx-splicing-sit
+        kind: situational
+        format: mcq
+        prompt: "An hnRNA alternates exons and introns (E, I, E, I, E). After processing in the nucleus, only the exons remain joined. Which small RNA acts to bring this about?"
+        choices: ["tRNA", "snRNA", "mRNA", "rRNA"]
+        answer: 1
+        explanation: "snRNA (small nuclear RNA) forms the spliceosome that takes away the introns. tRNA carries amino acids to the ribosome."
+        source: nucleic-notes#photo-5
+
+  - id: na-ptx-capping
+    title: 5' capping
+    source: nucleic-acids-pdf#45
+    variants:
+      - id: na-ptx-capping-def
+        kind: definition
+        format: mcq
+        prompt: "What does the **cap** at the 5' end of the strand contain, and what does it do?"
+        choices: ["About 200 adenines that protect the 3' end of the RNA strand from degradation", "7 methylGTP that protects the head of the strand from the nuclease enzyme", "Introns that carry non-coding information for the strand and are removed by splicing", "A hairpin that initiates the removal of RNA polymerase and disassembly of the complex"]
+        answer: 1
+        explanation: "The cap in the 5' contains 7 methylGTP (7-methyl guanosine triphosphate) that protects the head of the strand from nuclease. The 200 adenines are the poly-A tail at the 3' end."
+      - id: na-ptx-capping-sit
+        kind: situational
+        format: mcq
+        prompt: "The 5' end of a set of exons needs protection from nuclease. Which process adds the protecting group at that end?"
+        choices: ["Splicing", "Polyadenylation", "Trimming", "Capping"]
+        answer: 3
+        explanation: "The set of exons undergoes capping at the 5' end. Polyadenylation is at the 3' end."
+        source: nucleic-notes#photo-5
+
+  - id: na-ptx-polya-tail
+    title: Poly-A tail
+    source: nucleic-acids-pdf#45
+    variants:
+      - id: na-ptx-polya-tail-def
+        kind: definition
+        format: mcq
+        prompt: "What is the **poly-A tail** of the mRNA?"
+        choices: ["7 methylGTP at the 5' end, protecting the head of the strand from the nuclease enzyme in the cytoplasm", "Composed of 200 chains of adenine at the 3' end, protecting the 3' end of the RNA", "A chain of uracil at the 5' end, protecting the head of the strand from the nuclease enzyme", "The non-coding regions removed from the hnRNA by the snRNA that forms the spliceosome"]
+        answer: 1
+        explanation: "The tail end or poly-A tail at the 3' end is composed of 200 chains of adenine that protect the 3' end of the RNA. The 7 methylGTP is the 5' cap."
+      - id: na-ptx-polya-tail-sit
+        kind: situational
+        format: mcq
+        prompt: "A long chain of about 200 adenines is added to the 3' end of an RNA. Which process is this?"
+        choices: ["Capping of the 5' end", "Polyadenylation", "Splicing of the introns", "Targeting to the Golgi"]
+        answer: 1
+        explanation: "The 3' strand undergoes polyadenylation, giving the mRNA its poly-A tail."
+        source: nucleic-notes#photo-5
+
+  - id: na-tl-definition
+    title: Translation
+    source: nucleic-acids-pdf#47
+    variants:
+      - id: na-tl-definition-def
+        kind: definition
+        format: mcq
+        prompt: "Translation is also known as which process?"
+        choices: ["DNA synthesis", "RNA synthesis", "Protein synthesis", "RNA processing"]
+        answer: 2
+        explanation: "Translation is also known as protein synthesis (RNA directed, protein synthesis). DNA synthesis is replication and RNA synthesis is transcription."
+      - id: na-tl-definition-sit
+        kind: situational
+        format: mcq
+        prompt: "A ribosome reads an mRNA to build a chain of amino acids. Which process is this?"
+        choices: ["Transcription", "Replication", "Translation", "Splicing"]
+        answer: 2
+        explanation: "Building a protein from an mRNA is translation (RNA directed, protein synthesis)."
+        source: nucleic-notes#photo-6
+
+  - id: na-tl-codon
+    title: Codon
+    source: nucleic-acids-pdf#47
+    variants:
+      - id: na-tl-codon-def
+        kind: definition
+        format: mcq
+        prompt: "What is a **codon**?"
+        choices: ["Three bases of the mRNA that are equivalent to 1 amino acid", "A site on the tRNA that accepts and attaches the amino acid", "A region of the hnRNA that is removed by the spliceosome during splicing", "A pair of bases held together by hydrogen bonds between two strands"]
+        answer: 0
+        explanation: "The mRNA contains codons (3 bases) that are equivalent to 1 amino acid. The amino acid attachment site is on the tRNA."
+      - id: na-tl-codon-app
+        kind: application
+        format: mcq
+        prompt: "The RNA GCUACGGAGCUUCGGAGCUAG is read in codons: GCU, ACG, GAG, CUU, CGG, AGC, UAG. Which amino acid does codon 3 (GAG) give?"
+        choices: ["Alanine", "Glutamate", "Leucine", "Threonine"]
+        answer: 1
+        explanation: "The figure reads codon 1 to 7 as Alanine, Threonine, Glutamate, Leucine, Arginine, Serine, Stop. Codon 3 is glutamate."
+        source: nucleic-acids-pdf#48
+
+  - id: na-tl-codon-counts
+    title: Number of codons
+    source: nucleic-acids-pdf#47
+    variants:
+      - id: na-tl-codon-counts-def
+        kind: definition
+        format: mcq
+        prompt: "Out of the 64 codons, how many are coding?"
+        choices: ["64", "3", "61", "60"]
+        answer: 2
+        explanation: "There are 64 codons: 61 are coding and 3 are non-coding."
+      - id: na-tl-codon-counts-app
+        kind: application
+        format: mcq
+        prompt: "Of the 64 possible codons, how many do not code for an amino acid?"
+        choices: ["1", "3", "21", "61"]
+        answer: 1
+        explanation: "3 of the 64 codons are non-coding (the stop codons), and 61 are coding. (Same fact as the definition variant seen from the stop-codon side.)"
+        source: nucleic-notes#photo-6
+
+  - id: na-tl-stop-codons
+    title: Stop codons
+    source: nucleic-acids-pdf#47
+    variants:
+      - id: na-tl-stop-codons-def
+        kind: definition
+        format: mcq
+        prompt: "Which are the non-coding or stop codons?"
+        choices: ["AUG, UUU, UUC", "UAG, UGA, UAA", "AUG, UGA, UAA", "UAC, UGG, UCA"]
+        answer: 1
+        explanation: "The stop codons are UAG, UGA and UAA. AUG is the start codon."
+      - id: na-tl-stop-codons-sit
+        kind: situational
+        format: mcq
+        prompt: "Which of these codons entering the A-site does not code for an amino acid?"
+        choices: ["UUU", "UGG", "UUG", "UGA"]
+        answer: 3
+        explanation: "UGA is a stop codon. UUU, UUG and UGG code for amino acids (Phe, Leu and Trp in the genetic code table)."
+        source: nucleic-notes#photo-6
+
+  - id: na-tl-start-codon
+    title: Start codon
+    source: nucleic-acids-pdf#52
+    variants:
+      - id: na-tl-start-codon-def
+        kind: definition
+        format: mcq
+        prompt: "Which codon is the start codon, bringing methionine into the P-site?"
+        choices: ["UAA", "AUG", "UUU", "UGA"]
+        answer: 1
+        explanation: "The start codon (AUG) brings in methionine into the P-site. UAA and UGA are stop codons."
+      - id: na-tl-start-codon-sit
+        kind: situational
+        format: mcq
+        prompt: "A ribosome is starting to read an mRNA. Which codon pairs with the P-site first, and which amino acid does it bring in?"
+        choices: ["UUU; phenylalanine", "UGG; tryptophan", "UAA; none (stop)", "AUG; methionine"]
+        answer: 3
+        explanation: "The start codon AUG pairs with the P-site and brings in methionine. UUU, UGG and UAA come later in the mRNA or end it."
+        source: nucleic-notes#photo-6
+
+  - id: na-tl-codon-table
+    title: The genetic code table
+    source: nucleic-acids-pdf#59
+    variants:
+      - id: na-tl-codon-table-app
+        kind: application
+        format: mcq
+        prompt: "Using the genetic code table, which amino acid does the codon UGG give?"
+        choices: ["Tryptophan", "Methionine", "Phenylalanine", "Glycine"]
+        answer: 0
+        explanation: "The table shows UGG as Trp. AUG is Met, UUU and UUC are Phe, and the GGN codons are Gly."
+      - id: na-tl-codon-table-sit
+        kind: situational
+        format: mcq
+        prompt: "A mutation in an mRNA changes the codon GGU to GGA. Using the genetic code table, what is the effect on the amino acid?"
+        choices: ["No change; both give glycine", "It becomes a stop codon that ends translation", "It changes to methionine, the start amino acid", "It changes to phenylalanine, as for UUU and UUC"]
+        answer: 0
+        explanation: "GGU, GGC, GGA and GGG all give Gly in the table, so the amino acid does not change."
+
+  - id: na-trna
+    title: Transfer RNA
+    source: nucleic-acids-pdf#49
+    variants:
+      - id: na-trna-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes **tRNA** (transfer RNA)?"
+        choices: ["The site of translation, which has a large sub-unit and a small sub-unit of different sizes", "RNA containing codons of 3 bases, each equivalent to 1 amino acid", "RNA that translates nucleotides to amino acids, with an anticodon site and a discriminator base", "RNA made of coding exons and non-coding introns before it is spliced in the nucleus"]
+        answer: 2
+        explanation: "tRNA translates the nucleotide to amino acids, with an anticodon site and a discriminator base (the slide spells 'descriminator'). The other choices describe the ribosome, mRNA and hnRNA."
+      - id: na-trna-sit
+        kind: situational
+        format: mcq
+        prompt: "In the ribosome figure, a tRNA carries the anticodon UAC (as drawn). Which mRNA codon will it match?"
+        choices: ["UUU", "UGG", "UUC", "AUG"]
+        answer: 3
+        explanation: "The tRNA's anticodon should match the mRNA codon; UAC pairs with AUG, the start codon. In the figure the tRNAs read UAC, ACC and AAG under the codons AUG, UGG and UUC."
+        source: nucleic-acids-pdf#53
+
+  - id: na-ribosome-site
+    title: The ribosome
+    source: nucleic-acids-pdf#50
+    variants:
+      - id: na-ribosome-site-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes the **ribosome**?"
+        choices: ["Site of translation, with a large sub-unit and a small sub-unit", "Site of replication, with leading and lagging strands", "Site of transcription, with a sigma part and a core part", "Site of splicing, with introns removed and exons kept"]
+        answer: 0
+        explanation: "The ribosome is the site of translation and has a large sub-unit and a small sub-unit."
+      - id: na-ribosome-site-sit
+        kind: situational
+        format: mcq
+        prompt: "A cell biologist looks for the structure where proteins are built from mRNA, and finds one made of a large and a small sub-unit. What is it?"
+        choices: ["Nucleus", "Spliceosome", "tRNA", "Ribosome"]
+        answer: 3
+        explanation: "The ribosome, with its large and small sub-units, is where translation takes place. The spliceosome removes introns in the nucleus."
+        source: nucleic-notes#photo-6
+
+  - id: na-ribosome-subunit-sizes
+    title: Ribosome subunit sizes
+    source: nucleic-acids-pdf#50
+    variants:
+      - id: na-ribosome-subunit-sizes-def
+        kind: definition
+        format: mcq
+        prompt: "Which gives the sub-unit sizes of a eukaryotic ribosome?"
+        choices: ["Large 50S and small 30S", "Large 60S and small 40S", "Large 40S and small 60S", "Large 70S and small 80S"]
+        answer: 1
+        explanation: "Eukaryotes carry 60S in the large sub-unit and 40S in the smaller sub-unit. 50S and 30S are the prokaryotic sub-units."
+      - id: na-ribosome-subunit-sizes-app
+        kind: application
+        format: mcq
+        prompt: "A prokaryotic ribosome is built from a 50S and a 30S sub-unit. What is the total Svedberg unit of the whole ribosome?"
+        choices: ["60S", "70S", "80S", "90S"]
+        answer: 1
+        explanation: "Prokaryotes have a total of 70S (eukaryotes 80S). Svedberg units are not additive."
+        source: nucleic-notes#photo-6
+
+  - id: na-ribosome-sites-eps
+    title: The E, P and A sites
+    source: nucleic-acids-pdf#51
+    variants:
+      - id: na-ribosome-sites-eps-def
+        kind: definition
+        format: mcq
+        prompt: "Which ribosome site is the aminoacyl tRNA binding site?"
+        choices: ["A site", "P site", "E site", "mRNA binding site"]
+        answer: 0
+        explanation: "The A site is the aminoacyl tRNA binding site. The P site is the peptidyl-tRNA binding site and the E site is the exit site."
+      - id: na-ribosome-sites-eps-sit
+        kind: situational
+        format: mcq
+        prompt: "An uncharged tRNA has finished its job and is ready to leave the ribosome. Which site holds it just before it exits?"
+        choices: ["A site", "P site", "E site", "mRNA binding site"]
+        answer: 2
+        explanation: "The E site is the exit site, where the uncharged tRNA waits to exit (photo-6: E site, exit)."
+        source: nucleic-acids-pdf#55
+
+  - id: na-tl-initiation-rbs
+    title: Ribosome binding site
+    source: nucleic-acids-pdf#52
+    variants:
+      - id: na-tl-initiation-rbs-def
+        kind: definition
+        format: mcq
+        prompt: "What does RBS stand for on the mRNA strand?"
+        choices: ["Release binding site", "RNA polymerase binding site", "RNA primer binding site", "Ribosome binding site"]
+        answer: 3
+        explanation: "The mRNA strand, in 5' 3', has an RBS (ribosome binding site)."
+      - id: na-tl-initiation-rbs-sit
+        kind: situational
+        format: mcq
+        prompt: "On an mRNA drawn 5' to 3', a region before the start codon is where the small ribosomal sub-unit first attaches. What is this region called?"
+        choices: ["Promoter region upstream of +1", "Termination sequence at the 3' end", "RBS (ribosome binding site)", "Poly-A tail at the 3' end"]
+        answer: 2
+        explanation: "The mRNA binds the smaller sub-unit at its ribosome binding site, in the initiation phase."
+        source: nucleic-notes#photo-7
+
+  - id: na-tl-shine-dalgarno-kozak
+    title: Shine-Dalgarno and Kozak sequences
+    source: nucleic-acids-pdf#52
+    variants:
+      - id: na-tl-shine-dalgarno-kozak-def
+        kind: definition
+        format: mcq
+        prompt: "Which sequence is the RBS in prokaryotes?"
+        choices: ["Kozak sequence", "Pribnow box", "Shine-Dalgarno sequence", "Hogness box (TATA box)"]
+        answer: 2
+        explanation: "The prokaryote RBS is the Shine-Dalgarno sequence (the slide spells 'Delgarno'). The Kozak sequence is the eukaryote RBS."
+      - id: na-tl-shine-dalgarno-kozak-sit
+        kind: situational
+        format: mcq
+        prompt: "A researcher studies a eukaryotic mRNA and looks for its ribosome binding site. Which sequence should she find?"
+        choices: ["Shine-Dalgarno sequence", "Hogness box", "Kozak sequence", "Inverted repeat"]
+        answer: 2
+        explanation: "The eukaryote RBS is the Kozak sequence. The Hogness box is a eukaryotic promoter element, not an RBS."
+        source: nucleic-notes#photo-7
+
+  - id: na-tl-initiation-complex
+    title: Initiation complex
+    source: nucleic-acids-pdf#52
+    variants:
+      - id: na-tl-initiation-complex-def
+        kind: definition
+        format: mcq
+        prompt: "What is formed when the mRNA binds with the smaller sub-unit of the ribosome?"
+        choices: ["Spliceosome", "Replication bubble", "Initiation complex", "Okazaki fragment"]
+        answer: 2
+        explanation: "The mRNA binds with the smaller sub-unit of the ribosome, forming an initiation complex."
+      - id: na-tl-initiation-complex-sit
+        kind: situational
+        format: mcq
+        prompt: "In the initiation phase of translation, to which part of the ribosome does the mRNA bind first?"
+        choices: ["The larger sub-unit", "The smaller sub-unit", "The A site on the large sub-unit", "The release factor at the stop codon"]
+        answer: 1
+        explanation: "The mRNA binds the smaller sub-unit first (photo-7: RBS plus smaller SU), forming the initiation complex."
+        source: nucleic-notes#photo-7
+
+  - id: na-tl-initiation-psite
+    title: Start codon in the P-site
+    source: nucleic-acids-pdf#52
+    variants:
+      - id: na-tl-initiation-psite-def
+        kind: definition
+        format: mcq
+        prompt: "With which ribosome site should the START CODON be paired?"
+        choices: ["The A-site", "The E-site", "The P-site", "The RBS"]
+        answer: 2
+        explanation: "The start codon should be paired with the P-site, and the RBS region should be parallel to the E-site."
+      - id: na-tl-initiation-psite-app
+        kind: application
+        format: mcq
+        prompt: "On the initiation sketch, AUG sits under the P site and a circled M is drawn above it. Which amino acid is M?"
+        choices: ["Methionine", "Leucine", "Lysine", "Glycine"]
+        answer: 0
+        explanation: "The start codon (AUG) brings in methionine into the P-site."
+        source: nucleic-notes#photo-7
+
+  - id: na-tl-elongation-trna-synthetase
+    title: Activating the next amino acid
+    source: nucleic-acids-pdf#54
+    variants:
+      - id: na-tl-elongation-trna-synthetase-def
+        kind: definition
+        format: mcq
+        prompt: "Which enzyme is used to activate the next amino acid that the tRNA brings in during elongation?"
+        choices: ["DNA polymerase (5'-3' polymerase)", "Aminoacyl tRNA synthetase", "Primase (activates the RNA primer)", "RNA polymerase (sigma and core)"]
+        answer: 1
+        explanation: "The amino acid is activated using amino acid tRNA synthetase. Correction: this enzyme charges the tRNA with its amino acid, so the tRNA arrives at the A-site already charged."
+        source: nucleic-notes#photo-8
+      - id: na-tl-elongation-trna-synthetase-sit
+        kind: situational
+        format: mcq
+        prompt: "In elongation, the active form of the 2nd amino acid arrives. In which site of the large sub-unit does it bind?"
+        choices: ["The P-site", "The E-site", "The A-site", "The RBS"]
+        answer: 2
+        explanation: "The active form of the 2nd amino acid binds in the A-site of the large sub-unit."
+
+  - id: na-tl-transpeptidation
+    title: Transpeptidation
+    source: nucleic-acids-pdf#54
+    variants:
+      - id: na-tl-transpeptidation-def
+        kind: definition
+        format: mcq
+        prompt: "Which elongation step joins the amino acid of the P-site to the amino acid in the A-site, leaving the P-site UNCHARGED?"
+        choices: ["Translocation of the ribosome", "Decoding by the aminoacyl tRNA", "Initiation at the start codon", "Transpeptidation"]
+        answer: 3
+        explanation: "Transpeptidation joins the amino acid of the P-site to the amino acid in the A-site, leaving the P-site uncharged. Correction: it is the amino acid, not the start codon, that is detached and transferred."
+      - id: na-tl-transpeptidation-sit
+        kind: situational
+        format: mcq
+        prompt: "The first tRNA is in the P-site and a second charged tRNA is in the A-site. The two amino acids are then joined and the P-site tRNA is left empty. Which step is this?"
+        choices: ["Transpeptidation", "Translocation of the mRNA", "Termination by release factor", "Initiation at the AUG"]
+        answer: 0
+        explanation: "Joining the amino acids and leaving the P-site uncharged is transpeptidation. Translocation is the next step, where the ribosome shifts by a codon."
+        source: nucleic-notes#photo-8
+
+  - id: na-tl-translocation
+    title: Translocation
+    source: nucleic-acids-pdf#55
+    variants:
+      - id: na-tl-translocation-def
+        kind: definition
+        format: mcq
+        prompt: "Which elongation step moves the uncharged P-site tRNA to the E-site, ready to exit?"
+        choices: ["Charging", "Initiation", "Translocation", "Termination"]
+        answer: 2
+        explanation: "Translocation moves the uncharged P-site to the E-site, and the 2nd amino acid to the P-site. Correction: the ribosome moves along the mRNA 5' to 3', which the figures show as the mRNA shifting by one codon."
+      - id: na-tl-translocation-app
+        kind: application
+        format: mcq
+        prompt: "In the elongation cycle, after translocation which site is left empty and ready to accept the next codon?"
+        choices: ["The A-site", "The P-site", "The E-site", "The RBS"]
+        answer: 0
+        explanation: "After translocation the 2nd amino acid is in the P-site, leaving the A-site empty and ready to accept the next codon."
+        source: nucleic-notes#photo-8
+
+  - id: na-tl-elongation-cycle-order
+    title: Order of the elongation cycle
+    source: nucleic-acids-pdf#55
+    variants:
+      - id: na-tl-elongation-cycle-order-app
+        kind: application
+        format: mcq
+        prompt: "In the elongation cycle figure, which is the correct order of the three steps?"
+        choices: ["Translocation, decoding, peptide bond formation", "Peptide bond formation, decoding, translocation", "Decoding, translocation, peptide bond formation", "Decoding, peptide bond formation, translocation"]
+        answer: 3
+        explanation: "The figure shows Step 1 decoding, Step 2 peptide bond formation, Step 3 translocation."
+      - id: na-tl-elongation-cycle-order-sit
+        kind: situational
+        format: mcq
+        prompt: "A ribosome has just formed a peptide bond between two amino acids. Which step of the elongation cycle comes next?"
+        choices: ["Decoding of the next codon", "Translocation", "Initiation at the AUG", "Capping of the 5' end"]
+        answer: 1
+        explanation: "After peptide bond formation (Step 2) comes translocation (Step 3). The cycle then repeats until there are long strands of amino acids in the P-site."
+        source: nucleic-acids-pdf#54
+
+  - id: na-tl-termination-release-factor
+    title: Termination and release factor
+    source: nucleic-acids-pdf#55
+    variants:
+      - id: na-tl-termination-release-factor-def
+        kind: definition
+        format: mcq
+        prompt: "What does a STOP CODON attract when it appears in the A-site?"
+        choices: ["The RF, or release factor, that cuts the amino acids in the P-site", "Single strand binding proteins that stop the separated strands from reuniting", "The Rho protein that removes RNA polymerase from the DNA at the termination sequence", "Chaperone proteins that help the nascent chain to fold into its functional shape"]
+        answer: 0
+        explanation: "A stop codon attracts release factor (RF) that cuts the amino acids in the P-site. The Rho protein ends transcription, not translation."
+      - id: na-tl-termination-release-factor-sit
+        kind: situational
+        format: mcq
+        prompt: "The A-site of a ribosome encounters UAA. What happens to translation?"
+        choices: ["It continues with the next aminoacyl tRNA entering the A-site", "It stops, and release factor disassembles the formed protein", "It restarts at the start codon with a new methionine in the P-site", "The mRNA is capped at its 5' end and then given a poly-A tail"]
+        answer: 1
+        explanation: "Translation discontinues when the A-site encounters a stop codon; release factor disassembles the formed protein (photo-8)."
+        source: nucleic-notes#photo-8
+
+  - id: na-tl-nascent-protein
+    title: Nascent protein
+    source: nucleic-acids-pdf#55
+    variants:
+      - id: na-tl-nascent-protein-def
+        kind: definition
+        format: mcq
+        prompt: "What is the protein from translation called?"
+        choices: ["Nascent protein", "Polynucleotide", "hnRNA", "Initiator tRNA"]
+        answer: 0
+        explanation: "The protein from translation is called the nascent protein (1° structure)."
+      - id: na-tl-nascent-protein-sit
+        kind: situational
+        format: mcq
+        prompt: "A protein has just been released from the ribosome. It is a primary protein and is not yet functional. What is it called?"
+        choices: ["Nascent protein", "mRNA", "Chaperone protein", "Okazaki fragment"]
+        answer: 0
+        explanation: "Nascent proteins are primary proteins and are not functional until they are folded."
+        source: nucleic-acids-pdf#56
+
+  - id: na-ptm-overview
+    title: Activities of a nascent protein
+    source: nucleic-acids-pdf#56
+    variants:
+      - id: na-ptm-overview-app
+        kind: application
+        format: mcq
+        prompt: "Which is the correct order of the post-translational activities of a nascent protein?"
+        choices: ["Folding, trimming, targeting, residue modification", "Trimming, folding, residue modification, targeting", "Trimming, residue modification, folding, targeting", "Targeting, trimming, folding, residue modification"]
+        answer: 1
+        explanation: "The four numbered steps are (1) trimming residues, (2) folding, (3) residue modification and (4) targeting."
+        source: nucleic-notes#photo-9
+      - id: na-ptm-overview-sit
+        kind: situational
+        format: mcq
+        prompt: "A nascent protein has been trimmed and folded. Which activity changes its R-groups before it is sent to specific areas of the cell?"
+        choices: ["Trimming of residues", "Folding by chaperones", "Residue modification", "Capping of the 5' end"]
+        answer: 2
+        explanation: "Residue modification is step 3, just before targeting in step 4."
+        source: nucleic-acids-pdf#57
+
+  - id: na-ptm-trimming
+    title: Trimming of residues
+    source: nucleic-acids-pdf#56
+    variants:
+      - id: na-ptm-trimming-def
+        kind: definition
+        format: mcq
+        prompt: "What is **trimming** of residues in a nascent protein?"
+        choices: ["Reduction of the amino acid strands", "Conversion of a primary protein to secondary and tertiary folds", "Reactions such as acylation and alkylation of R-groups", "Targeting to the ER and Golgi apparatus"]
+        answer: 0
+        explanation: "Trimming residues is the reduction of the amino acid strands. The other choices describe folding, residue modification and targeting."
+      - id: na-ptm-trimming-sit
+        kind: situational
+        format: mcq
+        prompt: "A newly made protein chain is shortened by removing some amino acid residues. Which post-translational activity is this?"
+        choices: ["Folding", "Targeting", "Residue modification", "Trimming"]
+        answer: 3
+        explanation: "Reducing the amino acid strands by removing residues is trimming."
+        source: nucleic-notes#photo-9
+
+  - id: na-ptm-folding
+    title: Folding
+    source: nucleic-acids-pdf#56
+    variants:
+      - id: na-ptm-folding-def
+        kind: definition
+        format: mcq
+        prompt: "What is **folding** of a nascent protein?"
+        choices: ["Reduction of the amino acid strands (trimming residues), done before the protein is folded", "Conversion of the primary protein (non-functional) to secondary and tertiary protein (functional)", "Attachment of 7 methylGTP to the 5' end of the mRNA to protect it from the nuclease enzyme", "Sending the protein to specific areas of the cell such as the cytoplasm, ER and Golgi apparatus"]
+        answer: 1
+        explanation: "Folding converts the primary, non-functional protein to a secondary and tertiary, functional protein."
+      - id: na-ptm-folding-sit
+        kind: situational
+        format: mcq
+        prompt: "A nascent protein is a primary protein and not functional. Which step makes it functional by giving it its 2° and 3° folds?"
+        choices: ["Trimming", "Folding", "Targeting", "Polyadenylation"]
+        answer: 1
+        explanation: "Folding gives the 2° and 3° folds that make the protein functional."
+        source: nucleic-notes#photo-9
+
+  - id: na-ptm-chaperones
+    title: Chaperone proteins
+    source: nucleic-acids-pdf#56
+    variants:
+      - id: na-ptm-chaperones-def
+        kind: definition
+        format: mcq
+        prompt: "What do **chaperone proteins** (heat shock proteins) do?"
+        choices: ["Help the nascent protein achieve folds", "Cut the amino acids in the P-site when a stop codon appears", "Protect the 5' end of the mRNA from the nuclease enzyme", "Prevent the separated strands from reuniting at the fork"]
+        answer: 0
+        explanation: "Chaperone proteins (heat shock proteins) help the nascent protein achieve folds. Release factor cuts the amino acids in the P-site."
+      - id: na-ptm-chaperones-sit
+        kind: situational
+        format: mcq
+        prompt: "A newly made protein keeps failing to reach its secondary and tertiary folds. Which group of helper proteins is missing?"
+        choices: ["SSB proteins", "Chaperone proteins", "Release factors", "Histone proteins"]
+        answer: 1
+        explanation: "Chaperone proteins, also called heat shock proteins, help a nascent protein achieve folds."
+        source: nucleic-notes#photo-9
+
+  - id: na-ptm-residue-modification
+    title: Residue modification
+    source: nucleic-acids-pdf#57
+    variants:
+      - id: na-ptm-residue-modification-def
+        kind: definition
+        format: mcq
+        prompt: "Which reactions are listed under residue modification?"
+        choices: ["Capping, splicing and polyadenylation of the hnRNA in the nucleus", "Acylation, alkylation, hydroxylation and carboxylation", "Initiation, elongation and termination of the RNA synthesis phases", "Decoding, peptide bond formation and translocation of the ribosome"]
+        answer: 1
+        explanation: "Residue modification involves acylation, alkylation, hydroxylation and carboxylation of the R-groups. The other choices are mRNA processing and the phases of transcription and translation."
+      - id: na-ptm-residue-modification-app
+        kind: application
+        format: mcq
+        prompt: "Which of these is a residue modification reaction of the R-groups of a nascent protein?"
+        choices: ["Polyadenylation", "Hydroxylation", "Transpeptidation", "Translocation"]
+        answer: 1
+        explanation: "Hydroxylation is one of the residue modification reactions. Polyadenylation acts on mRNA, and transpeptidation and translocation are ribosome steps."
+        source: nucleic-notes#photo-9
+
+  - id: na-ptm-targeting
+    title: Targeting
+    source: nucleic-acids-pdf#57
+    variants:
+      - id: na-ptm-targeting-def
+        kind: definition
+        format: mcq
+        prompt: "What is **targeting** in the post-translation process?"
+        choices: ["Reduction of the amino acid strands by trimming residues from the nascent protein chain", "Conversion of a primary protein to a functional folded one with secondary and tertiary structure", "Sending the protein to specific areas of the cell (cytoplasm, ER and Golgi apparatus)", "Modifying the R-groups of the residues by reactions such as acylation and alkylation"]
+        answer: 2
+        explanation: "Targeting sends the protein to specific areas of the cell: cytoplasm, ER and Golgi apparatus."
+      - id: na-ptm-targeting-sit
+        kind: situational
+        format: mcq
+        prompt: "A finished protein is sent to the endoplasmic reticulum and the Golgi apparatus. Which post-translational activity is this?"
+        choices: ["Trimming", "Folding", "Capping", "Targeting"]
+        answer: 3
+        explanation: "Sending the protein to specific areas of the cell is targeting, the last step."
+        source: nucleic-notes#photo-9

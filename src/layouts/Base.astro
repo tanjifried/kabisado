@@ -30,7 +30,7 @@ const fullTitle = title === 'Kabisado' ? title : `${title} · Kabisado`;
     <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <style set:html={`:root{--accent:${accent};--on-accent:${onAccent(accent)}}`}></style>
+    <style set:html={`:root:root{--accent:${accent};--on-accent:${onAccent(accent)}}`}></style>
   </head>
   <body>
     {!bare && (

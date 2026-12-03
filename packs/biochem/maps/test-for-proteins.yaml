@@ -1,0 +1,195 @@
+maps:
+  - id: overview
+    title: "Test for Proteins: overview"
+    summary: Denaturation agents, hydrolysis and chromatography, and the specific tests.
+    direction: down
+    nodes:
+      - { id: protein, label: Protein, kind: molecule, section: denaturation-basics }
+      - { id: denat, label: Denaturation (peptide bonds intact), kind: process, section: denaturation-basics }
+      - { id: hydro, label: Hydrolysis (peptide bonds broken), kind: process, section: protein-hydrolysis }
+      - { id: tests, label: Specific tests for proteins, kind: test, section: specific-tests-for-proteins }
+      - { id: heat, label: Heat, section: reaction-with-heat }
+      - { id: metals, label: Salts of heavy metals, section: reaction-with-salts-of-heavy-metals }
+      - { id: alkaloidal, label: Alkaloidal reagents, section: reaction-with-alkaloidal-reagents }
+      - { id: alcohol, label: Alcohols, section: reactions-with-alcohols }
+      - { id: aa, label: Amino acids, kind: molecule, section: protein-hydrolysis }
+      - { id: chrom, label: Chromatographic analysis, kind: process, section: chromatographic-analysis }
+      - { id: biuret, label: Biuret and Ninhydrin, kind: test, section: biuret-test }
+      - { id: rings, label: "Ring tests: Xantho, H-Cole, Millon’s", kind: test, section: xanthoproteic-test }
+      - { id: sh, label: –SH group tests, kind: test, section: tests-for-the-sh-group }
+    edges:
+      - { from: protein, to: denat }
+      - { from: protein, to: hydro }
+      - { from: protein, to: tests }
+      - { from: denat, to: heat }
+      - { from: denat, to: metals }
+      - { from: denat, to: alkaloidal }
+      - { from: denat, to: alcohol }
+      - { from: hydro, to: aa, label: + water }
+      - { from: aa, to: chrom, label: separate and identify }
+      - { from: tests, to: biuret }
+      - { from: tests, to: rings }
+      - { from: tests, to: sh }
+
+  - id: denaturation
+    title: "Denaturation: agent, target, result"
+    summary: What each agent attacks and what you see in albumin.
+    direction: right
+    groups:
+      - { id: metals, label: Heavy-metal salts }
+      - { id: alkaloidal, label: Alkaloidal reagents (acidified) }
+    nodes:
+      - { id: native, label: Folded protein (albumin), kind: molecule, section: weak-forces-hold-the-shape }
+      - { id: heat, label: Heat, section: reaction-with-heat }
+      - { id: heat-t, label: H bonds + hydrophobic interactions, section: reaction-with-heat }
+      - { id: heat-r, label: White insoluble coagulum, kind: result, section: heat-demonstration }
+      - { id: ag, label: AgNO₃ (Ag⁺), group: metals, section: silver-nitrate-and-mercuric-nitrate }
+      - { id: ag-t, label: "–COO⁻, –SH; disulfide/ionic bonds", group: metals, section: silver-nitrate-and-mercuric-nitrate }
+      - { id: ag-r, label: Thick white curdy precipitate, kind: result, group: metals, section: silver-nitrate-and-mercuric-nitrate }
+      - { id: hg, label: Hg(NO₃)₂ (Hg²⁺), group: metals, section: silver-nitrate-and-mercuric-nitrate }
+      - { id: hg-t, label: "–SH, carboxylate; cross-links chains", group: metals, section: silver-nitrate-and-mercuric-nitrate }
+      - { id: hg-r, label: Heavy white precipitate, kind: result, group: metals, section: silver-nitrate-and-mercuric-nitrate }
+      - { id: picric, label: Picric acid, group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: picric-t, label: Amino groups (–NH₃⁺), group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: picric-r, label: Bright yellow precipitate, kind: result, group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: tannic, label: Tannic acid, group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: tannic-t, label: "Peptide bonds: H bonds, hydrophobic", group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: tannic-r, label: Brownish-white / tan precipitate, kind: result, group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: tca, label: Trichloroacetic acid (TCA), group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: tca-t, label: "Low pH: H bonds, hydration shell", group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: tca-r, label: Dense white precipitate, kind: result, group: alkaloidal, section: the-three-alkaloidal-reagents }
+      - { id: alc, label: Alcohol (95% or 75% ethanol), section: reactions-with-alcohols }
+      - { id: alc-t, label: "Hydration shell, H bonds, hydrophobic", section: reactions-with-alcohols }
+      - { id: alc-r, label: White precipitate or cloudiness, kind: result, section: ethanol-concentration }
+      - { id: weak-alc, label: "40% ethanol: remains clear", kind: note, section: ethanol-concentration }
+    edges:
+      - { from: native, to: heat }
+      - { from: native, to: ag }
+      - { from: native, to: hg }
+      - { from: native, to: picric }
+      - { from: native, to: tannic }
+      - { from: native, to: tca }
+      - { from: native, to: alc }
+      - { from: heat, to: heat-t }
+      - { from: heat-t, to: heat-r }
+      - { from: ag, to: ag-t }
+      - { from: ag-t, to: ag-r }
+      - { from: hg, to: hg-t }
+      - { from: hg-t, to: hg-r }
+      - { from: picric, to: picric-t }
+      - { from: picric-t, to: picric-r }
+      - { from: tannic, to: tannic-t }
+      - { from: tannic-t, to: tannic-r }
+      - { from: tca, to: tca-t }
+      - { from: tca-t, to: tca-r }
+      - { from: alc, to: alc-t }
+      - { from: alc-t, to: alc-r }
+      - { from: alc, to: weak-alc, style: dashed, label: too dilute }
+
+  - id: hydrolysis
+    title: Protein hydrolysis
+    summary: The stages, then acid, alkaline and enzymatic hydrolysis.
+    direction: down
+    groups:
+      - { id: stages, label: Stages of hydrolysis }
+    nodes:
+      - { id: protein, label: Protein, kind: molecule, group: stages, section: protein-hydrolysis }
+      - { id: proteoses, label: Proteoses, kind: molecule, group: stages, section: protein-hydrolysis }
+      - { id: peptones, label: Peptones, kind: molecule, group: stages, section: protein-hydrolysis }
+      - { id: poly, label: Polypeptides, kind: molecule, group: stages, section: protein-hydrolysis }
+      - { id: di, label: Dipeptides, kind: molecule, group: stages, section: protein-hydrolysis }
+      - { id: aa, label: Amino acids, kind: molecule, group: stages, section: protein-hydrolysis }
+      - { id: types, label: Three ways to hydrolyze, kind: process, section: protein-hydrolysis }
+      - { id: acid, label: "Acid: 6 M HCl, ~110 °C, 18–24 h", section: acid-hydrolysis }
+      - { id: acid-p, label: All bonds broken → free amino acids, kind: result, section: acid-hydrolysis }
+      - { id: acid-d, label: Trp destroyed; Ser, Thr partly lost, kind: note, section: acid-hydrolysis }
+      - { id: acid-n, label: Asn, Gln → Asp, Glu + ammonia, kind: note, section: acid-hydrolysis }
+      - { id: alk, label: "Alkaline: hot NaOH or Ba(OH)₂", section: alkaline-hydrolysis }
+      - { id: alk-p, label: Bonds cleaved; Trp preserved, kind: result, section: alkaline-hydrolysis }
+      - { id: alk-d, label: Arg, Cys destroyed; L → D forms, kind: note, section: alkaline-hydrolysis }
+      - { id: enz, label: "Enzymatic: proteases, 37 °C, ~neutral", kind: enzyme, section: enzymatic-hydrolysis }
+      - { id: enz-p, label: Specific bonds cleaved, kind: result, section: enzymatic-hydrolysis }
+      - { id: enz-d, label: No amino acids destroyed, kind: note, section: enzymatic-hydrolysis }
+      - { id: chrom, label: Chromatography of the hydrolysate, kind: process, section: chromatographic-analysis }
+    edges:
+      - { from: protein, to: proteoses }
+      - { from: proteoses, to: peptones }
+      - { from: peptones, to: poly }
+      - { from: poly, to: di }
+      - { from: di, to: aa }
+      - { from: aa, to: types, style: dashed }
+      - { from: types, to: acid }
+      - { from: types, to: alk }
+      - { from: types, to: enz }
+      - { from: acid, to: acid-p }
+      - { from: acid-p, to: acid-d }
+      - { from: acid-p, to: acid-n }
+      - { from: alk, to: alk-p }
+      - { from: alk-p, to: alk-d }
+      - { from: enz, to: enz-p }
+      - { from: enz-p, to: enz-d }
+      - { from: acid-p, to: chrom, style: dashed, label: identify }
+
+  - id: colour-tests
+    title: Which colour test?
+    summary: Unknown sample → test → reagent → positive colour → what it detects.
+    direction: right
+    nodes:
+      - { id: sample, label: Unknown sample, kind: molecule, section: specific-tests-for-proteins }
+      - { id: biu, label: Biuret, kind: test, section: biuret-test }
+      - { id: biu-r, label: NaOH, then dilute CuSO₄, section: biuret-test }
+      - { id: biu-c, label: Violet or purple, kind: result, section: biuret-test }
+      - { id: biu-g, label: Two or more peptide bonds, kind: molecule, section: biuret-test }
+      - { id: nin, label: Ninhydrin, kind: test, section: ninhydrin-test }
+      - { id: nin-r, label: "Ninhydrin solution, heat", section: ninhydrin-test }
+      - { id: nin-c, label: Blue-violet (proline yellow), kind: result, section: ninhydrin-test }
+      - { id: nin-g, label: Free α-amino and α-carboxyl groups, kind: molecule, section: ninhydrin-test }
+      - { id: xan, label: Xanthoproteic, kind: test, section: xanthoproteic-test }
+      - { id: xan-r, label: "Conc. HNO₃, heat; then alkali", section: xanthoproteic-test }
+      - { id: xan-c, label: Yellow → orange with alkali, kind: result, section: xanthoproteic-test }
+      - { id: xan-g, label: "Benzene ring: Tyr, Phe, Trp", kind: molecule, section: xanthoproteic-test }
+      - { id: hop, label: Hopkins-Cole, kind: test, section: hopkins-cole-test }
+      - { id: hop-r, label: "Glyoxylic acid; conc. H₂SO₄ under", section: hopkins-cole-test }
+      - { id: hop-c, label: Violet ring at the interface, kind: result, section: hopkins-cole-test }
+      - { id: hop-g, label: Indole ring of tryptophan, kind: molecule, section: hopkins-cole-test }
+      - { id: mil, label: Millon’s, kind: test, section: millon-s-test }
+      - { id: mil-r, label: "Millon’s reagent (Hg in HNO₃), heat", section: millon-s-test }
+      - { id: mil-c, label: Red or brick-red, kind: result, section: millon-s-test }
+      - { id: mil-g, label: Phenol group of tyrosine, kind: molecule, section: millon-s-test }
+      - { id: pbs, label: –SH test (lead acetate), kind: test, section: tests-for-the-sh-group }
+      - { id: pbs-r, label: "NaOH, heat, then lead acetate", section: tests-for-the-sh-group }
+      - { id: pbs-c, label: Black precipitate of PbS, kind: result, section: tests-for-the-sh-group }
+      - { id: pbs-g, label: –SH of cysteine (also cystine), kind: molecule, section: tests-for-the-sh-group }
+      - { id: npr, label: –SH test (nitroprusside), kind: test, section: tests-for-the-sh-group }
+      - { id: npr-r, label: Sodium nitroprusside with ammonia, section: tests-for-the-sh-group }
+      - { id: npr-c, label: Red-purple color, kind: result, section: tests-for-the-sh-group }
+      - { id: npr-g, label: Free –SH of cysteine, kind: molecule, section: tests-for-the-sh-group }
+    edges:
+      - { from: sample, to: biu }
+      - { from: biu, to: biu-r }
+      - { from: biu-r, to: biu-c }
+      - { from: biu-c, to: biu-g }
+      - { from: sample, to: nin }
+      - { from: nin, to: nin-r }
+      - { from: nin-r, to: nin-c }
+      - { from: nin-c, to: nin-g }
+      - { from: sample, to: xan }
+      - { from: xan, to: xan-r }
+      - { from: xan-r, to: xan-c }
+      - { from: xan-c, to: xan-g }
+      - { from: sample, to: hop }
+      - { from: hop, to: hop-r }
+      - { from: hop-r, to: hop-c }
+      - { from: hop-c, to: hop-g }
+      - { from: sample, to: mil }
+      - { from: mil, to: mil-r }
+      - { from: mil-r, to: mil-c }
+      - { from: mil-c, to: mil-g }
+      - { from: sample, to: pbs }
+      - { from: pbs, to: pbs-r }
+      - { from: pbs-r, to: pbs-c }
+      - { from: pbs-c, to: pbs-g }
+      - { from: sample, to: npr }
+      - { from: npr, to: npr-r }
+      - { from: npr-r, to: npr-c }
+      - { from: npr-c, to: npr-g }

@@ -56,6 +56,8 @@ export interface Lesson {
   /** Rendered lesson body. Source refs are <a class="src-ref"> elements carrying data-src-* attributes. */
   html: string;
   conceptIds: string[];
+  /** Flowcharts from maps/<slug>.yaml (raw; laid out at build time by the lesson page). */
+  maps: import('../pack/schema.ts').LessonMap[];
 }
 
 export interface Pack {

@@ -1,0 +1,237 @@
+maps:
+  - id: overview
+    title: "Central dogma: DNA to RNA to protein"
+    summary: How the main parts of this lesson connect.
+    nodes:
+      - { id: nucleotides, label: "Nucleotides (monomer)", kind: molecule, section: the-monomer-nucleotide }
+      - { id: dna, label: "DNA (double helix)", kind: molecule, section: the-dna-double-helix }
+      - { id: discovery, label: "Discovery of DNA", kind: note, section: discovery-of-dna-the-early-work }
+      - { id: replication, label: "Replication: DNA directed DNA synthesis", kind: process, section: replication-initiation-phase }
+      - { id: transcription, label: "Transcription: DNA to RNA", kind: process, section: transcription-overview-and-promoters }
+      - { id: hnrna, label: "hnRNA", kind: molecule, section: from-hnrna-to-mrna }
+      - { id: posttx, label: "Post-transcription: splice, cap, tail", kind: process, section: post-transcription-splicing-cap-and-tail }
+      - { id: mrna, label: "mRNA", kind: molecule, section: translation-and-codons }
+      - { id: translation, label: "Translation: protein synthesis", kind: process, section: translation-initiation-phase }
+      - { id: nascent, label: "Nascent protein (primary)", kind: molecule, section: translation-termination-phase }
+      - { id: ptm, label: "Post-translational modification", kind: process, section: post-translational-modification-trimming-and-folding }
+      - { id: protein, label: "Functional protein", kind: result, section: folding }
+    edges:
+      - { from: nucleotides, to: dna, label: "polynucleotide" }
+      - { from: discovery, to: dna, style: dashed }
+      - { from: dna, to: replication }
+      - { from: replication, to: dna, label: "1 DNA = 2 DNA" }
+      - { from: dna, to: transcription }
+      - { from: transcription, to: hnrna }
+      - { from: hnrna, to: posttx }
+      - { from: posttx, to: mrna }
+      - { from: mrna, to: dna, style: dashed, label: "reverse transcription" }
+      - { from: mrna, to: translation, label: "at the ribosome" }
+      - { from: translation, to: nascent }
+      - { from: nascent, to: ptm }
+      - { from: ptm, to: protein }
+
+  - id: nucleotide-hierarchy
+    title: From base to nucleic acid structure
+    summary: Base, nucleoside, nucleotide, polynucleotide and the structure levels.
+    groups:
+      - { id: classes, label: Nitrogenous bases }
+      - { id: levels, label: Levels of organization }
+    nodes:
+      - { id: purine, label: "Purines: A, G (two rings)", kind: molecule, group: classes, section: purines-and-pyrimidines }
+      - { id: pyrimidine, label: "Pyrimidines: C, U, T (one ring)", kind: molecule, group: classes, section: purines-and-pyrimidines }
+      - { id: base, label: "Nitrogenous base", kind: molecule, group: classes, section: the-five-base-structures }
+      - { id: sugar, label: "5C sugar: ribose or deoxyribose", kind: molecule, section: ribose-and-deoxyribose }
+      - { id: nucleoside, label: "Nucleoside: base + sugar", kind: molecule, section: nucleoside }
+      - { id: phosphate, label: "Phosphate: mono, di or tri", kind: molecule, section: naming-nucleotides }
+      - { id: nucleotide, label: "Nucleotide", kind: molecule, section: parts-of-a-nucleotide }
+      - { id: examples, label: "Uridine, uridylate, dTDP, GDP, ATP", kind: note, section: name-that-structure }
+      - { id: primary, label: "Primary: polynucleotide chain", kind: step, group: levels, section: primary-structure }
+      - { id: secondary, label: "Secondary: helix, stem loop, pseudoknot", kind: step, group: levels, section: secondary-structure }
+      - { id: tertiary, label: "Tertiary: supercoiling, plasmids", kind: step, group: levels, section: tertiary-structure }
+      - { id: quaternary, label: "Quaternary: histones and proteins", kind: step, group: levels, section: quaternary-structure }
+      - { id: dnarna, label: "DNA (T) compared with RNA (U)", kind: note, section: dna-compared-with-rna }
+    edges:
+      - { from: purine, to: base }
+      - { from: pyrimidine, to: base }
+      - { from: base, to: nucleoside, label: "B-glycosidic bond" }
+      - { from: sugar, to: nucleoside, label: "condensation" }
+      - { from: nucleoside, to: nucleotide }
+      - { from: phosphate, to: nucleotide, label: "phosphoester bond" }
+      - { from: nucleotide, to: examples, style: dashed, label: "name it" }
+      - { from: nucleotide, to: primary, label: "phosphodiester bonds" }
+      - { from: primary, to: secondary, label: "hydrogen bonds" }
+      - { from: secondary, to: tertiary, label: "further interactions" }
+      - { from: tertiary, to: quaternary, label: "binding to molecules" }
+      - { from: primary, to: dnarna, style: dashed }
+
+  - id: replication
+    title: DNA replication at the fork
+    summary: Enzymes and proteins in the order they act.
+    groups:
+      - { id: init, label: Initiation phase }
+      - { id: lead, label: Leading strand }
+      - { id: lag, label: Lagging strand }
+    nodes:
+      - { id: origin, label: "Origin", kind: step, group: init, section: origin-and-helicase }
+      - { id: helicase, label: "Helicase", kind: enzyme, group: init, section: origin-and-helicase }
+      - { id: bubble, label: "Replication bubble and fork", kind: step, group: init, section: replication-bubble-and-fork }
+      - { id: topo, label: "Topoisomerase / DNA gyrase", kind: enzyme, group: init, section: topoisomerase-or-dna-gyrase }
+      - { id: ssb, label: "Single strand binding proteins", kind: enzyme, group: init, section: single-strand-binding-proteins }
+      - { id: primase, label: "Primase makes RNA primer", kind: enzyme, group: lead, section: primase-and-the-rna-primer }
+      - { id: polylead, label: "DNA polymerase, 5' to 3'", kind: enzyme, group: lead, section: dna-polymerase-and-direction }
+      - { id: mg, label: "Magnesium stabilizes the bonds", kind: note, group: lead, section: magnesium }
+      - { id: leading, label: "New leading strand", kind: molecule, group: lead, section: replication-elongation-on-the-leading-strand }
+      - { id: lagprimer, label: "RNA primer starts mid-strand", kind: step, group: lag, section: okazaki-fragments }
+      - { id: polylag, label: "DNA polymerase, 5' to 3'", kind: enzyme, group: lag, section: okazaki-fragments }
+      - { id: okazaki, label: "Okazaki fragments", kind: molecule, group: lag, section: okazaki-fragments }
+      - { id: replace, label: "DNA polymerase replaces primer", kind: enzyme, group: lag, section: replacing-the-primer }
+      - { id: ligase, label: "DNA ligase joins fragments", kind: enzyme, group: lag, section: dna-ligase }
+      - { id: result, label: "1 DNA = 2 DNA", kind: result, section: result-of-replication }
+      - { id: proof, label: "Proofreading: 3' to 5' exonuclease", kind: note, section: functions-of-dna-polymerase }
+      - { id: props, label: "Bi-directional, semi-conservative", kind: note, section: properties-of-replication }
+    edges:
+      - { from: origin, to: helicase, label: "start of the coil" }
+      - { from: helicase, to: bubble, label: "opens strands" }
+      - { from: bubble, to: topo, label: "pressure at fork" }
+      - { from: topo, to: ssb }
+      - { from: ssb, to: primase, label: "leading" }
+      - { from: ssb, to: lagprimer, label: "lagging" }
+      - { from: primase, to: polylead }
+      - { from: mg, to: polylead, style: dashed }
+      - { from: polylead, to: leading, label: "continuous" }
+      - { from: lagprimer, to: polylag }
+      - { from: polylag, to: okazaki, label: "backward filling" }
+      - { from: okazaki, to: replace, label: "deoxy nucleotides" }
+      - { from: replace, to: ligase }
+      - { from: leading, to: result }
+      - { from: ligase, to: result }
+      - { from: polylead, to: proof, style: dashed }
+      - { from: result, to: props, style: dashed }
+
+  - id: transcription
+    title: Transcription from promoter to hnRNA
+    summary: Promoter elements, then initiation, elongation and termination.
+    groups:
+      - { id: promoter, label: Promoter regions }
+      - { id: init, label: Initiation phase }
+      - { id: elong, label: Elongation phase }
+      - { id: term, label: Termination phase }
+    nodes:
+      - { id: m35, label: "-35 region (prokaryotes)", kind: step, group: promoter, section: promoter-regions }
+      - { id: tata, label: "-20 to -25 TATA / Hogness (eukaryotes)", kind: step, group: promoter, section: promoter-regions }
+      - { id: m10, label: "-10 Pribnow box (prokaryotes)", kind: step, group: promoter, section: promoter-regions }
+      - { id: pol, label: "RNA polymerase: sigma + core", kind: enzyme, group: init, section: rna-polymerase }
+      - { id: start, label: "+1 transcription start site", kind: step, group: init, section: transcription-start-site }
+      - { id: template, label: "Template/antisense strand is copied", kind: molecule, group: init, section: template-and-informational-strands }
+      - { id: sense, label: "Informational/sense strand", kind: note, group: init, section: template-and-informational-strands }
+      - { id: sigma, label: "Sigma detaches from core", kind: step, group: init, section: sigma-detaches }
+      - { id: ntp, label: "NTPs added, 5' to 3'", kind: step, group: elong, section: transcription-elongation-phase }
+      - { id: rhodep, label: "Rho-dependent (less frequent)", kind: step, group: term, section: rho-dependent-termination }
+      - { id: rho, label: "Rho protein removes polymerase", kind: enzyme, group: term, section: rho-dependent-termination }
+      - { id: rhoind, label: "Rho-independent (most frequent)", kind: step, group: term, section: rho-independent-termination }
+      - { id: hairpin, label: "Inverted repeat forms hairpin loop", kind: step, group: term, section: rho-independent-termination }
+      - { id: hnrna, label: "Disassembly: hnRNA released", kind: result, group: term, section: transcription-termination-phase }
+      - { id: reverse, label: "Reverse transcription: RNA to DNA", kind: note, section: reverse-transcription }
+    edges:
+      - { from: m35, to: pol, label: "promoter" }
+      - { from: tata, to: pol }
+      - { from: m10, to: pol }
+      - { from: pol, to: start, label: "moves to +1" }
+      - { from: start, to: template, label: "unzips DNA" }
+      - { from: start, to: sense, style: dashed }
+      - { from: template, to: sigma }
+      - { from: sigma, to: ntp, label: "core continues" }
+      - { from: ntp, to: rhodep, label: "termination sequence" }
+      - { from: ntp, to: rhoind, label: "inverted repeat" }
+      - { from: rhodep, to: rho }
+      - { from: rhoind, to: hairpin }
+      - { from: rho, to: hnrna }
+      - { from: hairpin, to: hnrna }
+      - { from: hnrna, to: reverse, style: dashed, label: "separate process" }
+
+  - id: post-transcription
+    title: "Post-transcriptional processing: hnRNA to mRNA"
+    summary: Splicing, capping and polyadenylation in the nucleus of eukaryotes.
+    nodes:
+      - { id: hnrna, label: "hnRNA: exons + introns", kind: molecule, section: exons-and-introns }
+      - { id: nuclease, label: "Nuclease would destroy hnRNA", kind: note, section: nuclease }
+      - { id: splice, label: "Splicing: snRNA forms spliceosome", kind: enzyme, section: splicing }
+      - { id: introns, label: "Introns (non-coding) removed", kind: result, section: splicing }
+      - { id: exons, label: "Set of exons (coding)", kind: molecule, section: capping-at-the-5-prime-end }
+      - { id: cap, label: "Capping at 5' end: 7 methylGTP", kind: step, section: capping-at-the-5-prime-end }
+      - { id: tail, label: "Polyadenylation at 3' end: poly-A", kind: step, section: poly-a-tail }
+      - { id: mrna, label: "mRNA", kind: molecule, section: poly-a-tail }
+      - { id: ribosome, label: "To the ribosome for translation", kind: process, section: where-it-happens }
+    edges:
+      - { from: hnrna, to: nuclease, style: dashed, label: "if unprocessed" }
+      - { from: hnrna, to: splice }
+      - { from: splice, to: introns, label: "takes away" }
+      - { from: splice, to: exons }
+      - { from: exons, to: cap }
+      - { from: exons, to: tail }
+      - { from: cap, to: mrna, label: "protects head" }
+      - { from: tail, to: mrna, label: "about 200 adenines" }
+      - { from: mrna, to: ribosome }
+
+  - id: translation
+    title: Translation at the ribosome
+    summary: Initiation, the elongation cycle at the A, P and E sites, then termination.
+    groups:
+      - { id: init, label: Initiation phase }
+      - { id: elong, label: Elongation cycle }
+      - { id: term, label: Termination phase }
+    nodes:
+      - { id: rbs, label: "mRNA with RBS (5' to 3')", kind: molecule, group: init, section: ribosome-binding-site }
+      - { id: small, label: "Small sub-unit: 40S euk. / 30S prok.", kind: molecule, group: init, section: sub-unit-sizes }
+      - { id: complex, label: "Initiation complex", kind: step, group: init, section: initiation-complex }
+      - { id: aug, label: "AUG brings Met into P site", kind: step, group: init, section: start-codon-in-the-p-site }
+      - { id: large, label: "Large sub-unit: E, P, A sites", kind: molecule, group: init, section: e-p-and-a-sites }
+      - { id: synth, label: "Aminoacyl-tRNA synthetase", kind: enzyme, group: elong, section: bringing-in-the-next-amino-acid }
+      - { id: decode, label: "Decoding: tRNA enters A site", kind: step, group: elong, section: bringing-in-the-next-amino-acid }
+      - { id: trans, label: "Transpeptidation: peptide bond", kind: step, group: elong, section: transpeptidation }
+      - { id: move, label: "Translocation: shift by one codon", kind: step, group: elong, section: translocation }
+      - { id: exit, label: "Uncharged tRNA exits from E site", kind: result, group: elong, section: translocation }
+      - { id: stop, label: "Stop codon in A site: UAA UAG UGA", kind: step, group: term, section: translation-termination-phase }
+      - { id: rf, label: "Release factor (RF)", kind: enzyme, group: term, section: translation-termination-phase }
+      - { id: nascent, label: "Nascent protein", kind: result, group: term, section: translation-termination-phase }
+      - { id: trna, label: "tRNA: anticodon matches codon", kind: note, section: transfer-rna }
+    edges:
+      - { from: rbs, to: complex, label: "Shine-Dalgarno / Kozak" }
+      - { from: small, to: complex }
+      - { from: complex, to: aug }
+      - { from: aug, to: large, label: "80S euk. / 70S prok." }
+      - { from: large, to: decode }
+      - { from: trna, to: synth, style: dashed }
+      - { from: synth, to: decode, label: "charged tRNA + eEF-1α" }
+      - { from: decode, to: trans, label: "peptidyltransferase" }
+      - { from: trans, to: move, label: "eEF-2" }
+      - { from: move, to: exit }
+      - { from: move, to: decode, label: "A site empty: repeat" }
+      - { from: move, to: stop, label: "until stop" }
+      - { from: stop, to: rf, label: "attracts" }
+      - { from: rf, to: nascent, label: "cuts chain at P site" }
+
+  - id: post-translation
+    title: Post-translational modification
+    summary: What happens to a nascent protein.
+    nodes:
+      - { id: nascent, label: "Nascent protein: primary, non-functional", kind: molecule, section: post-translational-modification-trimming-and-folding }
+      - { id: trim, label: "1. Trimming of residues", kind: step, section: trimming-of-residues }
+      - { id: fold, label: "2. Folding", kind: step, section: folding }
+      - { id: chaperone, label: "Chaperones (heat shock proteins)", kind: enzyme, section: chaperone-proteins }
+      - { id: misfold, label: "Misfolding: Alzheimer's", kind: note, section: chaperone-proteins }
+      - { id: functional, label: "Secondary and tertiary: functional", kind: result, section: folding }
+      - { id: residue, label: "3. Residue modification (R-groups)", kind: step, section: residue-modification }
+      - { id: reactions, label: "Acyl-, alkyl-, hydroxyl-, carboxylation", kind: note, section: residue-modification }
+      - { id: target, label: "4. Targeting", kind: step, section: targeting }
+      - { id: places, label: "Cytoplasm, ER, Golgi apparatus", kind: result, section: targeting }
+    edges:
+      - { from: nascent, to: trim, label: "reduce amino acid chain" }
+      - { from: trim, to: fold }
+      - { from: chaperone, to: fold, label: "helps" }
+      - { from: fold, to: misfold, style: dashed, label: "if it fails" }
+      - { from: fold, to: functional }
+      - { from: functional, to: residue }
+      - { from: residue, to: reactions, style: dashed }
+      - { from: residue, to: target }
+      - { from: target, to: places }

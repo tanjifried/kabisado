@@ -104,3 +104,36 @@ export const ConceptSchema = z.object({
 export type ConceptInput = z.infer<typeof ConceptSchema>;
 
 export const QuestionFileSchema = z.object({ concepts: z.array(ConceptSchema).min(1) });
+
+// Flowcharts ("maps"): optional packs/<id>/maps/<lesson-slug>.yaml.
+// Each node can point at a lesson heading, whose text opens beside the map.
+const MapNodeSchema = z.object({
+  id,
+  /** Box text. Keep it short: a name, a molecule, a step. */
+  label: text,
+  /** Styling only: step (default), process, molecule, enzyme, test, result, note. */
+  kind: z.enum(['step', 'process', 'molecule', 'enzyme', 'test', 'result', 'note']).default('step'),
+  /** Id of an h2/h3 in the lesson (the heading text, slugified). Tapping the node shows that section. */
+  section: z.string().optional(),
+  /** Id of a group box this node sits in. */
+  group: id.optional(),
+});
+const MapEdgeSchema = z.object({
+  from: id,
+  to: id,
+  /** Short arrow text, e.g. an enzyme or "+ NADPH". */
+  label: z.string().optional(),
+  style: z.enum(['solid', 'dashed']).default('solid'),
+});
+export const MapSchema = z.object({
+  id,
+  title: text,
+  /** One line under the title. */
+  summary: z.string().optional(),
+  direction: z.enum(['down', 'right']).default('down'),
+  groups: z.array(z.object({ id, label: text })).default([]),
+  nodes: z.array(MapNodeSchema).min(2),
+  edges: z.array(MapEdgeSchema).min(1),
+});
+export type LessonMap = z.infer<typeof MapSchema>;
+export const MapFileSchema = z.object({ maps: z.array(MapSchema).min(1) });

@@ -4,7 +4,9 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { marked } from 'marked';
-import { LessonFrontmatterSchema, PackSchema, QuestionFileSchema, type ConceptInput, type PackManifest, type Source } from './schema.ts';
+import { LessonFrontmatterSchema, MapFileSchema, PackSchema, QuestionFileSchema, type ConceptInput, type PackManifest, type Source } from './schema.ts';
+import { prepareLessonHtml } from './html.ts';
+import type { LessonMap } from './schema.ts';
 import type { Concept, Lesson, Pack, SourceLink, Variant } from '../engine/types.ts';
 
 /**
@@ -135,6 +137,32 @@ function buildVariant(pack: PackManifest, concept: ConceptInput, v: ConceptInput
   }
 }
 
+/** Read and check a lesson's optional flowchart file. */
+function loadMaps(path: string, lessonHtml: string, errors: string[]): LessonMap[] {
+  if (!existsSync(path)) return [];
+  const parsed = MapFileSchema.safeParse(parseYaml(readFileSync(path, 'utf8')));
+  if (!parsed.success) { errors.push(...zodErrors(path, parsed.error.issues)); return []; }
+  const sections = new Set(prepareLessonHtml(lessonHtml).toc.map((t) => t.id));
+  const mapIds = new Set<string>();
+  for (const m of parsed.data.maps) {
+    const w = `${path} > ${m.id}`;
+    if (mapIds.has(m.id)) errors.push(`${w}: duplicate map id`);
+    mapIds.add(m.id);
+    const nodes = new Set<string>();
+    const groups = new Set(m.groups.map((g) => g.id));
+    for (const n of m.nodes) {
+      if (nodes.has(n.id)) errors.push(`${w} > ${n.id}: duplicate node id`);
+      nodes.add(n.id);
+      if (n.group && !groups.has(n.group)) errors.push(`${w} > ${n.id}: unknown group "${n.group}"`);
+      if (n.section && !sections.has(n.section)) errors.push(`${w} > ${n.id}: section "${n.section}" is not a heading id in the lesson (have: ${[...sections].join(', ')})`);
+    }
+    for (const e of m.edges) {
+      if (!nodes.has(e.from) || !nodes.has(e.to)) errors.push(`${w}: edge ${e.from} -> ${e.to} uses an unknown node`);
+    }
+  }
+  return parsed.data.maps;
+}
+
 export function loadPack(dir: string): { pack: Pack | null; errors: string[] } {
   const errors: string[] = [];
   const manifestPath = join(dir, 'pack.yaml');
@@ -179,7 +207,9 @@ export function loadPack(dir: string): { pack: Pack | null; errors: string[] } {
       concepts.push({ id: c.id, title: c.title, lesson: slug, source: resolveRef(manifest, c.source, where, errors), variants });
       conceptIds.push(c.id);
     }
-    lessons.push({ slug, title: fm.data.title, summary: fm.data.summary, html: block(withRefs), conceptIds });
+    const html = block(withRefs);
+    const maps = loadMaps(join(dir, 'maps', `${slug}.yaml`), html, errors);
+    lessons.push({ slug, title: fm.data.title, summary: fm.data.summary, html, conceptIds, maps });
   }
 
   const pack: Pack = { id: manifest.id, title: manifest.title, description: manifest.description, accent: manifest.accent, lessons, concepts };

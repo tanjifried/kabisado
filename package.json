@@ -8,11 +8,13 @@
     "preview": "astro preview",
     "check:packs": "node scripts/check-packs.ts",
     "test": "vitest run",
-    "e2e": "for f in e2e/flow-*.mjs e2e/narrow.mjs; do node $f || exit 1; done"
+    "e2e": "for f in e2e/flow-*.mjs e2e/narrow.mjs; do node $f || exit 1; done",
+    "pdf:lessons": "node scripts/lesson-pdf.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
     "astro": "^7.4.13",
+    "elkjs": "^0.11.0",
     "marked": "^18.2.1",
     "preact": "^11.2.0",
     "yaml": "^2.9.1",

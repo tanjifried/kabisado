@@ -1,0 +1,30 @@
+id: biochem
+title: Biochemistry
+description: Multiple-choice quiz on nucleic acids and protein synthesis, metabolism, and tests for proteins. Built from the class PDFs, handwritten study sheets and the Taglish lecture videos.
+accent: "#16a34a"
+sources:
+  - id: nucleic-acids-pdf
+    kind: doc
+    title: Nucleic acids 1 — PDF
+  - id: nucleic-notes
+    kind: doc
+    title: Handwritten study sheets — nucleic acids, transcription and translation (photos)
+  - id: metabolism-pdf
+    kind: doc
+    title: Metabolism — PDF
+  - id: metabolism-notes
+    kind: doc
+    title: Handwritten study sheets — glycolysis and glucose (photos)
+  - id: metabolism-video
+    kind: video
+    title: Metabolism — lecture video (whiteboard on PPP, Krebs cycle, ETC)
+  - id: proteins-pdf
+    kind: doc
+    title: Test for Proteins — PDF
+  - id: proteins-video
+    kind: video
+    title: Test for Proteins — lecture video (walks through the PDF)
+lessons:
+  - nucleic-acids
+  - metabolism
+  - test-for-proteins

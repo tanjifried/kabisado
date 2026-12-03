@@ -87,6 +87,10 @@ New pack: also write `pack.yaml` (sources, lesson order). A slides or doc source
 
 Done when every inventory concept is taught in a lesson and every section carries a source tag.
 
+### Maps
+
+If the lesson has processes, pathways, cycles or classifications, add `maps/<slug>.yaml` following [map-writing.md](map-writing.md). Done when every process in the lesson has a map and most nodes link to a lesson section.
+
 ## 5. Questions
 
 Read [question-writing.md](question-writing.md), then write `questions/<slug>.yaml`, one per lesson, with the kinds, formats and variant count agreed in step 1.

@@ -1,0 +1,1691 @@
+concepts:
+  - id: tp-denaturation-def
+    title: "Denaturation"
+    source: proteins-pdf#2
+    variants:
+      - id: tp-denaturation-def-def
+        kind: definition
+        format: mcq
+        prompt: "What is **denaturation**?"
+        choices: ["The loss of a protein's higher-order structure (secondary, tertiary, quaternary) without breaking its peptide bonds", "The cleavage of a protein into smaller peptides and finally free amino acids by hydrolysis", "The separation of a mixture between a stationary phase and a mobile phase", "The loss of a protein's primary structure by breaking its peptide bonds"]
+        answer: 0
+        explanation: "Denaturation leaves the peptide bonds intact. Breaking them is hydrolysis, which the lesson contrasts with denaturation."
+      - id: tp-denaturation-def-sit
+        kind: situational
+        format: mcq
+        prompt: "A technician heats a protein solution and it loses its folded shape. A later test shows that none of its peptide bonds were broken. Which process took place?"
+        choices: ["Acid hydrolysis", "Denaturation", "Enzymatic hydrolysis", "Alkaline hydrolysis"]
+        answer: 1
+        explanation: "Loss of higher-order structure without breaking peptide bonds is denaturation. The hydrolysis types all break peptide bonds."
+
+  - id: tp-weak-forces
+    title: "Weak forces that hold protein shape"
+    source: proteins-pdf#2
+    variants:
+      - id: tp-weak-forces-def
+        kind: definition
+        format: mcq
+        prompt: "Which forces hold a protein's shape and are attacked by every reagent in these demonstrations?"
+        choices: ["Peptide bonds, salt bridges, hydrophobic interactions and disulfide bonds", "Stationary-phase and mobile-phase interactions with the solvent", "Hydrogen bonds, salt bridges, hydrophobic interactions and disulfide bonds", "Hydrogen bonds, peptide bonds, hydrophobic forces and glycosidic bonds"]
+        answer: 2
+        explanation: "Weak forces hold the shape: hydrogen bonds, salt bridges, hydrophobic interactions and disulfide bonds. Peptide bonds are not attacked by denaturation."
+      - id: tp-weak-forces-app
+        kind: application
+        format: mcq
+        prompt: "Ethanol competes for hydrogen bonds and weakens hydrophobic interactions in egg-white albumin. What does this do to the protein?"
+        choices: ["It breaks the peptide bonds and releases free amino acids as in hydrolysis", "It forms an insoluble silver proteinate salt by binding –COO⁻ and –SH groups", "It converts asparagine and glutamine to aspartic and glutamic acids", "It unfolds the chain by attacking the weak forces that fold it"]
+        answer: 3
+        explanation: "Reagents today attack one or more of the weak forces that fold the chain. Releasing free amino acids would be hydrolysis."
+
+  - id: tp-charge-ph-pi
+    title: "Charge, pH and the isoelectric point"
+    source: proteins-pdf#2
+    variants:
+      - id: tp-charge-ph-pi-def
+        kind: definition
+        format: mcq
+        prompt: "What is true of a protein at its **isoelectric point (pI)**?"
+        choices: ["The net charge is zero and solubility is lowest", "The net charge is zero and solubility is highest", "The protein is a cation and solubility is lowest", "The protein is an anion and solubility is highest"]
+        answer: 0
+        explanation: "At the pI the net charge is zero and solubility is lowest. The protein is a cation below the pI and an anion above it."
+      - id: tp-charge-ph-pi-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adjusts the pH of an albumin solution until the protein carries no net charge. What should she expect about its solubility?"
+        choices: ["It is at its highest", "It is at its lowest", "It is unchanged at any pH", "It is highest because the hydration shell is strongest"]
+        answer: 1
+        explanation: "Charge depends on pH, and at the pI the net charge is zero and solubility is lowest. The molecules stop repelling each other, so they clump."
+
+  - id: tp-cation-anion-ph
+    title: "Protein charge below and above the pI"
+    source: proteins-pdf#2
+    variants:
+      - id: tp-cation-anion-ph-sit
+        kind: situational
+        format: mcq
+        prompt: "An albumin solution is brought to a pH below its pI. In what form is the protein, and which group carries the charge?"
+        choices: ["An anion, through –COO⁻", "A cation, through –COO⁻", "A cation, through –NH₃⁺", "An anion, through –NH₃⁺"]
+        answer: 2
+        explanation: "Below the pI the protein is a cation (–NH₃⁺). Above the pI it is an anion (–COO⁻)."
+      - id: tp-cation-anion-ph-app
+        kind: application
+        format: mcq
+        prompt: "A protein solution is made alkaline, far above its pI. Which describes the protein?"
+        choices: ["It is a cation, with –NH₃⁺ groups", "It has zero net charge and is least soluble", "It is a cation, with –COO⁻ groups", "It is an anion, with –COO⁻ groups"]
+        answer: 3
+        explanation: "Above the pI the protein is an anion (–COO⁻). The cation (–NH₃⁺) form occurs below the pI."
+
+  - id: tp-hydration-shell
+    title: "Hydration shell keeps proteins dissolved"
+    source: proteins-pdf#2
+    variants:
+      - id: tp-hydration-shell-def
+        kind: definition
+        format: mcq
+        prompt: "What keeps proteins **dissolved** in water?"
+        choices: ["A shell of water and like charges that keeps molecules apart", "Disulfide bonds linking neighbouring protein molecules", "Peptide bonds linking neighbouring protein molecules", "A net charge of zero at the isoelectric point"]
+        answer: 0
+        explanation: "Hydration keeps proteins dissolved: a shell of water and like charges keeps molecules apart. A zero net charge (the pI) is where solubility is lowest."
+      - id: tp-hydration-shell-sit
+        kind: situational
+        format: mcq
+        prompt: "A reagent strips the water shell from albumin molecules and neutralizes their charges. What happens to the protein molecules?"
+        choices: ["They remain dissolved", "They clump and precipitate", "They are cleaved into free amino acids", "They form a clear solution at the pI"]
+        answer: 1
+        explanation: "Remove either the water shell or the like charges and the molecules clump and precipitate. Cleavage into amino acids would need hydrolysis."
+
+  - id: tp-heat-mechanism
+    title: "How heat coagulates protein"
+    source: proteins-pdf#3
+    variants:
+      - id: tp-heat-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does heat coagulate a protein?"
+        choices: ["It binds –COO⁻ and –SH groups on the protein, neutralizing charges to form an insoluble silver proteinate salt", "It strips the protective hydration shell around the protein and lowers the dielectric constant so molecules clump", "It breaks hydrogen bonds and hydrophobic interactions, so the chain unfolds and the exposed hydrophobic regions stick together", "It lowers the pH, disrupting hydrogen bonds and stripping the hydration shell to form a trichloroacetate salt"]
+        answer: 2
+        explanation: "Heat breaks hydrogen bonds and hydrophobic interactions. The other choices describe silver nitrate, ethanol and TCA."
+      - id: tp-heat-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "Egg-white solution in a tube over a water bath turns cloudy, then solid white. What has happened to the protein chains?"
+        choices: ["Their peptide bonds have been broken into smaller peptides and free amino acids", "Picrate anions have bound to their –NH₃⁺ groups, forming an insoluble complex", "Silver ions have cross-linked their –SH groups into an insoluble salt", "They have unfolded and the exposed hydrophobic regions stick together"]
+        answer: 3
+        explanation: "Heat unfolds the chain by breaking hydrogen bonds and hydrophobic interactions, so the exposed hydrophobic regions aggregate. Picrate and silver are separate reagents."
+
+  - id: tp-heat-irreversible
+    title: "Heat coagulation is usually irreversible"
+    source: proteins-pdf#3
+    variants:
+      - id: tp-heat-irreversible-def
+        kind: definition
+        format: mcq
+        prompt: "How is the change caused by heating egg-white protein usually described?"
+        choices: ["It is usually irreversible", "It is usually reversed on cooling", "It is reversed by adding a few drops of dilute acetic acid", "It is reversed by adding water"]
+        answer: 0
+        explanation: "The source states that the change is usually irreversible."
+      - id: tp-heat-irreversible-sit
+        kind: situational
+        format: mcq
+        prompt: "A student cools a tube of egg white that was heated until it turned solid white. What should she expect?"
+        choices: ["The coagulum redissolves and the solution turns clear again", "The solid white coagulum stays; the change is usually irreversible", "The coagulum turns into free amino acids", "The coagulum turns bluish"]
+        answer: 1
+        explanation: "Heat coagulation is usually irreversible, so cooling does not restore the clear solution."
+
+  - id: tp-heat-procedure
+    title: "Heat demonstration procedure"
+    source: proteins-pdf#3
+    variants:
+      - id: tp-heat-procedure-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes the heat demonstration?"
+        choices: ["Add 2 mL of 95% ethanol to 2 mL of egg-white solution and compare with a tube of water", "Add a few drops of lead acetate to egg-white solution and add excess reagent to one of the tubes", "Heat 3 mL of egg-white solution over a water bath until it turns cloudy, then solid white", "Acidify egg-white solution, add tannic acid dropwise and run an alkaline control tube"]
+        answer: 2
+        explanation: "The heat demonstration uses egg-white solution heated over a water bath, with a second slightly acidic tube. The others are the alcohol, heavy-metal and alkaloidal demonstrations."
+      - id: tp-heat-procedure-app
+        kind: application
+        format: mcq
+        prompt: "A student has heated a first tube of egg-white solution and now needs a second tube for comparison. How should she prepare it?"
+        choices: ["Make it strongly alkaline with dilute NaOH", "Add concentrated HNO₃ and heat it in a water bath", "Add 2 mL of 95% ethanol to 2 mL of the solution", "Make it slightly acidic with a drop of dilute acetic acid"]
+        answer: 3
+        explanation: "The second tube is made slightly acidic with a drop of dilute acetic acid. NaOH is used for the alkaloidal control tube."
+
+  - id: tp-heat-ph-result
+    title: "Effect of pH on heat coagulation"
+    source: proteins-pdf#3
+    variants:
+      - id: tp-heat-ph-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student makes an egg-white tube strongly alkaline and heats it in a water bath. What does she observe?"
+        choices: ["It stays clear", "It turns solid white", "It forms a bright yellow precipitate", "It forms a bluish precipitate"]
+        answer: 0
+        explanation: "A strongly acidic or alkaline tube stays clear when heated, while the neutral or slightly acidic tube coagulates best."
+      - id: tp-heat-ph-result-app
+        kind: application
+        format: mcq
+        prompt: "Four tubes of egg-white solution are heated in a water bath. Which tube stays clear?"
+        choices: ["The tube that is neutral", "The tube that is strongly acidic", "The tube that is slightly acidic with a drop of dilute acetic acid", "The tube that was heated until it turned cloudy"]
+        answer: 1
+        explanation: "A strongly acidic or alkaline tube stays clear, while the neutral or slightly acidic tube coagulates best."
+
+  - id: tp-heat-albumin
+    title: "Albumin on heating"
+    source: proteins-pdf#4
+    variants:
+      - id: tp-heat-albumin-def
+        kind: definition
+        format: mcq
+        prompt: "Albumin is described as which kind of protein?"
+        choices: ["A derived, fibrous protein (hydrolyzed collagen)", "A protein with an open, random-coil structure", "A globular protein", "A protein that is exceptionally heat-stable"]
+        answer: 2
+        explanation: "Albumin is a globular protein. The fibrous protein is gelatin and the open random-coil protein is casein."
+      - id: tp-heat-albumin-sit
+        kind: situational
+        format: mcq
+        prompt: "A tube of albumin is heated and a cloudy white solid precipitate forms. What explains the result?"
+        choices: ["It lacks a complex tertiary structure, so there is nothing for heat to unfold and clump", "Its open, random-coil structure has very little tertiary structure, so it is heat-stable", "Its hydrolyzed collagen chains are fibrous and dissolve in the hot water without clumping", "Heat disrupts its weak hydrogen bonds and hydrophobic interactions, so it unfolds and clumps together"]
+        answer: 3
+        explanation: "Albumin is a globular protein, so heat unfolds it and it clumps. Lacking a complex tertiary structure describes gelatin."
+
+  - id: tp-heat-gelatin
+    title: "Gelatin on heating"
+    source: proteins-pdf#4
+    variants:
+      - id: tp-heat-gelatin-def
+        kind: definition
+        format: mcq
+        prompt: "Gelatin is described as which kind of protein?"
+        choices: ["A derived, fibrous protein (hydrolyzed collagen)", "A globular protein", "A protein with an open, random-coil structure", "A protein that requires acid or rennin"]
+        answer: 0
+        explanation: "Gelatin is a derived, fibrous protein (hydrolyzed collagen). Albumin is globular and casein has an open random-coil structure."
+      - id: tp-heat-gelatin-sit
+        kind: situational
+        format: mcq
+        prompt: "A gelled gelatin sample is heated in a water bath. What happens and why?"
+        choices: ["It forms a white solid precipitate, because heat unfolds its tertiary structure", "It remains clear, because it lacks a complex tertiary structure to unfold and clump", "It remains clear and liquefies, because it is exceptionally heat-stable", "It forms a white curdy precipitate, because its –SH groups cross-link"]
+        answer: 1
+        explanation: "Gelatin lacks a complex tertiary structure to unfold and clump, so heat gives no coagulation. The heat-stable random-coil explanation is the one for casein."
+
+  - id: tp-heat-casein
+    title: "Casein on heating"
+    source: proteins-pdf#4
+    variants:
+      - id: tp-heat-casein-def
+        kind: definition
+        format: mcq
+        prompt: "Why is casein exceptionally **heat-stable**?"
+        choices: ["It is a globular protein whose tertiary structure resists unfolding even by heat", "It is a derived, fibrous protein (hydrolyzed collagen) that liquifies on heating", "It has an open, random-coil structure with very little secondary or tertiary structure", "It is already hydrolyzed into free amino acids, so there is nothing left to unfold"]
+        answer: 2
+        explanation: "Casein has an open random-coil structure with very little secondary or tertiary structure. Globular albumin and fibrous gelatin are the other two proteins in the table."
+      - id: tp-heat-casein-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats a casein solution in a water bath for several minutes. What does she observe?"
+        choices: ["It turns into a white precipitate", "It turns bluish", "It liquefies from a gel", "It remains clear, with no coagulation"]
+        answer: 3
+        explanation: "Casein stays clear on heating because it has very little secondary or tertiary structure to unfold. The solid white precipitate is albumin."
+
+  - id: tp-casein-coagulation
+    title: "What coagulates casein"
+    source: proteins-pdf#4
+    variants:
+      - id: tp-casein-coagulation-def
+        kind: definition
+        format: mcq
+        prompt: "What does casein require to coagulate?"
+        choices: ["Acid or enzymes like rennin, not heat alone", "Heat alone, applied over a water bath for longer", "Cooling it slowly in an ice-water bath for an hour", "Diluting it with a large volume of distilled water"]
+        answer: 0
+        explanation: "Casein requires acid or enzymes like rennin to coagulate, not heat alone."
+      - id: tp-casein-coagulation-app
+        kind: application
+        format: mcq
+        prompt: "A student has a casein solution that did not coagulate when heated. Which treatment would coagulate it?"
+        choices: ["Heating it for longer", "Adding rennin", "Cooling it in ice", "Diluting it with water"]
+        answer: 1
+        explanation: "Casein needs acid or enzymes like rennin to coagulate; heating alone does not work."
+
+  - id: tp-hm-procedure
+    title: "Heavy-metal demonstration procedure"
+    source: proteins-pdf#5
+    variants:
+      - id: tp-hm-procedure-def
+        kind: definition
+        format: mcq
+        prompt: "In the heavy-metal demonstration, which reagents are added to separate tubes of egg-white solution?"
+        choices: ["Tannic acid, picric acid or TCA solution", "Dilute NaOH, then a few drops of dilute CuSO₄ solution", "Lead acetate, copper sulfate or silver nitrate solution", "Glyoxylic acid, then layered H₂SO₄"]
+        answer: 2
+        explanation: "A few drops of lead acetate, copper sulfate or silver nitrate are added to separate tubes. The other choices are alkaloidal reagents, biuret and Hopkins-Cole."
+      - id: tp-hm-procedure-app
+        kind: application
+        format: mcq
+        prompt: "A student has tubes of egg-white solution with a few drops of heavy-metal salt in each and wants to see what happens when the reagent far outnumbers the protein in one of them. What should she do?"
+        choices: ["Heat one tube in a boiling water bath", "Make one tube alkaline with dilute NaOH", "Add 2 mL of 95% ethanol to one tube", "Add excess reagent to one tube"]
+        answer: 3
+        explanation: "The demonstration adds excess reagent to one tube. Heating or alkaline controls belong to other demonstrations."
+
+  - id: tp-hm-result-colours
+    title: "Heavy-metal precipitate colours"
+    source: proteins-pdf#5
+    variants:
+      - id: tp-hm-result-colours-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds copper sulfate solution to egg-white solution. What does she observe?"
+        choices: ["A bluish precipitate", "A white precipitate", "A bright yellow precipitate", "A brownish-white (tan) precipitate"]
+        answer: 0
+        explanation: "Egg white gives a bluish precipitate with Cu²⁺ and a white one with Pb²⁺ and Ag⁺."
+      - id: tp-hm-result-colours-app
+        kind: application
+        format: mcq
+        prompt: "Which set of heavy-metal ions gives a white precipitate with egg-white solution?"
+        choices: ["Cu²⁺ and Ag⁺", "Pb²⁺ and Ag⁺", "Pb²⁺ and Cu²⁺", "Pb²⁺, Cu²⁺ and Ag⁺"]
+        answer: 1
+        explanation: "A precipitate forms in each tube, white with Pb²⁺ and Ag⁺ and bluish with Cu²⁺."
+
+  - id: tp-hm-excess
+    title: "Excess heavy-metal reagent"
+    source: proteins-pdf#5
+    variants:
+      - id: tp-hm-excess-def
+        kind: definition
+        format: mcq
+        prompt: "What may happen to a heavy-metal precipitate when excess reagent is added?"
+        choices: ["It may redissolve, because the protein turns net negative and repels the reagent anion", "It is cleaved into free amino acids by hydrolysis of the peptide bonds", "It may redissolve, because the protein then turns net positive and stops binding the cations", "It turns black as lead sulfide forms from the sulfhydryl groups"]
+        answer: 2
+        explanation: "Excess reagent may redissolve the precipitate because the protein turns net positive and stops binding the cations; the lesson says 'may', so this is not universal. The net negative explanation is the alkaline control in the alkaloidal test."
+      - id: tp-hm-excess-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds excess heavy-metal reagent to a tube of precipitated egg white and the precipitate begins to dissolve. Which explanation matches the lesson?"
+        choices: ["The protein has reached its pI and is less soluble than before", "The protein has been hydrolyzed to dipeptides and amino acids", "The protein has turned net negative and repels the reagent anion", "The protein has turned net positive and stops binding the cations"]
+        answer: 3
+        explanation: "The lesson says excess reagent may redissolve the precipitate because the protein turns net positive and stops binding the cations."
+
+  - id: tp-agno3-obs
+    title: "Silver nitrate with albumin: observation"
+    source: proteins-pdf#6
+    variants:
+      - id: tp-agno3-obs-def
+        kind: definition
+        format: mcq
+        prompt: "What is observed when silver nitrate (AgNO₃) is added to albumin?"
+        choices: ["A thick white curdy precipitate forms immediately", "A bright yellow precipitate forms immediately", "A brownish-white (tan) precipitate forms immediately", "The solution remains clear and shows no precipitate"]
+        answer: 0
+        explanation: "Silver nitrate gives a thick white curdy precipitate immediately (a positive result)."
+      - id: tp-agno3-obs-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds an unknown reagent to albumin and a thick white curdy precipitate forms immediately. Which reagent was it?"
+        choices: ["Picric acid solution", "Silver nitrate", "Tannic acid solution", "Ethanol at 40%"]
+        answer: 1
+        explanation: "A thick white curdy precipitate forming immediately is silver nitrate. Picric acid gives bright yellow, tannic acid tan, and 40% ethanol stays clear."
+
+  - id: tp-agno3-mechanism
+    title: "Silver nitrate mechanism"
+    source: proteins-pdf#6
+    variants:
+      - id: tp-agno3-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How do Ag⁺ ions precipitate albumin?"
+        choices: ["They bind to positively charged amino groups (–NH₃⁺) on the protein, forming a complex", "They form hydrogen bonds and hydrophobic interactions with the peptide bonds", "They bind to negatively charged carboxylate (–COO⁻) and sulfhydryl (–SH) groups on the protein", "They strip away the protective water shell and lower the dielectric constant of the solution"]
+        answer: 2
+        explanation: "Ag⁺ binds –COO⁻ and –SH groups, neutralizing charges and disrupting disulfide/ionic bonds. The amino-group, peptide-bond and dehydration mechanisms belong to picric acid, tannic acid and ethanol."
+      - id: tp-agno3-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "Silver ions react with albumin and the protein is denatured. What is the insoluble product called?"
+        choices: ["Silver picrate complex", "Silver tannate complex", "Silver trichloroacetate salt", "Silver proteinate salt"]
+        answer: 3
+        explanation: "Ag⁺ forms an insoluble silver proteinate salt with the protein. Picrate, tannate and trichloroacetate products belong to picric acid, tannic acid and TCA."
+
+  - id: tp-hgno32-obs
+    title: "Mercuric nitrate with albumin: observation"
+    source: proteins-pdf#6
+    variants:
+      - id: tp-hgno32-obs-def
+        kind: definition
+        format: mcq
+        prompt: "What is observed when mercuric nitrate (Hg(NO₃)₂) is added to albumin?"
+        choices: ["A heavy white precipitate forms immediately", "A bright yellow precipitate forms immediately", "A brownish-white (tan) precipitate forms immediately", "The solution remains clear and shows no precipitate"]
+        answer: 0
+        explanation: "Mercuric nitrate gives a heavy white precipitate immediately (a positive result)."
+      - id: tp-hgno32-obs-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds an unknown reagent to albumin and a heavy white precipitate forms immediately. Which reagent was it?"
+        choices: ["Picric acid solution", "Mercuric nitrate", "Tannic acid solution", "Ethanol at 40%"]
+        answer: 1
+        explanation: "A heavy white precipitate forming immediately is mercuric nitrate. Picric and tannic acid give yellow and tan precipitates, and 40% ethanol stays clear."
+
+  - id: tp-hgno32-mechanism
+    title: "Mercuric nitrate mechanism"
+    source: proteins-pdf#6
+    variants:
+      - id: tp-hgno32-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How do Hg²⁺ ions denature albumin?"
+        choices: ["They bind –NH₃⁺ groups as picrate anions, forming a protein picrate complex", "They lower the pH, strip the hydration shell and form a trichloroacetate salt", "They bind strongly to sulfhydryl (–SH) and carboxylate groups, cross-linking protein chains", "They form extensive hydrogen bonds and hydrophobic interactions with peptide bonds"]
+        answer: 2
+        explanation: "Hg²⁺ binds strongly to –SH and carboxylate groups and cross-links the chains. Picrate, TCA and tannic acid work differently."
+      - id: tp-hgno32-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "A student asks why Hg²⁺ causes rapid denaturation of albumin. Which explanation matches the table?"
+        choices: ["Hg²⁺ is a strong acid that lowers the pH and forms a trichloroacetate salt", "Hg²⁺ acts through picrate anions that bind –NH₃⁺ groups to form a protein picrate complex", "Hg²⁺ dehydrates the protein by stripping its water shell and lowering the dielectric constant", "Hg²⁺ cross-links protein chains by binding –SH and carboxylate groups"]
+        answer: 3
+        explanation: "Hg²⁺ cross-links protein chains and gives an insoluble mercuric proteinate salt. The other choices describe TCA, picric acid and ethanol."
+
+  - id: tp-alk-procedure
+    title: "Alkaloidal reagents procedure"
+    source: proteins-pdf#7
+    variants:
+      - id: tp-alk-procedure-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes the alkaloidal-reagent demonstration?"
+        choices: ["Acidify egg-white solution with dilute acetic acid, add tannic acid, picric acid or TCA dropwise, and run an alkaline control tube", "Add a few drops of lead acetate, copper sulfate or silver nitrate to separate tubes of egg-white solution and add excess to one", "Add 2 mL of 95% ethanol to 2 mL of egg-white solution, mix gently and compare with a tube of water as a control", "Heat 3 mL of egg-white solution over a water bath until it turns solid white and repeat with a slightly acidic tube"]
+        answer: 0
+        explanation: "The egg white is acidified, the reagent added dropwise, and an alkaline control is run. The others are the heavy-metal, alcohol and heat demonstrations."
+      - id: tp-alk-procedure-app
+        kind: application
+        format: mcq
+        prompt: "A student is running the tannic acid test on acidified egg white and needs a control tube. How should she prepare it?"
+        choices: ["Add a drop of dilute acetic acid", "Make it alkaline with dilute NaOH", "Heat it in a water bath", "Add concentrated H₂SO₄ underneath"]
+        answer: 1
+        explanation: "The control tube is made alkaline with dilute NaOH. The test tubes are acidified with dilute acetic acid."
+
+  - id: tp-alk-result
+    title: "Alkaloidal reagents expected result"
+    source: proteins-pdf#7
+    variants:
+      - id: tp-alk-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the expected result in the acidified tubes with tannic acid, picric acid or TCA?"
+        choices: ["They stay clear with no precipitate", "They turn violet at the interface", "They turn cloudy and a precipitate forms", "They turn black as lead sulfide forms"]
+        answer: 2
+        explanation: "The acidified tubes turn cloudy and a precipitate forms."
+      - id: tp-alk-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student acidifies three tubes of egg-white solution with dilute acetic acid and adds tannic acid, picric acid or TCA dropwise to each. What does she see?"
+        choices: ["All three stay clear with no precipitate", "Only the picric acid tube turns cloudy", "Only the TCA tube turns cloudy", "All three turn cloudy and form a precipitate"]
+        answer: 3
+        explanation: "The acidified tubes turn cloudy and a precipitate forms; the reagents are listed as a group."
+
+  - id: tp-alk-control
+    title: "Alkaloidal alkaline control"
+    source: proteins-pdf#7
+    variants:
+      - id: tp-alk-control-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds picric acid to egg-white solution made alkaline with dilute NaOH and sees little or no precipitate. Why?"
+        choices: ["The protein is anionic and repels the reagent anion", "The protein is cationic and repels any cation", "The protein is at its pI and is least soluble", "The protein has been hydrolyzed to amino acids"]
+        answer: 0
+        explanation: "In alkaline solution the protein is an anion and repels the reagent anion, so little or no precipitate forms."
+      - id: tp-alk-control-app
+        kind: application
+        format: mcq
+        prompt: "Egg white is treated with tannic acid in four tubes. Which tube gives little or no precipitate?"
+        choices: ["The tube acidified with a few drops of dilute acetic acid", "The tube made alkaline with dilute NaOH", "A second tube acidified with dilute acetic acid", "A tube acidified and treated with a larger volume of reagent"]
+        answer: 1
+        explanation: "The alkaline control gives little or none because the protein is anionic. The acidified tubes turn cloudy."
+
+  - id: tp-picric-obs
+    title: "Picric acid with albumin: observation"
+    source: proteins-pdf#8
+    variants:
+      - id: tp-picric-obs-def
+        kind: definition
+        format: mcq
+        prompt: "What is observed when picric acid is added to albumin?"
+        choices: ["A thick white curdy precipitate", "A brownish-white (tan) precipitate", "A bright yellow precipitate", "A dense white precipitate"]
+        answer: 2
+        explanation: "Picric acid gives a bright yellow precipitate (a positive result)."
+      - id: tp-picric-obs-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds an unknown reagent to acidified albumin and a bright yellow precipitate forms. Which reagent was it?"
+        choices: ["Tannic acid", "Trichloroacetic acid", "Silver nitrate", "Picric acid"]
+        answer: 3
+        explanation: "A bright yellow precipitate is picric acid. Tannic acid gives tan, TCA dense white and silver nitrate thick white curdy."
+
+  - id: tp-picric-mechanism
+    title: "Picric acid mechanism"
+    source: proteins-pdf#8
+    variants:
+      - id: tp-picric-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does picric acid precipitate albumin?"
+        choices: ["Negatively charged picrate anions bind to positively charged amino groups (–NH₃⁺)", "Ag⁺ ions bind to negatively charged –COO⁻ and –SH groups, forming an insoluble silver proteinate salt", "It forms extensive hydrogen bonds with peptide bonds, forming a protein tannate complex", "It lowers the pH, strips the hydration shell and forms a trichloroacetate salt"]
+        answer: 0
+        explanation: "Picrate anions bind the –NH₃⁺ groups and form an insoluble protein picrate complex. The other choices describe silver nitrate, tannic acid and TCA."
+      - id: tp-picric-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "Picric acid gives a bright yellow precipitate with acidified egg-white solution. To which groups on albumin do the picrate anions bind?"
+        choices: ["The negatively charged carboxylate groups (–COO⁻)", "The positively charged amino groups (–NH₃⁺)", "The sulfhydryl (–SH) groups of cysteine side chains", "The peptide bonds along the backbone"]
+        answer: 1
+        explanation: "Picrate anions bind –NH₃⁺ groups on albumin, forming an insoluble protein picrate complex."
+
+  - id: tp-tannic-obs
+    title: "Tannic acid with albumin: observation"
+    source: proteins-pdf#9
+    variants:
+      - id: tp-tannic-obs-def
+        kind: definition
+        format: mcq
+        prompt: "What is observed when tannic acid is added to albumin?"
+        choices: ["A bright yellow precipitate forms", "A dense white precipitate forms immediately", "A brownish-white (tan) precipitate forms", "A thick white curdy precipitate forms immediately"]
+        answer: 2
+        explanation: "Tannic acid gives a brownish-white / tan precipitate (a positive result)."
+      - id: tp-tannic-obs-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds an unknown reagent to acidified albumin and a brownish-white (tan) precipitate forms. Which reagent was it?"
+        choices: ["Picric acid", "Trichloroacetic acid", "Mercuric nitrate", "Tannic acid"]
+        answer: 3
+        explanation: "A tan precipitate indicates tannic acid. Picric acid is bright yellow, and TCA and mercuric nitrate give white precipitates."
+
+  - id: tp-tannic-mechanism
+    title: "Tannic acid mechanism"
+    source: proteins-pdf#9
+    variants:
+      - id: tp-tannic-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does tannic acid precipitate albumin?"
+        choices: ["It forms extensive hydrogen bonds and hydrophobic interactions with peptide bonds, neutralizing charges", "Its anions bind –NH₃⁺ groups on the protein, forming an insoluble protein picrate complex", "It cross-links protein chains by binding –SH and carboxylate groups, forming a mercuric salt", "It lowers the pH and strips the hydration shell to form a trichloroacetate salt"]
+        answer: 0
+        explanation: "Tannic acid interacts with peptide bonds and forms a protein tannate complex. Picrate binds –NH₃⁺ and Hg²⁺ cross-links –SH."
+      - id: tp-tannic-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "An albumin solution is precipitated by a reagent that forms extensive hydrogen bonds and hydrophobic interactions with the peptide bonds and neutralizes the protein's charges. What is the insoluble product called?"
+        choices: ["Protein picrate complex", "Protein tannate complex", "Silver proteinate salt", "Protein trichloroacetate salt"]
+        answer: 1
+        explanation: "That mechanism is tannic acid's, and it gives an insoluble protein tannate complex. Picrate, proteinate and trichloroacetate belong to other reagents."
+
+  - id: tp-tca-obs
+    title: "TCA with albumin: observation"
+    source: proteins-pdf#9
+    variants:
+      - id: tp-tca-obs-def
+        kind: definition
+        format: mcq
+        prompt: "What is observed when trichloroacetic acid (TCA) is added to albumin?"
+        choices: ["A bright yellow precipitate forms at once", "A brownish-white (tan) precipitate forms", "A dense white precipitate forms immediately", "The solution remains clear throughout"]
+        answer: 2
+        explanation: "TCA gives a dense white precipitate immediately (a positive result)."
+      - id: tp-tca-obs-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds an unknown reagent to acidified albumin and a dense white precipitate forms immediately. Which reagent was it?"
+        choices: ["Picric acid solution", "Tannic acid solution", "Trichloroacetic acid", "Ethanol at 40%"]
+        answer: 2
+        explanation: "A dense white precipitate forming immediately indicates TCA. Picric acid gives yellow, tannic acid tan, and 40% ethanol stays clear."
+
+  - id: tp-tca-mechanism
+    title: "TCA mechanism"
+    source: proteins-pdf#9
+    variants:
+      - id: tp-tca-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does TCA denature albumin?"
+        choices: ["It lowers the pH, disrupting hydrogen bonds and stripping away the hydration shell", "Its anions bind –NH₃⁺ groups on the protein, forming a protein picrate complex", "It forms extensive hydrogen bonds with peptide bonds, forming a tannate complex", "It binds –COO⁻ and –SH groups, to form a silver proteinate salt"]
+        answer: 0
+        explanation: "TCA is a strong acid that lowers the pH. The other choices describe picric acid, tannic acid and silver nitrate."
+      - id: tp-tca-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "The pH of an albumin solution falls sharply after a reagent is added, and the protein rapidly denatures into an insoluble salt. Which reagent was it?"
+        choices: ["Tannic acid solution", "Trichloroacetic acid", "Picric acid solution", "Ethanol at 40%"]
+        answer: 1
+        explanation: "TCA lowers the pH, disrupting hydrogen bonds and stripping the hydration shell. Tannic and picric acid work by binding to the protein, and 40% ethanol is too dilute to precipitate it."
+
+  - id: tp-alc-mechanism
+    title: "How alcohol precipitates protein"
+    source: proteins-pdf#10
+    variants:
+      - id: tp-alc-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does alcohol precipitate a protein?"
+        choices: ["It lowers the pH and strips the hydration shell, forming a protein trichloroacetate salt", "It binds –COO⁻ and –SH groups on the protein to form an insoluble proteinate salt", "It dehydrates the protein by stripping its hydration shell and competes for hydrogen bonds", "Picrate anions bind –NH₃⁺ groups, forming an insoluble protein picrate complex"]
+        answer: 2
+        explanation: "Alcohol strips the hydration shell and competes for hydrogen bonds (and weakens hydrophobic interactions). The other choices describe TCA, silver nitrate and picric acid."
+      - id: tp-alc-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds ethanol to egg-white solution and a white precipitate forms as the protein unfolds. Which interactions does the alcohol compete for or weaken?"
+        choices: ["Hydrogen bonds and hydrophobic interactions", "Covalent peptide bonds and hydrophobic interactions", "Salt bridges and peptide bonds in the chain", "Disulfide bonds and covalent peptide bonds"]
+        answer: 0
+        explanation: "Alcohol competes for hydrogen bonds and weakens hydrophobic interactions, so the protein unfolds and precipitates; it does not break peptide bonds."
+
+  - id: tp-alc-procedure
+    title: "Alcohol demonstration procedure"
+    source: proteins-pdf#10
+    variants:
+      - id: tp-alc-procedure-def
+        kind: definition
+        format: mcq
+        prompt: "Which describes the alcohol demonstration?"
+        choices: ["Add 2 mL of 95% ethanol to 2 mL of egg-white solution and compare with a tube of water as a control", "Add 2 mL of 95% ethanol to 2 mL of egg-white solution and compare with a heated tube", "Add 3 mL of 95% ethanol to alkaline egg-white solution and compare with a tube of water", "Add 2 mL of 95% ethanol to 2 mL of egg-white solution and compare with dilute acetic acid"]
+        answer: 0
+        explanation: "The ethanol is mixed gently with egg-white solution and compared with a tube of water as a control."
+      - id: tp-alc-procedure-app
+        kind: application
+        format: mcq
+        prompt: "A student mixes 2 mL of ethanol with 2 mL of egg-white solution. What should she use as the control tube?"
+        choices: ["A tube of dilute NaOH", "A tube of water", "A tube of lead acetate solution", "A tube of heated egg white"]
+        answer: 1
+        explanation: "The control for the alcohol demonstration is a tube of water."
+
+  - id: tp-alc-result
+    title: "Alcohol demonstration expected result"
+    source: proteins-pdf#10
+    variants:
+      - id: tp-alc-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student mixes ethanol with egg-white solution in one tube and water with egg-white solution in another. What does she observe?"
+        choices: ["Both the ethanol tube and the water control turn cloudy and form a white precipitate", "The ethanol tube turns bright yellow, while the water control stays clear", "A white precipitate or cloudiness in the ethanol tube, and the water control stays clear", "The ethanol tube stays clear, while the water control turns cloudy"]
+        answer: 2
+        explanation: "A white precipitate or cloudiness forms in the ethanol tube and the water control stays clear."
+      - id: tp-alc-result-app
+        kind: application
+        format: mcq
+        prompt: "A student adds 2 mL of water, instead of ethanol, to 2 mL of egg-white solution. What should she see?"
+        choices: ["A white precipitate forms", "A bluish precipitate forms", "A bright yellow precipitate forms", "The solution stays clear"]
+        answer: 3
+        explanation: "The water control stays clear, while a white precipitate or cloudiness forms in the ethanol tube."
+
+  - id: tp-etoh95
+    title: "95% ethanol"
+    source: proteins-pdf#11
+    variants:
+      - id: tp-etoh95-def
+        kind: definition
+        format: mcq
+        prompt: "Why does 95% ethanol precipitate albumin?"
+        choices: ["High ethanol concentration acts as a strong dehydrating agent, stripping away the protective water shell around albumin", "It is concentrated enough to disrupt hydrophobic interactions inside the protein core only", "It is too dilute to strip away the hydration shell or fully unfold the tertiary structure", "It binds –COO⁻ and –SH groups, neutralizing charges to form an insoluble silver proteinate salt"]
+        answer: 0
+        explanation: "95% ethanol is a strong dehydrating agent that lowers the dielectric constant. Disrupting only the hydrophobic core describes 75%, and 'too dilute' describes 40%."
+      - id: tp-etoh95-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds 95% ethanol to albumin solution. What does she observe?"
+        choices: ["The solution remains clear and shows no precipitate", "A heavy white precipitate forms immediately", "A bright yellow precipitate forms immediately", "A bluish precipitate forms immediately"]
+        answer: 1
+        explanation: "95% ethanol gives a heavy white precipitate immediately (a positive result)."
+
+  - id: tp-etoh75
+    title: "75% ethanol"
+    source: proteins-pdf#11
+    variants:
+      - id: tp-etoh75-def
+        kind: definition
+        format: mcq
+        prompt: "What is observed when 75% ethanol is added to albumin?"
+        choices: ["The solution remains clear, with faint cloudiness that redissolves", "A bright yellow precipitate forms", "A white precipitate or heavy cloudiness forms", "A brownish-white (tan) precipitate forms"]
+        answer: 2
+        explanation: "75% ethanol gives a white precipitate / heavy cloudiness (a positive result). The faint cloudiness that redissolves is 40%."
+      - id: tp-etoh75-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wonders why 75% ethanol still precipitates albumin. Which explanation matches the table?"
+        choices: ["It is too dilute to strip away the hydration shell or fully unfold the tertiary structure", "It lowers the pH, disrupting hydrogen bonds and forming a protein trichloroacetate salt", "It binds –NH₃⁺ groups as picrate anions and forms an insoluble protein picrate complex", "It is still concentrated enough to disrupt hydrophobic interactions inside the protein core"]
+        answer: 3
+        explanation: "75% ethanol is still concentrated enough to disrupt hydrophobic interactions inside the core. 'Too dilute' is the explanation for 40%."
+
+  - id: tp-etoh40
+    title: "40% ethanol"
+    source: proteins-pdf#11
+    variants:
+      - id: tp-etoh40-def
+        kind: definition
+        format: mcq
+        prompt: "What is observed when 40% ethanol is added to albumin?"
+        choices: ["The solution remains clear (faint cloudiness that redissolves)", "A heavy white precipitate forms and does not redissolve", "A white precipitate or cloudiness forms and persists", "A bright yellow precipitate forms immediately"]
+        answer: 0
+        explanation: "40% ethanol gives a negative result: the solution remains clear, with faint cloudiness that redissolves."
+      - id: tp-etoh40-sit
+        kind: situational
+        format: mcq
+        prompt: "A student finds that 40% ethanol does not precipitate albumin. Which explanation matches the table?"
+        choices: ["It acts as a strong dehydrating agent, stripping the water shell", "It is too dilute to strip away the hydration shell or fully unfold the tertiary structure", "It is still concentrated enough to disrupt hydrophobic interactions in the core", "It has bound the –SH groups of albumin to form an insoluble proteinate salt"]
+        answer: 1
+        explanation: "At 40% the alcohol is too dilute to strip the hydration shell. The dehydrating-agent explanation is for 95%."
+
+  - id: tp-hydrolysis-def
+    title: "Protein hydrolysis"
+    source: proteins-pdf#12
+    variants:
+      - id: tp-hydrolysis-def-def
+        kind: definition
+        format: mcq
+        prompt: "What does **hydrolysis** do to a protein?"
+        choices: ["It loses secondary, tertiary and quaternary structure without breaking any peptide bonds", "It makes the chain unfold so that exposed hydrophobic regions stick together as a white coagulum", "It breaks the peptide bonds, cleaving the protein into smaller peptides and finally free amino acids", "It separates the protein from a mixture between a stationary phase and a mobile phase"]
+        answer: 2
+        explanation: "Hydrolysis breaks peptide bonds, which denaturation does not."
+      - id: tp-hydrolysis-def-sit
+        kind: situational
+        format: mcq
+        prompt: "A student analyses a treated protein sample and finds its peptide bonds broken, leaving smaller peptides and free amino acids. Which process produced this?"
+        choices: ["Denaturation", "Heat coagulation", "Precipitation with ethanol", "Hydrolysis"]
+        answer: 3
+        explanation: "Cleaving peptide bonds into smaller peptides and amino acids is hydrolysis; denaturation leaves peptide bonds intact."
+
+  - id: tp-hydrolysis-sequence
+    title: "Products of hydrolysis in order"
+    source: proteins-pdf#12
+    variants:
+      - id: tp-hydrolysis-sequence-def
+        kind: definition
+        format: mcq
+        prompt: "Which shows the stages of protein hydrolysis, in order?"
+        choices: ["Protein → proteoses → peptones → polypeptides → dipeptides → amino acids", "Protein → peptones → proteoses → dipeptides → polypeptides → amino acids", "Protein → polypeptides → proteoses → peptones → dipeptides → amino acids", "Protein → proteoses → polypeptides → peptones → amino acids → dipeptides"]
+        answer: 0
+        explanation: "The source lists protein → proteoses → peptones → polypeptides → dipeptides → amino acids."
+      - id: tp-hydrolysis-sequence-app
+        kind: application
+        format: mcq
+        prompt: "During hydrolysis of a protein, which product forms immediately before the dipeptides?"
+        choices: ["Peptones", "Polypeptides", "Proteoses", "Free amino acids"]
+        answer: 1
+        explanation: "The order is protein → proteoses → peptones → polypeptides → dipeptides → amino acids."
+
+  - id: tp-acid-conditions
+    title: "Acid hydrolysis conditions"
+    source: proteins-pdf#13
+    variants:
+      - id: tp-acid-conditions-def
+        kind: definition
+        format: mcq
+        prompt: "What are the conditions for acid hydrolysis of a protein?"
+        choices: ["Use proteases at 37 °C near neutral pH with no harsh chemicals", "Boil in hot NaOH or Ba(OH)₂ in an open tube for about an hour", "Boil in 6 M HCl at about 110 °C for 18–24 hours in a sealed, air-free tube", "Heat 3 mL of solution over a water bath until it turns solid white"]
+        answer: 2
+        explanation: "Acid hydrolysis boils the protein in 6 M HCl at about 110 °C for 18–24 hours in a sealed, air-free tube."
+      - id: tp-acid-conditions-app
+        kind: application
+        format: mcq
+        prompt: "A student is hydrolyzing a protein with 6 M HCl at about 110 °C in a sealed, air-free tube. How long should it boil?"
+        choices: ["5–10 minutes", "1–2 hours", "37 hours", "18–24 hours"]
+        answer: 3
+        explanation: "Acid hydrolysis needs 18–24 hours under these conditions."
+
+  - id: tp-acid-result
+    title: "Acid hydrolysis result"
+    source: proteins-pdf#13
+    variants:
+      - id: tp-acid-result-def
+        kind: definition
+        format: mcq
+        prompt: "What does acid hydrolysis give?"
+        choices: ["All peptide bonds are broken, giving a mixture of free amino acids", "Specific bonds are cleaved, giving intact peptides", "A white, insoluble coagulum", "A violet ring at the interface"]
+        answer: 0
+        explanation: "Acid hydrolysis breaks all peptide bonds and gives a mixture of free amino acids. Specific cleavage is enzymatic hydrolysis."
+      - id: tp-acid-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A protein has been boiled in 6 M HCl for 24 hours. What is in the tube afterwards?"
+        choices: ["Intact protein with higher-order structure lost", "A mixture of free amino acids", "A mixture of specific peptides", "A white insoluble coagulum"]
+        answer: 1
+        explanation: "All peptide bonds are broken, giving a mixture of free amino acids."
+
+  - id: tp-acid-trp-ser-thr
+    title: "Amino acids lost in acid hydrolysis"
+    source: proteins-pdf#13
+    variants:
+      - id: tp-acid-trp-ser-thr-def
+        kind: definition
+        format: mcq
+        prompt: "Which amino acid is destroyed during acid hydrolysis?"
+        choices: ["Arginine", "Lysine", "Tryptophan", "Aspartic acid"]
+        answer: 2
+        explanation: "Acid hydrolysis destroys tryptophan. Arginine and cysteine are destroyed by alkaline hydrolysis."
+      - id: tp-acid-trp-ser-thr-sit
+        kind: situational
+        format: mcq
+        prompt: "After acid hydrolysis of a protein, the analyst finds that some amino acids are only partly recovered. Which pair is partly lost?"
+        choices: ["Arginine and cysteine", "Asparagine and glutamine", "Tyrosine and phenylalanine", "Serine and threonine"]
+        answer: 3
+        explanation: "Serine and threonine are partly lost in acid hydrolysis. Asn and Gln are converted to Asp and Glu, and Arg and Cys are lost in alkaline hydrolysis."
+
+  - id: tp-acid-asn-gln
+    title: "Asn and Gln in acid hydrolysis"
+    source: proteins-pdf#13
+    variants:
+      - id: tp-acid-asn-gln-def
+        kind: definition
+        format: mcq
+        prompt: "What happens to asparagine and glutamine during acid hydrolysis?"
+        choices: ["They are converted to aspartic and glutamic acids (and ammonia)", "They are destroyed completely, like tryptophan", "They are only partly lost, as serine and threonine are", "They are racemized from L- to D- forms"]
+        answer: 0
+        explanation: "Asn and Gln are converted to Asp and Glu (and ammonia), so they cannot be told apart. Tryptophan is the one destroyed."
+      - id: tp-acid-asn-gln-sit
+        kind: situational
+        format: mcq
+        prompt: "An analyst running an amino acid analysis after acid hydrolysis cannot tell whether a protein contained glutamine or glutamic acid. Why?"
+        choices: ["Glutamine was destroyed during hydrolysis, like tryptophan", "Glutamine was converted to glutamic acid (and ammonia)", "Glutamine was racemized into the D- form during hydrolysis", "Glutamine was cross-linked with –SH groups during hydrolysis"]
+        answer: 1
+        explanation: "Acid converts asparagine and glutamine to aspartic and glutamic acids, so the pairs cannot be told apart."
+
+  - id: tp-acid-use
+    title: "Use of acid hydrolysis"
+    source: proteins-pdf#13
+    variants:
+      - id: tp-acid-use-def
+        kind: definition
+        format: mcq
+        prompt: "What is acid hydrolysis used for?"
+        choices: ["Coagulating a protein sample in a water bath to measure its mass", "Testing a protein sample for tyrosine and tryptophan", "Preparing a sample for amino acid analysis and composition studies", "Visualizing amino acid spots on paper and TLC chromatograms"]
+        answer: 2
+        explanation: "Acid hydrolysis is used to prepare a sample for amino acid analysis and composition studies."
+      - id: tp-acid-use-sit
+        kind: situational
+        format: mcq
+        prompt: "A lab wants to find out which amino acids make up a purified protein, and so needs it broken into free amino acids first. Which method does the lesson give for this?"
+        choices: ["Heat coagulation", "Precipitation with 40% ethanol", "The biuret test", "Acid hydrolysis"]
+        answer: 3
+        explanation: "Acid hydrolysis prepares a sample for amino acid analysis and composition studies."
+
+  - id: tp-alkaline-hydrolysis
+    title: "Alkaline hydrolysis"
+    source: proteins-pdf#13
+    variants:
+      - id: tp-alkaline-hydrolysis-def
+        kind: definition
+        format: mcq
+        prompt: "Which amino acids does hot alkaline hydrolysis (NaOH or Ba(OH)₂) destroy?"
+        choices: ["Arginine and cysteine", "Tryptophan and tyrosine", "Serine and threonine", "Asparagine and glutamine"]
+        answer: 0
+        explanation: "Alkaline hydrolysis destroys arginine and cysteine, and racemizes amino acids, but preserves tryptophan."
+      - id: tp-alkaline-hydrolysis-sit
+        kind: situational
+        format: mcq
+        prompt: "A hydrolysate shows no arginine or cysteine, and some amino acids have changed from L- to D- forms. Which hydrolysis was used?"
+        choices: ["Acid hydrolysis with 6 M HCl", "Alkaline hydrolysis with hot NaOH", "Enzymatic hydrolysis with proteases", "Heat coagulation"]
+        answer: 1
+        explanation: "Alkaline hydrolysis destroys arginine and cysteine and racemizes amino acids (L- to D- forms)."
+
+  - id: tp-enz-conditions
+    title: "Enzymatic hydrolysis conditions"
+    source: proteins-pdf#14
+    variants:
+      - id: tp-enz-conditions-def
+        kind: definition
+        format: mcq
+        prompt: "What are the conditions for enzymatic hydrolysis?"
+        choices: ["Boiling in 6 M HCl at about 110 °C for 18–24 hours in a sealed tube, with no enzymes", "Hot NaOH or Ba(OH)₂ at high temperature for several hours with strong alkali", "Proteases (proteolytic enzymes) at mild pH and temperature, such as 37 °C near neutral pH", "Concentrated HNO₃ with heat, followed by the addition of alkali"]
+        answer: 2
+        explanation: "Enzymatic hydrolysis uses proteases at mild pH and temperature, such as 37 °C near neutral pH."
+      - id: tp-enz-conditions-sit
+        kind: situational
+        format: mcq
+        prompt: "A student digests a protein at 37 °C near neutral pH, using no harsh chemicals. Which process is this?"
+        choices: ["Acid hydrolysis with 6 M HCl", "Alkaline hydrolysis with hot NaOH", "Coagulation by heat in a water bath", "Enzymatic hydrolysis with proteases"]
+        answer: 3
+        explanation: "Proteases at mild pH and temperature are enzymatic hydrolysis; acid and alkaline hydrolysis use harsh chemicals."
+
+  - id: tp-enz-result
+    title: "Enzymatic hydrolysis result"
+    source: proteins-pdf#14
+    variants:
+      - id: tp-enz-result-def
+        kind: definition
+        format: mcq
+        prompt: "What does enzymatic hydrolysis give?"
+        choices: ["Specific bonds are cleaved and no amino acids are destroyed", "All peptide bonds are broken and tryptophan is destroyed", "Arginine and cysteine are destroyed", "Asparagine and glutamine become aspartic and glutamic acids"]
+        answer: 0
+        explanation: "Enzymatic hydrolysis cleaves specific bonds and destroys no amino acids. The others describe acid and alkaline hydrolysis."
+      - id: tp-enz-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student needs tryptophan, arginine and cysteine all to survive hydrolysis intact. Which method should she use?"
+        choices: ["Acid hydrolysis with 6 M HCl", "Enzymatic hydrolysis", "Alkaline hydrolysis with hot NaOH", "Heat coagulation in a water bath"]
+        answer: 1
+        explanation: "Enzymatic hydrolysis cleaves specific bonds and no amino acids are destroyed."
+
+  - id: tp-enz-sources
+    title: "Sources of proteolytic enzymes"
+    source: proteins-pdf#14
+    variants:
+      - id: tp-enz-sources-def
+        kind: definition
+        format: mcq
+        prompt: "Which enzyme comes from the stomach?"
+        choices: ["Trypsin", "Chymotrypsin", "Pepsin", "Aminopeptidase"]
+        answer: 2
+        explanation: "Pepsin comes from the stomach. Trypsin, chymotrypsin and carboxypeptidase come from the pancreas, and aminopeptidase from the intestine."
+      - id: tp-enz-sources-app
+        kind: application
+        format: mcq
+        prompt: "A student collects a sample from the intestine and wants to find the proteolytic enzyme from that source. Which one is it?"
+        choices: ["Pepsin", "Trypsin", "Carboxypeptidase", "Aminopeptidase"]
+        answer: 3
+        explanation: "Aminopeptidase is from the intestine. Pepsin is from the stomach; trypsin and carboxypeptidase are from the pancreas."
+
+  - id: tp-chrom-principle
+    title: "Principle of chromatography"
+    source: proteins-pdf#15
+    variants:
+      - id: tp-chrom-principle-def
+        kind: definition
+        format: mcq
+        prompt: "On what principle does **chromatography** separate a mixture?"
+        choices: ["Its components distribute differently between a stationary phase and a mobile phase", "Its components are cleaved at specific peptide bonds by proteases", "Its components lose their higher-order structure without breaking peptide bonds", "Its components are oxidized by a reagent to give a coloured dye with ammonia"]
+        answer: 0
+        explanation: "Chromatography separates a mixture because its components distribute differently between a stationary phase and a mobile phase."
+      - id: tp-chrom-principle-sit
+        kind: situational
+        format: mcq
+        prompt: "A lab separates a mixture whose components move at different rates because each one distributes differently between a solid support and a flowing solvent. Which technique is this?"
+        choices: ["Hydrolysis", "Chromatography", "Denaturation", "The biuret test"]
+        answer: 1
+        explanation: "Distribution between a stationary and a mobile phase is the basis of chromatography."
+
+  - id: tp-chrom-protein-use
+    title: "Chromatography for proteins"
+    source: proteins-pdf#15
+    variants:
+      - id: tp-chrom-protein-use-def
+        kind: definition
+        format: mcq
+        prompt: "For proteins, what is chromatography used for?"
+        choices: ["To break peptide bonds and release free amino acids", "To detect two or more peptide bonds by a violet colour", "To identify the amino acids in a hydrolysate and to purify whole proteins", "To coagulate proteins from solution by heating them over a water bath"]
+        answer: 2
+        explanation: "Chromatography is used to separate and identify the amino acids in a hydrolysate and to purify whole proteins."
+      - id: tp-chrom-protein-use-sit
+        kind: situational
+        format: mcq
+        prompt: "After acid hydrolysis, a student has a mixture of free amino acids and wants to know which ones are present. Which technique should she use?"
+        choices: ["Heat coagulation", "Precipitation with tannic acid", "Further hydrolysis with Ba(OH)₂", "Chromatography"]
+        answer: 3
+        explanation: "Chromatography separates and identifies the amino acids in a hydrolysate."
+
+  - id: tp-chrom-paper-tlc
+    title: "Paper and thin-layer chromatography"
+    source: proteins-pdf#15
+    variants:
+      - id: tp-chrom-paper-tlc-def
+        kind: definition
+        format: mcq
+        prompt: "Which method separates by polarity and solubility in the solvent and is used to identify amino acids in a hydrolysate?"
+        choices: ["Paper and thin-layer chromatography (TLC)", "Ion-exchange chromatography", "Gel filtration chromatography", "Affinity chromatography on a ligand column"]
+        answer: 0
+        explanation: "Paper and TLC separate by polarity and solubility in the solvent. Ion-exchange separates by charge, gel filtration by size and affinity by ligand binding."
+      - id: tp-chrom-paper-tlc-sit
+        kind: situational
+        format: mcq
+        prompt: "A student spots a hydrolysate on a plate and lets a solvent travel up it, so that the amino acids separate by how soluble they are in the solvent. Which method is this?"
+        choices: ["Gel filtration (size exclusion) chromatography", "Paper or thin-layer chromatography", "Ion-exchange chromatography on a column", "Affinity chromatography"]
+        answer: 1
+        explanation: "Separation by polarity and solubility in the solvent on paper or a plate is paper and thin-layer chromatography."
+
+  - id: tp-chrom-ion-exchange
+    title: "Ion-exchange chromatography"
+    source: proteins-pdf#15
+    variants:
+      - id: tp-chrom-ion-exchange-def
+        kind: definition
+        format: mcq
+        prompt: "What does ion-exchange chromatography separate by?"
+        choices: ["Polarity and solubility in the solvent", "Molecular size", "Net charge at a given pH", "Specific binding to a ligand"]
+        answer: 2
+        explanation: "Ion-exchange separates by net charge at a given pH, and is used for amino acid analysis and purifying proteins."
+      - id: tp-chrom-ion-exchange-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants to separate proteins that differ in net charge at pH 7 for purification. Which method fits?"
+        choices: ["Gel filtration chromatography", "Affinity chromatography", "Paper or thin-layer chromatography", "Ion-exchange chromatography"]
+        answer: 3
+        explanation: "Net charge at a given pH is the basis of ion-exchange chromatography."
+
+  - id: tp-chrom-gel-filtration
+    title: "Gel filtration"
+    source: proteins-pdf#15
+    variants:
+      - id: tp-chrom-gel-filtration-def
+        kind: definition
+        format: mcq
+        prompt: "What does gel filtration (size exclusion) separate by, and which molecules elute first?"
+        choices: ["Molecular size; large molecules elute first", "Molecular size; small molecules elute first", "Net charge; positive molecules elute first", "Polarity; polar molecules elute first"]
+        answer: 0
+        explanation: "Gel filtration separates by molecular size, with large molecules eluting first."
+      - id: tp-chrom-gel-filtration-sit
+        kind: situational
+        format: mcq
+        prompt: "A student runs a mixture through a gel filtration column to estimate molecular mass. Which molecules come out first?"
+        choices: ["The smallest molecules", "The largest molecules", "The most positively charged molecules", "The molecules that bind a ligand"]
+        answer: 1
+        explanation: "In gel filtration, large molecules elute first. It is used for purifying proteins and estimating molecular mass."
+
+  - id: tp-chrom-affinity
+    title: "Affinity chromatography"
+    source: proteins-pdf#15
+    variants:
+      - id: tp-chrom-affinity-def
+        kind: definition
+        format: mcq
+        prompt: "What does affinity chromatography separate by?"
+        choices: ["Net charge at a given pH", "Molecular size", "Specific binding to a ligand", "Polarity and solubility in the solvent"]
+        answer: 2
+        explanation: "Affinity chromatography separates by specific binding to a ligand and is used for purifying one protein or enzyme."
+      - id: tp-chrom-affinity-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants to purify one particular enzyme from a crude mixture using a column that carries a molecule the enzyme specifically binds. Which method is this?"
+        choices: ["Ion-exchange chromatography", "Gel filtration", "Paper chromatography", "Affinity chromatography"]
+        answer: 3
+        explanation: "Specific binding to a ligand is affinity chromatography, used to purify one protein or enzyme."
+
+  - id: tp-chrom-hplc
+    title: "HPLC"
+    source: proteins-pdf#15
+    variants:
+      - id: tp-chrom-hplc-def
+        kind: definition
+        format: mcq
+        prompt: "What is **HPLC** according to the lesson?"
+        choices: ["Any of the above methods, under high pressure", "A method that separates only by molecular size", "A test for tryptophan", "A hydrolysis method using 6 M HCl"]
+        answer: 0
+        explanation: "HPLC is any of the chromatographic methods under high pressure."
+      - id: tp-chrom-hplc-sit
+        kind: situational
+        format: mcq
+        prompt: "A lab needs fast, quantitative analysis of amino acids and peptides. Which technique is described for this?"
+        choices: ["Paper chromatography", "HPLC", "Affinity chromatography", "Gel filtration only"]
+        answer: 1
+        explanation: "HPLC is used for fast, quantitative amino acid and peptide analysis."
+
+  - id: tp-biuret-reagents
+    title: "Biuret reagents"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-biuret-reagents-def
+        kind: definition
+        format: mcq
+        prompt: "Which reagents are used in the **Biuret** test?"
+        choices: ["Ninhydrin solution, then heat", "Concentrated HNO₃, heat; then alkali", "NaOH, then a few drops of dilute CuSO₄", "Sodium nitroprusside with ammonia"]
+        answer: 2
+        explanation: "Biuret uses NaOH and then a few drops of dilute CuSO₄."
+      - id: tp-biuret-reagents-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds NaOH to a protein solution and then a few drops of dilute CuSO₄. Which test is she running?"
+        choices: ["Xanthoproteic", "Millon's", "Hopkins-Cole", "Biuret"]
+        answer: 3
+        explanation: "NaOH followed by dilute CuSO₄ is the Biuret test."
+
+  - id: tp-biuret-group
+    title: "Biuret group detected"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-biuret-group-def
+        kind: definition
+        format: mcq
+        prompt: "What group does the Biuret test detect?"
+        choices: ["Two or more peptide bonds", "Free α-amino and α-carboxyl groups", "Indole ring of tryptophan", "Free sulfhydryl group of cysteine"]
+        answer: 0
+        explanation: "Biuret detects two or more peptide bonds. Ninhydrin detects free α-amino groups and Hopkins-Cole the indole ring."
+      - id: tp-biuret-group-sit
+        kind: situational
+        format: mcq
+        prompt: "A student gets a positive Biuret result with an unknown solution. What does this tell her it contains?"
+        choices: ["A free sulfhydryl group", "Two or more peptide bonds", "The phenol group of tyrosine", "Ammonia only"]
+        answer: 1
+        explanation: "A positive Biuret test indicates two or more peptide bonds."
+
+  - id: tp-biuret-result
+    title: "Biuret positive result"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-biuret-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the positive result of the Biuret test?"
+        choices: ["Yellow, turning orange with alkali", "Red or brick-red precipitate or solution", "Violet or purple (pink with short peptides)", "Black precipitate of PbS after heating"]
+        answer: 2
+        explanation: "A positive Biuret test is violet or purple (pink with short peptides)."
+      - id: tp-biuret-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds NaOH and then dilute CuSO₄ to egg-white solution. What colour should she see?"
+        choices: ["Yellow, turning orange", "Red or brick-red", "Black precipitate", "Violet or purple"]
+        answer: 3
+        explanation: "Egg white is a protein with many peptide bonds, so Biuret gives violet or purple."
+
+  - id: tp-biuret-mechanism
+    title: "Biuret mechanism"
+    source: proteins-pdf#17
+    variants:
+      - id: tp-biuret-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "What explains the colour in the Biuret test?"
+        choices: ["Copper(II) forms a coordination complex with the nitrogen atoms of the peptide bonds", "Tryptophan condenses with glyoxylic acid in concentrated sulfuric acid", "The ammonia released condenses with two ninhydrin molecules into a purple dye", "Aromatic amino acids are nitrated by concentrated HNO₃ and heat"]
+        answer: 0
+        explanation: "Biuret depends on a Cu(II) coordination complex with peptide-bond nitrogens in alkaline solution."
+      - id: tp-biuret-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "In the Biuret test, copper(II) binds to certain atoms of the protein in alkaline solution. Which atoms?"
+        choices: ["The sulfur atom of the sulfhydryl group", "The nitrogen atoms of the peptide bonds", "The oxygen of the phenol group", "The carbon atoms of the indole ring"]
+        answer: 1
+        explanation: "Cu(II) coordinates with the nitrogen atoms of the peptide bonds in alkaline solution."
+
+  - id: tp-biuret-negatives
+    title: "Biuret negatives"
+    source: proteins-pdf#17
+    variants:
+      - id: tp-biuret-negatives-sit
+        kind: situational
+        format: mcq
+        prompt: "A student tests a dipeptide solution with the Biuret test and sees no colour. Why?"
+        choices: ["Dipeptides lack the tryptophan indole ring", "Dipeptides lack the free –SH group", "A minimum of two peptide bonds is needed; a dipeptide has one", "Dipeptides are too heat-stable for the reagent to act"]
+        answer: 2
+        explanation: "Free amino acids and dipeptides give no colour because a minimum of two peptide bonds is needed."
+      - id: tp-biuret-negatives-app
+        kind: application
+        format: mcq
+        prompt: "Which sample gives no colour with the Biuret test?"
+        choices: ["Egg-white solution in water", "A long polypeptide solution in water", "A solution of casein protein", "A solution of free amino acids"]
+        answer: 3
+        explanation: "Free amino acids have no peptide bonds, and Biuret needs at least two."
+
+  - id: tp-biuret-quant
+    title: "Biuret for measurement"
+    source: proteins-pdf#17
+    variants:
+      - id: tp-biuret-quant-def
+        kind: definition
+        format: mcq
+        prompt: "Why can the Biuret test also be used to measure protein?"
+        choices: ["Color intensity is proportional to protein concentration", "The colour shifts from violet to pink", "It reacts only with tyrosine", "It releases CO₂ in proportion to concentration"]
+        answer: 0
+        explanation: "Biuret colour intensity is proportional to protein concentration."
+      - id: tp-biuret-quant-sit
+        kind: situational
+        format: mcq
+        prompt: "Two tubes are tested with Biuret. Tube A is a much deeper violet than tube B. What does this suggest?"
+        choices: ["Tube A has the lower protein concentration", "Tube A has the higher protein concentration", "Tube A contains free amino acids", "Tube B contains tryptophan and A does not"]
+        answer: 1
+        explanation: "The more intense the colour, the higher the protein concentration."
+
+  - id: tp-ninhydrin-reagents
+    title: "Ninhydrin reagents"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-ninhydrin-reagents-def
+        kind: definition
+        format: mcq
+        prompt: "Which reagents are used in the **Ninhydrin** test?"
+        choices: ["NaOH, then a few drops of dilute CuSO₄", "Glyoxylic acid, then concentrated H₂SO₄ layered underneath", "Ninhydrin solution, heat", "NaOH, heat, then lead acetate"]
+        answer: 2
+        explanation: "Ninhydrin uses ninhydrin solution and heat."
+      - id: tp-ninhydrin-reagents-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats an alanine solution with ninhydrin solution and nothing else. Which colour should she expect?"
+        choices: ["Yellow, turning orange with alkali", "Black precipitate of PbS", "Red or brick-red", "Blue-violet (Ruhemann's purple)"]
+        answer: 3
+        explanation: "Ninhydrin and heat give blue-violet (Ruhemann's purple), or yellow with proline."
+
+  - id: tp-ninhydrin-group
+    title: "Ninhydrin group detected"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-ninhydrin-group-def
+        kind: definition
+        format: mcq
+        prompt: "What does the Ninhydrin test detect?"
+        choices: ["Free α-amino and α-carboxyl groups", "Two or more peptide bonds in the chain", "Phenol group of tyrosine side chains", "Indole ring of tryptophan side chains"]
+        answer: 0
+        explanation: "Ninhydrin detects free α-amino and α-carboxyl groups."
+      - id: tp-ninhydrin-group-sit
+        kind: situational
+        format: mcq
+        prompt: "A student tests a solution of free amino acids with a reagent that detects free α-amino and α-carboxyl groups. Which test fits?"
+        choices: ["Biuret", "Ninhydrin", "Millon's", "Xanthoproteic"]
+        answer: 1
+        explanation: "Ninhydrin detects free α-amino and α-carboxyl groups, so it reacts with free amino acids; Biuret needs two peptide bonds."
+
+  - id: tp-ninhydrin-result
+    title: "Ninhydrin positive result"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-ninhydrin-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the positive result of the Ninhydrin test?"
+        choices: ["Violet or purple (pink with short peptides)", "Violet ring at the interface of two layers", "Blue-violet (Ruhemann's purple); yellow with proline", "Red or brick-red precipitate after heating"]
+        answer: 2
+        explanation: "Ninhydrin gives blue-violet (Ruhemann's purple), and yellow with proline."
+      - id: tp-ninhydrin-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats proline with ninhydrin solution. What colour does she see?"
+        choices: ["Blue-violet", "Black", "Red-purple", "Yellow"]
+        answer: 3
+        explanation: "Proline gives yellow with ninhydrin instead of the usual blue-violet."
+
+  - id: tp-ninhydrin-mechanism
+    title: "Ninhydrin mechanism"
+    source: proteins-pdf#17
+    variants:
+      - id: tp-ninhydrin-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does the Ninhydrin test produce its colour?"
+        choices: ["Ninhydrin oxidizes the amino acid, releasing CO₂, NH₃ and an aldehyde", "Copper(II) forms a coordination complex with the nitrogen atoms of peptide bonds", "Tryptophan condenses with glyoxylic acid in concentrated sulfuric acid", "Aromatic amino acids are nitrated by concentrated HNO₃ on heating"]
+        answer: 0
+        explanation: "Ninhydrin oxidizes the amino acid, releasing CO₂, NH₃ and an aldehyde, and the ammonia then forms the purple dye."
+      - id: tp-ninhydrin-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "During the Ninhydrin test, which gas is released along with NH₃ and an aldehyde as the amino acid is oxidized?"
+        choices: ["H₂S", "CO₂", "NO₂", "SO₂"]
+        answer: 1
+        explanation: "Ninhydrin oxidizes the amino acid, releasing CO₂, NH₃ and an aldehyde."
+
+  - id: tp-ninhydrin-general
+    title: "Ninhydrin is a general test"
+    source: proteins-pdf#17
+    variants:
+      - id: tp-ninhydrin-general-sit
+        kind: situational
+        format: mcq
+        prompt: "A student gets a positive ninhydrin result with a solution that contains only ammonia. What does it show?"
+        choices: ["The solution contains protein, since ninhydrin detects any protein", "The solution contains tryptophan, since ninhydrin detects the indole ring", "Ninhydrin reacts with ammonia too, so it is not a test for protein alone", "The solution contains two or more peptide bonds, as in the Biuret test"]
+        answer: 2
+        explanation: "Ninhydrin reacts with all α-amino acids, peptides, proteins and ammonia, so a positive does not prove protein."
+      - id: tp-ninhydrin-general-app
+        kind: application
+        format: mcq
+        prompt: "A technician wants to visualize amino acid spots on a chromatogram. Which reagent is also used for this?"
+        choices: ["Biuret reagent", "Lead acetate", "Millon's reagent", "Ninhydrin"]
+        answer: 3
+        explanation: "Ninhydrin is also used to visualize spots on chromatograms."
+
+  - id: tp-xantho-reagents
+    title: "Xanthoproteic reagents"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-xantho-reagents-def
+        kind: definition
+        format: mcq
+        prompt: "Which reagents are used in the **Xanthoproteic** test?"
+        choices: ["Concentrated HNO₃, heat; then alkali", "Ninhydrin solution, then heat in a water bath", "Millon's reagent (Hg in HNO₃), heat", "Hot NaOH, then a few drops of lead acetate"]
+        answer: 0
+        explanation: "Xanthoproteic uses concentrated HNO₃ and heat, then alkali."
+      - id: tp-xantho-reagents-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats a protein with concentrated nitric acid, then adds alkali. Which test is she running?"
+        choices: ["Biuret", "Xanthoproteic", "Hopkins-Cole", "Nitroprusside"]
+        answer: 1
+        explanation: "Concentrated HNO₃ with heat, then alkali, is the Xanthoproteic test."
+
+  - id: tp-xantho-group
+    title: "Xanthoproteic group detected"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-xantho-group-def
+        kind: definition
+        format: mcq
+        prompt: "Which test detects the benzene ring of Tyr, Phe and Trp?"
+        choices: ["Biuret", "Hopkins-Cole", "Xanthoproteic", "Nitroprusside"]
+        answer: 2
+        explanation: "The Xanthoproteic test detects the benzene ring of Tyr, Phe and Trp. Hopkins-Cole detects the indole ring of Trp only."
+      - id: tp-xantho-group-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants a single test that picks up the aromatic ring of both tyrosine and tryptophan. Which test should she use?"
+        choices: ["Millon's", "Hopkins-Cole", "Nitroprusside", "Xanthoproteic"]
+        answer: 3
+        explanation: "The Xanthoproteic test detects the benzene ring of Tyr, Phe and Trp. Millon's detects only tyrosine and Hopkins-Cole only tryptophan."
+
+  - id: tp-xantho-result
+    title: "Xanthoproteic positive result"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-xantho-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the positive result of the Xanthoproteic test?"
+        choices: ["Yellow, turning orange with alkali", "Violet or purple (pink with short peptides)", "Violet ring at the interface", "Black precipitate of PbS"]
+        answer: 0
+        explanation: "The Xanthoproteic test gives yellow, turning orange with alkali."
+      - id: tp-xantho-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats a protein with concentrated HNO₃ and gets a yellow colour. She then adds alkali. What happens to the colour?"
+        choices: ["It turns violet", "It turns orange", "It turns black", "It disappears and a ring forms"]
+        answer: 1
+        explanation: "The yellow colour turns orange with alkali."
+
+  - id: tp-xantho-mechanism
+    title: "Xanthoproteic mechanism"
+    source: proteins-pdf#17
+    variants:
+      - id: tp-xantho-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does the Xanthoproteic test detect aromatic amino acids?"
+        choices: ["Through condensation with glyoxylic acid", "Through oxidation releasing CO₂ and NH₃", "Through nitration", "Through a copper(II) coordination complex"]
+        answer: 2
+        explanation: "The Xanthoproteic test detects aromatic amino acids through nitration."
+      - id: tp-xantho-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "A protein turns yellow when heated with a concentrated acid reagent and orange when alkali is added. Which reaction of the aromatic side chains produces the colour?"
+        choices: ["Condensation with glyoxylic acid", "Coordination with copper(II)", "Release of sulfide", "Nitration of the aromatic ring"]
+        answer: 3
+        explanation: "Nitration of the aromatic ring is the basis of the Xanthoproteic test."
+
+  - id: tp-hc-reagents
+    title: "Hopkins-Cole reagents"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-hc-reagents-def
+        kind: definition
+        format: mcq
+        prompt: "Which reagents are used in the **Hopkins-Cole** test?"
+        choices: ["Glyoxylic acid, then concentrated H₂SO₄ layered underneath", "Concentrated HNO₃ with heat, then alkali", "NaOH, then a few drops of dilute CuSO₄", "Sodium nitroprusside with ammonia, added to the protein"]
+        answer: 0
+        explanation: "Hopkins-Cole uses glyoxylic acid and then concentrated H₂SO₄ layered underneath."
+      - id: tp-hc-reagents-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds glyoxylic acid to a protein and carefully layers concentrated sulfuric acid underneath. Which test is she running?"
+        choices: ["Xanthoproteic", "Hopkins-Cole", "Biuret", "Millon's"]
+        answer: 1
+        explanation: "Glyoxylic acid with layered concentrated H₂SO₄ is the Hopkins-Cole test."
+
+  - id: tp-hc-group
+    title: "Hopkins-Cole group detected"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-hc-group-def
+        kind: definition
+        format: mcq
+        prompt: "What does the Hopkins-Cole test detect?"
+        choices: ["Phenol group of tyrosine", "Free sulfhydryl group of cysteine", "Indole ring of tryptophan", "Two or more peptide bonds"]
+        answer: 2
+        explanation: "Hopkins-Cole detects the indole ring of tryptophan."
+      - id: tp-hc-group-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants a test specific for tryptophan in a protein. Which test should she use?"
+        choices: ["Millon's", "Nitroprusside", "Biuret", "Hopkins-Cole"]
+        answer: 3
+        explanation: "The indole ring of tryptophan is detected by Hopkins-Cole; Millon's detects tyrosine."
+
+  - id: tp-hc-result
+    title: "Hopkins-Cole positive result"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-hc-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the positive result of the Hopkins-Cole test?"
+        choices: ["Violet ring at the interface", "Yellow, turning orange with alkali", "Red or brick-red precipitate or solution", "Black precipitate of PbS"]
+        answer: 0
+        explanation: "Hopkins-Cole gives a violet ring at the interface."
+      - id: tp-hc-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student layers concentrated H₂SO₄ under a tryptophan-containing protein mixed with glyoxylic acid. Where does the colour appear?"
+        choices: ["As a black precipitate at the bottom", "As a violet ring at the interface", "Throughout the tube as a yellow solution", "As a red precipitate in the upper layer"]
+        answer: 1
+        explanation: "Hopkins-Cole shows a violet ring at the interface of the two layers."
+
+  - id: tp-hc-mechanism
+    title: "Hopkins-Cole mechanism"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-hc-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does the Hopkins-Cole test work?"
+        choices: ["Copper(II) forms a complex with the nitrogen atoms of peptide bonds", "Aromatic amino acids are nitrated by concentrated HNO₃ on heating", "Tryptophan condenses with glyoxylic acid in concentrated sulfuric acid", "Heating with NaOH releases sulfide from cysteine or cystine"]
+        answer: 2
+        explanation: "In Hopkins-Cole, tryptophan condenses with glyoxylic acid in concentrated sulfuric acid."
+      - id: tp-hc-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "In the Hopkins-Cole test, tryptophan reacts with which reagent in concentrated sulfuric acid to give the colour?"
+        choices: ["Lead acetate", "Sodium nitroprusside", "Ninhydrin", "Glyoxylic acid"]
+        answer: 3
+        explanation: "Tryptophan condenses with glyoxylic acid in concentrated sulfuric acid."
+
+  - id: tp-hc-caution
+    title: "Hopkins-Cole precaution"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-hc-caution-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds concentrated H₂SO₄ to the glyoxylic acid–protein mixture in one quick pour and finds no distinct violet ring. What precaution did she miss?"
+        choices: ["Do not mix the layers", "Heat the tube first", "Make the solution alkaline", "Add excess lead acetate"]
+        answer: 0
+        explanation: "The layers must not be mixed, so the ring forms at the interface."
+      - id: tp-hc-caution-app
+        kind: application
+        format: mcq
+        prompt: "How should concentrated H₂SO₄ be added in the Hopkins-Cole test?"
+        choices: ["Poured in quickly and shaken vigorously to mix", "Layered underneath, without mixing the layers", "Added dropwise to the mixture while heating gently", "Mixed with NaOH first, then added to the tube"]
+        answer: 1
+        explanation: "The acid is layered underneath and the layers are not mixed."
+
+  - id: tp-hc-negatives
+    title: "Hopkins-Cole negatives"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-hc-negatives-sit
+        kind: situational
+        format: mcq
+        prompt: "A student tests gelatin with the Hopkins-Cole test and finds no violet ring. Why?"
+        choices: ["Gelatin lacks tyrosine", "Gelatin lacks peptide bonds", "Gelatin lacks tryptophan", "Gelatin contains a free –SH group"]
+        answer: 2
+        explanation: "Gelatin and zein are negative because they lack tryptophan."
+      - id: tp-hc-negatives-app
+        kind: application
+        format: mcq
+        prompt: "Which pair of proteins is negative in the Hopkins-Cole test?"
+        choices: ["Albumin and casein", "Albumin and gelatin", "Casein and zein", "Gelatin and zein"]
+        answer: 3
+        explanation: "Gelatin and zein are negative because they lack tryptophan."
+
+  - id: tp-millon-reagents
+    title: "Millon's reagents"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-millon-reagents-def
+        kind: definition
+        format: mcq
+        prompt: "What is **Millon's reagent**, and how is it used?"
+        choices: ["Hg in HNO₃, used with heat", "Glyoxylic acid layered with concentrated H₂SO₄", "Sodium nitroprusside with ammonia", "NaOH, then dilute CuSO₄"]
+        answer: 0
+        explanation: "Millon's reagent is Hg in HNO₃, used with heat. The other choices are the reagents of Hopkins-Cole, the nitroprusside test and Biuret."
+      - id: tp-millon-reagents-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats a protein with a reagent made of mercury in nitric acid. Which test is she running?"
+        choices: ["Biuret", "Millon's", "Hopkins-Cole", "Nitroprusside"]
+        answer: 1
+        explanation: "A mercury-in-nitric-acid reagent with heat is Millon's test."
+
+  - id: tp-millon-group
+    title: "Millon's group detected"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-millon-group-def
+        kind: definition
+        format: mcq
+        prompt: "What does Millon's test detect?"
+        choices: ["Indole ring of tryptophan", "Free sulfhydryl group of cysteine", "Phenol group of tyrosine", "Free α-amino and α-carboxyl groups"]
+        answer: 2
+        explanation: "Millon's test detects the phenol group of tyrosine."
+      - id: tp-millon-group-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants to test for the amino acid tyrosine. Which test detects its phenol group?"
+        choices: ["Hopkins-Cole", "Nitroprusside", "Ninhydrin", "Millon's"]
+        answer: 3
+        explanation: "Tyrosine's phenol group is detected by Millon's test; Hopkins-Cole detects tryptophan."
+
+  - id: tp-millon-result
+    title: "Millon's positive result"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-millon-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the positive result of Millon's test?"
+        choices: ["Red or brick-red precipitate or solution", "Violet ring at the interface of two layers", "Yellow, turning orange with alkali", "Black precipitate of PbS after heating with NaOH"]
+        answer: 0
+        explanation: "Millon's test gives a red or brick-red precipitate or solution."
+      - id: tp-millon-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats a tyrosine-containing protein with Millon's reagent. What does she observe?"
+        choices: ["A violet ring at the interface", "A red or brick-red precipitate or solution", "A black precipitate", "A red-purple colour only after ammonia is added"]
+        answer: 1
+        explanation: "A positive Millon's test is red or brick-red."
+
+  - id: tp-millon-specificity
+    title: "Millon's specificity"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-millon-specificity-def
+        kind: definition
+        format: mcq
+        prompt: "Which proteins react in Millon's test?"
+        choices: ["Any protein with two or more peptide bonds in the chain", "Only those with tryptophan", "Only those with a free phenolic –OH (tyrosine)", "Only those with free –SH groups"]
+        answer: 2
+        explanation: "Only proteins with a free phenolic –OH (tyrosine) react in Millon's test."
+      - id: tp-millon-specificity-sit
+        kind: situational
+        format: mcq
+        prompt: "A protein contains tryptophan but no tyrosine. What result does it give with Millon's test?"
+        choices: ["Positive, because the benzene ring of tryptophan reacts", "Positive, because it has two or more peptide bonds", "Positive, because mercury binds sulfhydryl groups", "Negative, because it has no free phenolic –OH (tyrosine)"]
+        answer: 3
+        explanation: "Millon's reacts only with a free phenolic –OH, as in tyrosine."
+
+  - id: tp-millon-interference
+    title: "Millon's interference"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-millon-interference-sit
+        kind: situational
+        format: mcq
+        prompt: "A student gets an unreliable Millon's result with a sample that contains chloride. What explains this?"
+        choices: ["Solutions containing chloride can interfere", "Chloride is a strong acid that coagulates albumin", "Chloride converts tyrosine to tryptophan", "Chloride makes the reagent act on peptide bonds"]
+        answer: 0
+        explanation: "Chloride and large amounts of other ring compounds can interfere with Millon's test."
+      - id: tp-millon-interference-app
+        kind: application
+        format: mcq
+        prompt: "Which sample could interfere with Millon's test?"
+        choices: ["A solution of pure water", "A solution containing chloride", "A solution of ethanol", "A solution of dilute acetic acid"]
+        answer: 1
+        explanation: "Solutions containing chloride can interfere with Millon's test."
+
+  - id: tp-millon-waste
+    title: "Millon's waste"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-millon-waste-sit
+        kind: situational
+        format: mcq
+        prompt: "A student finishes Millon's test and wants to dispose of the leftover reagent. How should it be treated?"
+        choices: ["Poured down the sink with water", "As solvent waste, because it contains alcohol", "As heavy-metal waste, because it is mercury-based", "As biological waste, because it contains protein"]
+        answer: 2
+        explanation: "Millon's reagent is mercury-based, so treat it as heavy-metal waste."
+      - id: tp-millon-waste-app
+        kind: application
+        format: mcq
+        prompt: "Which element in Millon's reagent makes it heavy-metal waste?"
+        choices: ["Lead", "Mercury", "Silver", "Aluminium"]
+        answer: 1
+        explanation: "Millon's reagent is Hg in HNO₃: it is mercury-based, so treat it as heavy-metal waste."
+
+  - id: tp-pbs-reagents
+    title: "Lead acetate test reagents"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-pbs-reagents-def
+        kind: definition
+        format: mcq
+        prompt: "Which reagents are used in the lead acetate test for the –SH group?"
+        choices: ["NaOH, heat, then lead acetate", "Sodium nitroprusside with ammonia", "Concentrated HNO₃, heat; then alkali", "Glyoxylic acid, then concentrated H₂SO₄"]
+        answer: 0
+        explanation: "The lead acetate test uses NaOH, heat, then lead acetate."
+      - id: tp-pbs-reagents-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats a protein with NaOH and then adds lead acetate. Which test is she running?"
+        choices: ["The nitroprusside test for –SH", "The lead acetate test for –SH", "Millon's test", "The Hopkins-Cole test"]
+        answer: 1
+        explanation: "NaOH, heat, then lead acetate is the lead acetate test for the –SH group."
+
+  - id: tp-pbs-group
+    title: "Lead acetate test group detected"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-pbs-group-def
+        kind: definition
+        format: mcq
+        prompt: "What does the lead acetate test detect?"
+        choices: ["Phenol group of tyrosine residues", "Indole ring of tryptophan residues", "Sulfhydryl group of cysteine", "Two or more peptide bonds in a chain"]
+        answer: 2
+        explanation: "The lead acetate test detects the sulfhydryl group of cysteine (also cystine)."
+      - id: tp-pbs-group-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants a test that detects both cysteine and cystine in a protein. Which test does the lesson give?"
+        choices: ["The nitroprusside test", "Millon's test", "The Hopkins-Cole test", "The lead acetate test"]
+        answer: 3
+        explanation: "The lead acetate test detects cysteine and also cystine; nitroprusside needs a free –SH."
+
+  - id: tp-pbs-result
+    title: "Lead acetate test result"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-pbs-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the positive result of the lead acetate test for –SH?"
+        choices: ["Black precipitate of PbS", "Red-purple colour", "Violet ring at the interface", "Red or brick-red precipitate"]
+        answer: 0
+        explanation: "The lead acetate test gives a black precipitate of PbS."
+      - id: tp-pbs-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats egg-white solution with NaOH and then adds lead acetate. What does she see?"
+        choices: ["A red-purple colour", "A black precipitate", "A violet ring", "A bright yellow precipitate"]
+        answer: 1
+        explanation: "A black precipitate of PbS indicates a sulfur-containing amino acid."
+
+  - id: tp-pbs-mechanism
+    title: "Lead acetate test mechanism"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-pbs-mechanism-def
+        kind: definition
+        format: mcq
+        prompt: "How does the lead acetate test work?"
+        choices: ["Copper(II) forms a coordination complex with peptide-bond nitrogens in alkali", "Tryptophan condenses with glyoxylic acid in concentrated sulfuric acid", "Heating with NaOH releases sulfide, which forms black lead sulfide", "Aromatic amino acids are nitrated by concentrated HNO₃ and heat"]
+        answer: 2
+        explanation: "Heating with NaOH releases sulfide, which forms black lead sulfide."
+      - id: tp-pbs-mechanism-sit
+        kind: situational
+        format: mcq
+        prompt: "In the lead acetate test, what does hot NaOH release from cysteine so that the black precipitate forms?"
+        choices: ["Ammonia only", "Nitrogen dioxide", "Glyoxylic acid", "Sulfide"]
+        answer: 3
+        explanation: "Heating with NaOH releases sulfide from cysteine or cystine."
+
+  - id: tp-methionine-negative
+    title: "Methionine negative for lead sulfide"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-methionine-negative-sit
+        kind: situational
+        format: mcq
+        prompt: "A student heats methionine with NaOH and lead acetate and sees no black precipitate. Why?"
+        choices: ["Its sulfur is in a thioether", "Its sulfur is in a free –SH group", "Its sulfur is in a disulfide bond", "It lacks any sulfur"]
+        answer: 0
+        explanation: "Methionine gives no black precipitate because its sulfur is in a thioether."
+      - id: tp-methionine-negative-app
+        kind: application
+        format: mcq
+        prompt: "Which sulfur-containing amino acid gives no black precipitate in the lead acetate test?"
+        choices: ["Cysteine", "Methionine", "Cystine", "Tryptophan"]
+        answer: 1
+        explanation: "Methionine's sulfur is in a thioether, so it gives no black lead sulfide."
+
+  - id: tp-nitroprusside-reagents
+    title: "Nitroprusside test reagents"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-nitroprusside-reagents-def
+        kind: definition
+        format: mcq
+        prompt: "Which reagents are used in the nitroprusside test for –SH?"
+        choices: ["NaOH, heat, then a few drops of lead acetate", "Ninhydrin solution, heat", "Sodium nitroprusside with ammonia", "Millon's reagent (Hg in HNO₃), heat"]
+        answer: 2
+        explanation: "The nitroprusside test uses sodium nitroprusside with ammonia."
+      - id: tp-nitroprusside-reagents-sit
+        kind: situational
+        format: mcq
+        prompt: "A student adds sodium nitroprusside with ammonia to a protein sample. Which test is she running?"
+        choices: ["The lead acetate test for the –SH group", "The nitroprusside test for –SH", "The Biuret test", "The ninhydrin test"]
+        answer: 1
+        explanation: "Sodium nitroprusside with ammonia is the nitroprusside test for –SH."
+
+  - id: tp-nitroprusside-group
+    title: "Nitroprusside test group detected"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-nitroprusside-group-def
+        kind: definition
+        format: mcq
+        prompt: "What does the nitroprusside test detect?"
+        choices: ["Free sulfhydryl group of cysteine", "Phenol group of tyrosine", "Indole ring of tryptophan", "Free α-amino and α-carboxyl groups"]
+        answer: 0
+        explanation: "The nitroprusside test detects the free sulfhydryl group of cysteine."
+      - id: tp-nitroprusside-group-sit
+        kind: situational
+        format: mcq
+        prompt: "A student wants to detect a free –SH group on cysteine. Which test does the lesson give that needs the –SH to be free?"
+        choices: ["The Millon's test", "The nitroprusside test", "The Hopkins-Cole test for tryptophan", "The Biuret test"]
+        answer: 1
+        explanation: "The nitroprusside test detects the free sulfhydryl group of cysteine."
+
+  - id: tp-nitroprusside-result
+    title: "Nitroprusside test result"
+    source: proteins-pdf#16
+    variants:
+      - id: tp-nitroprusside-result-def
+        kind: definition
+        format: mcq
+        prompt: "What is the positive result of the nitroprusside test?"
+        choices: ["Black precipitate of PbS", "Yellow, turning orange with alkali", "Red-purple colour", "Red or brick-red precipitate"]
+        answer: 2
+        explanation: "The nitroprusside test gives a red-purple colour."
+      - id: tp-nitroprusside-result-sit
+        kind: situational
+        format: mcq
+        prompt: "A student tests cysteine with sodium nitroprusside and ammonia. What does she observe?"
+        choices: ["A black precipitate", "A violet ring", "A yellow colour that turns orange", "A red-purple colour"]
+        answer: 3
+        explanation: "Cysteine gives a red-purple colour with nitroprusside."
+
+  - id: tp-nitroprusside-cystine
+    title: "Nitroprusside needs a free –SH"
+    source: proteins-pdf#18
+    variants:
+      - id: tp-nitroprusside-cystine-sit
+        kind: situational
+        format: mcq
+        prompt: "A student tests cystine with the nitroprusside test and gets no colour. Why?"
+        choices: ["The test needs a free –SH, and cystine has none", "Cystine lacks sulfur, so no –SH group is present", "Cystine is destroyed by the ammonia in the reagent", "Cystine has its sulfur in a thioether, as methionine does"]
+        answer: 0
+        explanation: "The nitroprusside test needs a free –SH, so it is positive with cysteine but not with cystine."
+      - id: tp-nitroprusside-cystine-app
+        kind: application
+        format: mcq
+        prompt: "Which amino acid gives a positive nitroprusside test?"
+        choices: ["Cystine", "Cysteine", "Methionine", "Tyrosine"]
+        answer: 1
+        explanation: "The nitroprusside test is positive with cysteine but not with cystine."

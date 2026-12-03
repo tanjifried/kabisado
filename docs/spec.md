@@ -16,6 +16,8 @@ Decided on 2026-11-22 in a grilling session.
   - slides: `#12` becomes "Slide 12", plus the slide image when the pack publishes images;
   - documents: `#4` becomes "Page 4";
   - videos: `#03:41` becomes a link that opens the video at that time.
+- **Map** (optional): `maps/<slug>.yaml`, flowcharts for a lesson (`MapFileSchema`). Nodes link to lesson headings. Laid out at build time with ELK; the lesson page gets a **Map / Text** toggle, and tapping a box opens its section beside the map (bottom sheet on phones), with "comes from / leads to" links to walk the flow. Authoring rules: `make-pack/map-writing.md`.
+- **Lesson PDFs**: `npm run pdf:lessons -- <pack> [out-dir]` prints each lesson (cover, text with compact source citations, flowcharts as static diagrams) to `packs/<id>/local/pdf/` by default.
 - **Concept**: one thing to know (`questions/<slug>.yaml`). Every concept has **2 or more variants**.
 - **Variant**: one way of asking about a concept. Its *kind* fixes the allowed formats:
   - `definition`: multiple choice;

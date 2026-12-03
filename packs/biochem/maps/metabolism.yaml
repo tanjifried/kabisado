@@ -1,0 +1,320 @@
+maps:
+  - id: overview
+    title: Metabolism overview
+    summary: How the pathways connect through glucose, G6P, pyruvate and acetyl-CoA.
+    nodes:
+      - { id: glycogen, label: Glycogen, kind: molecule, section: glycogen-structure-and-stores }
+      - { id: glucose, label: Glucose, kind: molecule, section: glycolysis-overview }
+      - { id: g6p, label: Glucose-6-phosphate (G6P), kind: molecule, section: glucose-6-phosphate-is-the-hub }
+      - { id: ppp, label: Pentose phosphate pathway, kind: process, section: pentose-phosphate-pathway-overview }
+      - { id: ppp-out, label: NADPH + ribose-5-phosphate, kind: molecule, section: nadph-and-glutathione }
+      - { id: glycolysis, label: Glycolysis (cytosol), kind: process, section: glycolysis-overview }
+      - { id: pyruvate, label: Pyruvate, kind: molecule, section: fates-of-pyruvate }
+      - { id: lactate, label: Lactate, kind: molecule, section: lactate-fermentation }
+      - { id: cori, label: Cori cycle (liver), kind: process, section: the-cori-cycle }
+      - { id: gng, label: Gluconeogenesis, kind: process, section: gluconeogenesis-making-new-glucose }
+      - { id: pdh, label: PDH complex, kind: enzyme, section: pdh-complex-the-bridge }
+      - { id: acoa, label: Acetyl-CoA, kind: molecule, section: aerobic-fate }
+      - { id: krebs, label: Krebs cycle (matrix), kind: process, section: krebs-cycle-overview }
+      - { id: etc, label: Electron transport chain, kind: process, section: electron-transport-chain }
+      - { id: atp, label: ATP, kind: result, section: atp-tally }
+    edges:
+      - { from: g6p, to: glycogen, label: glycogenesis }
+      - { from: glycogen, to: g6p, label: glycogenolysis }
+      - { from: glucose, to: g6p, label: hexokinase }
+      - { from: g6p, to: ppp }
+      - { from: ppp, to: ppp-out }
+      - { from: g6p, to: glycolysis }
+      - { from: glycolysis, to: pyruvate }
+      - { from: pyruvate, to: lactate, label: anaerobic }
+      - { from: lactate, to: cori, label: blood }
+      - { from: cori, to: gng, style: dashed }
+      - { from: pyruvate, to: gng }
+      - { from: gng, to: glucose, label: new glucose }
+      - { from: pyruvate, to: pdh, label: aerobic }
+      - { from: pdh, to: acoa }
+      - { from: acoa, to: krebs }
+      - { from: krebs, to: etc, label: "NADH, FADH2" }
+      - { from: etc, to: atp, label: oxidative phosphorylation }
+      - { from: glycolysis, to: atp, style: dashed, label: net 2 ATP }
+
+  - id: glycolysis
+    title: Glycolysis
+    summary: Glucose to 2 pyruvate in the cytosol, in ten steps.
+    groups:
+      - { id: investment, label: Energy investment phase }
+      - { id: payoff, label: Energy pay-off phase (x 2) }
+    nodes:
+      - { id: glucose, label: Glucose (6C), kind: molecule, group: investment, section: glycolysis-overview }
+      - { id: g6p, label: Glucose-6-phosphate, kind: molecule, group: investment, section: step-1-hexokinase }
+      - { id: f6p, label: Fructose-6-phosphate, kind: molecule, group: investment, section: step-2-phosphoglucose-isomerase }
+      - { id: fbp, label: "Fructose-1,6-bisphosphate", kind: molecule, group: investment, section: step-3-phosphofructokinase-1 }
+      - { id: dhap, label: DHAP, kind: molecule, group: investment, section: step-4-aldolase }
+      - { id: gap, label: Glyceraldehyde-3-phosphate, kind: molecule, group: investment, section: step-5-triose-phosphate-isomerase }
+      - { id: bpg, label: "1,3-Bisphosphoglycerate", kind: molecule, group: payoff, section: step-6-gap-dehydrogenase }
+      - { id: pg3, label: 3-Phosphoglycerate, kind: molecule, group: payoff, section: step-7-phosphoglycerate-kinase }
+      - { id: pg2, label: 2-Phosphoglycerate, kind: molecule, group: payoff, section: step-8-phosphoglycerate-mutase }
+      - { id: pep, label: Phosphoenolpyruvate, kind: molecule, group: payoff, section: step-9-enolase }
+      - { id: pyruvate, label: 2 Pyruvate (3C), kind: molecule, group: payoff, section: step-10-pyruvate-kinase }
+      - { id: net, label: "Net: 2 ATP + 2 NADH", kind: result, section: glycolysis-energy-count-and-one-way-steps }
+    edges:
+      - { from: glucose, to: g6p, label: "1 hexokinase (−1 ATP)" }
+      - { from: g6p, to: f6p, label: "2 phosphoglucose isomerase" }
+      - { from: f6p, to: fbp, label: "3 PFK-1 (−1 ATP)" }
+      - { from: fbp, to: dhap, label: "4 aldolase" }
+      - { from: fbp, to: gap, label: "4 aldolase" }
+      - { from: dhap, to: gap, label: "5 triose phosphate isomerase" }
+      - { from: gap, to: bpg, label: "6 GAP dehydrogenase (+2 NADH)" }
+      - { from: bpg, to: pg3, label: "7 PG kinase (+2 ATP)" }
+      - { from: pg3, to: pg2, label: "8 PG mutase" }
+      - { from: pg2, to: pep, label: "9 enolase" }
+      - { from: pep, to: pyruvate, label: "10 pyruvate kinase (+2 ATP)" }
+      - { from: pyruvate, to: net, style: dashed }
+
+  - id: pyruvate-fates
+    title: Fates of pyruvate
+    summary: The presence of oxygen and the type of organism decide the route.
+    nodes:
+      - { id: pyruvate, label: Pyruvate (cytosol), kind: molecule, section: fates-of-pyruvate }
+      - { id: oxygen, label: "Presence of oxygen?", kind: test, section: fates-of-pyruvate }
+      - { id: acoa, label: 2 Acetyl-CoA (mitochondria), kind: molecule, section: aerobic-fate }
+      - { id: krebs, label: Krebs cycle, kind: process, section: krebs-cycle-overview }
+      - { id: organism, label: "Which organism?", kind: test, section: fates-of-pyruvate }
+      - { id: lactate, label: 2 Lactate (animals), kind: molecule, section: lactate-fermentation }
+      - { id: acetald, label: 2 Acetaldehyde (yeast), kind: molecule, section: ethanol-fermentation }
+      - { id: ethanol, label: 2 Ethanol, kind: molecule, section: ethanol-fermentation }
+      - { id: nad, label: NAD+ back for glycolysis, kind: result, section: lactate-fermentation }
+      - { id: cori, label: Recycled by the Cori cycle, kind: process, section: the-cori-cycle }
+    edges:
+      - { from: pyruvate, to: oxygen }
+      - { from: oxygen, to: acoa, label: "yes: PDH (+2 NADH, CO2)" }
+      - { from: acoa, to: krebs }
+      - { from: oxygen, to: organism, label: "no" }
+      - { from: organism, to: lactate, label: "lactate DH (2 NADH → NAD+)" }
+      - { from: organism, to: acetald, label: "pyruvate decarboxylase (CO2)" }
+      - { from: acetald, to: ethanol, label: "alcohol DH (NADH → NAD+)" }
+      - { from: lactate, to: nad, style: dashed }
+      - { from: ethanol, to: nad, style: dashed }
+      - { from: lactate, to: cori }
+
+  - id: pdh-complex
+    title: PDH complex
+    summary: Pyruvate to acetyl-CoA through E1, E2 and E3.
+    nodes:
+      - { id: pyruvate, label: Pyruvate, kind: molecule, section: pdh-complex-the-bridge }
+      - { id: e1, label: E1 pyruvate dehydrogenase (TPP), kind: enzyme, section: how-the-three-subunits-pass-the-work-along }
+      - { id: e2, label: E2 transacetylase (lipoamide), kind: enzyme, section: how-the-three-subunits-pass-the-work-along }
+      - { id: acoa, label: Acetyl-CoA, kind: molecule, section: pdh-complex-the-bridge }
+      - { id: e3, label: "E3 dehydrogenase (FAD, NAD+)", kind: enzyme, section: how-the-three-subunits-pass-the-work-along }
+      - { id: nadh, label: NADH + H+, kind: molecule, section: how-the-three-subunits-pass-the-work-along }
+      - { id: kinase, label: PDH kinase switches PDH off, kind: note, section: pdh-complex-regulation-and-disease }
+      - { id: phosphatase, label: PDH phosphatase switches PDH on, kind: note, section: pdh-complex-regulation-and-disease }
+      - { id: clinical, label: "Thiamine lack, arsenic: PDH impaired", kind: note, section: clinical-links-of-pdh }
+      - { id: acidosis, label: Lactic acidosis, kind: result, section: symptoms-of-acidosis }
+    edges:
+      - { from: pyruvate, to: e1, label: CO2 out }
+      - { from: e1, to: e2, label: acetyl group }
+      - { from: e2, to: acoa, label: "+ CoA" }
+      - { from: e2, to: e3, label: reduced lipoate }
+      - { from: e3, to: nadh, label: "NAD+ in" }
+      - { from: kinase, to: e1, style: dashed, label: phosphorylation }
+      - { from: phosphatase, to: e1, style: dashed, label: dephosphorylation }
+      - { from: clinical, to: e1, style: dashed }
+      - { from: clinical, to: acidosis, style: dashed, label: PDH deficiency }
+
+  - id: gluconeogenesis
+    title: Gluconeogenesis and its bypasses
+    summary: Pyruvate back up to glucose, with three bypass steps and the entry points.
+    groups:
+      - { id: bypass1, label: Bypass of pyruvate kinase }
+    nodes:
+      - { id: lactate, label: Lactate, kind: molecule, section: entry-points-on-the-chart }
+      - { id: pyruvate, label: Pyruvate, kind: molecule, group: bypass1, section: gluconeogenesis-the-three-bypasses }
+      - { id: oaa, label: Oxaloacetate, kind: molecule, group: bypass1, section: gluconeogenesis-the-three-bypasses }
+      - { id: pep, label: PEP, kind: molecule, group: bypass1, section: gluconeogenesis-the-three-bypasses }
+      - { id: protein, label: Proteins → amino acids, kind: molecule, section: entry-points-on-the-chart }
+      - { id: krebs, label: Krebs cycle, kind: process, section: entry-points-on-the-chart }
+      - { id: triose, label: GAP / DHAP, kind: molecule, section: gluconeogenesis-the-handwritten-chart }
+      - { id: glycerol, label: Glycerol (from TAGs by lipase), kind: molecule, section: entry-points-on-the-chart }
+      - { id: fbp, label: "Fructose-1,6-bisphosphate", kind: molecule, section: gluconeogenesis-the-three-bypasses }
+      - { id: f6p, label: Fructose-6-phosphate, kind: molecule, section: gluconeogenesis-the-three-bypasses }
+      - { id: g6p, label: Glucose-6-phosphate, kind: molecule, section: gluconeogenesis-the-three-bypasses }
+      - { id: glucose, label: Glucose (to blood), kind: result, section: gluconeogenesis-making-new-glucose }
+      - { id: cost, label: "Cost: 4 ATP + 2 GTP + 2 NADH", kind: note, section: gluconeogenesis-cost-and-control }
+    edges:
+      - { from: lactate, to: pyruvate }
+      - { from: pyruvate, to: oaa, label: "pyruvate carboxylase (ATP, biotin)" }
+      - { from: oaa, to: pep, label: "PEP carboxykinase (GTP)" }
+      - { from: protein, to: krebs, label: proteases }
+      - { from: krebs, to: oaa }
+      - { from: pep, to: triose, label: shared reversible steps }
+      - { from: glycerol, to: triose, label: via DHAP }
+      - { from: triose, to: fbp, label: aldolase }
+      - { from: fbp, to: f6p, label: "fructose-1,6-bisphosphatase" }
+      - { from: f6p, to: g6p, label: phosphoglucose isomerase }
+      - { from: g6p, to: glucose, label: "glucose-6-phosphatase (ER)" }
+      - { from: glucose, to: cost, style: dashed }
+
+  - id: cori-cycle
+    title: Cori cycle
+    summary: Muscle lactate goes to the liver; liver glucose goes back.
+    groups:
+      - { id: muscle, label: Skeletal muscle }
+      - { id: liver, label: Liver }
+    nodes:
+      - { id: m-glucose, label: Glucose, kind: molecule, group: muscle, section: the-loop-muscle-blood-liver }
+      - { id: m-pyruvate, label: 2 Pyruvate, kind: molecule, group: muscle, section: cori-cycle-during-exercise }
+      - { id: m-lactate, label: 2 Lactate, kind: molecule, group: muscle, section: cori-cycle-during-exercise }
+      - { id: l-lactate, label: 2 Lactate, kind: molecule, group: liver, section: the-loop-muscle-blood-liver }
+      - { id: l-pyruvate, label: 2 Pyruvate, kind: molecule, group: liver, section: the-loop-muscle-blood-liver }
+      - { id: l-glucose, label: Glucose, kind: molecule, group: liver, section: the-cori-cycle }
+      - { id: alanine, label: "Alanine (glucose-alanine cycle)", kind: note, section: cori-and-glucose-alanine-cycles }
+      - { id: net, label: "6 ATP spent, 2 made", kind: result, section: cori-cycle-during-exercise }
+    edges:
+      - { from: m-glucose, to: m-pyruvate, label: "glycolysis (+2 ATP)" }
+      - { from: m-pyruvate, to: m-lactate, label: "low O2 (NADH → NAD+)" }
+      - { from: m-lactate, to: l-lactate, label: blood }
+      - { from: l-lactate, to: l-pyruvate, label: "NAD+ → NADH" }
+      - { from: l-pyruvate, to: l-glucose, label: "gluconeogenesis (−6 ATP)" }
+      - { from: l-glucose, to: m-glucose, label: blood }
+      - { from: alanine, to: l-pyruvate, style: dashed, label: from muscle }
+      - { from: l-glucose, to: net, style: dashed }
+
+  - id: glycogen
+    title: Glycogenesis and glycogenolysis
+    summary: Building glycogen in the fed state, breaking it down when fasting.
+    groups:
+      - { id: synthesis, label: "Glycogenesis (fed, insulin)" }
+      - { id: breakdown, label: "Glycogenolysis (fasting, glucagon)" }
+    nodes:
+      - { id: g6p, label: Glucose-6-phosphate, kind: molecule, section: glycogenesis-synthesis }
+      - { id: g1p, label: Glucose-1-phosphate, kind: molecule, section: glycogenesis-synthesis }
+      - { id: udpg, label: UDP-glucose (active glucose), kind: molecule, group: synthesis, section: glycogenesis-synthesis }
+      - { id: chain, label: "Glycogen α-1,4 chain", kind: molecule, group: synthesis, section: glycogenesis-synthesis }
+      - { id: glycogen, label: "Branched glycogen (α-1,6)", kind: molecule, section: glycogen-structure-and-stores }
+      - { id: cut, label: Chains cut and debranched, kind: process, group: breakdown, section: glycogenolysis-breakdown }
+      - { id: blood, label: "Liver: free glucose to blood", kind: result, section: glycogen-structure-and-stores }
+      - { id: muscle, label: "Muscle: used in glycolysis", kind: result, section: glycogen-structure-and-stores }
+      - { id: cascade, label: "Hormone → cAMP → PKA cascade", kind: note, section: cascade-amplification }
+      - { id: gsd, label: Glycogen storage diseases, kind: note, section: glycogen-storage-diseases }
+    edges:
+      - { from: g6p, to: g1p, label: phosphoglucomutase }
+      - { from: g1p, to: udpg, label: "+ UTP" }
+      - { from: udpg, to: chain, label: glycogen synthase }
+      - { from: chain, to: glycogen, label: branching enzyme }
+      - { from: glycogen, to: cut, label: "phosphorylase + debranching" }
+      - { from: cut, to: g1p, label: releases G1P }
+      - { from: g6p, to: blood, label: "glucose-6-phosphatase" }
+      - { from: g6p, to: muscle }
+      - { from: cascade, to: cut, style: dashed, label: activates }
+      - { from: glycogen, to: gsd, style: dashed }
+
+  - id: ppp
+    title: Pentose phosphate pathway
+    summary: Oxidative phase makes NADPH. Transketolase and transaldolase each turn two sugars into two others.
+    groups:
+      - { id: oxidative, label: Oxidative phase (irreversible) }
+      - { id: nonox, label: Non-oxidative phase (reversible) }
+    nodes:
+      - { id: g6p, label: Glucose-6-phosphate, kind: molecule, group: oxidative, section: glucose-6-phosphate-is-the-hub }
+      - { id: pgl, label: Phosphogluconolactone, kind: molecule, group: oxidative, section: ppp-oxidative-phase }
+      - { id: ru5p, label: Ribulose-5-phosphate, kind: molecule, group: oxidative, section: ppp-oxidative-phase }
+      - { id: r5p, label: Ribose-5-phosphate, kind: molecule, group: nonox, section: ppp-non-oxidative-phase }
+      - { id: x5p, label: Xylulose-5-phosphate, kind: molecule, group: nonox, section: ppp-non-oxidative-phase }
+      - { id: s7p, label: Sedoheptulose-7-phosphate, kind: molecule, group: nonox, section: ppp-non-oxidative-phase }
+      - { id: gap, label: GAP, kind: molecule, group: nonox, section: ppp-non-oxidative-phase }
+      - { id: e4p, label: Erythrose-4-phosphate, kind: molecule, group: nonox, section: non-oxidative-products-and-their-uses }
+      - { id: f6p, label: Fructose-6-phosphate, kind: molecule, group: nonox, section: non-oxidative-products-and-their-uses }
+      - { id: nucleotides, label: Nucleotides and nucleic acids, kind: result, section: non-oxidative-products-and-their-uses }
+      - { id: glycolysis, label: Glycolysis, kind: process, section: non-oxidative-products-and-their-uses }
+      - { id: nadph, label: 2 NADPH, kind: molecule, section: nadph-and-glutathione }
+      - { id: gsh, label: 2 GSH (reduced glutathione), kind: molecule, section: the-glutathione-cycle }
+      - { id: water, label: "H2O2 → H2O (non-toxic)", kind: result, section: the-glutathione-cycle }
+      - { id: g6pd, label: "G6PD deficiency → hemolysis", kind: note, section: g6pd-deficiency }
+    edges:
+      - { from: g6p, to: pgl, label: "G6PD (rate-limiting)" }
+      - { from: pgl, to: ru5p, label: "CO2 out" }
+      - { from: g6p, to: nadph, label: "NADP+ → NADPH" }
+      - { from: nadph, to: gsh, label: GSH reductase }
+      - { from: gsh, to: water, label: GSH peroxidase }
+      - { from: g6p, to: g6pd, style: dashed, label: enzyme missing }
+      - { from: ru5p, to: r5p, label: isomerase }
+      - { from: ru5p, to: x5p, label: epimerase }
+      - { from: r5p, to: s7p, label: transketolase }
+      - { from: x5p, to: gap, label: transketolase }
+      - { from: s7p, to: e4p, label: transaldolase }
+      - { from: gap, to: f6p, label: transaldolase }
+      - { from: r5p, to: nucleotides }
+      - { from: f6p, to: glycolysis }
+
+  - id: krebs
+    title: Krebs cycle
+    summary: Eight steps in the mitochondrial matrix, with entry and exit paths.
+    nodes:
+      - { id: pyruvate, label: Pyruvate, kind: molecule, section: where-the-two-starting-molecules-come-from }
+      - { id: fa, label: Fatty acids, kind: molecule, section: krebs-cycle-entry-and-exit-points }
+      - { id: acoa, label: Acetyl-CoA, kind: molecule, section: where-the-two-starting-molecules-come-from }
+      - { id: oaa, label: Oxaloacetate, kind: molecule, section: krebs-cycle-overview }
+      - { id: citrate, label: Citrate, kind: molecule, section: krebs-cycle-steps-1-to-4 }
+      - { id: isocitrate, label: Isocitrate, kind: molecule, section: krebs-cycle-steps-1-to-4 }
+      - { id: akg, label: Alpha-ketoglutarate, kind: molecule, section: krebs-cycle-steps-1-to-4 }
+      - { id: sucoa, label: Succinyl-CoA, kind: molecule, section: krebs-cycle-steps-1-to-4 }
+      - { id: succinate, label: Succinate, kind: molecule, section: krebs-cycle-steps-5-to-8 }
+      - { id: fumarate, label: Fumarate, kind: molecule, section: krebs-cycle-steps-5-to-8 }
+      - { id: malate, label: Malate, kind: molecule, section: krebs-cycle-steps-5-to-8 }
+      - { id: lipids, label: Lipid synthesis, kind: process, section: krebs-cycle-entry-and-exit-points }
+      - { id: aa-out, label: Amino acid synthesis, kind: process, section: krebs-cycle-entry-and-exit-points }
+      - { id: heme, label: Heme synthesis, kind: process, section: krebs-cycle-entry-and-exit-points }
+      - { id: protein, label: Proteins → amino acids, kind: molecule, section: krebs-cycle-entry-and-exit-points }
+      - { id: yield, label: "Per turn: 3 NADH, 1 FADH2, 1 GTP", kind: result, section: krebs-cycle-yield }
+    edges:
+      - { from: pyruvate, to: acoa, label: aerobic (PDH) }
+      - { from: pyruvate, to: oaa, label: pyruvate carboxylase }
+      - { from: fa, to: acoa, style: dashed }
+      - { from: acoa, to: citrate, label: "1 citrate synthase" }
+      - { from: oaa, to: citrate }
+      - { from: citrate, to: isocitrate, label: "2 aconitase" }
+      - { from: isocitrate, to: akg, label: "3 isocitrate DH (NADH, CO2)" }
+      - { from: akg, to: sucoa, label: "4 α-KG DH (NADH, CO2)" }
+      - { from: sucoa, to: succinate, label: "5 succinyl-CoA synthetase (GTP)" }
+      - { from: succinate, to: fumarate, label: "6 succinate DH (FADH2)" }
+      - { from: fumarate, to: malate, label: "7 fumarase" }
+      - { from: malate, to: oaa, label: "8 malate DH (NADH)" }
+      - { from: citrate, to: lipids, style: dashed }
+      - { from: akg, to: aa-out, style: dashed }
+      - { from: sucoa, to: heme, style: dashed }
+      - { from: protein, to: fumarate, style: dashed, label: protease }
+      - { from: malate, to: yield, style: dashed }
+
+  - id: etc
+    title: Electron transport chain
+    summary: Complexes I to V, protons pumped and ATP equivalents.
+    nodes:
+      - { id: nadh, label: "NADH → NAD+", kind: molecule, section: etc-electron-path }
+      - { id: fadh2, label: "FADH2 → FAD", kind: molecule, section: etc-electron-path }
+      - { id: c1, label: I NADH dehydrogenase (4 H+), kind: enzyme, section: electron-transport-chain }
+      - { id: c2, label: II succinate dehydrogenase (no H+), kind: enzyme, section: electron-transport-chain }
+      - { id: uq, label: UQ, kind: molecule, section: etc-electron-path }
+      - { id: c3, label: III cytochrome reductase (4 H+), kind: enzyme, section: electron-transport-chain }
+      - { id: cytc, label: Cytochrome c, kind: molecule, section: etc-electron-path }
+      - { id: c4, label: IV cytochrome oxidase (2 H+), kind: enzyme, section: electron-transport-chain }
+      - { id: water, label: "O2 → H2O", kind: result, section: etc-electron-path }
+      - { id: gradient, label: H+ in intermembrane space, kind: process, section: atp-from-protons }
+      - { id: c5, label: V ATP synthase, kind: enzyme, section: atp-from-protons }
+      - { id: atp, label: "ATP (4 H+ = 1 ATP)", kind: result, section: atp-from-protons }
+      - { id: equiv, label: "NADH 2.5 ATP, FADH2 1.5 ATP", kind: note, section: atp-from-protons }
+    edges:
+      - { from: nadh, to: c1, label: "e−" }
+      - { from: fadh2, to: c2, label: "e−" }
+      - { from: c1, to: uq }
+      - { from: c2, to: uq }
+      - { from: uq, to: c3 }
+      - { from: c3, to: cytc }
+      - { from: cytc, to: c4 }
+      - { from: c4, to: water }
+      - { from: c1, to: gradient, style: dashed, label: 4 H+ }
+      - { from: c3, to: gradient, style: dashed, label: 4 H+ }
+      - { from: c4, to: gradient, style: dashed, label: 2 H+ }
+      - { from: gradient, to: c5, label: H+ flow back }
+      - { from: c5, to: atp, label: "ADP → ATP" }
+      - { from: atp, to: equiv, style: dashed }

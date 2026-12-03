@@ -1,0 +1,102 @@
+/* Lesson maps (flowcharts). Phone: map with a bottom sheet for the text.
+   Wide screens: map and text side by side. */
+
+.view-toggle { margin: 0 0 14px; max-width: 320px; }
+.lesson-view[data-view='map'] .prose-view { display: none; }
+.lesson-view[data-view='text'] .map-view { display: none; }
+
+.lmap { --stage-h: min(74dvh, 760px); }
+.lmap-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.lmap-tab {
+  flex: none; min-height: 40px; padding: 0 12px; font: 600 14px/1.2 var(--sans);
+  border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--panel); color: var(--text); cursor: pointer;
+}
+.lmap-tab.on { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
+.lmap-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.lmap-summary { margin: 0 0 8px; }
+
+.lmap-main { position: relative; border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; background: var(--panel); }
+.lmap-stage {
+  position: relative; height: var(--stage-h); min-height: 380px; overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  background-color: var(--sunk);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.lmap-stage:active { cursor: grabbing; }
+.lmap-svg { display: block; }
+
+.lmap-ctl { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+.lmap-ctl .btn { min-width: 40px; padding: 0 10px; background: var(--panel); }
+
+/* Nodes */
+.lmap-node { cursor: pointer; outline: none; transition: opacity 0.15s; }
+.lmap-node rect { fill: var(--panel); stroke: var(--line-strong); stroke-width: 1.3; }
+.lmap-node text { fill: var(--text); font: 500 13px var(--sans); pointer-events: none; }
+.lmap-node.k-process rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+.lmap-node.k-process text { font-weight: 700; }
+.lmap-node.k-enzyme rect { fill: var(--panel-2); stroke-dasharray: 4 3; }
+.lmap-node.k-enzyme text { font-style: italic; }
+.lmap-node.k-test rect { stroke: var(--accent); stroke-width: 2.2; }
+.lmap-node.k-test text { font-weight: 700; }
+.lmap-node.k-result rect { fill: var(--ok-bg); stroke: var(--ok); }
+.lmap-node.k-note rect { fill: var(--part-bg); stroke: var(--part); stroke-dasharray: 5 3; }
+.lmap-node.k-step rect { fill: var(--panel); }
+.lmap-node:hover rect { stroke: var(--text); }
+.lmap-node.on rect { stroke: var(--focus); stroke-width: 3.2; }
+.lmap-node:focus-visible rect { stroke: var(--focus); stroke-width: 3.2; }
+.lmap-node.dim { opacity: 0.28; }
+
+/* Edges */
+.lmap-edge path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.lmap-edge.dashed path { stroke-dasharray: 6 4; }
+.lmap-edge.on path { stroke: var(--accent-text); stroke-width: 2.4; }
+.lmap-edge.dim { opacity: 0.22; }
+.lmap-head { fill: var(--line-strong); }
+.lmap-head.on { fill: var(--accent-text); }
+.lmap-elabel rect { fill: var(--sunk); opacity: 0.94; }
+.lmap-elabel text { fill: var(--muted); font: 500 11px var(--sans); }
+.lmap-edge.on .lmap-elabel text { fill: var(--text); font-weight: 700; }
+
+/* Groups */
+.lmap-group rect { fill: color-mix(in oklab, var(--panel-2) 70%, transparent); stroke: var(--line); stroke-dasharray: 5 4; }
+.lmap-group text { fill: var(--muted); font: 700 11px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Text panel: a bottom sheet on phones */
+.lmap-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; flex-direction: column;
+  background: var(--panel); border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 0.12);
+  height: 56px; transition: height 0.22s ease;
+}
+.lmap[data-sheet='half'] .lmap-panel { height: 50%; }
+.lmap[data-sheet='full'] .lmap-panel { height: 92%; }
+.lmap-panel-head { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 4px; border-bottom: 1px solid var(--line); min-height: 55px; }
+.lmap-grip { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.lmap-grip span { width: 22px; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.lmap-grip:focus-visible { outline: 3px solid var(--focus); }
+.lmap-panel-title { flex: 1; min-width: 0; line-height: 1.25; }
+.lmap-panel-title strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lmap-panel-title small { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lmap-panel-body { flex: 1; overflow-y: auto; padding: 12px 16px 16px; overscroll-behavior: contain; }
+.lmap-text { font-size: 15px; max-width: none; }
+.lmap-text:empty { display: none; }
+.lmap-links { display: grid; gap: 10px; margin: 12px 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.lmap-links .btn { height: auto; min-height: 36px; padding: 6px 10px; text-align: left; line-height: 1.25; }
+.lmap-links .btn small { color: var(--muted); font-weight: 500; }
+.lmap-open { margin-top: 4px; }
+
+@media (min-width: 900px) {
+  .lmap-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+  .lmap-panel, .lmap[data-sheet] .lmap-panel {
+    position: static; height: var(--stage-h); min-height: 380px;
+    border-top: 0; border-left: 1px solid var(--line-strong); box-shadow: none;
+  }
+  .lmap-grip { display: none; }
+  .lmap-panel-head { padding-left: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lmap-panel, .lmap-node { transition: none; }
+}
