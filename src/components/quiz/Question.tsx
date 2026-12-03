@@ -4,6 +4,7 @@ import { emptyResponse } from '../../lib/engine/grade.ts';
 import { displayOrder } from '../../lib/engine/select.ts';
 import { clickSuppressed, pressDrag } from './drag.ts';
 import { SourceChip } from './SourceChip.tsx';
+import { DiagramQuestion } from './Diagram.tsx';
 
 type R<F extends Response['format']> = Extract<Response, { format: F }>;
 type V<F extends Variant['format']> = Extract<Variant, { format: F }>;
@@ -68,13 +69,14 @@ export function Question(p: Props) {
         {v.format === 'tfgrid' && <TfGrid v={v} r={r as R<'tfgrid'>} {...p} />}
         {v.format === 'match' && <Match v={v} r={r as R<'match'>} {...p} />}
         {v.format === 'order' && <Order v={v} r={r as R<'order'>} {...p} />}
+        {v.format === 'diagram' && <DiagramQuestion v={v} r={r as R<'diagram'>} seed={p.seed} checked={p.checked} grade={p.grade} onChange={p.onChange} />}
       </div>
     </div>
   );
 }
 
 export function formatLabel(v: Variant): string {
-  return ({ mcq: 'Multiple choice', multi: 'Multiple response', typed: 'Type the answer', dropdown: 'Fill the blanks', tfgrid: 'Grid', match: 'Drag and drop', order: 'Build list' } as const)[v.format];
+  return ({ mcq: 'Multiple choice', multi: 'Multiple response', typed: 'Type the answer', dropdown: 'Fill the blanks', tfgrid: 'Grid', match: 'Drag and drop', order: 'Build list', diagram: 'Label the diagram' } as const)[v.format];
 }
 
 type Sub<F extends Variant['format']> = Props & { v: V<F>; r: R<F>; labelledBy?: string };

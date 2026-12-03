@@ -15,6 +15,7 @@ const data = {
   title: pack.title,
   lessons: pack.lessons.map((l) => ({ slug: l.slug, title: l.title, conceptIds: l.conceptIds })),
   concepts: pack.concepts,
+  diagrams: Object.fromEntries(Object.entries(pack.diagrams).filter(([id]) => pack.concepts.some((c) => c.variants.some((v) => v.format === 'diagram' && v.diagram === id)))),
 };
 ---
 <Base title={`Study · ${pack.title}`} accent={pack.accent} bare>

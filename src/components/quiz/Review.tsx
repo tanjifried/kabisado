@@ -54,6 +54,15 @@ export function reviewRows(v: Variant, r: Response | null | undefined, g: Grade)
         ok: !!g.parts?.[i],
       }));
     }
+    case 'diagram': {
+      const picks = resp?.format === 'diagram' ? resp.picks : [];
+      return v.blanks.map((b, i) => ({
+        part: `Blank ${i + 1}`,
+        yours: picks[i] == null ? NONE : esc(b.options[picks[i]!]),
+        correct: esc(b.options[b.answer]),
+        ok: !!g.parts?.[i],
+      }));
+    }
     case 'order': {
       const order = resp?.format === 'order' ? resp.order : [];
       return v.itemsHtml.map((h, i) => ({

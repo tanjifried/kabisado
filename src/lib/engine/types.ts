@@ -2,7 +2,7 @@
 // already rendered to HTML; source refs are already resolved to links.
 
 export type VariantKind = 'definition' | 'situational' | 'identification' | 'application';
-export type VariantFormat = 'mcq' | 'multi' | 'typed' | 'dropdown' | 'tfgrid' | 'match' | 'order';
+export type VariantFormat = 'mcq' | 'multi' | 'typed' | 'dropdown' | 'tfgrid' | 'match' | 'order' | 'diagram';
 
 export interface SourceLink {
   kind: 'slides' | 'doc' | 'video';
@@ -39,6 +39,8 @@ export type Variant = VariantBase &
     | { format: 'tfgrid'; labels: [string, string]; rows: { statementHtml: string; answer: 0 | 1 }[] }
     | { format: 'match'; tilesHtml: string[]; targets: { labelHtml: string; answer: number }[] }
     | { format: 'order'; itemsHtml: string[] }
+    /** Label-the-diagram: `diagram` keys into Pack.diagrams; each blank hides the <g data-blank=key> label. */
+    | { format: 'diagram'; diagram: string; blanks: { key: string; options: string[]; answer: number }[] }
   );
 
 export interface Concept {
@@ -67,6 +69,8 @@ export interface Pack {
   accent: string;
   lessons: Lesson[];
   concepts: Concept[];
+  /** SVG markup of each diagram in diagrams/<id>.svg, by id. */
+  diagrams: Record<string, string>;
 }
 
 /** A learner's answer. The shape depends on the variant format. */
@@ -79,7 +83,9 @@ export type Response =
   /** placed[t] = tile index placed on target t */
   | { format: 'match'; placed: (number | null)[] }
   /** order = indices into the shown (shuffled) items, top to bottom, mapped back to original indices */
-  | { format: 'order'; order: number[] };
+  | { format: 'order'; order: number[] }
+  /** picks[i] = option index chosen for blank i */
+  | { format: 'diagram'; picks: (number | null)[] };
 
 export interface Grade {
   /** 0..1, partial credit for multi-part formats. */

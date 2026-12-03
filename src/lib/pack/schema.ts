@@ -74,6 +74,14 @@ const Order = z.object({
   items: z.array(text).min(3),
 });
 
+const Diagram = z.object({
+  format: z.literal('diagram'),
+  /** A sheet in diagrams/<id>.svg. Labels that can be blanked are <g data-blank="key"> groups. */
+  diagram: id,
+  /** Each blank hides one labelled group and asks for it from options. */
+  blanks: z.array(z.object({ key: z.string().min(1), options: z.array(text).min(2), answer: z.number().int().min(0) })).min(1),
+});
+
 const application = { kind: z.literal('application') };
 
 export const VariantSchema = z.union([
@@ -89,6 +97,7 @@ export const VariantSchema = z.union([
   TfGrid.extend(common).extend(application),
   Match.extend(common).extend(application),
   Order.extend(common).extend(application),
+  Diagram.extend(common).extend(application),
 ]);
 export type Variant = z.infer<typeof VariantSchema>;
 export type VariantKind = Variant['kind'];

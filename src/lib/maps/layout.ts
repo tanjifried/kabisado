@@ -115,7 +115,7 @@ export async function layoutMap(map: LessonMap): Promise<PlacedMap> {
     },
     children: top,
     edges,
-  } as never)) as ElkNode & { edges: ElkEdge[] };
+  } as never)) as unknown as ElkNode & { edges: ElkEdge[] };
 
   // Absolute positions: ELK gives children relative to their parent.
   const abs = new Map<string, { x: number; y: number; w: number; h: number }>();

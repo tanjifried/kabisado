@@ -395,3 +395,7 @@ dialog::backdrop { background: rgb(5 8 12 / 0.62); }
 button.src-chip, a.src-chip { white-space: normal; text-align: left; max-width: 100%; min-height: 32px; line-height: 1.35; padding: 4px 8px; display: inline-flex; flex-wrap: wrap; align-items: center; }
 button.src-chip::before, a.src-chip::before { align-self: center; }
 button.src-chip::after, a.src-chip::after { inset: -6px -2px; }
+
+/* Redrawn study sheets embedded in lessons ([[diagram:id]]) */
+.sheet-fig { margin: 12px 0 18px; overflow-x: auto; }
+.sheet-fig svg { display: block; width: 100%; height: auto; min-width: 300px; border-radius: 3px; border: 1px solid var(--line); }

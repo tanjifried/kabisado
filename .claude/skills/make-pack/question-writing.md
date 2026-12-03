@@ -40,6 +40,7 @@ The YAML shape is defined by `src/lib/pack/schema.ts`. These are the rules the s
 | `tfgrid` | Sorting 3–6 items into two categories (`labels: [QA, QC]`), or True/False and Yes/No on statements from the source. |
 | `match` | 3–5 terms ↔ descriptions, or examples ↔ categories. Add 1 distractor tile. |
 | `order` | Processes, sequences, hierarchies and lifecycle stages. List `items` in the correct order; the app shuffles them. |
+| `diagram` | Labelling a pathway, structure or hand-drawn sheet. Needs `diagrams/<id>.svg` with `<g data-blank="key">` around each label that can be blanked. Give each blank 4 options from the same family (enzymes with enzymes, molecules with molecules). Use 3–7 blanks per variant. |
 | `multi` | "Which two/three…" from a list in the source. Say "(Choose two.)" in the prompt. |
 | `typed` | Computing a result: trace this code, apply this algorithm, convert this value. |
 | `mcq` | Reading code or a diagram and picking the outcome. |

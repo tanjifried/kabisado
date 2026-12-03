@@ -17,13 +17,14 @@ Decided on 2026-11-22 in a grilling session.
   - documents: `#4` becomes "Page 4";
   - videos: `#03:41` becomes a link that opens the video at that time.
 - **Map** (optional): `maps/<slug>.yaml`, flowcharts for a lesson (`MapFileSchema`). Nodes link to lesson headings. Laid out at build time with ELK; the lesson page gets a **Map / Text** toggle, and tapping a box opens its section beside the map (bottom sheet on phones), with "comes from / leads to" links to walk the flow. Authoring rules: `make-pack/map-writing.md`.
+- **Diagram** (optional): `diagrams/<id>.svg`, a plain SVG (no scripts) whose labels can be wrapped in `<g data-blank="key">`. A lesson shows one with `[[diagram:<id>]]`; `diagram` questions blank some of its labels.
 - **Lesson PDFs**: `npm run pdf:lessons -- <pack> [out-dir]` prints each lesson (cover, text with compact source citations, flowcharts as static diagrams) to `packs/<id>/local/pdf/` by default.
 - **Concept**: one thing to know (`questions/<slug>.yaml`). Every concept has **2 or more variants**.
 - **Variant**: one way of asking about a concept. Its *kind* fixes the allowed formats:
   - `definition`: multiple choice;
   - `situational`: multiple choice, set in a scenario;
   - `identification`: typed answer, with alternative accepted answers (ignores case and extra spaces);
-  - `application`: Pearson-style. Formats are `mcq`, `multi` (choose N), `typed`, `dropdown` (fill blanks in text or code), `tfgrid` (a grid of rows, each True/False, Yes/No or similar), `match` (drag or tap tiles onto targets) and `order` (arrange items).
+  - `application`: Pearson-style. Formats are `mcq`, `multi` (choose N), `typed`, `dropdown` (fill blanks in text or code), `tfgrid` (a grid of rows, each True/False, Yes/No or similar), `match` (drag or tap tiles onto targets) and `order` (arrange items) and `diagram` (label the diagram: blanks over a pack diagram, which can be panned and zoomed; tap a numbered blank and pick its label from options).
 - Lessons and questions keep the source's wording. Corrections to the source are noted in the explanation.
 - Source files that must not be published go in `packs/<id>/local/`, which git ignores.
 

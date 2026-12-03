@@ -34,6 +34,21 @@ describe('grade', () => {
     expect(grade(variant('box-match'), { format: 'match', placed: [0, 1, 2] }).correct).toBe(true);
     expect(grade(variant('levels-order'), { format: 'order', order: [0, 2, 1, 3] }).score).toBe(0.5);
   });
+  it('diagram blanks give partial credit, and every blank exists in its diagram', () => {
+    const bio = loadAllPacks().find((p) => p.id === 'biochem')!;
+    const diagrams = bio.concepts.flatMap((c) => c.variants).filter((v) => v.format === 'diagram');
+    expect(diagrams.length).toBeGreaterThan(0);
+    const v = diagrams[0] as Extract<Variant, { format: 'diagram' }>;
+    const right = v.blanks.map((b) => b.answer);
+    expect(grade(v, { format: 'diagram', picks: right }).correct).toBe(true);
+    const oneWrong = [...right];
+    oneWrong[0] = (right[0] + 1) % v.blanks[0].options.length;
+    const g = grade(v, { format: 'diagram', picks: oneWrong });
+    expect(g.correct).toBe(false);
+    expect(g.score).toBeCloseTo((v.blanks.length - 1) / v.blanks.length);
+    expect(isAnswered(v, emptyResponse(v))).toBe(false);
+    for (const d of diagrams) for (const b of (d as typeof v).blanks) expect(bio.diagrams[(d as typeof v).diagram]).toContain(`data-blank="${b.key}"`);
+  });
   it('emptyResponse is not answered', () => {
     for (const v of pack.concepts.flatMap((c) => c.variants)) expect(isAnswered(v, emptyResponse(v))).toBe(false);
   });

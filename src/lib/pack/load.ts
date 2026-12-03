@@ -96,7 +96,7 @@ function zodErrors(where: string, issues: { path: PropertyKey[]; message: string
   return issues.map((i) => `${where}: ${i.path.join('.') || '(root)'}: ${i.message}`);
 }
 
-function buildVariant(pack: PackManifest, concept: ConceptInput, v: ConceptInput['variants'][number], where: string, errors: string[]): Variant | null {
+function buildVariant(pack: PackManifest, concept: ConceptInput, v: ConceptInput['variants'][number], where: string, errors: string[], diagrams: Record<string, string>): Variant | null {
   const w = `${where} > ${v.id}`;
   const base = {
     id: v.id,
@@ -134,6 +134,19 @@ function buildVariant(pack: PackManifest, concept: ConceptInput, v: ConceptInput
       return { ...base, format: 'match', tilesHtml: v.tiles.map(inline), targets: v.targets.map((t) => ({ labelHtml: inline(t.label), answer: t.answer })) };
     case 'order':
       return { ...base, format: 'order', itemsHtml: v.items.map(inline) };
+    case 'diagram': {
+      const svg = diagrams[v.diagram];
+      if (!svg) errors.push(`${w}: no diagram "${v.diagram}" (expected diagrams/${v.diagram}.svg)`);
+      const keys = new Set<string>();
+      v.blanks.forEach((b, i) => {
+        inRange(b.answer, b.options.length, `blank ${i} answer`);
+        if (keys.has(b.key)) errors.push(`${w}: blank "${b.key}" is used twice`);
+        keys.add(b.key);
+        if (svg && !svg.includes(`data-blank="${b.key}"`)) errors.push(`${w}: diagram "${v.diagram}" has no data-blank="${b.key}" label`);
+        if (new Set(b.options).size !== b.options.length) errors.push(`${w}: blank "${b.key}" has duplicate options`);
+      });
+      return { ...base, format: 'diagram', diagram: v.diagram, blanks: v.blanks };
+    }
   }
 }
 
@@ -170,6 +183,17 @@ export function loadPack(dir: string): { pack: Pack | null; errors: string[] } {
   if (!parsed.success) return { pack: null, errors: zodErrors(manifestPath, parsed.error.issues) };
   const manifest = parsed.data;
 
+  // Diagrams: diagrams/<id>.svg, used by "diagram" questions and [[diagram:<id>]] in lessons.
+  const diagrams: Record<string, string> = {};
+  const diagramDir = join(dir, 'diagrams');
+  if (existsSync(diagramDir)) {
+    for (const f of readdirSync(diagramDir).filter((n) => n.endsWith('.svg')).sort()) {
+      const svg = readFileSync(join(diagramDir, f), 'utf8').trim();
+      if (!/^<svg[\s>]/.test(svg) || /<script|\son\w+=/i.test(svg)) errors.push(`${join(diagramDir, f)}: must be a plain <svg> with no scripts or event handlers`);
+      diagrams[f.slice(0, -4)] = svg;
+    }
+  }
+
   const lessons: Lesson[] = [];
   const concepts: Concept[] = [];
   const seenConcepts = new Set<string>();
@@ -201,18 +225,21 @@ export function loadPack(dir: string): { pack: Pack | null; errors: string[] } {
       for (const v of c.variants) {
         if (seenVariants.has(v.id)) errors.push(`${where} > ${v.id}: duplicate variant id`);
         seenVariants.add(v.id);
-        const built = buildVariant(manifest, c, v, where, errors);
+        const built = buildVariant(manifest, c, v, where, errors, diagrams);
         if (built) variants.push(built);
       }
       concepts.push({ id: c.id, title: c.title, lesson: slug, source: resolveRef(manifest, c.source, where, errors), variants });
       conceptIds.push(c.id);
     }
-    const html = block(withRefs);
+    const html = block(withRefs).replace(/(?:<p>)?\[\[diagram:([a-z0-9-]+)\]\](?:<\/p>)?/g, (_, d: string) => {
+      if (!diagrams[d]) { errors.push(`${lessonPath}: no diagram "${d}"`); return ''; }
+      return `<figure class="sheet-fig">${diagrams[d]}</figure>`;
+    });
     const maps = loadMaps(join(dir, 'maps', `${slug}.yaml`), html, errors);
     lessons.push({ slug, title: fm.data.title, summary: fm.data.summary, html, conceptIds, maps });
   }
 
-  const pack: Pack = { id: manifest.id, title: manifest.title, description: manifest.description, accent: manifest.accent, lessons, concepts };
+  const pack: Pack = { id: manifest.id, title: manifest.title, description: manifest.description, accent: manifest.accent, lessons, concepts, diagrams };
   return { pack: errors.length ? null : pack, errors };
 }
 

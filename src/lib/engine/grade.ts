@@ -27,6 +27,7 @@ export function emptyResponse(v: Variant): Response {
     case 'tfgrid': return { format: 'tfgrid', picks: v.rows.map(() => null) };
     case 'match': return { format: 'match', placed: v.targets.map(() => null) };
     case 'order': return { format: 'order', order: [] };
+    case 'diagram': return { format: 'diagram', picks: v.blanks.map(() => null) };
   }
 }
 
@@ -41,6 +42,7 @@ export function isAnswered(v: Variant, r: Response | undefined): boolean {
     case 'tfgrid': return r.picks.every((p) => p !== null);
     case 'match': return r.placed.every((p) => p !== null);
     case 'order': return v.format === 'order' && r.order.length === v.itemsHtml.length;
+    case 'diagram': return r.picks.every((p) => p !== null);
   }
 }
 
@@ -79,6 +81,10 @@ export function grade(v: Variant, r: Response | undefined): Grade {
     case 'order': {
       const order = (r as Extract<Response, { format: 'order' }>).order;
       return fromParts(v.itemsHtml.map((_, i) => order[i] === i));
+    }
+    case 'diagram': {
+      const picks = (r as Extract<Response, { format: 'diagram' }>).picks;
+      return fromParts(v.blanks.map((b, i) => picks[i] === b.answer));
     }
   }
 }

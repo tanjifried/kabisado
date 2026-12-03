@@ -1,3 +1,4 @@
+import { setDiagrams } from './Diagram.tsx';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { Concept, Grade, Response, Variant } from '../../lib/engine/types.ts';
@@ -18,6 +19,8 @@ export interface QuizPack {
   title: string;
   lessons: { slug: string; title: string; conceptIds: string[] }[];
   concepts: Concept[];
+  /** SVG markup for diagram questions, by id. */
+  diagrams?: Record<string, string>;
 }
 interface Props { pack: QuizPack; base: string }
 
@@ -193,6 +196,7 @@ function urlFor(s: Session) {
 
 // ---------- the island ----------
 export default function Quiz({ pack, base }: Props) {
+  setDiagrams(pack.diagrams);
   const [boot, setBoot] = useState<Boot>({ kind: 'loading' });
   const [session, setSession] = useState<AnySession | null>(null);
   const ref = useRef<AnySession | null>(null);
